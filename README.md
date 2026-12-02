@@ -9,7 +9,8 @@ Bundle `com.keremsekerci.kartuli`, team `Y2QMC43SDB`, minimum iOS 17. There is n
 - Welcome, a reason picker, and your name shown in Georgian letters.
 - Eleven lessons covering all 33 letters, most useful first (ა მ დ ე · ი ს ო · რ ლ ნ · ბ უ · კ ქ · გ ვ თ · პ ფ ტ · ზ ხ ყ · ღ შ ჩ · ც ძ წ · ჭ ჯ ჟ ჰ) and 53 words. Each lesson runs the same steps: meet the letters, read a real word and guess its meaning, spot the letter among look-alikes, hear a letter and pick it (three questions, sound-alike pairs offered against each other), trace it, then a win screen where the letters of your name light up.
 - Sentences: five short units ("This is…", "Where is…?", "I am…", "I want…", "Do you want…?", 19 sentences) that open after lessons 3, 5, 6, 8 and 10. Each one: meet the frame, fill the missing word, then listen and pick the meaning. A finished unit is sealed in its own qvevri and comes back through the same rests as the words.
-- Home: letters harvested, the next lesson, the cellar and the sentence units.
+- Home: letters harvested, a path of all eleven lessons (finished ones can be played again), the cellar and the sentence units.
+- Profile (the round button, top left): your name in Georgian, your seat, counts of letters, served words, resting qvevri and days played, the reminder setting, and erase with a confirmation.
 - The cellar (მარანი): each finished lesson seals its words in a qvevri. It rests 1, then 2, then 4 days. Opening it means recalling every word with no hints; a clean opening moves it up, a miss reseals it for a day, and after the last rest the words go to the table.
 
 - The table (სუფრა): the words that made it through, and your seat (guest, cupbearer, toastmaster) by how many you have served.
@@ -27,7 +28,7 @@ There is no streak. Time away is rest, not a penalty.
 
 ## Tester options
 
-Tap the ქ tile on Home.
+Open Profile (the round button at the top left of Home) and scroll to Testing.
 
 - **Fast rest**: a qvevri rests one minute per day, so the whole cellar loop can be walked in a few minutes.
 - **Erase progress and start over.**
