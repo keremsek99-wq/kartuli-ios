@@ -18,7 +18,7 @@ There is no streak. Time away is rest, not a penalty.
 
 ## Known gaps
 
-- **No recorded audio.** The speaker buttons use the system speech synthesizer, which only speaks Georgian if the device has a Georgian voice. Otherwise they are silent and the Latin hint carries the sound. Real recordings are the next content task.
+- **Audio is machine-generated and unreviewed.** `scripts/generate_audio.py` asks Azure AI Speech for one clip per letter and word in two Georgian neural voices (Eka and Giorgi); the app alternates between them. Nobody has yet checked the clips by ear: a native speaker should, above all for single letters and for the sharp/breathy pairs. Until clips are bundled the app falls back to the device's Georgian system voice, or stays silent if there is none.
 - **Tracing is a first pass.** A trace passes when it covers most of the letter's outline without wandering. Stroke order is not checked. After two missed attempts the step can be skipped.
 - **Name spelling is letter-based**, so names whose English spelling hides the sound come out wrong.
 - **Content is unreviewed.** Letter order, sound hints and word meanings need a native speaker's check.
@@ -51,6 +51,10 @@ Both workflows run on `macos-26` with Xcode 26.5.
 **CI** (`.github/workflows/ci.yml`) runs on pull requests and on pushes to `main`. It reads no secrets, runs the unit tests and compiles a Release build with signing off.
 
 **TestFlight** (`.github/workflows/testflight.yml`) runs on pushes to `main` and on manual dispatch. If a secret is missing it still compiles an unsigned archive, lists what is missing and stops before upload.
+
+## Audio
+
+The **Audio** workflow (`.github/workflows/audio.yml`) runs on manual dispatch or when a branch named `audio/request` is pushed. It generates any missing clips into `Kartuli/Audio`, checks their lengths, and pushes the result to the `audio/generated` branch for a pull request. It needs two more secrets: `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION` (an Azure AI Speech resource; the free tier covers this many times over).
 
 ## Secrets
 

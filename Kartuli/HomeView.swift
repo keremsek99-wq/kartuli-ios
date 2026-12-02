@@ -207,7 +207,7 @@ struct OptionsView: View {
                     }
                 }
                 .tint(Palette.vine)
-                Text(Speaker.shared.canSpeak ? "Speech: a Georgian system voice is installed." : "Speech: no Georgian voice on this device, so the speaker buttons are silent.")
+                Text(Speaker.shared.sourceDescription)
                     .font(Typo.label(13))
                     .foregroundStyle(Palette.muted)
                 Spacer()
