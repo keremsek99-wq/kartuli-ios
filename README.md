@@ -7,8 +7,9 @@ Bundle `com.keremsekerci.kartuli`, team `Y2QMC43SDB`, minimum iOS 17. There is n
 ## What this build does
 
 - Welcome, a reason picker, and your name shown in Georgian letters.
-- Eleven lessons covering all 33 letters, most useful first (ა მ დ ე · ი ს ო · რ ლ ნ · ბ უ · კ ქ · გ ვ თ · პ ფ ტ · ზ ხ ყ · ღ შ ჩ · ც ძ წ · ჭ ჯ ჟ ჰ) and 53 words. Each lesson runs the same steps: meet the letters, read a real word and guess its meaning, spot the letter among look-alikes, trace it, then a win screen where the letters of your name light up.
-- Home: letters harvested, the next lesson, and the cellar.
+- Eleven lessons covering all 33 letters, most useful first (ა მ დ ე · ი ს ო · რ ლ ნ · ბ უ · კ ქ · გ ვ თ · პ ფ ტ · ზ ხ ყ · ღ შ ჩ · ც ძ წ · ჭ ჯ ჟ ჰ) and 53 words. Each lesson runs the same steps: meet the letters, read a real word and guess its meaning, spot the letter among look-alikes, hear a letter and pick it (three questions, sound-alike pairs offered against each other), trace it, then a win screen where the letters of your name light up.
+- Sentences: five short units ("This is…", "Where is…?", "I am…", "I want…", "Do you want…?", 19 sentences) that open after lessons 3, 5, 6, 8 and 10. Each one: meet the frame, fill the missing word, then listen and pick the meaning.
+- Home: letters harvested, the next lesson, the cellar and the sentence units.
 - The cellar (მარანი): each finished lesson seals its words in a qvevri. It rests 1, then 2, then 4 days. Opening it means recalling every word with no hints; a clean opening moves it up, a miss reseals it for a day, and after the last rest the words go to the table.
 
 - The table (სუფრა): the words that made it through, and your seat (guest, cupbearer, toastmaster) by how many you have served.
@@ -18,11 +19,12 @@ There is no streak. Time away is rest, not a penalty.
 
 ## Known gaps
 
-- **Audio is machine-generated and unreviewed.** `scripts/generate_audio.py` asks Azure AI Speech for one clip per letter and word in two Georgian neural voices (Eka and Giorgi); the app alternates between them. Nobody has yet checked the clips by ear: a native speaker should, above all for single letters and for the sharp/breathy pairs. Until clips are bundled the app falls back to the device's Georgian system voice, or stays silent if there is none.
+- **Audio is machine-generated and unreviewed.** `scripts/generate_audio.py` asks Azure AI Speech for one clip per letter, word and sentence in two Georgian neural voices (Eka and Giorgi); the app alternates between them. A lone consonant is recorded with ა (რ is heard as "რა") because consonants synthesized alone came out distorted. A native speaker has not checked the clips: that matters most for the sharp/breathy pairs, which the listening round relies on. Clips are trimmed with `scripts/trim_audio.sh` after generation.
 - **Tracing is a first pass.** A trace passes when it covers most of the letter's outline without wandering. Stroke order is not checked. After two missed attempts the step can be skipped.
 - **Name spelling is letter-based**, so names whose English spelling hides the sound come out wrong.
-- **Content is unreviewed.** Letter order, sound hints and word meanings need a native speaker's check.
-- Ear training for the sharp and breathy pairs (კ/ქ, პ/ფ, ტ/თ, წ/ც, ჭ/ჩ) needs recordings and is not built. Phrases, boss rounds, paywall and widgets are designed but not built.
+- **Content is unreviewed.** Letter order, sound hints, word meanings and all 19 sentences need a native speaker's check.
+- Sentences are not yet part of the cellar: finishing a unit does not seal anything.
+- Boss rounds, paywall and widgets are designed but not built.
 
 ## Tester options
 
