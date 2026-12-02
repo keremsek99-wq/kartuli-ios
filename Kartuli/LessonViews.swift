@@ -1,0 +1,332 @@
+import SwiftUI
+import KartuliKit
+
+struct LessonView: View {
+    enum Step: Hashable {
+        case meet(Int)
+        case read(Int)
+        case find(Int)
+        case trace
+        case win
+    }
+
+    @EnvironmentObject private var model: AppModel
+    let lesson: Lesson
+    private let steps: [Step]
+    @State private var position = 0
+
+    init(lesson: Lesson) {
+        self.lesson = lesson
+        var built: [Step] = []
+        for (index, round) in lesson.rounds.enumerated() {
+            if !round.letters.isEmpty { built.append(.meet(index)) }
+            built.append(.read(index))
+            if round.findTarget != nil { built.append(.find(index)) }
+        }
+        if lesson.traceLetter != nil { built.append(.trace) }
+        built.append(.win)
+        steps = built
+    }
+
+    private func advance() {
+        if position + 1 < steps.count {
+            position += 1
+        }
+    }
+
+    private func quit() {
+        model.route = model.saved.completedLessons > 0 ? .home : .name
+    }
+
+    var body: some View {
+        let step = steps[position]
+        Screen {
+            VStack(alignment: .leading, spacing: 20) {
+                if step != .win {
+                    CloseBar(total: steps.count - 1, done: position + 1, onClose: quit)
+                }
+                Group {
+                    switch step {
+                    case .meet(let index):
+                        MeetStep(round: lesson.rounds[index], onNext: advance)
+                    case .read(let index):
+                        ReadStep(round: lesson.rounds[index], correctFirst: index % 2 == 1, onNext: advance)
+                    case .find(let index):
+                        FindStep(round: lesson.rounds[index], onNext: advance)
+                    case .trace:
+                        if let letter = lesson.traceLetter {
+                            TraceStep(letter: letter, onNext: advance)
+                        }
+                    case .win:
+                        WinStep(lesson: lesson) {
+                            model.finish(lesson)
+                            model.route = .home
+                        }
+                    }
+                }
+                .id(position)
+                .transition(.opacity)
+            }
+        }
+        .animation(.easeInOut(duration: 0.2), value: position)
+    }
+}
+
+// MARK: - Meet
+
+struct MeetStep: View {
+    let round: Round
+    let onNext: () -> Void
+    @State private var heard: Set<String> = []
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 20) {
+            Text(round.letters.count > 1 ? "Tap each letter to hear it" : "Tap the letter to hear it")
+                .font(Typo.display(30))
+                .fixedSize(horizontal: false, vertical: true)
+            HStack(spacing: 14) {
+                ForEach(round.letters, id: \.glyph) { letter in
+                    let on = heard.contains(letter.glyph)
+                    Button {
+                        Haptic.tap()
+                        Speaker.shared.say(letter.glyph)
+                        heard.insert(letter.glyph)
+                    } label: {
+                        VStack(spacing: 14) {
+                            Text(letter.glyph)
+                                .font(Typo.georgian(round.letters.count > 1 ? 130 : 170))
+                                .minimumScaleFactor(0.5)
+                            Image(systemName: "speaker.wave.2.fill")
+                                .font(.system(size: 22, weight: .bold))
+                                .foregroundStyle(on ? Palette.amber : Palette.night)
+                                .frame(width: 60, height: 60)
+                                .background(Circle().fill(on ? Palette.night : Palette.sky))
+                            VStack(spacing: 2) {
+                                Text(on ? letter.latin : " ")
+                                    .font(Typo.display(26))
+                                Text(on ? letter.hint : " ")
+                                    .font(Typo.label(13))
+                                    .multilineTextAlignment(.center)
+                            }
+                            .frame(minHeight: 54)
+                        }
+                        .foregroundStyle(on ? Palette.night : Palette.text)
+                        .padding(.horizontal, 8)
+                    }
+                    .buttonStyle(
+                        Press3D(
+                            fill: on ? Palette.amber : Palette.raised,
+                            edge: on ? Palette.amberEdge : Palette.deep,
+                            radius: 32,
+                            depth: 9
+                        )
+                    )
+                    .accessibilityLabel("Hear the letter \(letter.latin)")
+                }
+            }
+            .frame(maxHeight: .infinity)
+            PrimaryButton(title: "Now read a word", enabled: heard.count == round.letters.count, action: onNext)
+        }
+    }
+}
+
+// MARK: - Read and pick the meaning
+
+struct ReadStep: View {
+    let round: Round
+    let correctFirst: Bool
+    let onNext: () -> Void
+    @State private var picked: String?
+
+    private var options: [String] {
+        correctFirst ? [round.word.meaning, round.wrongMeaning] : [round.wrongMeaning, round.word.meaning]
+    }
+
+    private var glyphs: [String] { round.word.glyph.map { String($0) } }
+
+    var body: some View {
+        let done = picked != nil
+        let right = picked == round.word.meaning
+        VStack(alignment: .leading, spacing: 18) {
+            Text("Read it out loud")
+                .font(Typo.display(30))
+            VStack(spacing: 16) {
+                HStack(spacing: 6) {
+                    ForEach(Array(glyphs.enumerated()), id: \.offset) { _, glyph in
+                        LetterTile(glyph: glyph, size: glyphs.count > 5 ? 42 : 64)
+                    }
+                }
+                HStack(spacing: 12) {
+                    Button {
+                        Speaker.shared.say(round.word.glyph)
+                    } label: {
+                        Image(systemName: "speaker.wave.2.fill")
+                            .font(.system(size: 20, weight: .bold))
+                            .foregroundStyle(Palette.night)
+                    }
+                    .buttonStyle(Press3D(fill: Palette.sky, edge: Palette.skyEdge, radius: 26, depth: 5))
+                    .frame(width: 52, height: 57)
+                    .accessibilityLabel("Hear the word")
+                    Text(round.word.latin)
+                        .font(Typo.display(30))
+                        .tracking(1.5)
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 22)
+            .background(RoundedRectangle(cornerRadius: 32, style: .continuous).fill(Palette.cellar))
+
+            Text("It means…")
+                .font(Typo.display(22))
+            HStack(spacing: 14) {
+                ForEach(options, id: \.self) { option in
+                    let isRight = option == round.word.meaning
+                    let show = done && (isRight || option == picked)
+                    Button {
+                        guard picked == nil else { return }
+                        picked = option
+                        if isRight { Haptic.good() } else { Haptic.bad() }
+                    } label: {
+                        Text(option)
+                            .font(Typo.display(19))
+                            .multilineTextAlignment(.center)
+                            .foregroundStyle(show ? Palette.night : Palette.text)
+                            .padding(.horizontal, 8)
+                    }
+                    .buttonStyle(
+                        Press3D(
+                            fill: !show ? Palette.raised : (isRight ? Palette.vine : Palette.pomegranate),
+                            edge: !show ? Palette.deep : (isRight ? Palette.vineEdge : Palette.pomegranateEdge),
+                            radius: 28,
+                            depth: 8
+                        )
+                    )
+                    .frame(height: 120)
+                }
+            }
+            Spacer(minLength: 0)
+            VStack(alignment: .leading, spacing: 12) {
+                Text(done ? (right ? "Yes. \(round.word.glyph) is \(round.word.meaning)" : "Plot twist: \(round.word.glyph) is \(round.word.meaning)") : "Take a guess")
+                    .font(Typo.display(19))
+                    .foregroundStyle(done ? (right ? Palette.vine : Palette.amber) : Palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                PrimaryButton(title: "Next", enabled: done, action: onNext)
+            }
+        }
+    }
+}
+
+// MARK: - Spot the letter
+
+struct FindStep: View {
+    let round: Round
+    let onNext: () -> Void
+    @State private var picked: Set<Int> = []
+
+    private var target: String { round.findTarget ?? "" }
+    private var total: Int { round.findRow.filter { $0 == target }.count }
+    private var hits: Int { picked.filter { round.findRow[$0] == target }.count }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 18) {
+            HStack(spacing: 14) {
+                Text("Tap every")
+                    .font(Typo.display(30))
+                LetterTile(glyph: target, size: 64)
+                Spacer()
+                Chip(text: "\(hits) / \(total)", ink: Palette.vine)
+            }
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3), spacing: 19) {
+                ForEach(Array(round.findRow.enumerated()), id: \.offset) { index, glyph in
+                    let on = picked.contains(index)
+                    let isRight = glyph == target
+                    Button {
+                        guard !on else { return }
+                        picked.insert(index)
+                        if isRight { Haptic.good() } else { Haptic.bad() }
+                    } label: {
+                        Text(glyph)
+                            .font(Typo.georgian(46))
+                            .foregroundStyle(on ? Palette.night : Palette.text)
+                    }
+                    .buttonStyle(
+                        Press3D(
+                            fill: !on ? Palette.raised : (isRight ? Palette.vine : Palette.pomegranate),
+                            edge: !on ? Palette.deep : (isRight ? Palette.vineEdge : Palette.pomegranateEdge),
+                            radius: 24,
+                            depth: 7
+                        )
+                    )
+                    .frame(height: 104)
+                    .accessibilityLabel("Letter tile \(index + 1)")
+                }
+            }
+            Spacer(minLength: 0)
+            PrimaryButton(title: "Next", enabled: hits == total, action: onNext)
+        }
+    }
+}
+
+// MARK: - Win
+
+struct WinStep: View {
+    @EnvironmentObject private var model: AppModel
+    let lesson: Lesson
+    let onDone: () -> Void
+
+    private var ownedAfter: [String] { Curriculum.lettersOwned(afterLessons: lesson.id) }
+
+    var body: some View {
+        let nameGlyphs = model.nameGlyphs
+        let lit = nameGlyphs.filter { ownedAfter.contains($0) }.count
+        VStack(spacing: 18) {
+            VStack(spacing: 4) {
+                Text("ყოჩაღ")
+                    .font(Typo.georgian(40))
+                    .foregroundStyle(Palette.amber)
+                Text(lesson.id == 1 ? "You just read Georgian" : "Lesson \(lesson.id) done")
+                    .font(Typo.display(26))
+            }
+            .padding(.top, 20)
+            HStack(spacing: 10) {
+                ForEach(lesson.letters, id: \.glyph) { letter in
+                    LetterTile(glyph: letter.glyph, size: 64)
+                }
+            }
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 2), spacing: 8) {
+                ForEach(lesson.words, id: \.glyph) { word in
+                    VStack(spacing: 2) {
+                        Text(word.glyph)
+                            .font(Typo.georgian(22, weight: 600))
+                        Text(word.meaning)
+                            .font(Typo.label(12))
+                            .foregroundStyle(Palette.muted)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.7)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 10)
+                    .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Palette.cellar))
+                }
+            }
+            if !nameGlyphs.isEmpty {
+                VStack(spacing: 14) {
+                    Text("YOUR NAME, \(model.saved.name.uppercased())")
+                        .font(Typo.label(12))
+                        .tracking(1)
+                    NameTiles(glyphs: nameGlyphs, owned: ownedAfter, dimFill: Color(hex: 0x8E76E6), dimInk: Palette.violetEdge)
+                    Text(lit == nameGlyphs.count ? "You can read your whole name." : "\(lit) of \(nameGlyphs.count) letters are yours.")
+                        .font(Typo.display(19))
+                        .multilineTextAlignment(.center)
+                }
+                .foregroundStyle(Palette.night)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .padding(16)
+                .background(RoundedRectangle(cornerRadius: 32, style: .continuous).fill(Palette.violet))
+            } else {
+                Spacer(minLength: 0)
+            }
+            PrimaryButton(title: "Seal them in a qvevri", action: onDone)
+        }
+    }
+}

@@ -1,0 +1,85 @@
+import Foundation
+import SwiftUI
+import KartuliKit
+
+@MainActor
+final class AppModel: ObservableObject {
+    enum Route: Equatable {
+        case welcome
+        case why
+        case name
+        case lesson(Int)
+        case home
+    }
+
+    struct Saved: Codable {
+        var name: String = ""
+        var reason: String = ""
+        var completedLessons: Int = 0
+        var jars: [Jar] = []
+        var fastRest: Bool = false
+    }
+
+    private static let key = "kartuli.saved.v1"
+
+    @Published var saved: Saved {
+        didSet { persist() }
+    }
+    @Published var route: Route
+
+    init() {
+        var loaded = Saved()
+        if let data = UserDefaults.standard.data(forKey: Self.key),
+           let decoded = try? JSONDecoder().decode(Saved.self, from: data) {
+            loaded = decoded
+        }
+        saved = loaded
+        route = loaded.completedLessons > 0 ? .home : .welcome
+    }
+
+    private func persist() {
+        if let data = try? JSONEncoder().encode(saved) {
+            UserDefaults.standard.set(data, forKey: Self.key)
+        }
+    }
+
+    /// Length of one rest "day". Testers can shorten it to a minute.
+    var restUnit: TimeInterval { saved.fastRest ? 60 : 86_400 }
+
+    var ownedLetters: [String] { Curriculum.lettersOwned(afterLessons: saved.completedLessons) }
+
+    var nextLesson: Lesson? { Curriculum.lesson(saved.completedLessons + 1) }
+
+    var nameGlyphs: [String] { NameTransliterator.glyphs(for: saved.name) }
+
+    func readyJars(now: Date) -> [Jar] {
+        saved.jars.filter { Cellar.status(of: $0, now: now, unit: restUnit) == .ready }
+    }
+
+    func finish(_ lesson: Lesson) {
+        guard lesson.id == saved.completedLessons + 1 else { return }
+        var next = saved
+        next.completedLessons = lesson.id
+        next.jars.append(
+            Jar(
+                id: "lesson-\(lesson.id)",
+                label: lesson.letters.map { $0.glyph }.joined(),
+                words: lesson.words,
+                sealedAt: Date()
+            )
+        )
+        saved = next
+    }
+
+    func record(opening jar: Jar, success: Bool) {
+        guard let index = saved.jars.firstIndex(where: { $0.id == jar.id }) else { return }
+        var next = saved
+        next.jars[index] = Cellar.opened(jar, success: success, now: Date())
+        saved = next
+    }
+
+    func reset() {
+        saved = Saved()
+        route = .welcome
+    }
+}
