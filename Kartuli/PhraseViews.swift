@@ -20,7 +20,9 @@ struct PhraseUnitView: View {
         var built: [Step] = [.intro]
         built += unit.phrases.indices.map { Step.gap($0) }
         if Speaker.shared.canSpeak {
-            let heard = unit.phrases.indices.filter { !unit.phrases[$0].endsWithName }.shuffled().prefix(3)
+            // Fixed order: this initializer can run again while the unit is on screen, and a fresh
+            // shuffle would move the steps under the learner.
+            let heard = unit.phrases.indices.filter { !unit.phrases[$0].endsWithName }.reversed().prefix(3)
             built += heard.map { Step.hear($0) }
         }
         built.append(.win)

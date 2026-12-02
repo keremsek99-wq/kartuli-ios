@@ -26,6 +26,8 @@ final class AppModel: ObservableObject {
         var playedDays: [String]?
         /// Best stars per sign round, keyed by the round's id.
         var signStars: [String: Int]?
+        /// The learner's own correction of their name's spelling. Used only while it still fits the name.
+        var nameSpelling: [String]?
     }
 
     private static let key = "kartuli.saved.v1"
@@ -68,7 +70,19 @@ final class AppModel: ObservableObject {
 
     var nextLesson: Lesson? { Curriculum.lesson(saved.completedLessons + 1) }
 
-    var nameGlyphs: [String] { NameTransliterator.glyphs(for: saved.name) }
+    var nameGlyphs: [String] {
+        let base = NameTransliterator.glyphs(for: saved.name)
+        if let fixed = saved.nameSpelling, fixed.count == base.count { return fixed }
+        return base
+    }
+
+    /// Switch one letter of the name to the next in its family (კ → ქ → ყ).
+    func switchNameLetter(at index: Int) {
+        var glyphs = nameGlyphs
+        guard glyphs.indices.contains(index) else { return }
+        glyphs[index] = NameTransliterator.alternative(to: glyphs[index])
+        saved.nameSpelling = glyphs
+    }
 
     func readyJars(now: Date) -> [Jar] {
         saved.jars.filter { Cellar.status(of: $0, now: now, unit: restUnit) == .ready }
