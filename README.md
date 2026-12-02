@@ -24,7 +24,7 @@ There is no streak. Time away is rest, not a penalty.
 - **Audio is machine-generated and unreviewed.** `scripts/generate_audio.py` asks Azure AI Speech for one clip per letter, word and sentence in two Georgian neural voices (Eka and Giorgi); the app alternates between them. A lone consonant is recorded with ა (რ is heard as "რა") because consonants synthesized alone came out distorted. A native speaker has not checked the clips: that matters most for the sharp/breathy pairs, which the listening round relies on. Clips are trimmed with `scripts/trim_audio.sh` after generation.
 - **Recording is untested on a device.** The take-and-compare step in the cellar compiles and passes CI, but CI cannot use a microphone.
 - **Tracing is a first pass.** A trace passes when it covers most of the letter's outline without wandering. Stroke order is not checked. After two missed attempts the step can be skipped.
-- **Name spelling is letter-based**, so names whose English spelling hides the sound come out wrong.
+- **Name spelling is letter-based**, so names whose English spelling hides the sound come out wrong. In Profile, a letter with a sharp or breathy twin can be switched by tapping it.
 - **Content is unreviewed.** Letter order, sound hints, word meanings and all 19 sentences need a native speaker's check.
 - Paywall and widgets are designed but not built. The sign rounds stand in for the designed boss round, without its illustrated street.
 
@@ -55,6 +55,8 @@ Both workflows run on `macos-26` with Xcode 26.5.
 **CI** (`.github/workflows/ci.yml`) runs on pull requests and on pushes to `main`. It reads no secrets, runs the unit tests and compiles a Release build with signing off.
 
 **TestFlight** (`.github/workflows/testflight.yml`) runs on pushes to `main` and on manual dispatch. If a secret is missing it still compiles an unsigned archive, lists what is missing and stops before upload.
+
+The **Retry** workflow (`.github/workflows/retry.yml`) starts a CI or TestFlight run again, up to three attempts, when GitHub cancels it before any step ran for lack of a macOS runner.
 
 ## Audio
 
