@@ -211,4 +211,17 @@ final class KartuliKitTests: XCTestCase {
         XCTAssertEqual(SignRound.stars(correct: 5, of: 10), 0)
         XCTAssertEqual(SignRound.stars(correct: 0, of: 0), 0)
     }
+
+    func testNameLettersCycleThroughTheirFamily() {
+        XCTAssertEqual(NameTransliterator.alternative(to: "კ"), "ქ")
+        XCTAssertEqual(NameTransliterator.alternative(to: "ქ"), "ყ")
+        XCTAssertEqual(NameTransliterator.alternative(to: "ყ"), "კ")
+        XCTAssertEqual(NameTransliterator.alternative(to: "თ"), "ტ")
+        XCTAssertEqual(NameTransliterator.alternative(to: "მ"), "მ")
+        XCTAssertTrue(NameTransliterator.hasAlternative("პ"))
+        XCTAssertFalse(NameTransliterator.hasAlternative("ა"))
+        let all = NameTransliterator.families.flatMap { $0 }
+        XCTAssertEqual(Set(all).count, all.count)
+        XCTAssertTrue(all.allSatisfy { Curriculum.teachingOrder.contains($0) })
+    }
 }

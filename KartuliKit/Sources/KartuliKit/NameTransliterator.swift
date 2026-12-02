@@ -15,6 +15,22 @@ public enum NameTransliterator {
         "y": "ი", "z": "ზ"
     ]
 
+    /// Letters a Latin letter could stand for. Spelling alone cannot tell a sharp sound from a breathy one
+    /// (Turkish and German k is ქ, Russian and French k is კ), so the learner can switch by hand.
+    public static let families: [[String]] = [
+        ["კ", "ქ", "ყ"], ["პ", "ფ"], ["ტ", "თ"], ["ც", "წ"], ["ჩ", "ჭ"], ["გ", "ღ"], ["ჯ", "ჟ"], ["ჰ", "ხ"],
+    ]
+
+    /// The next letter in the same family, or the letter itself when it has no alternative.
+    public static func alternative(to glyph: String) -> String {
+        guard let family = families.first(where: { $0.contains(glyph) }), let index = family.firstIndex(of: glyph) else { return glyph }
+        return family[(index + 1) % family.count]
+    }
+
+    public static func hasAlternative(_ glyph: String) -> Bool {
+        families.contains { $0.contains(glyph) }
+    }
+
     public static func glyphs(for name: String) -> [String] {
         let lowered = name.lowercased().folding(options: .diacriticInsensitive, locale: nil)
         let chars = Array(lowered)

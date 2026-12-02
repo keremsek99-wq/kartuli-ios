@@ -33,9 +33,42 @@ struct ProfileView: View {
                     VStack(spacing: 14) {
                         if !model.nameGlyphs.isEmpty {
                             // Owned letters are the bright ones, as everywhere else in the app.
-                            NameTiles(glyphs: model.nameGlyphs, owned: model.ownedLetters, litFill: Palette.amber, litInk: Palette.night)
+                            // A letter with a sharp or breathy twin can be switched by tapping it.
+                            let glyphs = Array(model.nameGlyphs.prefix(12))
+                            let width: CGFloat = glyphs.count > 7 ? 30 : 42
+                            HStack(spacing: 6) {
+                                ForEach(Array(glyphs.enumerated()), id: \.offset) { index, glyph in
+                                    let lit = model.ownedLetters.contains(glyph)
+                                    let canSwitch = NameTransliterator.hasAlternative(glyph)
+                                    Button {
+                                        Haptic.tap()
+                                        model.switchNameLetter(at: index)
+                                    } label: {
+                                        Text(glyph)
+                                            .font(Typo.georgian(width * 0.68))
+                                            .foregroundStyle(lit ? Palette.night : Palette.locked)
+                                            .frame(width: width, height: width * 1.32)
+                                            .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(lit ? Palette.amber : Palette.raised))
+                                            .overlay(alignment: .bottom) {
+                                                if canSwitch {
+                                                    Capsule().fill(Palette.violet).frame(width: width * 0.4, height: 3).offset(y: 7)
+                                                }
+                                            }
+                                    }
+                                    .buttonStyle(.plain)
+                                    .disabled(!canSwitch)
+                                    .accessibilityLabel(canSwitch ? "Letter \(index + 1), tap to switch its form" : "Letter \(index + 1)")
+                                }
+                            }
+                            .padding(.bottom, 6)
                             Text(model.saved.name)
                                 .font(Typo.display(20))
+                            if model.nameGlyphs.contains(where: { NameTransliterator.hasAlternative($0) }) {
+                                Text("Spelled wrong? Tap an underlined letter to switch it.")
+                                    .font(Typo.label(12))
+                                    .foregroundStyle(Palette.muted)
+                                    .multilineTextAlignment(.center)
+                            }
                         }
                         VStack(spacing: 2) {
                             Text(seat.georgian)
