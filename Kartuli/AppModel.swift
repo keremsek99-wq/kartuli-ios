@@ -41,9 +41,12 @@ final class AppModel: ObservableObject {
            let decoded = try? JSONDecoder().decode(Saved.self, from: data) {
             loaded = decoded
         }
+        let jarsBefore = loaded.jars.count
         Self.sealMissingPhraseJars(in: &loaded)
         saved = loaded
         route = loaded.completedLessons > 0 ? .home : .welcome
+        // didSet does not run inside init, so keep the seal time of a jar added just now.
+        if loaded.jars.count != jarsBefore { persist() }
     }
 
     private func persist() {
