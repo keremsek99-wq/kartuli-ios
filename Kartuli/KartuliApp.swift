@@ -33,6 +33,13 @@ struct RootView: View {
                 } else {
                     HomeView()
                 }
+            case .phrases(let id):
+                if let unit = Phrasebook.unit(id) {
+                    PhraseUnitView(unit: unit)
+                        .id(id)
+                } else {
+                    HomeView()
+                }
             case .home:
                 HomeView()
             }

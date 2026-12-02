@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate one spoken clip per letter and word, in each Georgian neural voice.
 
-Reads the Georgian strings out of KartuliKit's Curriculum.swift, asks Azure AI Speech for an MP3
+Reads the Georgian strings out of KartuliKit's Curriculum.swift and Phrasebook.swift, asks Azure AI Speech for an MP3
 of each, and writes them to Kartuli/Audio as <voice>_<code points>.mp3. Existing clips are kept,
 so a re-run only fills gaps. Never prints the key.
 """
@@ -15,7 +15,10 @@ import urllib.request
 from xml.sax.saxutils import escape
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SOURCE = os.path.join(ROOT, "KartuliKit", "Sources", "KartuliKit", "Curriculum.swift")
+SOURCES = [
+    os.path.join(ROOT, "KartuliKit", "Sources", "KartuliKit", name)
+    for name in ("Curriculum.swift", "Phrasebook.swift")
+]
 OUT = os.path.join(ROOT, "Kartuli", "Audio")
 
 VOICES = {"eka": "ka-GE-EkaNeural", "giorgi": "ka-GE-GiorgiNeural"}
@@ -36,9 +39,11 @@ def spoken(text):
 
 
 def texts():
-    with open(SOURCE, encoding="utf-8") as handle:
-        source = handle.read()
-    found = re.findall(r'(?:Letter|Word)\(\s*"([^"]+)"', source)
+    source = ""
+    for path in SOURCES:
+        with open(path, encoding="utf-8") as handle:
+            source += handle.read()
+    found = re.findall(r'(?:Letter|Word|Phrase)\(\s*"([^"]+)"', source)
     ordered = []
     for item in found:
         if item not in ordered:

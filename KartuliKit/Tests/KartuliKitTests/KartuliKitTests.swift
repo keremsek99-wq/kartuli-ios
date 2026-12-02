@@ -138,4 +138,40 @@ final class KartuliKitTests: XCTestCase {
         let lesson = Curriculum.lessons[2]
         XCTAssertEqual(EarQuiz.questions(for: lesson, seed: 11), EarQuiz.questions(for: lesson, seed: 11))
     }
+
+    func testPhrasesAreReadableWhenTheirUnitOpens() {
+        XCTAssertEqual(Phrasebook.units.map { $0.id }, Array(1...Phrasebook.units.count))
+        for unit in Phrasebook.units {
+            let owned = Set(Curriculum.lettersOwned(afterLessons: unit.unlockAfterLesson))
+            XCTAssertFalse(unit.phrases.isEmpty)
+            for phrase in unit.phrases {
+                let shown = ([phrase.glyph] + phrase.wrong).joined()
+                for character in shown where !" ?,.!".contains(character) {
+                    XCTAssertTrue(owned.contains(String(character)), "\(phrase.glyph) in unit \(unit.id) uses \(character) too early")
+                }
+            }
+        }
+    }
+
+    func testEveryPhraseHasExactlyOneGapAndDistinctOptions() {
+        for phrase in Phrasebook.units.flatMap({ $0.phrases }) {
+            XCTAssertEqual(phrase.parts.filter { $0.isGap }.count, 1, phrase.glyph)
+            XCTAssertFalse(phrase.wrong.contains(phrase.gap), phrase.glyph)
+            XCTAssertEqual(Set(phrase.wrong).count, phrase.wrong.count, phrase.glyph)
+            XCTAssertEqual(phrase.wrong.count, 2, phrase.glyph)
+        }
+    }
+
+    func testPhrasePartsKeepPunctuationApart() {
+        let parts = Phrase("ეს რა არის?", "", "", gap: "რა", wrong: []).parts
+        XCTAssertEqual(parts.map { $0.text }, ["ეს", "რა", "არის"])
+        XCTAssertEqual(parts.last?.trailing, "?")
+        XCTAssertEqual(parts.map { $0.isGap }, [false, true, false])
+    }
+
+    func testPhrasesWithinAUnitHaveDistinctMeanings() {
+        for unit in Phrasebook.units {
+            XCTAssertEqual(Set(unit.phrases.map { $0.meaning }).count, unit.phrases.count)
+        }
+    }
 }

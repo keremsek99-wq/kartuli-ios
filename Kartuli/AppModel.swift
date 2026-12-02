@@ -9,6 +9,7 @@ final class AppModel: ObservableObject {
         case why
         case name
         case lesson(Int)
+        case phrases(Int)
         case home
     }
 
@@ -18,6 +19,8 @@ final class AppModel: ObservableObject {
         var completedLessons: Int = 0
         var jars: [Jar] = []
         var fastRest: Bool = false
+        /// Optional so that progress saved by earlier builds still loads.
+        var donePhrases: [Int]?
     }
 
     private static let key = "kartuli.saved.v1"
@@ -74,6 +77,13 @@ final class AppModel: ObservableObject {
             )
         )
         saved = next
+    }
+
+    func finishPhrases(_ id: Int) {
+        var done = saved.donePhrases ?? []
+        guard !done.contains(id) else { return }
+        done.append(id)
+        saved.donePhrases = done
     }
 
     func record(opening jar: Jar, success: Bool) {

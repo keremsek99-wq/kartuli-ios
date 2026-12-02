@@ -21,6 +21,7 @@ struct HomeView: View {
                         if model.remindersAllowed == nil && !model.saved.jars.isEmpty {
                             reminderCard
                         }
+                        phraseSection
                         letters(owned: owned)
                     }
                     .padding(.bottom, 12)
@@ -159,6 +160,57 @@ struct HomeView: View {
             .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(ready > 0 ? Palette.amber : Color.clear, lineWidth: 2.5))
         }
         .buttonStyle(.plain)
+    }
+
+    private var phraseSection: some View {
+        let done = model.saved.donePhrases ?? []
+        return VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("Sentences")
+                    .font(Typo.display(16))
+                Spacer()
+                Text("\(done.count) / \(Phrasebook.units.count)")
+                    .font(Typo.display(15))
+                    .foregroundStyle(Palette.violet)
+            }
+            ForEach(Phrasebook.units) { unit in
+                let open = model.saved.completedLessons >= unit.unlockAfterLesson
+                let finished = done.contains(unit.id)
+                Button {
+                    guard open else { return }
+                    Haptic.tap()
+                    model.route = .phrases(unit.id)
+                } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: finished ? "checkmark" : (open ? "text.bubble.fill" : "lock.fill"))
+                            .font(.system(size: 15, weight: .bold))
+                            .foregroundStyle(open ? Palette.night : Palette.locked)
+                            .frame(width: 36, height: 36)
+                            .background(Circle().fill(finished ? Palette.vine : (open ? Palette.violet : Palette.raised)))
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(open ? unit.frame : unit.title)
+                                .font(open ? Typo.georgian(18, weight: 600) : Typo.display(16))
+                                .foregroundStyle(open ? Palette.text : Palette.locked)
+                            Text(open ? unit.title : "Opens after lesson \(unit.unlockAfterLesson)")
+                                .font(Typo.label(12))
+                                .foregroundStyle(open ? Palette.muted : Palette.locked)
+                        }
+                        Spacer()
+                        if open {
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: 14, weight: .bold))
+                                .foregroundStyle(Palette.violet)
+                        }
+                    }
+                    .padding(.horizontal, 12)
+                    .frame(height: 58)
+                    .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Palette.cellar))
+                    .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(open && !finished ? Palette.violet : Color.clear, lineWidth: 2))
+                }
+                .buttonStyle(.plain)
+                .disabled(!open)
+            }
+        }
     }
 
     private func letters(owned: [String]) -> some View {
