@@ -22,6 +22,7 @@ There is no streak. Time away is rest, not a penalty.
 ## Known gaps
 
 - **Audio is machine-generated and unreviewed.** `scripts/generate_audio.py` asks Azure AI Speech for one clip per letter, word and sentence in two Georgian neural voices (Eka and Giorgi); the app alternates between them. A lone consonant is recorded with ა (რ is heard as "რა") because consonants synthesized alone came out distorted. A native speaker has not checked the clips: that matters most for the sharp/breathy pairs, which the listening round relies on. Clips are trimmed with `scripts/trim_audio.sh` after generation.
+- **Recording is untested on a device.** The take-and-compare step in the cellar compiles and passes CI, but CI cannot use a microphone.
 - **Tracing is a first pass.** A trace passes when it covers most of the letter's outline without wandering. Stroke order is not checked. After two missed attempts the step can be skipped.
 - **Name spelling is letter-based**, so names whose English spelling hides the sound come out wrong.
 - **Content is unreviewed.** Letter order, sound hints, word meanings and all 19 sentences need a native speaker's check.
