@@ -1,0 +1,64 @@
+name: Audio
+
+# Generates the spoken clips and pushes them to the audio/generated branch.
+# Run it by hand, or push a branch named audio/request.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - audio/request
+
+permissions:
+  contents: write
+
+concurrency:
+  group: audio
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    name: Generate clips
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Generate
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: python3 scripts/generate_audio.py
+
+      - name: Check the clips
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet mutagen
+          python3 - <<'PY'
+          import glob, sys
+          from mutagen.mp3 import MP3
+          clips = sorted(glob.glob("Kartuli/Audio/*.mp3"))
+          print(f"{len(clips)} clips")
+          bad = 0
+          for clip in clips:
+              seconds = MP3(clip).info.length
+              if not 0.15 <= seconds <= 6:
+                  print(f"Unusual length {seconds:.2f}s: {clip}")
+                  bad += 1
+          print(f"{bad} clips with an unusual length")
+          sys.exit(0 if clips else 1)
+          PY
+
+      - name: Push to audio/generated
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B audio/generated
+          git add Kartuli/Audio
+          if git diff --cached --quiet; then
+            echo "No new clips."
+            exit 0
+          fi
+          git commit -m "chore: generated audio clips"
+          git push --force origin audio/generated
