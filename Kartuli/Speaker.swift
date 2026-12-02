@@ -46,10 +46,12 @@ final class Speaker {
     func say(_ text: String) {
         turn += 1
         if let url = clip(for: text), let next = try? AVAudioPlayer(contentsOf: url) {
-            if !sessionReady {
-                // A reading lesson should be audible even with the ringer switched off.
-                try? AVAudioSession.sharedInstance().setCategory(.playback, options: [.mixWithOthers])
-                try? AVAudioSession.sharedInstance().setActive(true)
+            // A reading lesson should be audible even with the ringer switched off. Set every time,
+            // because recording a take switches the session to another category.
+            let session = AVAudioSession.sharedInstance()
+            if !sessionReady || session.category != .playback {
+                try? session.setCategory(.playback, options: [.mixWithOthers])
+                try? session.setActive(true)
                 sessionReady = true
             }
             player?.stop()

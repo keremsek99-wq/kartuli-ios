@@ -12,7 +12,7 @@ Bundle `com.keremsekerci.kartuli`, team `Y2QMC43SDB`, minimum iOS 17. There is n
 - Street signs: three rounds of ten signs (after lessons 4, 8 and 11). A learned word is shown on a wall sign; pick what it says. No lives, a combo that lasts only for the round, and up to three stars from signs read right.
 - Home: letters harvested, a path of all eleven lessons (finished ones can be played again), the cellar and the sentence units.
 - Profile (the round button, top left): your name in Georgian, your seat, counts of letters, served words, resting qvevri and days played, the reminder setting, and erase with a confirmation.
-- The cellar (მარანი): each finished lesson seals its words in a qvevri. It rests 1, then 2, then 4 days. Opening it means recalling every word with no hints; a clean opening moves it up, a miss reseals it for a day, and after the last rest the words go to the table.
+- The cellar (მარანი): each finished lesson seals its words in a qvevri. It rests 1, then 2, then 4 days. Opening it means recalling every word with no hints (optionally recording yourself, then hearing your take next to the Georgian clip; the take never leaves the device and is erased when the jar closes); a clean opening moves it up, a miss reseals it for a day, and after the last rest the words go to the table.
 
 - The table (სუფრა): the words that made it through, and your seat (guest, cupbearer, toastmaster) by how many you have served.
 - An optional local reminder when a qvevri has finished resting. At most one message per rest day; nothing is sent to a server.
