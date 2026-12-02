@@ -33,18 +33,21 @@ jobs:
       - name: Check the clips
         run: |
           set -euo pipefail
-          count="$(find Kartuli/Audio -name '*.mp3' | wc -l | tr -d ' ')"
-          echo "${count} clips"
-          sudo apt-get install -y -qq ffmpeg >/dev/null
-          bad=0
-          for clip in Kartuli/Audio/*.mp3; do
-            seconds="$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$clip")"
-            if ! awk -v s="$seconds" 'BEGIN { exit !(s >= 0.15 && s <= 6) }'; then
-              echo "Unusual length ${seconds}s: ${clip}"
-              bad=$((bad + 1))
-            fi
-          done
-          echo "${bad} clips with an unusual length"
+          python3 -m pip install --quiet mutagen
+          python3 - <<'PY'
+          import glob, sys
+          from mutagen.mp3 import MP3
+          clips = sorted(glob.glob("Kartuli/Audio/*.mp3"))
+          print(f"{len(clips)} clips")
+          bad = 0
+          for clip in clips:
+              seconds = MP3(clip).info.length
+              if not 0.15 <= seconds <= 6:
+                  print(f"Unusual length {seconds:.2f}s: {clip}")
+                  bad += 1
+          print(f"{bad} clips with an unusual length")
+          sys.exit(0 if clips else 1)
+          PY
 
       - name: Push to audio/generated
         run: |
