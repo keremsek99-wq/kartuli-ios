@@ -22,6 +22,17 @@ VOICES = {"eka": "ka-GE-EkaNeural", "giorgi": "ka-GE-GiorgiNeural"}
 # Slower than conversational speed: these clips teach reading, one item at a time.
 RATE = "-18%"
 PAUSE = float(os.environ.get("AUDIO_PAUSE_SECONDS", "3.2"))
+VOWELS = set("აეიოუ")
+# A consonant synthesized on its own comes out clipped or distorted (რ and ლ worst of all), so a
+# lone consonant is spoken with ა, the way the letters are sounded out aloud: რ is heard as "რა".
+# The clip keeps the letter's own file name.
+LETTER_RATE = "-28%"
+
+
+def spoken(text):
+    if len(text) == 1 and text not in VOWELS:
+        return text + "ა"
+    return text
 
 
 def texts():
@@ -40,9 +51,10 @@ def clip_name(voice, text):
 
 
 def synthesize(key, region, voice_id, text):
+    rate = LETTER_RATE if len(text) == 1 else RATE
     ssml = (
         "<speak version='1.0' xml:lang='ka-GE'>"
-        f"<voice name='{voice_id}'><prosody rate='{RATE}'>{escape(text)}</prosody></voice>"
+        f"<voice name='{voice_id}'><prosody rate='{rate}'>{escape(spoken(text))}</prosody></voice>"
         "</speak>"
     )
     request = urllib.request.Request(
