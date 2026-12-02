@@ -103,7 +103,7 @@ struct JarCard: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, 12)
         .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(isReady ? Palette.raised : Palette.cellar))
-        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).stroke(isReady ? Palette.amber : Color.clear, lineWidth: 3))
+        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(isReady ? Palette.amber : Color.clear, lineWidth: 3))
         .accessibilityElement()
         .accessibilityLabel("\(jar.label), \(caption)")
     }

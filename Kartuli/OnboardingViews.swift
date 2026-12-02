@@ -87,7 +87,7 @@ struct WhyView: View {
                         .frame(height: 200)
                         .overlay {
                             RoundedRectangle(cornerRadius: 28, style: .continuous)
-                                .stroke(selected ? Palette.amber : Color.clear, lineWidth: 3)
+                                .strokeBorder(selected ? Palette.amber : Color.clear, lineWidth: 3)
                                 .padding(.bottom, 8)
                                 .allowsHitTesting(false)
                         }
@@ -127,7 +127,7 @@ struct NameView: View {
                     .padding(.horizontal, 20)
                     .frame(height: 68)
                     .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Palette.cellar))
-                    .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).stroke(Palette.amber, lineWidth: 2.5))
+                    .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(Palette.amber, lineWidth: 2.5))
                     .onChange(of: name) { _, value in
                         if value.count > 12 { name = String(value.prefix(12)) }
                     }

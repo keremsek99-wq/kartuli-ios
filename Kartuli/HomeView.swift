@@ -94,23 +94,26 @@ struct HomeView: View {
     }
 
     private func harvest(owned: Int) -> some View {
-        VStack(spacing: 8) {
-            ZStack {
-                Qvevri(level: Double(owned) / 33, clay: Palette.cellar, liquid: Palette.amber, lid: Palette.edge)
-                    .frame(width: 190, height: 190)
-                Text("\(owned)/33")
-                    .font(Typo.display(30))
-                    .foregroundStyle(owned > 12 ? Palette.night : Palette.text)
-                    .offset(y: 34)
+        VStack(spacing: 6) {
+            Qvevri(level: Double(owned) / 33, clay: Palette.cellar, liquid: Palette.amber, lid: Palette.edge)
+                .frame(width: 150, height: 150)
+            // The count sits under the jar: inside it, the number crossed the wine line and half of it vanished.
+            HStack(alignment: .firstTextBaseline, spacing: 4) {
+                Text("\(owned)")
+                    .font(Typo.display(40))
+                    .foregroundStyle(Palette.amber)
+                Text("/ 33")
+                    .font(Typo.display(22))
+                    .foregroundStyle(Palette.muted)
             }
-            .accessibilityElement()
-            .accessibilityLabel("\(owned) of 33 letters")
             Text("LETTERS HARVESTED")
                 .font(Typo.label(13))
                 .tracking(1)
                 .foregroundStyle(Palette.muted)
         }
         .frame(maxWidth: .infinity)
+        .accessibilityElement()
+        .accessibilityLabel("\(owned) of 33 letters")
     }
 
     /// Every lesson as a stop on a line: finished ones can be played again, the next one glows, the rest wait.
@@ -215,7 +218,7 @@ struct HomeView: View {
             .padding(.horizontal, 12)
             .frame(height: 56)
             .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(ready > 0 ? Palette.raised : Palette.cellar))
-            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(ready > 0 ? Palette.amber : Color.clear, lineWidth: 2.5))
+            .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(ready > 0 ? Palette.amber : Color.clear, lineWidth: 2.5))
         }
         .buttonStyle(.plain)
     }
@@ -231,7 +234,9 @@ struct HomeView: View {
                     .font(Typo.display(15))
                     .foregroundStyle(Palette.violet)
             }
-            ForEach(Phrasebook.units) { unit in
+            // Open units and the next one to come; the rest would only make the screen longer.
+            let firstLocked = Phrasebook.units.first { model.saved.completedLessons < $0.unlockAfterLesson }?.id
+            ForEach(Phrasebook.units.filter { model.saved.completedLessons >= $0.unlockAfterLesson || $0.id == firstLocked }) { unit in
                 let open = model.saved.completedLessons >= unit.unlockAfterLesson
                 let finished = done.contains(unit.id)
                 Button {
@@ -263,7 +268,7 @@ struct HomeView: View {
                     .padding(.horizontal, 12)
                     .frame(height: 58)
                     .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Palette.cellar))
-                    .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).stroke(open && !finished ? Palette.violet : Color.clear, lineWidth: 2))
+                    .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(open && !finished ? Palette.violet : Color.clear, lineWidth: 2))
                 }
                 .buttonStyle(.plain)
                 .disabled(!open)
