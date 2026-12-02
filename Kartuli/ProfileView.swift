@@ -1,0 +1,167 @@
+import SwiftUI
+import KartuliKit
+
+/// Who the learner is at the table, what they have gathered, and the few settings there are.
+struct ProfileView: View {
+    @EnvironmentObject private var model: AppModel
+    @Environment(\.dismiss) private var dismiss
+    @State private var confirmErase = false
+
+    var body: some View {
+        let served = Cellar.servedWords(model.saved.jars)
+        let seat = Seat.current(served: served)
+        let resting = model.saved.jars.filter { !$0.served }.count
+        ZStack {
+            Palette.night.ignoresSafeArea()
+            ScrollView(showsIndicators: false) {
+                VStack(alignment: .leading, spacing: 20) {
+                    HStack {
+                        Text("Profile")
+                            .font(Typo.display(28))
+                        Spacer()
+                        Button {
+                            dismiss()
+                        } label: {
+                            Image(systemName: "xmark")
+                                .font(.system(size: 16, weight: .bold))
+                                .foregroundStyle(Palette.muted)
+                                .frame(width: 44, height: 44)
+                        }
+                        .accessibilityLabel("Close")
+                    }
+
+                    VStack(spacing: 14) {
+                        if !model.nameGlyphs.isEmpty {
+                            NameTiles(glyphs: model.nameGlyphs, owned: model.ownedLetters)
+                            Text(model.saved.name)
+                                .font(Typo.display(20))
+                        }
+                        VStack(spacing: 2) {
+                            Text(seat.georgian)
+                                .font(Typo.georgian(30))
+                                .foregroundStyle(Palette.amber)
+                            Text("Your seat: \(seat.english)")
+                                .font(Typo.label(14))
+                                .foregroundStyle(Palette.muted)
+                        }
+                        if let next = Seat.next(served: served) {
+                            Text("\(next.remaining) more on the table to sit as \(next.seat.english)")
+                                .font(Typo.label(13))
+                                .foregroundStyle(Palette.muted)
+                                .multilineTextAlignment(.center)
+                        }
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 22)
+                    .padding(.horizontal, 14)
+                    .background(RoundedRectangle(cornerRadius: 28, style: .continuous).fill(Palette.cellar))
+
+                    LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 2), spacing: 12) {
+                        stat("\(model.ownedLetters.count)/33", "letters", Palette.amber)
+                        stat("\(served)", "on the table", Palette.vine)
+                        stat("\(resting)", "qvevri resting", Palette.violet)
+                        stat("\((model.saved.playedDays ?? []).count)", "days played", Palette.sky)
+                    }
+
+                    VStack(alignment: .leading, spacing: 14) {
+                        Text("REMINDERS")
+                            .font(Typo.label(12))
+                            .tracking(1)
+                            .foregroundStyle(Palette.muted)
+                        HStack(spacing: 12) {
+                            Image(systemName: model.remindersAllowed == true ? "bell.fill" : "bell.slash.fill")
+                                .font(.system(size: 18, weight: .bold))
+                                .foregroundStyle(model.remindersAllowed == true ? Palette.amber : Palette.locked)
+                            Text(reminderText)
+                                .font(Typo.display(15))
+                                .fixedSize(horizontal: false, vertical: true)
+                            Spacer(minLength: 0)
+                            if model.remindersAllowed == nil {
+                                Button {
+                                    Task { await model.turnOnReminders() }
+                                } label: {
+                                    Text("Turn on")
+                                        .font(Typo.display(14))
+                                        .foregroundStyle(Palette.night)
+                                        .padding(.horizontal, 14)
+                                        .frame(height: 44)
+                                        .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Palette.amber))
+                                }
+                                .buttonStyle(.plain)
+                            }
+                        }
+                    }
+                    .padding(16)
+                    .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Palette.cellar))
+
+                    VStack(alignment: .leading, spacing: 14) {
+                        Text("TESTING")
+                            .font(Typo.label(12))
+                            .tracking(1)
+                            .foregroundStyle(Palette.muted)
+                        Toggle(isOn: $model.saved.fastRest) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Fast rest")
+                                    .font(Typo.display(16))
+                                Text("A qvevri rests one minute per day instead of a real day.")
+                                    .font(Typo.label(13))
+                                    .foregroundStyle(Palette.muted)
+                            }
+                        }
+                        .tint(Palette.vine)
+                        Text(Speaker.shared.sourceDescription)
+                            .font(Typo.label(13))
+                            .foregroundStyle(Palette.muted)
+                    }
+                    .padding(16)
+                    .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Palette.cellar))
+
+                    Button {
+                        confirmErase = true
+                    } label: {
+                        Text("Erase progress and start over")
+                            .font(Typo.display(15))
+                            .foregroundStyle(Palette.pomegranate)
+                            .frame(maxWidth: .infinity)
+                            .frame(height: 50)
+                    }
+                    .buttonStyle(.plain)
+                }
+                .padding(24)
+            }
+            .foregroundStyle(Palette.text)
+        }
+        .task { await model.refreshReminderState() }
+        .confirmationDialog("Erase every letter, word and qvevri?", isPresented: $confirmErase, titleVisibility: .visible) {
+            Button("Erase everything", role: .destructive) {
+                model.reset()
+                dismiss()
+            }
+            Button("Keep my progress", role: .cancel) {}
+        } message: {
+            Text("This cannot be undone.")
+        }
+    }
+
+    private var reminderText: String {
+        switch model.remindersAllowed {
+        case .some(true): return "You get one message when a qvevri is ready."
+        case .some(false): return "Off. Turn notifications on for Kartuli in the Settings app."
+        case .none: return "Hear when a qvevri is ready to open."
+        }
+    }
+
+    private func stat(_ value: String, _ label: String, _ ink: Color) -> some View {
+        VStack(spacing: 2) {
+            Text(value)
+                .font(Typo.display(28))
+                .foregroundStyle(ink)
+            Text(label)
+                .font(Typo.label(13))
+                .foregroundStyle(Palette.muted)
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 16)
+        .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Palette.cellar))
+    }
+}

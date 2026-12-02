@@ -21,6 +21,8 @@ final class AppModel: ObservableObject {
         var fastRest: Bool = false
         /// Optional so that progress saved by earlier builds still loads.
         var donePhrases: [Int]?
+        /// Calendar days (yyyy-MM-dd) on which the app was opened. A count, never a streak.
+        var playedDays: [String]?
     }
 
     private static let key = "kartuli.saved.v1"
@@ -41,12 +43,13 @@ final class AppModel: ObservableObject {
            let decoded = try? JSONDecoder().decode(Saved.self, from: data) {
             loaded = decoded
         }
-        let jarsBefore = loaded.jars.count
+        let before = try? JSONEncoder().encode(loaded)
         Self.sealMissingPhraseJars(in: &loaded)
+        Self.markToday(in: &loaded)
         saved = loaded
         route = loaded.completedLessons > 0 ? .home : .welcome
         // didSet does not run inside init, so keep the seal time of a jar added just now.
-        if loaded.jars.count != jarsBefore { persist() }
+        if (try? JSONEncoder().encode(loaded)) != before { persist() }
     }
 
     private func persist() {
@@ -72,6 +75,7 @@ final class AppModel: ObservableObject {
         guard lesson.id == saved.completedLessons + 1 else { return }
         var next = saved
         next.completedLessons = lesson.id
+        Self.markToday(in: &next)
         next.jars.append(
             Jar(
                 id: "lesson-\(lesson.id)",
@@ -88,8 +92,21 @@ final class AppModel: ObservableObject {
         var done = next.donePhrases ?? []
         if !done.contains(id) { done.append(id) }
         next.donePhrases = done
+        Self.markToday(in: &next)
         Self.sealMissingPhraseJars(in: &next)
         saved = next
+    }
+
+    private static func markToday(in saved: inout Saved) {
+        guard saved.completedLessons > 0 else { return }
+        let formatter = DateFormatter()
+        formatter.calendar = Calendar(identifier: .gregorian)
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "yyyy-MM-dd"
+        let today = formatter.string(from: Date())
+        var days = saved.playedDays ?? []
+        if !days.contains(today) { days.append(today) }
+        saved.playedDays = days
     }
 
     /// Every finished sentence unit rests in the cellar. Units finished before this existed are sealed now.

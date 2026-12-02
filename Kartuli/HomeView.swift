@@ -16,6 +16,7 @@ struct HomeView: View {
                     VStack(alignment: .leading, spacing: 20) {
                         header
                         harvest(owned: owned.count)
+                        path
                         playButton
                         cellarRow(ready: ready)
                         if model.remindersAllowed == nil && !model.saved.jars.isEmpty {
@@ -38,9 +39,8 @@ struct HomeView: View {
         }
         .task { await model.refreshReminderState() }
         .sheet(isPresented: $showOptions) {
-            OptionsView()
+            ProfileView()
                 .environmentObject(model)
-                .presentationDetents([.medium])
         }
     }
 
@@ -49,13 +49,13 @@ struct HomeView: View {
             Button {
                 showOptions = true
             } label: {
-                Text("ქ")
+                Text(model.nameGlyphs.first ?? "ქ")
                     .font(Typo.georgian(26))
                     .foregroundStyle(Palette.night)
             }
             .buttonStyle(Press3D(fill: Palette.amber, edge: Palette.amberEdge, radius: 15, depth: 4))
             .frame(width: 44, height: 48)
-            .accessibilityLabel("Options")
+            .accessibilityLabel("Profile")
             Spacer()
             Button {
                 showTable = true
@@ -111,6 +111,64 @@ struct HomeView: View {
                 .foregroundStyle(Palette.muted)
         }
         .frame(maxWidth: .infinity)
+    }
+
+    /// Every lesson as a stop on a line: finished ones can be played again, the next one glows, the rest wait.
+    private var path: some View {
+        let done = model.saved.completedLessons
+        return ScrollViewReader { proxy in
+            ScrollView(.horizontal, showsIndicators: false) {
+                HStack(spacing: 0) {
+                    ForEach(Curriculum.lessons) { lesson in
+                        let finished = lesson.id <= done
+                        let next = lesson.id == done + 1
+                        HStack(spacing: 0) {
+                            if lesson.id > 1 {
+                                Rectangle()
+                                    .fill(finished || next ? Palette.vineEdge : Palette.line)
+                                    .frame(width: 18, height: 4)
+                                    .padding(.bottom, 22)
+                            }
+                            Button {
+                                guard finished || next else { return }
+                                Haptic.tap()
+                                model.route = .lesson(lesson.id)
+                            } label: {
+                                VStack(spacing: 6) {
+                                    Text(lesson.letters.prefix(2).map { $0.glyph }.joined())
+                                        .font(Typo.georgian(next ? 24 : 20))
+                                        .foregroundStyle(finished || next ? Palette.night : Palette.locked)
+                                        .frame(width: next ? 68 : 56, height: next ? 68 : 56)
+                                        .background(Circle().fill(finished ? Palette.vine : (next ? Palette.amber : Palette.raised)))
+                                        .background(Circle().fill(finished ? Palette.vineEdge : (next ? Palette.amberEdge : Palette.deep)).offset(y: 5))
+                                        .overlay(alignment: .topTrailing) {
+                                            if finished {
+                                                Image(systemName: "checkmark")
+                                                    .font(.system(size: 10, weight: .black))
+                                                    .foregroundStyle(Palette.vine)
+                                                    .frame(width: 20, height: 20)
+                                                    .background(Circle().fill(Palette.night))
+                                            }
+                                        }
+                                    Text(finished ? "again" : (next ? "next" : "\(lesson.id)"))
+                                        .font(Typo.label(11))
+                                        .foregroundStyle(next ? Palette.amber : Palette.muted)
+                                }
+                                .frame(height: 96)
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(!(finished || next))
+                            .accessibilityLabel(finished ? "Play lesson \(lesson.id) again" : (next ? "Start lesson \(lesson.id)" : "Lesson \(lesson.id), locked"))
+                        }
+                        .id(lesson.id)
+                    }
+                }
+                .padding(.horizontal, 2)
+            }
+            .onAppear {
+                proxy.scrollTo(min(done + 1, Curriculum.lessons.count), anchor: .center)
+            }
+        }
     }
 
     @ViewBuilder private var playButton: some View {
@@ -234,42 +292,6 @@ struct HomeView: View {
                         .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(mine ? Palette.amber : Palette.cellar))
                 }
             }
-        }
-    }
-}
-
-/// Tester controls. Not part of the product design.
-struct OptionsView: View {
-    @EnvironmentObject private var model: AppModel
-    @Environment(\.dismiss) private var dismiss
-
-    var body: some View {
-        ZStack {
-            Palette.night.ignoresSafeArea()
-            VStack(alignment: .leading, spacing: 18) {
-                Text("Tester options")
-                    .font(Typo.display(24))
-                Toggle(isOn: $model.saved.fastRest) {
-                    VStack(alignment: .leading, spacing: 2) {
-                        Text("Fast rest")
-                            .font(Typo.display(17))
-                        Text("A qvevri rests one minute per day instead of a real day.")
-                            .font(Typo.label(13))
-                            .foregroundStyle(Palette.muted)
-                    }
-                }
-                .tint(Palette.vine)
-                Text(Speaker.shared.sourceDescription)
-                    .font(Typo.label(13))
-                    .foregroundStyle(Palette.muted)
-                Spacer()
-                PrimaryButton(title: "Erase progress and start over", fill: Palette.pomegranate, edge: Palette.pomegranateEdge) {
-                    model.reset()
-                    dismiss()
-                }
-            }
-            .padding(24)
-            .foregroundStyle(Palette.text)
         }
     }
 }
