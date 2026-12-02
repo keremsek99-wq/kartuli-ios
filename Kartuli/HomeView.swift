@@ -139,9 +139,9 @@ struct HomeView: View {
                             } label: {
                                 VStack(spacing: 6) {
                                     Text(lesson.letters.prefix(2).map { $0.glyph }.joined())
-                                        .font(Typo.georgian(next ? 24 : 20))
+                                        .font(Typo.georgian(20))
                                         .foregroundStyle(finished || next ? Palette.night : Palette.locked)
-                                        .frame(width: next ? 68 : 56, height: next ? 68 : 56)
+                                        .frame(width: 56, height: 56)
                                         .background(Circle().fill(finished ? Palette.vine : (next ? Palette.amber : Palette.raised)))
                                         .background(Circle().fill(finished ? Palette.vineEdge : (next ? Palette.amberEdge : Palette.deep)).offset(y: 5))
                                         .overlay(alignment: .topTrailing) {
@@ -153,11 +153,11 @@ struct HomeView: View {
                                                     .background(Circle().fill(Palette.night))
                                             }
                                         }
-                                    Text(finished ? "again" : (next ? "next" : "\(lesson.id)"))
-                                        .font(Typo.label(11))
-                                        .foregroundStyle(next ? Palette.amber : Palette.muted)
+                                    Text("\(lesson.id)")
+                                        .font(Typo.label(12))
+                                        .foregroundStyle(next ? Palette.amber : (finished ? Palette.muted : Palette.locked))
                                 }
-                                .frame(height: 96)
+                                .frame(height: 86)
                             }
                             .buttonStyle(.plain)
                             .disabled(!(finished || next))

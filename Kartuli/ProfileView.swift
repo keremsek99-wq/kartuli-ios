@@ -10,7 +10,7 @@ struct ProfileView: View {
     var body: some View {
         let served = Cellar.servedWords(model.saved.jars)
         let seat = Seat.current(served: served)
-        let resting = model.saved.jars.filter { !$0.served }.count
+        let inCellar = model.saved.jars.filter { !$0.served }.count
         ZStack {
             Palette.night.ignoresSafeArea()
             ScrollView(showsIndicators: false) {
@@ -32,7 +32,8 @@ struct ProfileView: View {
 
                     VStack(spacing: 14) {
                         if !model.nameGlyphs.isEmpty {
-                            NameTiles(glyphs: model.nameGlyphs, owned: model.ownedLetters)
+                            // Owned letters are the bright ones, as everywhere else in the app.
+                            NameTiles(glyphs: model.nameGlyphs, owned: model.ownedLetters, litFill: Palette.amber, litInk: Palette.night)
                             Text(model.saved.name)
                                 .font(Typo.display(20))
                         }
@@ -59,7 +60,8 @@ struct ProfileView: View {
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 2), spacing: 12) {
                         stat("\(model.ownedLetters.count)/33", "letters", Palette.amber)
                         stat("\(served)", "on the table", Palette.vine)
-                        stat("\(resting)", "qvevri resting", Palette.violet)
+                        // Some of these may be ready rather than resting, so the label only says where they are.
+                        stat("\(inCellar)", "qvevri in the cellar", Palette.violet)
                         stat("\((model.saved.playedDays ?? []).count)", "days played", Palette.sky)
                     }
 
@@ -69,9 +71,9 @@ struct ProfileView: View {
                             .tracking(1)
                             .foregroundStyle(Palette.muted)
                         HStack(spacing: 12) {
-                            Image(systemName: model.remindersAllowed == true ? "bell.fill" : "bell.slash.fill")
+                            Image(systemName: model.remindersAllowed == false ? "bell.slash.fill" : "bell.fill")
                                 .font(.system(size: 18, weight: .bold))
-                                .foregroundStyle(model.remindersAllowed == true ? Palette.amber : Palette.locked)
+                                .foregroundStyle(model.remindersAllowed == false ? Palette.locked : Palette.amber)
                             Text(reminderText)
                                 .font(Typo.display(15))
                                 .fixedSize(horizontal: false, vertical: true)
