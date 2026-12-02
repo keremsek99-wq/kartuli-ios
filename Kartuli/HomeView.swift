@@ -22,6 +22,7 @@ struct HomeView: View {
                         if model.remindersAllowed == nil && !model.saved.jars.isEmpty {
                             reminderCard
                         }
+                        signSection
                         phraseSection
                         letters(owned: owned)
                     }
@@ -221,6 +222,60 @@ struct HomeView: View {
             .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(ready > 0 ? Palette.amber : Color.clear, lineWidth: 2.5))
         }
         .buttonStyle(.plain)
+    }
+
+    /// Open sign rounds and the next one to come.
+    @ViewBuilder private var signSection: some View {
+        let done = model.saved.completedLessons
+        let firstLocked = SignRound.all.first { done < $0.afterLesson }?.id
+        let shown = SignRound.all.filter { done >= $0.afterLesson || $0.id == firstLocked }
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Street signs")
+                .font(Typo.display(16))
+            ForEach(shown) { round in
+                let open = done >= round.afterLesson
+                let stars = model.signStars(round.id)
+                Button {
+                    guard open else { return }
+                    Haptic.tap()
+                    model.route = .signs(round.id)
+                } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: open ? "signpost.right.fill" : "lock.fill")
+                            .font(.system(size: 15, weight: .bold))
+                            .foregroundStyle(open ? Palette.night : Palette.locked)
+                            .frame(width: 36, height: 36)
+                            .background(Circle().fill(open ? Palette.sky : Palette.raised))
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(round.title)
+                                .font(Typo.display(16))
+                                .foregroundStyle(open ? Palette.text : Palette.locked)
+                            Text(open ? "Read 10 signs" : "Opens after lesson \(round.afterLesson)")
+                                .font(Typo.label(12))
+                                .foregroundStyle(open ? Palette.muted : Palette.locked)
+                        }
+                        Spacer()
+                        if open {
+                            HStack(spacing: 2) {
+                                ForEach(0..<3, id: \.self) { slot in
+                                    Image(systemName: slot < stars ? "star.fill" : "star")
+                                        .font(.system(size: 13, weight: .bold))
+                                        .foregroundStyle(slot < stars ? Palette.amber : Palette.edge)
+                                }
+                            }
+                            .accessibilityElement()
+                            .accessibilityLabel("\(stars) of 3 stars")
+                        }
+                    }
+                    .padding(.horizontal, 12)
+                    .frame(height: 58)
+                    .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Palette.cellar))
+                    .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(open && stars == 0 ? Palette.sky : Color.clear, lineWidth: 2))
+                }
+                .buttonStyle(.plain)
+                .disabled(!open)
+            }
+        }
     }
 
     private var phraseSection: some View {

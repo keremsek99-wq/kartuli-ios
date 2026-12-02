@@ -184,4 +184,31 @@ final class KartuliKitTests: XCTestCase {
         XCTAssertEqual(jar.words[0].meaning, "My name is…")
         XCTAssertEqual(Set(Phrasebook.units.map { Phrasebook.jarID(for: $0) }).count, Phrasebook.units.count)
     }
+
+    func testSignRoundsAskOnlyWordsAlreadyLearned() {
+        for round in SignRound.all {
+            let owned = Set(Curriculum.lettersOwned(afterLessons: round.afterLesson))
+            for seed in UInt64(1)...4 {
+                let questions = round.questions(seed: seed)
+                XCTAssertEqual(questions.count, 10, "round \(round.id)")
+                XCTAssertEqual(Set(questions.map { $0.word.glyph }).count, questions.count)
+                for question in questions {
+                    XCTAssertTrue(question.word.glyph.allSatisfy { owned.contains(String($0)) })
+                    XCTAssertTrue(question.options.contains(question.word.meaning))
+                    XCTAssertEqual(question.options.count, 4)
+                    XCTAssertEqual(Set(question.options).count, 4)
+                }
+            }
+        }
+    }
+
+    func testSignRoundStars() {
+        XCTAssertEqual(SignRound.stars(correct: 10, of: 10), 3)
+        XCTAssertEqual(SignRound.stars(correct: 9, of: 10), 2)
+        XCTAssertEqual(SignRound.stars(correct: 8, of: 10), 2)
+        XCTAssertEqual(SignRound.stars(correct: 7, of: 10), 1)
+        XCTAssertEqual(SignRound.stars(correct: 6, of: 10), 1)
+        XCTAssertEqual(SignRound.stars(correct: 5, of: 10), 0)
+        XCTAssertEqual(SignRound.stars(correct: 0, of: 0), 0)
+    }
 }

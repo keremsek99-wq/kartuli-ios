@@ -40,6 +40,13 @@ struct RootView: View {
                 } else {
                     HomeView()
                 }
+            case .signs(let id):
+                if let round = SignRound.round(id) {
+                    SignRoundView(round: round)
+                        .id(id)
+                } else {
+                    HomeView()
+                }
             case .home:
                 HomeView()
             }

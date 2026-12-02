@@ -10,6 +10,7 @@ final class AppModel: ObservableObject {
         case name
         case lesson(Int)
         case phrases(Int)
+        case signs(Int)
         case home
     }
 
@@ -23,6 +24,8 @@ final class AppModel: ObservableObject {
         var donePhrases: [Int]?
         /// Calendar days (yyyy-MM-dd) on which the app was opened. A count, never a streak.
         var playedDays: [String]?
+        /// Best stars per sign round, keyed by the round's id.
+        var signStars: [String: Int]?
     }
 
     private static let key = "kartuli.saved.v1"
@@ -117,6 +120,17 @@ final class AppModel: ObservableObject {
                 saved.jars.append(Phrasebook.jar(for: unit, sealedAt: Date()))
             }
         }
+    }
+
+    func signStars(_ id: Int) -> Int { saved.signStars?[String(id)] ?? 0 }
+
+    func recordSigns(_ id: Int, stars: Int) {
+        var next = saved
+        var best = next.signStars ?? [:]
+        best[String(id)] = max(best[String(id)] ?? 0, stars)
+        next.signStars = best
+        Self.markToday(in: &next)
+        saved = next
     }
 
     func record(opening jar: Jar, success: Bool) {
