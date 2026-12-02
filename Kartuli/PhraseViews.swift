@@ -316,6 +316,10 @@ private struct PhraseWinStep: View {
                     .foregroundStyle(Palette.amber)
                 Text("You can say these now")
                     .font(Typo.display(26))
+                Text("Sealed in a qvevri. Open it when it has rested.")
+                    .font(Typo.label(14))
+                    .foregroundStyle(Palette.muted)
+                    .padding(.top, 4)
             }
             .padding(.top, 20)
             VStack(spacing: 8) {

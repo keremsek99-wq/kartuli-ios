@@ -159,10 +159,11 @@ struct OpenJarView: View {
                     .foregroundStyle(Palette.muted)
                 if lifted {
                     Text(word.glyph)
-                        .font(Typo.georgian(52))
+                        .font(Typo.georgian(word.glyph.contains(" ") ? 36 : 52))
                         .foregroundStyle(Palette.amber)
+                        .multilineTextAlignment(.center)
                         .minimumScaleFactor(0.5)
-                        .lineLimit(1)
+                        .lineLimit(word.glyph.contains(" ") ? 2 : 1)
                     Text("\(word.latin) · \(word.meaning)")
                         .font(Typo.display(18, weight: 600))
                         .foregroundStyle(Palette.muted)

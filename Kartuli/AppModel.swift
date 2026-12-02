@@ -41,8 +41,12 @@ final class AppModel: ObservableObject {
            let decoded = try? JSONDecoder().decode(Saved.self, from: data) {
             loaded = decoded
         }
+        let jarsBefore = loaded.jars.count
+        Self.sealMissingPhraseJars(in: &loaded)
         saved = loaded
         route = loaded.completedLessons > 0 ? .home : .welcome
+        // didSet does not run inside init, so keep the seal time of a jar added just now.
+        if loaded.jars.count != jarsBefore { persist() }
     }
 
     private func persist() {
@@ -80,10 +84,22 @@ final class AppModel: ObservableObject {
     }
 
     func finishPhrases(_ id: Int) {
-        var done = saved.donePhrases ?? []
-        guard !done.contains(id) else { return }
-        done.append(id)
-        saved.donePhrases = done
+        var next = saved
+        var done = next.donePhrases ?? []
+        if !done.contains(id) { done.append(id) }
+        next.donePhrases = done
+        Self.sealMissingPhraseJars(in: &next)
+        saved = next
+    }
+
+    /// Every finished sentence unit rests in the cellar. Units finished before this existed are sealed now.
+    private static func sealMissingPhraseJars(in saved: inout Saved) {
+        for id in saved.donePhrases ?? [] {
+            guard let unit = Phrasebook.unit(id) else { continue }
+            if !saved.jars.contains(where: { $0.id == Phrasebook.jarID(for: unit) }) {
+                saved.jars.append(Phrasebook.jar(for: unit, sealedAt: Date()))
+            }
+        }
     }
 
     func record(opening jar: Jar, success: Bool) {

@@ -174,4 +174,14 @@ final class KartuliKitTests: XCTestCase {
             XCTAssertEqual(Set(unit.phrases.map { $0.meaning }).count, unit.phrases.count)
         }
     }
+
+    func testAPhraseUnitSealsIntoAJarThatPlaysItsClips() {
+        let unit = Phrasebook.units[2]
+        let jar = Phrasebook.jar(for: unit, sealedAt: Date(timeIntervalSince1970: 0))
+        XCTAssertEqual(jar.id, "phrases-3")
+        XCTAssertEqual(jar.words.map { $0.glyph }, unit.phrases.map { $0.glyph })
+        XCTAssertEqual(jar.restDays, Cellar.ladder[0])
+        XCTAssertEqual(jar.words[0].meaning, "My name is…")
+        XCTAssertEqual(Set(Phrasebook.units.map { Phrasebook.jarID(for: $0) }).count, Phrasebook.units.count)
+    }
 }

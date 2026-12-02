@@ -8,7 +8,7 @@ Bundle `com.keremsekerci.kartuli`, team `Y2QMC43SDB`, minimum iOS 17. There is n
 
 - Welcome, a reason picker, and your name shown in Georgian letters.
 - Eleven lessons covering all 33 letters, most useful first (ა მ დ ე · ი ს ო · რ ლ ნ · ბ უ · კ ქ · გ ვ თ · პ ფ ტ · ზ ხ ყ · ღ შ ჩ · ც ძ წ · ჭ ჯ ჟ ჰ) and 53 words. Each lesson runs the same steps: meet the letters, read a real word and guess its meaning, spot the letter among look-alikes, hear a letter and pick it (three questions, sound-alike pairs offered against each other), trace it, then a win screen where the letters of your name light up.
-- Sentences: five short units ("This is…", "Where is…?", "I am…", "I want…", "Do you want…?", 19 sentences) that open after lessons 3, 5, 6, 8 and 10. Each one: meet the frame, fill the missing word, then listen and pick the meaning.
+- Sentences: five short units ("This is…", "Where is…?", "I am…", "I want…", "Do you want…?", 19 sentences) that open after lessons 3, 5, 6, 8 and 10. Each one: meet the frame, fill the missing word, then listen and pick the meaning. A finished unit is sealed in its own qvevri and comes back through the same rests as the words.
 - Home: letters harvested, the next lesson, the cellar and the sentence units.
 - The cellar (მარანი): each finished lesson seals its words in a qvevri. It rests 1, then 2, then 4 days. Opening it means recalling every word with no hints; a clean opening moves it up, a miss reseals it for a day, and after the last rest the words go to the table.
 
@@ -23,7 +23,6 @@ There is no streak. Time away is rest, not a penalty.
 - **Tracing is a first pass.** A trace passes when it covers most of the letter's outline without wandering. Stroke order is not checked. After two missed attempts the step can be skipped.
 - **Name spelling is letter-based**, so names whose English spelling hides the sound come out wrong.
 - **Content is unreviewed.** Letter order, sound hints, word meanings and all 19 sentences need a native speaker's check.
-- Sentences are not yet part of the cellar: finishing a unit does not seal anything.
 - Boss rounds, paywall and widgets are designed but not built.
 
 ## Tester options

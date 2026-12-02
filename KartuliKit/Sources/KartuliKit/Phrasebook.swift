@@ -106,4 +106,16 @@ public enum Phrasebook {
     public static func unit(_ id: Int) -> PhraseUnit? {
         units.first { $0.id == id }
     }
+
+    public static func jarID(for unit: PhraseUnit) -> String { "phrases-\(unit.id)" }
+
+    /// The unit's sentences sealed to rest like a lesson's words: recalled whole, with no hints, when the jar is opened.
+    public static func jar(for unit: PhraseUnit, sealedAt: Date) -> Jar {
+        Jar(
+            id: jarID(for: unit),
+            label: unit.frame,
+            words: unit.phrases.map { Word($0.glyph, $0.latin, $0.endsWithName ? $0.meaning + "…" : $0.meaning) },
+            sealedAt: sealedAt
+        )
+    }
 }

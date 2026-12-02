@@ -112,8 +112,12 @@ struct MeetStep: View {
                                 Text(on ? letter.hint : " ")
                                     .font(Typo.label(13))
                                     .multilineTextAlignment(.center)
+                                // A lone consonant is recorded with ა, so say what is actually heard.
+                                Text(on && !"აეიოუ".contains(letter.glyph) ? "you hear it as \(letter.glyph)ა" : " ")
+                                    .font(Typo.label(12))
+                                    .opacity(0.7)
                             }
-                            .frame(minHeight: 54)
+                            .frame(minHeight: 72)
                         }
                         .foregroundStyle(on ? Palette.night : Palette.text)
                         .padding(.horizontal, 8)
