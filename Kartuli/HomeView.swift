@@ -5,6 +5,7 @@ struct HomeView: View {
     @EnvironmentObject private var model: AppModel
     @State private var showCellar = false
     @State private var showOptions = false
+    @State private var showTable = false
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 15)) { context in
@@ -17,6 +18,9 @@ struct HomeView: View {
                         harvest(owned: owned.count)
                         playButton
                         cellarRow(ready: ready)
+                        if model.remindersAllowed == nil && !model.saved.jars.isEmpty {
+                            reminderCard
+                        }
                         letters(owned: owned)
                     }
                     .padding(.bottom, 12)
@@ -27,6 +31,11 @@ struct HomeView: View {
             CellarView()
                 .environmentObject(model)
         }
+        .sheet(isPresented: $showTable) {
+            TableView()
+                .environmentObject(model)
+        }
+        .task { await model.refreshReminderState() }
         .sheet(isPresented: $showOptions) {
             OptionsView()
                 .environmentObject(model)
@@ -47,8 +56,40 @@ struct HomeView: View {
             .frame(width: 44, height: 48)
             .accessibilityLabel("Options")
             Spacer()
-            Chip(text: "\(Cellar.servedWords(model.saved.jars)) on the table", ink: Palette.vine)
+            Button {
+                showTable = true
+            } label: {
+                Chip(text: "\(Cellar.servedWords(model.saved.jars)) on the table", ink: Palette.vine)
+            }
+            .buttonStyle(.plain)
         }
+    }
+
+    private var reminderCard: some View {
+        HStack(spacing: 12) {
+            Image(systemName: "bell.fill")
+                .font(.system(size: 20, weight: .bold))
+                .foregroundStyle(Palette.amber)
+            Text("Tell me when a qvevri is ready")
+                .font(Typo.display(16))
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer()
+            Button {
+                Task { await model.turnOnReminders() }
+            } label: {
+                Text("Turn on")
+                    .font(Typo.display(14))
+                    .foregroundStyle(Palette.night)
+                    .padding(.horizontal, 14)
+                    .frame(height: 44)
+                    .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Palette.amber))
+            }
+            .buttonStyle(.plain)
+        }
+        .padding(.leading, 14)
+        .padding(.trailing, 10)
+        .padding(.vertical, 10)
+        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Palette.cellar))
     }
 
     private func harvest(owned: Int) -> some View {
@@ -88,7 +129,7 @@ struct HomeView: View {
             .buttonStyle(Press3D())
             .frame(height: 66)
         } else {
-            Text("All four lessons done. More letters come in the next build.")
+            Text("All 33 letters are yours. Keep opening your qvevri to bring every word to the table.")
                 .font(Typo.display(17))
                 .foregroundStyle(Palette.muted)
                 .frame(maxWidth: .infinity, alignment: .leading)

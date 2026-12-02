@@ -62,3 +62,26 @@ public enum Cellar {
         jars.filter { $0.served }.reduce(0) { $0 + $1.words.count }
     }
 }
+
+/// Where the learner sits at the supra, by how many words they have brought to the table.
+public struct Seat: Equatable, Sendable {
+    public let georgian: String
+    public let english: String
+    public let threshold: Int
+
+    public static let ladder: [Seat] = [
+        Seat(georgian: "სტუმარი", english: "guest", threshold: 0),
+        Seat(georgian: "მერიქიფე", english: "cupbearer", threshold: 20),
+        Seat(georgian: "თამადა", english: "toastmaster", threshold: 45)
+    ]
+
+    public static func current(served: Int) -> Seat {
+        ladder.last { served >= $0.threshold } ?? ladder[0]
+    }
+
+    /// The next seat and how many more words it takes, or nil at the head of the table.
+    public static func next(served: Int) -> (seat: Seat, remaining: Int)? {
+        guard let seat = ladder.first(where: { served < $0.threshold }) else { return nil }
+        return (seat, seat.threshold - served)
+    }
+}

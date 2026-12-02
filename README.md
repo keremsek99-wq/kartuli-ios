@@ -7,9 +7,12 @@ Bundle `com.keremsekerci.kartuli`, team `Y2QMC43SDB`, minimum iOS 17. There is n
 ## What this build does
 
 - Welcome, a reason picker, and your name shown in Georgian letters.
-- Four lessons covering the first 12 letters (ა მ დ ე · ი ს ო · რ ლ ნ · ბ უ). Each lesson runs the same steps: meet the letters, read a real word and guess its meaning, spot the letter among look-alikes, trace it, then a win screen where the letters of your name light up.
+- Eleven lessons covering all 33 letters, most useful first (ა მ დ ე · ი ს ო · რ ლ ნ · ბ უ · კ ქ · გ ვ თ · პ ფ ტ · ზ ხ ყ · ღ შ ჩ · ც ძ წ · ჭ ჯ ჟ ჰ) and 53 words. Each lesson runs the same steps: meet the letters, read a real word and guess its meaning, spot the letter among look-alikes, trace it, then a win screen where the letters of your name light up.
 - Home: letters harvested, the next lesson, and the cellar.
 - The cellar (მარანი): each finished lesson seals its words in a qvevri. It rests 1, then 2, then 4 days. Opening it means recalling every word with no hints; a clean opening moves it up, a miss reseals it for a day, and after the last rest the words go to the table.
+
+- The table (სუფრა): the words that made it through, and your seat (guest, cupbearer, toastmaster) by how many you have served.
+- An optional local reminder when a qvevri has finished resting. At most one message per rest day; nothing is sent to a server.
 
 There is no streak. Time away is rest, not a penalty.
 
@@ -19,7 +22,7 @@ There is no streak. Time away is rest, not a penalty.
 - **Tracing is a first pass.** A trace passes when it covers most of the letter's outline without wandering. Stroke order is not checked. After two missed attempts the step can be skipped.
 - **Name spelling is letter-based**, so names whose English spelling hides the sound come out wrong.
 - **Content is unreviewed.** Letter order, sound hints and word meanings need a native speaker's check.
-- Letters 13–33, phrases, the table screen, paywall, notifications and widgets are designed but not built.
+- Ear training for the sharp and breathy pairs (კ/ქ, პ/ფ, ტ/თ, წ/ც, ჭ/ჩ) needs recordings and is not built. Phrases, boss rounds, paywall and widgets are designed but not built.
 
 ## Tester options
 

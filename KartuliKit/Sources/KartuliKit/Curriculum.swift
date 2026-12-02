@@ -133,6 +133,188 @@ public enum Curriculum {
                 )
             ],
             bonusWords: [Word("ბებია", "bebia", "grandmother")]
+        ),
+        Lesson(
+            id: 5,
+            rounds: [
+                Round(
+                    letters: [Letter("კ", "k’", "sharp k, no puff of air")],
+                    word: Word("კი", "k’i", "yes"),
+                    wrongMeaning: "no",
+                    findTarget: "კ",
+                    findRow: "კპკვკფკუკდკხ"
+                ),
+                Round(
+                    letters: [Letter("ქ", "k", "breathy, as in key")],
+                    word: Word("ქალაქი", "kalaki", "city"),
+                    wrongMeaning: "village",
+                    findTarget: "ქ",
+                    findRow: "ქჟქძქგქრქწქშ"
+                )
+            ],
+            bonusWords: [Word("კარი", "k’ari", "door"), Word("ქარი", "kari", "wind")]
+        ),
+        Lesson(
+            id: 6,
+            rounds: [
+                Round(
+                    letters: [Letter("გ", "g", "as in go"), Letter("ვ", "v", "as in vine")],
+                    word: Word("გვარი", "gvari", "surname"),
+                    wrongMeaning: "first name",
+                    findTarget: "გ",
+                    findRow: "გბგვგშგნგდგზ"
+                ),
+                Round(
+                    letters: [Letter("თ", "t", "breathy, as in top")],
+                    word: Word("თბილისი", "tbilisi", "Tbilisi, the capital"),
+                    wrongMeaning: "Georgia, the country",
+                    findTarget: "თ",
+                    findRow: "თოთდთფთმთღთი"
+                )
+            ],
+            bonusWords: [
+                Word("საქართველო", "sakartvelo", "Georgia"),
+                Word("გოგო", "gogo", "girl"),
+                Word("ვარდი", "vardi", "rose")
+            ]
+        ),
+        Lesson(
+            id: 7,
+            rounds: [
+                Round(
+                    letters: [Letter("პ", "p’", "sharp p, no puff of air")],
+                    word: Word("პური", "p’uri", "bread"),
+                    wrongMeaning: "water",
+                    findTarget: "პ",
+                    findRow: "პკპვპბპეპჰპუ"
+                ),
+                Round(
+                    letters: [Letter("ფ", "p", "breathy, as in pot"), Letter("ტ", "t’", "sharp t, no puff of air")],
+                    word: Word("ფოტო", "pot’o", "photo"),
+                    wrongMeaning: "letter",
+                    findTarget: "ტ",
+                    findRow: "ტშტუტბტცტლტო"
+                )
+            ],
+            bonusWords: [
+                Word("ფული", "puli", "money"),
+                Word("ტაქსი", "t’aksi", "taxi"),
+                Word("კაფე", "k’ape", "café")
+            ]
+        ),
+        Lesson(
+            id: 8,
+            rounds: [
+                Round(
+                    letters: [Letter("ზ", "z", "as in zoo"), Letter("ხ", "kh", "as in Scottish loch")],
+                    word: Word("ხაზი", "khazi", "line"),
+                    wrongMeaning: "circle",
+                    findTarget: "ხ",
+                    findRow: "ხძხსხზხბხკხნ"
+                ),
+                Round(
+                    letters: [Letter("ყ", "q’", "a k from deep in the throat")],
+                    word: Word("ყავა", "q’ava", "coffee"),
+                    wrongMeaning: "tea",
+                    findTarget: "ყ",
+                    findRow: "ყკყვყჟყუყცყპ"
+                )
+            ],
+            bonusWords: [
+                Word("ხო", "kho", "yeah"),
+                Word("ხილი", "khili", "fruit"),
+                Word("ყველი", "q’veli", "cheese"),
+                Word("ზამთარი", "zamtari", "winter")
+            ]
+        ),
+        Lesson(
+            id: 9,
+            rounds: [
+                Round(
+                    letters: [Letter("ღ", "gh", "a gargled g, like a French r")],
+                    word: Word("ღვინო", "ghvino", "wine"),
+                    wrongMeaning: "beer",
+                    findTarget: "ღ",
+                    findRow: "ღდღლღფღოღრღთ"
+                ),
+                Round(
+                    letters: [Letter("შ", "sh", "as in ship"), Letter("ჩ", "ch", "breathy, as in chip")],
+                    word: Word("ჩაშუშული", "chashushuli", "a meat stew"),
+                    wrongMeaning: "a soup",
+                    findTarget: "ჩ",
+                    findRow: "ჩჰჩჭჩბჩგჩზჩე"
+                )
+            ],
+            bonusWords: [
+                Word("შაქარი", "shakari", "sugar"),
+                Word("ზღვა", "zghva", "sea"),
+                Word("ჩაი", "chai", "tea")
+            ]
+        ),
+        Lesson(
+            id: 10,
+            rounds: [
+                Round(
+                    letters: [Letter("ც", "ts", "as in cats")],
+                    word: Word("ცა", "tsa", "sky"),
+                    wrongMeaning: "sea",
+                    findTarget: "ც",
+                    findRow: "ცჟცვცძცპცეცგ"
+                ),
+                Round(
+                    letters: [Letter("ძ", "dz", "as in kids")],
+                    word: Word("ძმა", "dzma", "brother"),
+                    wrongMeaning: "sister",
+                    findTarget: "ძ",
+                    findRow: "ძმძშძხძბძრძა"
+                ),
+                Round(
+                    letters: [Letter("წ", "ts’", "sharp ts, no puff of air")],
+                    word: Word("წყალი", "ts’q’ali", "water"),
+                    wrongMeaning: "wine",
+                    findTarget: "წ",
+                    findRow: "წშწნწჩწმწრწძ"
+                )
+            ],
+            bonusWords: [
+                Word("ძაღლი", "dzaghli", "dog"),
+                Word("კაცი", "k’atsi", "man"),
+                Word("წელი", "ts’eli", "year")
+            ]
+        ),
+        Lesson(
+            id: 11,
+            rounds: [
+                Round(
+                    letters: [Letter("ჭ", "ch’", "sharp ch, no puff of air")],
+                    word: Word("ჭიქა", "ch’ika", "a glass"),
+                    wrongMeaning: "a plate",
+                    findTarget: "ჭ",
+                    findRow: "ჭქჭჩჭჰჭტჭკჭგ"
+                ),
+                Round(
+                    letters: [Letter("ჯ", "j", "as in jam")],
+                    word: Word("გამარჯობა", "gamarjoba", "hello"),
+                    wrongMeaning: "goodbye",
+                    findTarget: "ჯ",
+                    findRow: "ჯხჯკჯჟჯქჯგჯყ"
+                ),
+                Round(
+                    letters: [Letter("ჟ", "zh", "as in measure")],
+                    word: Word("ჟურნალი", "zhurnali", "magazine"),
+                    wrongMeaning: "newspaper"
+                ),
+                Round(
+                    letters: [Letter("ჰ", "h", "as in hat")],
+                    word: Word("ჰაერი", "haeri", "air"),
+                    wrongMeaning: "fire"
+                )
+            ],
+            bonusWords: [
+                Word("ხაჭაპური", "khach’ap’uri", "cheese bread"),
+                Word("გაუმარჯოს", "gaumarjos", "cheers"),
+                Word("ქართული", "kartuli", "Georgian")
+            ]
         )
     ]
 

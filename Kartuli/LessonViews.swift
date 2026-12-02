@@ -144,6 +144,12 @@ struct ReadStep: View {
 
     private var glyphs: [String] { round.word.glyph.map { String($0) } }
 
+    /// Long words shrink their tiles so the whole word stays on one line.
+    private var tileSize: CGFloat {
+        let count = CGFloat(max(glyphs.count, 1))
+        return min(64, ((300 - 6 * (count - 1)) / count).rounded(.down))
+    }
+
     var body: some View {
         let done = picked != nil
         let right = picked == round.word.meaning
@@ -153,7 +159,7 @@ struct ReadStep: View {
             VStack(spacing: 16) {
                 HStack(spacing: 6) {
                     ForEach(Array(glyphs.enumerated()), id: \.offset) { _, glyph in
-                        LetterTile(glyph: glyph, size: glyphs.count > 5 ? 42 : 64)
+                        LetterTile(glyph: glyph, size: tileSize)
                     }
                 }
                 HStack(spacing: 12) {
@@ -293,17 +299,20 @@ struct WinStep: View {
                     LetterTile(glyph: letter.glyph, size: 64)
                 }
             }
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: 2), spacing: 8) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: lesson.words.count > 4 ? 3 : 2), spacing: 8) {
                 ForEach(lesson.words, id: \.glyph) { word in
                     VStack(spacing: 2) {
                         Text(word.glyph)
                             .font(Typo.georgian(22, weight: 600))
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.5)
                         Text(word.meaning)
                             .font(Typo.label(12))
                             .foregroundStyle(Palette.muted)
                             .lineLimit(1)
                             .minimumScaleFactor(0.7)
                     }
+                    .padding(.horizontal, 6)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 10)
                     .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Palette.cellar))
