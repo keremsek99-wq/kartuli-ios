@@ -23,6 +23,20 @@ final class KartuliKitTests: XCTestCase {
         }
     }
 
+    func testTheLessonsCoverTheWholeAlphabet() {
+        XCTAssertEqual(Curriculum.lessons.map { $0.id }, Array(1...11))
+        XCTAssertEqual(Curriculum.lettersOwned(afterLessons: 11), Curriculum.teachingOrder)
+        XCTAssertEqual(Curriculum.lettersOwned(afterLessons: 4).count, 12)
+    }
+
+    func testSeats() {
+        XCTAssertEqual(Seat.current(served: 0).english, "guest")
+        XCTAssertEqual(Seat.current(served: 20).english, "cupbearer")
+        XCTAssertEqual(Seat.current(served: 60).english, "toastmaster")
+        XCTAssertEqual(Seat.next(served: 4)?.remaining, 16)
+        XCTAssertNil(Seat.next(served: 45))
+    }
+
     func testFindRowsHoldTheTargetAndDecoys() {
         for lesson in Curriculum.lessons {
             for round in lesson.rounds {

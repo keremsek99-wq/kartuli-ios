@@ -23,8 +23,13 @@ final class AppModel: ObservableObject {
     private static let key = "kartuli.saved.v1"
 
     @Published var saved: Saved {
-        didSet { persist() }
+        didSet {
+            persist()
+            JarNotifications.reschedule(jars: saved.jars, unit: restUnit)
+        }
     }
+    /// nil until the system has been asked what the learner chose.
+    @Published var remindersAllowed: Bool?
     @Published var route: Route
 
     init() {
@@ -76,6 +81,19 @@ final class AppModel: ObservableObject {
         var next = saved
         next.jars[index] = Cellar.opened(jar, success: success, now: Date())
         saved = next
+    }
+
+    func refreshReminderState() async {
+        switch await JarNotifications.status() {
+        case .notDetermined: remindersAllowed = nil
+        case .denied: remindersAllowed = false
+        default: remindersAllowed = true
+        }
+    }
+
+    func turnOnReminders() async {
+        remindersAllowed = await JarNotifications.request()
+        JarNotifications.reschedule(jars: saved.jars, unit: restUnit)
     }
 
     func reset() {
