@@ -118,11 +118,13 @@ struct OpenJarView: View {
     @State private var lifted = false
     @State private var missed = 0
     @State private var finished = false
+    @StateObject private var voice = VoiceRecorder()
 
     private var word: Word { jar.words[min(index, jar.words.count - 1)] }
 
     private func answer(had: Bool) {
         if !had { missed += 1 }
+        voice.clear()
         if index + 1 < jar.words.count {
             index += 1
             lifted = false
@@ -145,6 +147,7 @@ struct OpenJarView: View {
                 question
             }
         }
+        .onDisappear { voice.clear() }
     }
 
     private var question: some View {
@@ -179,6 +182,16 @@ struct OpenJarView: View {
             .background(RoundedRectangle(cornerRadius: 36, style: .continuous).fill(Palette.cellar))
 
             if lifted {
+                if voice.hasTake {
+                    HStack(spacing: 12) {
+                        compareButton("You", icon: "person.wave.2.fill", fill: Palette.pomegranate, edge: Palette.pomegranateEdge) {
+                            voice.playTake()
+                        }
+                        compareButton("Georgian", icon: "speaker.wave.2.fill", fill: Palette.sky, edge: Palette.skyEdge) {
+                            Speaker.shared.say(word.glyph)
+                        }
+                    }
+                }
                 HStack(spacing: 12) {
                     Button {
                         Haptic.tap()
@@ -202,12 +215,54 @@ struct OpenJarView: View {
                     .frame(height: 79)
                 }
             } else {
+                if !voice.denied {
+                    Button {
+                        Haptic.tap()
+                        voice.toggle()
+                    } label: {
+                        HStack(spacing: 10) {
+                            Image(systemName: voice.isRecording ? "stop.fill" : "mic.fill")
+                                .font(.system(size: 17, weight: .bold))
+                            Text(voice.isRecording ? "Stop" : (voice.hasTake ? "Record again" : "Record yourself (optional)"))
+                                .font(Typo.display(16))
+                        }
+                        .foregroundStyle(Palette.night)
+                    }
+                    .buttonStyle(
+                        Press3D(
+                            fill: voice.isRecording ? Palette.pomegranate : Palette.violet,
+                            edge: voice.isRecording ? Palette.pomegranateEdge : Palette.violetEdge,
+                            radius: 20,
+                            depth: 6
+                        )
+                    )
+                    .frame(height: 58)
+                    .accessibilityLabel(voice.isRecording ? "Stop recording" : "Record yourself saying it")
+                }
                 PrimaryButton(title: "I said it · lift the lid") {
+                    voice.stop()
                     lifted = true
                     Speaker.shared.say(word.glyph)
                 }
             }
         }
+    }
+
+    private func compareButton(_ title: String, icon: String, fill: Color, edge: Color, action: @escaping () -> Void) -> some View {
+        Button {
+            Haptic.tap()
+            action()
+        } label: {
+            HStack(spacing: 8) {
+                Image(systemName: icon)
+                    .font(.system(size: 15, weight: .bold))
+                Text(title)
+                    .font(Typo.display(15))
+            }
+            .foregroundStyle(Palette.night)
+        }
+        .buttonStyle(Press3D(fill: fill, edge: edge, radius: 18, depth: 5))
+        .frame(height: 51)
     }
 
     private var result: some View {
