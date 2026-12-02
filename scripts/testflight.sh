@@ -88,10 +88,9 @@ if [ "$READY" -eq 1 ]; then
   decode_profile
 fi
 
-BUILD_NUMBER="${GITHUB_RUN_NUMBER:-1}"
-if [ "${GITHUB_RUN_ATTEMPT:-1}" != "1" ]; then
-  BUILD_NUMBER="${GITHUB_RUN_NUMBER}${GITHUB_RUN_ATTEMPT}"
-fi
+# Run number times 100 plus the attempt, so a re-run never produces a number that a later
+# first attempt would fall below (run 16 attempt 2 was 162; run 17 would then have been 17).
+BUILD_NUMBER="$(( ${GITHUB_RUN_NUMBER:-1} * 100 + ${GITHUB_RUN_ATTEMPT:-1} ))"
 echo "Build number ${BUILD_NUMBER}"
 
 if [ "$READY" -ne 1 ]; then

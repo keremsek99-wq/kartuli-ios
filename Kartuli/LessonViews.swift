@@ -15,6 +15,7 @@ struct LessonView: View {
     let lesson: Lesson
     private let steps: [Step]
     @State private var position = 0
+    @State private var sealing = false
 
     init(lesson: Lesson) {
         self.lesson = lesson
@@ -63,9 +64,19 @@ struct LessonView: View {
                             TraceStep(letter: letter, onNext: advance)
                         }
                     case .win:
-                        WinStep(lesson: lesson) {
-                            model.finish(lesson)
-                            model.route = .home
+                        if sealing {
+                            SealStep(lesson: lesson) { model.route = .home }
+                        } else {
+                            WinStep(lesson: lesson) {
+                                // Only a first pass seals a jar; playing a lesson again goes straight home.
+                                let fresh = lesson.id == model.saved.completedLessons + 1
+                                model.finish(lesson)
+                                if fresh {
+                                    withAnimation(.easeInOut(duration: 0.25)) { sealing = true }
+                                } else {
+                                    model.route = .home
+                                }
+                            }
                         }
                     }
                 }
@@ -278,6 +289,58 @@ struct FindStep: View {
             }
             Spacer(minLength: 0)
             PrimaryButton(title: "Next", enabled: hits == total, action: onNext)
+        }
+    }
+}
+
+// MARK: - Sealed
+
+/// What happens to the words now, and the one moment the app asks for notifications: right after a win.
+struct SealStep: View {
+    @EnvironmentObject private var model: AppModel
+    let lesson: Lesson
+    let onDone: () -> Void
+    @State private var settled = false
+
+    var body: some View {
+        let asking = model.remindersAllowed == nil
+        VStack(spacing: 18) {
+            Spacer()
+            Qvevri(level: 0.9, clay: Palette.edge, liquid: Palette.violetEdge, lid: Palette.violet)
+                .frame(width: 190, height: 190)
+                .scaleEffect(settled ? 1 : 0.82)
+                .opacity(settled ? 1 : 0)
+            Text("Sealed")
+                .font(Typo.display(34))
+            Text("\(lesson.words.count) words are resting in your cellar. Open the qvevri \(model.saved.fastRest ? "in a minute" : "tomorrow") and say them with no hints.")
+                .font(Typo.label(16, weight: .medium))
+                .foregroundStyle(Palette.muted)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            Spacer()
+            if asking {
+                PrimaryButton(title: "Tell me when it is ready") {
+                    Task {
+                        await model.turnOnReminders()
+                        onDone()
+                    }
+                }
+                Button(action: onDone) {
+                    Text("Not now")
+                        .font(Typo.display(16))
+                        .foregroundStyle(Palette.muted)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 44)
+                }
+                .buttonStyle(.plain)
+            } else {
+                PrimaryButton(title: "Done", action: onDone)
+            }
+        }
+        .task { await model.refreshReminderState() }
+        .onAppear {
+            Haptic.good()
+            withAnimation(.spring(response: 0.5, dampingFraction: 0.6)) { settled = true }
         }
     }
 }
