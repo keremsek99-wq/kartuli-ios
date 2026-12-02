@@ -6,6 +6,7 @@ struct LessonView: View {
         case meet(Int)
         case read(Int)
         case find(Int)
+        case ear
         case trace
         case win
     }
@@ -23,6 +24,8 @@ struct LessonView: View {
             built.append(.read(index))
             if round.findTarget != nil { built.append(.find(index)) }
         }
+        // Only worth asking when there is a recording to play.
+        if Speaker.shared.canSpeak { built.append(.ear) }
         if lesson.traceLetter != nil { built.append(.trace) }
         built.append(.win)
         steps = built
@@ -53,6 +56,8 @@ struct LessonView: View {
                         ReadStep(round: lesson.rounds[index], correctFirst: index % 2 == 1, onNext: advance)
                     case .find(let index):
                         FindStep(round: lesson.rounds[index], onNext: advance)
+                    case .ear:
+                        EarStep(lesson: lesson, onNext: advance)
                     case .trace:
                         if let letter = lesson.traceLetter {
                             TraceStep(letter: letter, onNext: advance)

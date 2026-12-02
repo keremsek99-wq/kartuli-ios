@@ -101,4 +101,41 @@ final class KartuliKitTests: XCTestCase {
         XCTAssertFalse(TraceMath.passes(target: target, stroke: wild, radius: 8))
         XCTAssertFalse(TraceMath.passes(target: target, stroke: [], radius: 8))
     }
+
+    func testEarQuestionsUseOnlyOwnedLettersAndContainTheTarget() {
+        for lesson in Curriculum.lessons {
+            let owned = Set(Curriculum.lettersOwned(afterLessons: lesson.id))
+            for seed in UInt64(1)...5 {
+                let questions = EarQuiz.questions(for: lesson, seed: seed)
+                XCTAssertEqual(questions.count, min(3, owned.count))
+                for question in questions {
+                    XCTAssertTrue(question.options.contains(question.target))
+                    XCTAssertEqual(Set(question.options).count, question.options.count)
+                    XCTAssertEqual(question.options.count, min(4, owned.count))
+                    XCTAssertTrue(question.options.allSatisfy { owned.contains($0) })
+                }
+                XCTAssertEqual(Set(questions.map { $0.target }).count, questions.count)
+            }
+        }
+    }
+
+    func testEarQuestionsAskThisLessonsLettersFirst() {
+        let lesson = Curriculum.lessons[4]
+        let fresh = Set(lesson.letters.map { $0.glyph })
+        let questions = EarQuiz.questions(for: lesson, seed: 7)
+        XCTAssertTrue(fresh.isSubset(of: Set(questions.map { $0.target })))
+    }
+
+    func testEarQuestionsOfferTheSoundAlike() {
+        let lesson = Curriculum.lessons[4]
+        let questions = EarQuiz.questions(for: lesson, seed: 3)
+        let hard = questions.first { $0.target == "ქ" }
+        XCTAssertNotNil(hard)
+        XCTAssertTrue(hard?.options.contains("კ") ?? false)
+    }
+
+    func testEarQuestionsAreReproducible() {
+        let lesson = Curriculum.lessons[2]
+        XCTAssertEqual(EarQuiz.questions(for: lesson, seed: 11), EarQuiz.questions(for: lesson, seed: 11))
+    }
 }
