@@ -1,0 +1,236 @@
+import SwiftUI
+import KartuliKit
+
+struct CellarView: View {
+    @EnvironmentObject private var model: AppModel
+    @Environment(\.dismiss) private var dismiss
+    @State private var opening: Jar?
+
+    var body: some View {
+        TimelineView(.periodic(from: .now, by: 15)) { context in
+            let now = context.date
+            let ready = model.readyJars(now: now)
+            ZStack {
+                Palette.night.ignoresSafeArea()
+                VStack(alignment: .leading, spacing: 18) {
+                    HStack {
+                        VStack(alignment: .leading, spacing: 0) {
+                            Text("Marani")
+                                .font(Typo.display(26))
+                            Text("მარანი")
+                                .font(Typo.georgian(18, weight: 600))
+                                .foregroundStyle(Palette.muted)
+                        }
+                        Spacer()
+                        if !ready.isEmpty {
+                            Chip(text: "\(ready.count) ready", ink: Palette.night, fill: Palette.amber)
+                        }
+                        Button {
+                            dismiss()
+                        } label: {
+                            Image(systemName: "xmark")
+                                .font(.system(size: 18, weight: .bold))
+                                .foregroundStyle(Palette.muted)
+                                .frame(width: 44, height: 44)
+                        }
+                        .accessibilityLabel("Close")
+                    }
+                    if model.saved.jars.isEmpty {
+                        Spacer()
+                        Text("Finish a lesson and its words are sealed here to rest.")
+                            .font(Typo.display(19))
+                            .foregroundStyle(Palette.muted)
+                            .multilineTextAlignment(.center)
+                            .frame(maxWidth: .infinity)
+                        Spacer()
+                    } else {
+                        ScrollView(showsIndicators: false) {
+                            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3), spacing: 12) {
+                                ForEach(model.saved.jars) { jar in
+                                    JarCard(jar: jar, status: Cellar.status(of: jar, now: now, unit: model.restUnit), fast: model.saved.fastRest)
+                                }
+                            }
+                        }
+                        PrimaryButton(title: ready.isEmpty ? "Nothing is ready yet" : "Open what’s ready", enabled: !ready.isEmpty) {
+                            opening = ready.first
+                        }
+                    }
+                }
+                .padding(24)
+                .foregroundStyle(Palette.text)
+            }
+        }
+        .fullScreenCover(item: $opening) { jar in
+            OpenJarView(jar: jar)
+                .environmentObject(model)
+        }
+    }
+}
+
+struct JarCard: View {
+    let jar: Jar
+    let status: JarStatus
+    let fast: Bool
+
+    private var caption: String {
+        switch status {
+        case .served: return "on the table"
+        case .ready: return "ready"
+        case .resting(let left): return fast ? "\(left) min" : (left == 1 ? "tomorrow" : "\(left) days")
+        }
+    }
+
+    var body: some View {
+        let isReady = status == .ready
+        let isServed = status == .served
+        VStack(spacing: 6) {
+            Qvevri(
+                level: isServed ? 0.25 : 0.9,
+                clay: isServed ? Palette.vineEdge : (isReady ? Palette.amberEdge : Palette.edge),
+                liquid: isServed ? Palette.vine : (isReady ? Palette.amber : Palette.violetEdge),
+                lid: isServed ? nil : (isReady ? Palette.text : Palette.violet)
+            )
+            .frame(width: 72, height: 72)
+            Text(jar.label)
+                .font(Typo.georgian(17))
+                .foregroundStyle(isReady ? Palette.amber : (isServed ? Palette.text : Palette.muted))
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+            Text(caption)
+                .font(Typo.label(11))
+                .foregroundStyle(isReady ? Palette.amber : (isServed ? Palette.vine : Palette.violet))
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 12)
+        .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(isReady ? Palette.raised : Palette.cellar))
+        .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).stroke(isReady ? Palette.amber : Color.clear, lineWidth: 3))
+        .accessibilityElement()
+        .accessibilityLabel("\(jar.label), \(caption)")
+    }
+}
+
+/// Opening a jar: every word is recalled with nothing to lean on, then checked.
+struct OpenJarView: View {
+    @EnvironmentObject private var model: AppModel
+    @Environment(\.dismiss) private var dismiss
+    let jar: Jar
+    @State private var index = 0
+    @State private var lifted = false
+    @State private var missed = 0
+    @State private var finished = false
+
+    private var word: Word { jar.words[min(index, jar.words.count - 1)] }
+
+    private func answer(had: Bool) {
+        if !had { missed += 1 }
+        if index + 1 < jar.words.count {
+            index += 1
+            lifted = false
+        } else {
+            model.record(opening: jar, success: missed == 0)
+            finished = true
+        }
+    }
+
+    var body: some View {
+        Screen {
+            if jar.words.isEmpty {
+                VStack {
+                    Spacer()
+                    PrimaryButton(title: "Close") { dismiss() }
+                }
+            } else if finished {
+                result
+            } else {
+                question
+            }
+        }
+    }
+
+    private var question: some View {
+        VStack(spacing: 20) {
+            CloseBar(total: jar.words.count, done: index + 1) { dismiss() }
+            VStack(spacing: 12) {
+                Qvevri(level: 0.9, lid: lifted ? nil : Palette.text)
+                    .frame(width: 170, height: 170)
+                Text(lifted ? "WERE YOU RIGHT?" : "NO HINTS · SAY IT IN GEORGIAN")
+                    .font(Typo.label(12))
+                    .tracking(1)
+                    .foregroundStyle(Palette.muted)
+                if lifted {
+                    Text(word.glyph)
+                        .font(Typo.georgian(52))
+                        .foregroundStyle(Palette.amber)
+                        .minimumScaleFactor(0.5)
+                        .lineLimit(1)
+                    Text("\(word.latin) · \(word.meaning)")
+                        .font(Typo.display(18, weight: 600))
+                        .foregroundStyle(Palette.muted)
+                } else {
+                    Text(word.meaning)
+                        .font(Typo.display(40))
+                        .multilineTextAlignment(.center)
+                        .minimumScaleFactor(0.5)
+                }
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .padding(20)
+            .background(RoundedRectangle(cornerRadius: 36, style: .continuous).fill(Palette.cellar))
+
+            if lifted {
+                HStack(spacing: 12) {
+                    Button {
+                        Haptic.tap()
+                        answer(had: false)
+                    } label: {
+                        Text("Not yet")
+                            .font(Typo.display(18))
+                            .foregroundStyle(Palette.night)
+                    }
+                    .buttonStyle(Press3D(fill: Palette.violet, edge: Palette.violetEdge, radius: 22, depth: 7))
+                    .frame(height: 79)
+                    Button {
+                        Haptic.good()
+                        answer(had: true)
+                    } label: {
+                        Text("I had it")
+                            .font(Typo.display(18))
+                            .foregroundStyle(Palette.night)
+                    }
+                    .buttonStyle(Press3D(fill: Palette.vine, edge: Palette.vineEdge, radius: 22, depth: 7))
+                    .frame(height: 79)
+                }
+            } else {
+                PrimaryButton(title: "I said it · lift the lid") {
+                    lifted = true
+                    Speaker.shared.say(word.glyph)
+                }
+            }
+        }
+    }
+
+    private var result: some View {
+        let clean = missed == 0
+        let served = model.saved.jars.first { $0.id == jar.id }?.served ?? false
+        return VStack(spacing: 18) {
+            Spacer()
+            Qvevri(
+                level: clean ? 0.25 : 0.9,
+                clay: clean ? Palette.vineEdge : Palette.edge,
+                liquid: clean ? Palette.vine : Palette.violetEdge,
+                lid: clean ? nil : Palette.violet
+            )
+            .frame(width: 180, height: 180)
+            Text(clean ? (served ? "To the table" : "Sealed for longer") : "Sealed again")
+                .font(Typo.display(32))
+            Text(clean
+                 ? (served ? "These words are yours now." : "Every word was there. This jar rests longer before the next opening.")
+                 : "\(missed) of \(jar.words.count) slipped. It rests one more day, then you try again.")
+                .font(Typo.label(16, weight: .medium))
+                .foregroundStyle(Palette.muted)
+                .multilineTextAlignment(.center)
+            Spacer()
+            PrimaryButton(title: "Back to the cellar") { dismiss() }
+        }
+    }
+}
