@@ -75,5 +75,7 @@ Kartuli teaches the Georgian alphabet, 78 words and 19 sentences. No account or 
 - To reach the cellar quickly: finish lesson 1 (about three minutes). The jar opens the next day.
 - All audio was generated with Azure AI Speech and is bundled in the app. The app makes no network requests.
 
-## Screenshots needed (not in this repository)
-iPhone 6.9-inch, 1320 × 2868 or 1290 × 2796, at least three. Suggested: the name screen, a lesson (read a word), the cellar, a sentence unit, Home with the lesson path.
+## Screenshots
+`AppStore/screenshots/`, six images at 1320 × 2868 (iPhone 6.9-inch), in upload order: 1-read, 2-home, 3-cellar, 4-spell, 5-sentence, 6-name.
+
+They are drawn, not captured: `generate.py` rebuilds each screen in HTML with the app's own fonts and colours and renders it with headless Chrome. Before each release, compare them with the real screens; Apple expects screenshots to show the app as it is.
