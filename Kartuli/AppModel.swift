@@ -104,6 +104,13 @@ final class AppModel: ObservableObject {
         saved = next
     }
 
+    /// Tester shortcut: finish every remaining lesson at once, sealing a jar for each as play would.
+    func finishAllLessons() {
+        for lesson in Curriculum.lessons.sorted(by: { $0.id < $1.id }) where lesson.id > saved.completedLessons {
+            finish(lesson)
+        }
+    }
+
     func finishPhrases(_ id: Int) {
         var next = saved
         var done = next.donePhrases ?? []

@@ -144,6 +144,24 @@ struct ProfileView: View {
                             }
                         }
                         .tint(Palette.vine)
+                        if model.nextLesson != nil {
+                            Button {
+                                Haptic.tap()
+                                model.finishAllLessons()
+                            } label: {
+                                VStack(alignment: .leading, spacing: 2) {
+                                    Text("Open every lesson")
+                                        .font(Typo.display(16))
+                                        .foregroundStyle(Palette.sky)
+                                    Text("Marks the remaining lessons as done and seals their qvevri, so later screens can be tested.")
+                                        .font(Typo.label(13))
+                                        .foregroundStyle(Palette.muted)
+                                        .multilineTextAlignment(.leading)
+                                }
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                            }
+                            .buttonStyle(.plain)
+                        }
                         Text(Speaker.shared.sourceDescription)
                             .font(Typo.label(13))
                             .foregroundStyle(Palette.muted)

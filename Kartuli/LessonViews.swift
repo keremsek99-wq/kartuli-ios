@@ -111,7 +111,9 @@ struct LessonView: View {
                                 // Only a first pass seals a jar; playing a lesson again goes straight home.
                                 let fresh = lesson.id == model.saved.completedLessons + 1
                                 model.finish(lesson)
-                                if fresh {
+                                // The sealed screen exists to ask about reminders once, right after a win.
+                                // When that is settled, the win screen already says the words are sealed.
+                                if fresh && model.remindersAllowed == nil {
                                     withAnimation(.easeInOut(duration: 0.25)) { sealing = true }
                                 } else {
                                     model.route = .home
@@ -407,6 +409,13 @@ struct WinStep: View {
                     .foregroundStyle(Palette.amber)
                 Text(lesson.id == 1 ? "You just read Georgian" : (lesson.title.map { "\($0): done" } ?? "Lesson \(lesson.id) done"))
                     .font(Typo.display(26))
+                if lesson.id == model.saved.completedLessons + 1 {
+                    Text("\(lesson.words.count) words go into a qvevri · open it \(model.saved.fastRest ? "in a minute" : "tomorrow")")
+                        .font(Typo.label(13))
+                        .foregroundStyle(Palette.violet)
+                        .multilineTextAlignment(.center)
+                        .padding(.top, 4)
+                }
             }
             .padding(.top, 20)
             HStack(spacing: 10) {
