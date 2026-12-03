@@ -24,7 +24,10 @@ final class KartuliKitTests: XCTestCase {
     }
 
     func testTheLessonsCoverTheWholeAlphabet() {
-        XCTAssertEqual(Curriculum.lessons.map { $0.id }, Array(1...11))
+        XCTAssertEqual(Curriculum.lessons.map { $0.id }, Array(1...16))
+        XCTAssertEqual(Curriculum.lessons.filter { $0.isWordPack }.map { $0.id }, Array(12...16))
+        XCTAssertTrue(Curriculum.lessons.filter { $0.isWordPack }.allSatisfy { $0.letters.isEmpty && $0.rounds.count == 5 })
+        XCTAssertEqual(Curriculum.lettersOwned(afterLessons: 16), Curriculum.teachingOrder)
         XCTAssertEqual(Curriculum.lettersOwned(afterLessons: 11), Curriculum.teachingOrder)
         XCTAssertEqual(Curriculum.lettersOwned(afterLessons: 4).count, 12)
     }

@@ -145,7 +145,7 @@ struct HomeView: View {
                                 model.route = .lesson(lesson.id)
                             } label: {
                                 VStack(spacing: 6) {
-                                    Text(lesson.letters.prefix(2).map { $0.glyph }.joined())
+                                    Text(lesson.isWordPack ? String((lesson.rounds.first?.word.glyph ?? "").prefix(2)) : lesson.letters.prefix(2).map { $0.glyph }.joined())
                                         .font(Typo.georgian(20))
                                         .foregroundStyle(finished || next ? Palette.night : Palette.locked)
                                         .frame(width: 56, height: 56)
@@ -188,17 +188,19 @@ struct HomeView: View {
                 model.route = .lesson(next.id)
             } label: {
                 HStack(spacing: 12) {
-                    Text("Lesson \(next.id)")
+                    Text(next.title ?? "Lesson \(next.id)")
                         .font(Typo.display(19))
-                    Text(next.letters.map { $0.glyph }.joined(separator: " "))
-                        .font(Typo.georgian(24))
+                    if !next.isWordPack {
+                        Text(next.letters.map { $0.glyph }.joined(separator: " "))
+                            .font(Typo.georgian(24))
+                    }
                 }
                 .foregroundStyle(Palette.night)
             }
             .buttonStyle(Press3D())
             .frame(height: 66)
         } else {
-            Text("All 33 letters are yours. Keep opening your qvevri to bring every word to the table.")
+            Text("Every lesson is done. Keep opening your qvevri to bring every word to the table.")
                 .font(Typo.display(17))
                 .foregroundStyle(Palette.muted)
                 .frame(maxWidth: .infinity, alignment: .leading)
