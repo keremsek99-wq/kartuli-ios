@@ -123,8 +123,9 @@ struct SpellStep: View {
 
 /// Pair each letter with its sound: pick a letter, then the sound it makes.
 struct MatchStep: View {
-    let lesson: Lesson
-    let roundIndex: Int
+    var title = "Match the sounds"
+    /// Called once when the step appears, so the letters stay put while it is on screen.
+    let letters: () -> [Letter]
     let onNext: () -> Void
     @State private var left: [Letter] = []
     @State private var right: [Letter] = []
@@ -152,7 +153,7 @@ struct MatchStep: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             HStack {
-                Text("Match the sounds")
+                Text(title)
                     .font(Typo.display(30))
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
@@ -219,10 +220,9 @@ struct MatchStep: View {
         }
         .onAppear {
             guard left.isEmpty else { return }
-            let seed = UInt64.random(in: 1...UInt64.max)
-            let letters = Practice.matchLetters(lesson: lesson, roundIndex: roundIndex, seed: seed)
-            left = letters.shuffled()
-            right = letters.shuffled()
+            let picked = letters()
+            left = picked.shuffled()
+            right = picked.shuffled()
         }
     }
 }

@@ -267,4 +267,32 @@ final class KartuliKitTests: XCTestCase {
             }
         }
     }
+
+    func testEveryExtraWordGetsAReadingRound() {
+        for lesson in Curriculum.lessons {
+            for index in lesson.bonusWords.indices {
+                let round = Practice.extraRound(lesson: lesson, index: index)
+                XCTAssertNotNil(round)
+                XCTAssertEqual(round?.word.glyph, lesson.bonusWords[index].glyph)
+                XCTAssertNotEqual(round?.wrongMeaning, round?.word.meaning)
+            }
+            XCTAssertNil(Practice.extraRound(lesson: lesson, index: lesson.bonusWords.count))
+        }
+    }
+
+    func testWarmupBringsBackOlderLetters() {
+        XCTAssertTrue(Practice.warmupLetters(lessonID: 1).isEmpty)
+        var seen: Set<String> = []
+        for lesson in Curriculum.lessons where lesson.id > 1 {
+            let letters = Practice.warmupLetters(lessonID: lesson.id)
+            let owned = Set(Curriculum.lettersOwned(afterLessons: lesson.id - 1))
+            XCTAssertEqual(letters.count, min(4, owned.count), "lesson \(lesson.id)")
+            XCTAssertEqual(Set(letters.map { $0.glyph }).count, letters.count)
+            XCTAssertTrue(letters.allSatisfy { owned.contains($0.glyph) })
+            seen.formUnion(letters.map { $0.glyph })
+        }
+        // Every letter taught before the last lesson comes back in at least one warm-up.
+        let before = Set(Curriculum.lettersOwned(afterLessons: Curriculum.lessons.count - 1))
+        XCTAssertEqual(before.subtracting(seen), [])
+    }
 }

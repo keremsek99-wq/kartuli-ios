@@ -39,4 +39,46 @@ public enum Practice: Hashable, Sendable {
         }
         return picked
     }
+
+    /// A reading round for one of the lesson's extra words, so no word reaches the cellar unseen.
+    /// The wrong meaning is another word's meaning from the same lesson.
+    public static func extraRound(lesson: Lesson, index: Int) -> Round? {
+        guard lesson.bonusWords.indices.contains(index) else { return nil }
+        let word = lesson.bonusWords[index]
+        let others = lesson.words.filter { $0.meaning != word.meaning }
+        let wrong = others.isEmpty ? "something else" : others[index % others.count].meaning
+        return Round(letters: [], word: word, wrongMeaning: wrong)
+    }
+
+    /// Letters from earlier lessons to warm up with. Each lesson takes the letters that have been
+    /// warmed up least so far, longest-unseen first, so every letter keeps coming back instead of
+    /// being met once and left to the cellar.
+    public static func warmupLetters(lessonID: Int, count: Int = 4) -> [Letter] {
+        var times: [String: Int] = [:]
+        var lastSeen: [String: Int] = [:]
+        var result: [Letter] = []
+        for lesson in Curriculum.lessons.sorted(by: { $0.id < $1.id }) where lesson.id <= lessonID {
+            let earlier = Curriculum.lessons.filter { $0.id < lesson.id }.flatMap { $0.letters }
+            var order: [String: Int] = [:]
+            for (index, letter) in earlier.enumerated() where order[letter.glyph] == nil { order[letter.glyph] = index }
+            let ranked = earlier.sorted { first, second in
+                let a = (times[first.glyph] ?? 0, lastSeen[first.glyph] ?? 0, order[first.glyph] ?? 0)
+                let b = (times[second.glyph] ?? 0, lastSeen[second.glyph] ?? 0, order[second.glyph] ?? 0)
+                return a < b
+            }
+            var picked: [Letter] = []
+            for letter in ranked where picked.count < count {
+                if !picked.contains(where: { $0.glyph == letter.glyph || $0.latin == letter.latin }) {
+                    picked.append(letter)
+                }
+            }
+            for letter in picked {
+                times[letter.glyph, default: 0] += 1
+                lastSeen[letter.glyph] = lesson.id
+            }
+            for letter in lesson.letters { lastSeen[letter.glyph] = lesson.id }
+            result = picked
+        }
+        return result
+    }
 }
