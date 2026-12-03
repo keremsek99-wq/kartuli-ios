@@ -6,6 +6,8 @@ struct LessonView: View {
         case meet(Int)
         case read(Int)
         case find(Int)
+        case spell(Int)
+        case match(Int)
         case ear
         case trace
         case win
@@ -23,7 +25,14 @@ struct LessonView: View {
         for (index, round) in lesson.rounds.enumerated() {
             if !round.letters.isEmpty { built.append(.meet(index)) }
             built.append(.read(index))
-            if round.findTarget != nil { built.append(.find(index)) }
+            // One practice step per round where the lesson has one; which kind takes turns.
+            if round.findTarget != nil {
+                switch Practice.kind(lessonID: lesson.id, roundIndex: index) {
+                case .find: built.append(.find(index))
+                case .spell: built.append(.spell(index))
+                case .match: built.append(.match(index))
+                }
+            }
         }
         // Only worth asking when there is a recording to play.
         if Speaker.shared.canSpeak { built.append(.ear) }
@@ -57,6 +66,10 @@ struct LessonView: View {
                         ReadStep(round: lesson.rounds[index], correctFirst: index % 2 == 1, onNext: advance)
                     case .find(let index):
                         FindStep(round: lesson.rounds[index], onNext: advance)
+                    case .spell(let index):
+                        SpellStep(word: lesson.rounds[index].word, owned: Curriculum.lettersOwned(afterLessons: lesson.id), onNext: advance)
+                    case .match(let index):
+                        MatchStep(lesson: lesson, roundIndex: index, onNext: advance)
                     case .ear:
                         EarStep(lesson: lesson, onNext: advance)
                     case .trace:
