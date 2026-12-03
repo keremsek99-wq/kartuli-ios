@@ -1,6 +1,7 @@
 import AVFoundation
 
-/// Plays the bundled clip for a letter or word, alternating between the two recorded voices.
+/// Plays the bundled clip for a letter, word or sentence. Words alternate between the two recorded
+/// voices; letters keep to one.
 /// When no clip is bundled it falls back to the system speech synthesizer, which only speaks
 /// Georgian if the device has a Georgian voice.
 final class Speaker {
@@ -28,13 +29,24 @@ final class Speaker {
     var canSpeak: Bool { hasClips || systemVoice != nil }
 
     var sourceDescription: String {
-        if hasClips { return "Speech: generated clips are bundled (two voices)." }
+        if hasClips { return "Speech: generated clips are bundled (two voices for words, one for letters)." }
         if systemVoice != nil { return "Speech: no clips bundled; using the device's Georgian voice." }
         return "Speech: no clips bundled and no Georgian voice on this device, so the speaker buttons are silent."
     }
 
+    /// Which voices may play which clip, from scripts/pick_voices.py. A lone letter is tied to one voice
+    /// so it always sounds the same; a word one voice gets wrong is tied to the other. Anything not
+    /// listed may be played in either voice.
+    private lazy var allowed: [String: [String]] = {
+        guard let url = Bundle.main.url(forResource: "voices", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let map = try? JSONDecoder().decode([String: [String]].self, from: data) else { return [:] }
+        return map
+    }()
+
     private func clip(for text: String) -> URL? {
-        let order = turn % 2 == 0 ? Self.voices : Array(Self.voices.reversed())
+        let voices = allowed[text] ?? Self.voices
+        let order = turn % 2 == 0 ? voices : Array(voices.reversed())
         for voice in order {
             if let url = Bundle.main.url(forResource: Self.clipName(voice: voice, text: text), withExtension: "mp3") {
                 return url
