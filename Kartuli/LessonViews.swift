@@ -12,6 +12,7 @@ struct LessonView: View {
         case extra(Int)
         case ear
         case trace
+        case traceGlyph(String)
         case win
     }
 
@@ -28,6 +29,8 @@ struct LessonView: View {
         if !Practice.warmupLetters(lessonID: lesson.id).isEmpty { built.append(.warmup) }
         for (index, round) in lesson.rounds.enumerated() {
             if !round.letters.isEmpty { built.append(.meet(index)) }
+            // After lesson 1, every new letter is traced right after it is met, not just the first.
+            if lesson.id > 1 { built += round.letters.map { Step.traceGlyph($0.glyph) } }
             built.append(.read(index))
             // One practice step per round where the lesson has one; which kind takes turns.
             if round.findTarget != nil {
@@ -43,7 +46,7 @@ struct LessonView: View {
         built += lesson.bonusWords.indices.map { Step.extra($0) }
         // Only worth asking when there is a recording to play.
         if Speaker.shared.canSpeak { built.append(.ear) }
-        if lesson.traceLetter != nil { built.append(.trace) }
+        if lesson.id <= 1, lesson.traceLetter != nil { built.append(.trace) }
         built.append(.win)
         steps = built
     }
@@ -70,7 +73,7 @@ struct LessonView: View {
                     case .meet(let index):
                         MeetStep(round: lesson.rounds[index], onNext: advance)
                     case .read(let index):
-                        ReadStep(round: lesson.rounds[index], correctFirst: index % 2 == 1, onNext: advance)
+                        ReadStep(round: lesson.rounds[index], lessonID: lesson.id, onNext: advance)
                     case .find(let index):
                         FindStep(round: lesson.rounds[index], onNext: advance)
                     case .spell(let index):
@@ -85,10 +88,14 @@ struct LessonView: View {
                         }, onNext: advance)
                     case .extra(let index):
                         if let round = Practice.extraRound(lesson: lesson, index: index) {
-                            ReadStep(round: round, correctFirst: index % 2 == 0, onNext: advance)
+                            ReadStep(round: round, lessonID: lesson.id, onNext: advance)
                         }
                     case .ear:
                         EarStep(lesson: lesson, onNext: advance)
+                    case .traceGlyph(let glyph):
+                        if let letter = lesson.letters.first(where: { $0.glyph == glyph }) {
+                            TraceStep(letter: letter, onNext: advance)
+                        }
                     case .trace:
                         if let letter = lesson.traceLetter {
                             TraceStep(letter: letter, onNext: advance)
@@ -184,13 +191,10 @@ struct MeetStep: View {
 
 struct ReadStep: View {
     let round: Round
-    let correctFirst: Bool
+    let lessonID: Int
     let onNext: () -> Void
     @State private var picked: String?
-
-    private var options: [String] {
-        correctFirst ? [round.word.meaning, round.wrongMeaning] : [round.wrongMeaning, round.word.meaning]
-    }
+    @State private var options: [String] = []
 
     private var glyphs: [String] { round.word.glyph.map { String($0) } }
 
@@ -234,7 +238,7 @@ struct ReadStep: View {
 
             Text("It means…")
                 .font(Typo.display(22))
-            HStack(spacing: 14) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14), count: 2), spacing: 21) {
                 ForEach(options, id: \.self) { option in
                     let isRight = option == round.word.meaning
                     let show = done && (isRight || option == picked)
@@ -244,8 +248,9 @@ struct ReadStep: View {
                         if isRight { Haptic.good() } else { Haptic.bad() }
                     } label: {
                         Text(option)
-                            .font(Typo.display(19))
+                            .font(Typo.display(options.count > 2 ? 17 : 19))
                             .multilineTextAlignment(.center)
+                            .minimumScaleFactor(0.7)
                             .foregroundStyle(show ? Palette.night : Palette.text)
                             .padding(.horizontal, 8)
                     }
@@ -253,11 +258,11 @@ struct ReadStep: View {
                         Press3D(
                             fill: !show ? Palette.raised : (isRight ? Palette.vine : Palette.pomegranate),
                             edge: !show ? Palette.deep : (isRight ? Palette.vineEdge : Palette.pomegranateEdge),
-                            radius: 28,
+                            radius: 26,
                             depth: 8
                         )
                     )
-                    .frame(height: 120)
+                    .frame(height: options.count > 2 ? Fit.height(80) : 120)
                 }
             }
             Spacer(minLength: 0)
@@ -267,6 +272,11 @@ struct ReadStep: View {
                     .foregroundStyle(done ? (right ? Palette.vine : Palette.amber) : Palette.muted)
                     .fixedSize(horizontal: false, vertical: true)
                 PrimaryButton(title: "Next", enabled: done, action: onNext)
+            }
+        }
+        .onAppear {
+            if options.isEmpty {
+                options = Practice.meaningOptions(for: round, lessonID: lessonID, seed: UInt64.random(in: 1...UInt64.max))
             }
         }
     }
