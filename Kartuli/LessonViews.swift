@@ -307,7 +307,7 @@ struct SealStep: View {
         VStack(spacing: 18) {
             Spacer()
             Qvevri(level: 0.9, clay: Palette.edge, liquid: Palette.violetEdge, lid: Palette.violet)
-                .frame(width: 190, height: 190)
+                .frame(width: Fit.height(190), height: Fit.height(190))
                 .scaleEffect(settled ? 1 : 0.82)
                 .opacity(settled ? 1 : 0)
             Text("Sealed")

@@ -100,7 +100,7 @@ struct SignRoundView: View {
                             depth: 8
                         )
                     )
-                    .frame(height: 96)
+                    .frame(height: Fit.height(96))
                 }
             }
             Spacer(minLength: 0)
@@ -128,7 +128,7 @@ struct SignRoundView: View {
         }
         .padding(.horizontal, 26)
         .frame(maxWidth: .infinity)
-        .frame(height: 170)
+        .frame(height: Fit.height(170))
         .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Palette.text))
         .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Palette.skyEdge, lineWidth: 4).padding(8))
         .overlay(alignment: .leading) { Circle().fill(Palette.locked).frame(width: 8, height: 8).padding(.leading, 20) }

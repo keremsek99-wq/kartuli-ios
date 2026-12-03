@@ -67,3 +67,11 @@ enum Haptic {
     static func good() { UINotificationFeedbackGenerator().notificationOccurred(.success) }
     static func bad() { UINotificationFeedbackGenerator().notificationOccurred(.error) }
 }
+
+/// Screens here do not scroll, so the tall fixed pieces shrink on shorter phones.
+/// 1 on a 6.3-inch phone and larger, down to 0.72 on the smallest one iOS 17 runs on.
+enum Fit {
+    static let scale: CGFloat = min(1, max(0.72, UIScreen.main.bounds.height / 874))
+
+    static func height(_ value: CGFloat) -> CGFloat { (value * scale).rounded() }
+}

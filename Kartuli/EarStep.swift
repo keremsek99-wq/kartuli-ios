@@ -37,7 +37,7 @@ struct EarStep: View {
         VStack(alignment: .leading, spacing: 18) {
             HStack(spacing: 14) {
                 Text("Which one did you hear?")
-                    .font(Typo.display(30))
+                    .font(Typo.display(Fit.height(30)))
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
                 Chip(text: "\(min(index + 1, max(questions.count, 1))) / \(max(questions.count, 1))", ink: Palette.sky)
@@ -55,7 +55,7 @@ struct EarStep: View {
                 .foregroundStyle(Palette.night)
             }
             .buttonStyle(Press3D(fill: Palette.sky, edge: Palette.skyEdge, radius: 32, depth: 9))
-            .frame(height: 150)
+            .frame(height: Fit.height(150))
             .accessibilityLabel("Play the sound again")
 
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14), count: 2), spacing: 21) {
@@ -75,7 +75,7 @@ struct EarStep: View {
                     } label: {
                         VStack(spacing: 2) {
                             Text(option)
-                                .font(Typo.georgian(54))
+                                .font(Typo.georgian(Fit.height(54)))
                             Text(done ? latin(for: option) : " ")
                                 .font(Typo.display(17))
                         }
@@ -89,7 +89,7 @@ struct EarStep: View {
                             depth: 8
                         )
                     )
-                    .frame(height: 124)
+                    .frame(height: Fit.height(124))
                     .accessibilityLabel("Option \(option)")
                 }
             }
