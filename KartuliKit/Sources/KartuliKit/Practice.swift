@@ -81,4 +81,19 @@ public enum Practice: Hashable, Sendable {
         }
         return result
     }
+
+    /// Meanings to choose from when reading a word: the right one, the hand-picked wrong one, and
+    /// meanings of other words the learner has met, so a guess is right one time in four, not one in two.
+    /// Lesson 1 keeps two, because its first word is built around a single either-or surprise.
+    public static func meaningOptions(for round: Round, lessonID: Int, seed: UInt64) -> [String] {
+        var generator = SplitMix64(seed: seed)
+        var options = [round.word.meaning, round.wrongMeaning]
+        if lessonID > 1 {
+            let pool = Curriculum.lessons.filter { $0.id <= lessonID }.flatMap { $0.words }.map { $0.meaning }
+            for meaning in pool.shuffled(using: &generator) where options.count < 4 && !options.contains(meaning) {
+                options.append(meaning)
+            }
+        }
+        return options.shuffled(using: &generator)
+    }
 }

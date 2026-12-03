@@ -295,4 +295,17 @@ final class KartuliKitTests: XCTestCase {
         let before = Set(Curriculum.lettersOwned(afterLessons: Curriculum.lessons.count - 1))
         XCTAssertEqual(before.subtracting(seen), [])
     }
+
+    func testReadingOffersFourMeaningsAfterTheFirstLesson() {
+        for lesson in Curriculum.lessons {
+            let extras = lesson.bonusWords.indices.compactMap { Practice.extraRound(lesson: lesson, index: $0) }
+            for round in lesson.rounds + extras {
+                let options = Practice.meaningOptions(for: round, lessonID: lesson.id, seed: 4)
+                XCTAssertEqual(options.count, lesson.id == 1 ? 2 : 4, round.word.glyph)
+                XCTAssertEqual(Set(options).count, options.count)
+                XCTAssertTrue(options.contains(round.word.meaning))
+                XCTAssertTrue(options.contains(round.wrongMeaning))
+            }
+        }
+    }
 }
