@@ -6,6 +6,7 @@ struct ProfileView: View {
     @EnvironmentObject private var model: AppModel
     @Environment(\.dismiss) private var dismiss
     @State private var confirmErase = false
+    @State private var titleTaps = 0
 
     var body: some View {
         let served = Cellar.servedWords(model.saved.jars)
@@ -18,6 +19,8 @@ struct ProfileView: View {
                     HStack {
                         Text("Profile")
                             .font(Typo.display(28))
+                            // Seven taps on the title reveal the tester options. They stay out of sight otherwise.
+                            .onTapGesture { titleTaps += 1 }
                         Spacer()
                         Button {
                             dismiss()
@@ -129,6 +132,7 @@ struct ProfileView: View {
                     .padding(16)
                     .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Palette.cellar))
 
+                    if titleTaps >= 7 || model.saved.fastRest {
                     VStack(alignment: .leading, spacing: 14) {
                         Text("TESTING")
                             .font(Typo.label(12))
@@ -168,6 +172,7 @@ struct ProfileView: View {
                     }
                     .padding(16)
                     .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Palette.cellar))
+                    }
 
                     Button {
                         confirmErase = true

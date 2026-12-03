@@ -33,7 +33,7 @@ There is no streak. Time away is rest, not a penalty.
 
 ## Tester options
 
-Open Profile (the round button at the top left of Home) and scroll to Testing. "Open every lesson" marks the remaining lessons as done.
+Open Profile (the round button at the top left of Home), tap the word "Profile" seven times, and scroll to Testing. "Open every lesson" marks the remaining lessons as done.
 
 - **Fast rest**: a qvevri rests one minute per day, so the whole cellar loop can be walked in a few minutes.
 - **Erase progress and start over.**
