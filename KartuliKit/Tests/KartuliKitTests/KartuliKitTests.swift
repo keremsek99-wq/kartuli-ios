@@ -224,4 +224,47 @@ final class KartuliKitTests: XCTestCase {
         XCTAssertEqual(Set(all).count, all.count)
         XCTAssertTrue(all.allSatisfy { Curriculum.teachingOrder.contains($0) })
     }
+
+    func testPracticeTakesTurnsAfterTheFirstLesson() {
+        XCTAssertEqual(Practice.kind(lessonID: 1, roundIndex: 0), .find)
+        XCTAssertEqual(Practice.kind(lessonID: 1, roundIndex: 2), .find)
+        for lesson in Curriculum.lessons where lesson.id > 1 {
+            let next = lesson.id + 1
+            XCTAssertNotEqual(Practice.kind(lessonID: lesson.id, roundIndex: 0), Practice.kind(lessonID: next, roundIndex: 0))
+            XCTAssertNotEqual(Practice.kind(lessonID: lesson.id, roundIndex: 0), Practice.kind(lessonID: lesson.id, roundIndex: 1))
+        }
+    }
+
+    func testSpellTilesHoldTheWordAndOnlyOwnedLetters() {
+        for lesson in Curriculum.lessons {
+            let owned = Curriculum.lettersOwned(afterLessons: lesson.id)
+            for round in lesson.rounds {
+                let tiles = Practice.spellTiles(for: round.word, owned: owned, seed: 5)
+                var left = tiles
+                for character in round.word.glyph {
+                    guard let index = left.firstIndex(of: String(character)) else {
+                        XCTFail("\(round.word.glyph) cannot be built from its tiles")
+                        break
+                    }
+                    left.remove(at: index)
+                }
+                XCTAssertLessThanOrEqual(left.count, 2)
+                XCTAssertTrue(tiles.allSatisfy { owned.contains($0) })
+            }
+        }
+    }
+
+    func testMatchLettersAreDistinctAndStartWithTheRound() {
+        for lesson in Curriculum.lessons {
+            for index in lesson.rounds.indices {
+                let letters = Practice.matchLetters(lesson: lesson, roundIndex: index, seed: 9)
+                XCTAssertEqual(Set(letters.map { $0.glyph }).count, letters.count)
+                XCTAssertEqual(Set(letters.map { $0.latin }).count, letters.count)
+                XCTAssertGreaterThanOrEqual(letters.count, min(2, Curriculum.lettersOwned(afterLessons: lesson.id).count))
+                for letter in lesson.rounds[index].letters.prefix(4) {
+                    XCTAssertTrue(letters.contains { $0.glyph == letter.glyph })
+                }
+            }
+        }
+    }
 }
