@@ -29,7 +29,9 @@ struct WelcomeView: View {
                     .font(Typo.display(22))
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer().frame(height: 24)
-                PrimaryButton(title: "Start") { model.route = .why }
+                // "Why Georgian?" used to sit here. Its answer was stored and never used, so it was one more
+                // screen between the learner and the first letter.
+                PrimaryButton(title: "Start") { model.route = .name }
             }
         }
     }
@@ -114,7 +116,7 @@ struct NameView: View {
     var body: some View {
         Screen {
             VStack(alignment: .leading, spacing: 20) {
-                CloseBar(total: 2, done: 2) { model.route = .why }
+                CloseBar(total: 1, done: 1) { model.route = .welcome }
                 Text("What’s your name?")
                     .font(Typo.display(32))
                 TextField("", text: $name, prompt: Text("First name").foregroundColor(Palette.locked))
