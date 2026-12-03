@@ -8,6 +8,8 @@ struct LessonView: View {
         case find(Int)
         case spell(Int)
         case match(Int)
+        case warmup
+        case extra(Int)
         case ear
         case trace
         case win
@@ -22,6 +24,8 @@ struct LessonView: View {
     init(lesson: Lesson) {
         self.lesson = lesson
         var built: [Step] = []
+        // Older letters first, so they keep coming back after the lesson that taught them.
+        if !Practice.warmupLetters(lessonID: lesson.id).isEmpty { built.append(.warmup) }
         for (index, round) in lesson.rounds.enumerated() {
             if !round.letters.isEmpty { built.append(.meet(index)) }
             built.append(.read(index))
@@ -34,6 +38,9 @@ struct LessonView: View {
                 }
             }
         }
+        // The lesson's other words are read here too. They used to turn up for the first time in the
+        // cellar, where the learner was asked to say words nobody had shown them.
+        built += lesson.bonusWords.indices.map { Step.extra($0) }
         // Only worth asking when there is a recording to play.
         if Speaker.shared.canSpeak { built.append(.ear) }
         if lesson.traceLetter != nil { built.append(.trace) }
@@ -69,7 +76,17 @@ struct LessonView: View {
                     case .spell(let index):
                         SpellStep(word: lesson.rounds[index].word, owned: Curriculum.lettersOwned(afterLessons: lesson.id), onNext: advance)
                     case .match(let index):
-                        MatchStep(lesson: lesson, roundIndex: index, onNext: advance)
+                        MatchStep(letters: {
+                            Practice.matchLetters(lesson: lesson, roundIndex: index, seed: UInt64.random(in: 1...UInt64.max))
+                        }, onNext: advance)
+                    case .warmup:
+                        MatchStep(title: "Warm up: letters you know", letters: {
+                            Practice.warmupLetters(lessonID: lesson.id)
+                        }, onNext: advance)
+                    case .extra(let index):
+                        if let round = Practice.extraRound(lesson: lesson, index: index) {
+                            ReadStep(round: round, correctFirst: index % 2 == 0, onNext: advance)
+                        }
                     case .ear:
                         EarStep(lesson: lesson, onNext: advance)
                     case .trace:

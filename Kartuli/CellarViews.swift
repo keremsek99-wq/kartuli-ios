@@ -122,6 +122,10 @@ struct OpenJarView: View {
 
     private var word: Word { jar.words[min(index, jar.words.count - 1)] }
 
+    /// The first opening asks for the skill the lesson taught: read the Georgian, recall the meaning.
+    /// Later openings ask for the harder one: see the meaning, say the Georgian.
+    private var reading: Bool { jar.restDays <= Cellar.ladder[0] }
+
     private func answer(had: Bool) {
         if !had { missed += 1 }
         voice.clear()
@@ -156,7 +160,7 @@ struct OpenJarView: View {
             VStack(spacing: 12) {
                 Qvevri(level: 0.9, lid: lifted ? nil : Palette.text)
                     .frame(width: Fit.height(170), height: Fit.height(170))
-                Text(lifted ? "WERE YOU RIGHT?" : "NO HINTS · SAY IT IN GEORGIAN")
+                Text(lifted ? "WERE YOU RIGHT?" : (reading ? "NO HINTS · WHAT DOES IT MEAN?" : "NO HINTS · SAY IT IN GEORGIAN"))
                     .font(Typo.label(12))
                     .tracking(1)
                     .foregroundStyle(Palette.muted)
@@ -170,6 +174,12 @@ struct OpenJarView: View {
                     Text("\(word.latin) · \(word.meaning)")
                         .font(Typo.display(18, weight: 600))
                         .foregroundStyle(Palette.muted)
+                } else if reading {
+                    Text(word.glyph)
+                        .font(Typo.georgian(word.glyph.contains(" ") ? 36 : 52))
+                        .multilineTextAlignment(.center)
+                        .minimumScaleFactor(0.5)
+                        .lineLimit(word.glyph.contains(" ") ? 2 : 1)
                 } else {
                     Text(word.meaning)
                         .font(Typo.display(40))
@@ -215,7 +225,7 @@ struct OpenJarView: View {
                     .frame(height: 79)
                 }
             } else {
-                if !voice.denied {
+                if !voice.denied && !reading {
                     Button {
                         Haptic.tap()
                         voice.toggle()
@@ -239,7 +249,7 @@ struct OpenJarView: View {
                     .frame(height: 58)
                     .accessibilityLabel(voice.isRecording ? "Stop recording" : "Record yourself saying it")
                 }
-                PrimaryButton(title: "I said it · lift the lid") {
+                PrimaryButton(title: reading ? "I know it · lift the lid" : "I said it · lift the lid") {
                     voice.stop()
                     lifted = true
                     Speaker.shared.say(word.glyph)
