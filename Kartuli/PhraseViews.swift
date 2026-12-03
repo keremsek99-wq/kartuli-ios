@@ -145,7 +145,7 @@ private struct PhraseIntroStep: View {
                 }
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 28)
+            .padding(.vertical, Fit.height(28))
             .padding(.horizontal, 16)
             .background(RoundedRectangle(cornerRadius: 32, style: .continuous).fill(Palette.cellar))
             Spacer(minLength: 0)
@@ -189,11 +189,11 @@ private struct PhraseGapStep: View {
                 .opacity(done ? 1 : 0)
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 24)
+            .padding(.vertical, Fit.height(24))
             .padding(.horizontal, 14)
             .background(RoundedRectangle(cornerRadius: 32, style: .continuous).fill(Palette.cellar))
 
-            VStack(spacing: 19) {
+            VStack(spacing: Fit.height(19)) {
                 ForEach(options, id: \.self) { option in
                     let isRight = option == phrase.gap
                     let show = done && (isRight || option == picked)
@@ -215,7 +215,7 @@ private struct PhraseGapStep: View {
                             depth: 7
                         )
                     )
-                    .frame(height: 66)
+                    .frame(height: Fit.height(66))
                 }
             }
             Spacer(minLength: 0)
@@ -255,10 +255,10 @@ private struct PhraseHearStep: View {
                     .minimumScaleFactor(0.6)
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 24)
+            .padding(.vertical, Fit.height(24))
             .background(RoundedRectangle(cornerRadius: 32, style: .continuous).fill(Palette.cellar))
 
-            VStack(spacing: 19) {
+            VStack(spacing: Fit.height(19)) {
                 ForEach(options, id: \.self) { option in
                     let isRight = option == phrase.meaning
                     let show = done && (isRight || option == picked)
@@ -281,7 +281,7 @@ private struct PhraseHearStep: View {
                             depth: 7
                         )
                     )
-                    .frame(height: 66)
+                    .frame(height: Fit.height(66))
                 }
             }
             Spacer(minLength: 0)

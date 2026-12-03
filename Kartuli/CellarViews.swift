@@ -155,7 +155,7 @@ struct OpenJarView: View {
             CloseBar(total: jar.words.count, done: index + 1) { dismiss() }
             VStack(spacing: 12) {
                 Qvevri(level: 0.9, lid: lifted ? nil : Palette.text)
-                    .frame(width: 170, height: 170)
+                    .frame(width: Fit.height(170), height: Fit.height(170))
                 Text(lifted ? "WERE YOU RIGHT?" : "NO HINTS · SAY IT IN GEORGIAN")
                     .font(Typo.label(12))
                     .tracking(1)
