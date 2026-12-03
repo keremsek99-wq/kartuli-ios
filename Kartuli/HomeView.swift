@@ -18,8 +18,14 @@ struct HomeView: View {
                         header
                         harvest(owned: owned.count)
                         path
-                        playButton
-                        cellarRow(ready: ready)
+                        // A jar that is ready comes before a new lesson: recalling on time is what makes it stick.
+                        if ready > 0 {
+                            cellarRow(ready: ready)
+                            playButton
+                        } else {
+                            playButton
+                            cellarRow(ready: ready)
+                        }
                         if model.remindersAllowed == nil && !model.saved.jars.isEmpty {
                             reminderCard
                         }

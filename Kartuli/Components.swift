@@ -46,11 +46,27 @@ struct SegmentedBar: View {
     let done: Int
 
     var body: some View {
-        HStack(spacing: 5) {
-            ForEach(0..<max(total, 1), id: \.self) { index in
-                Capsule()
-                    .fill(index < done ? Palette.amber : Palette.raised)
-                    .frame(height: 12)
+        Group {
+            if total > 10 {
+                // A lesson can have twenty steps or more; as separate pills they shrink to dots.
+                GeometryReader { proxy in
+                    ZStack(alignment: .leading) {
+                        Capsule().fill(Palette.raised)
+                        Capsule()
+                            .fill(Palette.amber)
+                            .frame(width: max(12, proxy.size.width * CGFloat(min(done, total)) / CGFloat(max(total, 1))))
+                    }
+                }
+                .frame(height: 12)
+                .animation(.easeOut(duration: 0.25), value: done)
+            } else {
+                HStack(spacing: 5) {
+                    ForEach(0..<max(total, 1), id: \.self) { index in
+                        Capsule()
+                            .fill(index < done ? Palette.amber : Palette.raised)
+                            .frame(height: 12)
+                    }
+                }
             }
         }
         .accessibilityElement()

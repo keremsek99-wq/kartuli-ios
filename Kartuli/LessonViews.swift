@@ -10,6 +10,7 @@ struct LessonView: View {
         case match(Int)
         case warmup
         case extra(Int)
+        case retry
         case ear
         case trace
         case traceGlyph(String)
@@ -21,6 +22,8 @@ struct LessonView: View {
     private let steps: [Step]
     @State private var position = 0
     @State private var sealing = false
+    @State private var missed: [Round] = []
+    @State private var confirmQuit = false
 
     init(lesson: Lesson) {
         self.lesson = lesson
@@ -47,6 +50,8 @@ struct LessonView: View {
         // The lesson's other words are read here too. They used to turn up for the first time in the
         // cellar, where the learner was asked to say words nobody had shown them.
         built += lesson.bonusWords.indices.map { Step.extra($0) }
+        // Words read wrong come round once more here. The step is skipped when nothing was missed.
+        built.append(.retry)
         // Only worth asking when there is a recording to play.
         if Speaker.shared.canSpeak { built.append(.ear) }
         if lesson.id <= 1, lesson.traceLetter != nil { built.append(.trace) }
@@ -55,9 +60,13 @@ struct LessonView: View {
     }
 
     private func advance() {
-        if position + 1 < steps.count {
-            position += 1
-        }
+        var next = position + 1
+        if next < steps.count, steps[next] == .retry, missed.isEmpty { next += 1 }
+        if next < steps.count { position = next }
+    }
+
+    private func note(_ round: Round, right: Bool) {
+        if !right && !missed.contains(where: { $0.word.glyph == round.word.glyph }) { missed.append(round) }
     }
 
     private func quit() {
@@ -69,14 +78,17 @@ struct LessonView: View {
         Screen {
             VStack(alignment: .leading, spacing: 20) {
                 if step != .win {
-                    CloseBar(total: steps.count - 1, done: position + 1, onClose: quit)
+                    CloseBar(total: steps.count - 1, done: position + 1) {
+                        // Leaving on the first step loses nothing, so it needs no question.
+                        if position == 0 { quit() } else { confirmQuit = true }
+                    }
                 }
                 Group {
                     switch step {
                     case .meet(let index):
                         MeetStep(round: lesson.rounds[index], onNext: advance)
                     case .read(let index):
-                        ReadStep(round: lesson.rounds[index], lessonID: lesson.id, onNext: advance)
+                        ReadStep(round: lesson.rounds[index], lessonID: lesson.id, onResult: { note(lesson.rounds[index], right: $0) }, onNext: advance)
                     case .find(let index):
                         FindStep(round: lesson.rounds[index], onNext: advance)
                     case .spell(let index):
@@ -91,8 +103,10 @@ struct LessonView: View {
                         }, onNext: advance)
                     case .extra(let index):
                         if let round = Practice.extraRound(lesson: lesson, index: index) {
-                            ReadStep(round: round, lessonID: lesson.id, onNext: advance)
+                            ReadStep(round: round, lessonID: lesson.id, onResult: { note(round, right: $0) }, onNext: advance)
                         }
+                    case .retry:
+                        RetryStep(rounds: missed, lessonID: lesson.id, onNext: advance)
                     case .ear:
                         EarStep(lesson: lesson, onNext: advance)
                     case .traceGlyph(let glyph):
@@ -127,6 +141,12 @@ struct LessonView: View {
             }
         }
         .animation(.easeInOut(duration: 0.2), value: position)
+        .confirmationDialog("Leave this lesson?", isPresented: $confirmQuit, titleVisibility: .visible) {
+            Button("Leave", role: .destructive) { quit() }
+            Button("Keep going", role: .cancel) {}
+        } message: {
+            Text("Your place in it is not saved. You would start it again from the beginning.")
+        }
     }
 }
 
@@ -197,6 +217,8 @@ struct MeetStep: View {
 struct ReadStep: View {
     let round: Round
     let lessonID: Int
+    var title = "Read it out loud"
+    var onResult: (Bool) -> Void = { _ in }
     let onNext: () -> Void
     @State private var picked: String?
     @State private var options: [String] = []
@@ -213,7 +235,7 @@ struct ReadStep: View {
         let done = picked != nil
         let right = picked == round.word.meaning
         VStack(alignment: .leading, spacing: 18) {
-            Text("Read it out loud")
+            Text(title)
                 .font(Typo.display(30))
             VStack(spacing: 16) {
                 HStack(spacing: 6) {
@@ -251,6 +273,7 @@ struct ReadStep: View {
                         guard picked == nil else { return }
                         picked = option
                         if isRight { Haptic.good() } else { Haptic.bad() }
+                        onResult(isRight)
                     } label: {
                         Text(option)
                             .font(Typo.display(options.count > 2 ? 17 : 19))
@@ -283,6 +306,25 @@ struct ReadStep: View {
             if options.isEmpty {
                 options = Practice.meaningOptions(for: round, lessonID: lessonID, seed: UInt64.random(in: 1...UInt64.max))
             }
+        }
+    }
+}
+
+// MARK: - Once more
+
+/// The words read wrong earlier in the lesson, each asked one more time with the options reshuffled.
+struct RetryStep: View {
+    let rounds: [Round]
+    let lessonID: Int
+    let onNext: () -> Void
+    @State private var index = 0
+
+    var body: some View {
+        if rounds.indices.contains(index) {
+            ReadStep(round: rounds[index], lessonID: lessonID, title: "Once more") {
+                if index + 1 < rounds.count { index += 1 } else { onNext() }
+            }
+            .id(index)
         }
     }
 }
