@@ -6,6 +6,7 @@ struct HomeView: View {
     @State private var showCellar = false
     @State private var showOptions = false
     @State private var showTable = false
+    @State private var letterPick: LetterPick?
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 15)) { context in
@@ -42,6 +43,11 @@ struct HomeView: View {
         .sheet(isPresented: $showOptions) {
             ProfileView()
                 .environmentObject(model)
+        }
+        .sheet(item: $letterPick) { pick in
+            LetterSheet(glyph: pick.glyph)
+                .environmentObject(model)
+                .presentationDetents([.medium, .large])
         }
     }
 
@@ -341,15 +347,23 @@ struct HomeView: View {
                     .font(Typo.display(15))
                     .foregroundStyle(Palette.amber)
             }
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 5), count: 11), spacing: 5) {
+            // Seven across, so each letter is big enough to tap.
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 7), count: 7), spacing: 7) {
                 ForEach(Curriculum.teachingOrder, id: \.self) { glyph in
                     let mine = owned.contains(glyph)
-                    Text(glyph)
-                        .font(Typo.georgian(15, weight: 600))
-                        .foregroundStyle(mine ? Palette.night : Palette.locked)
-                        .frame(maxWidth: .infinity)
-                        .aspectRatio(1, contentMode: .fit)
-                        .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(mine ? Palette.amber : Palette.cellar))
+                    Button {
+                        Haptic.tap()
+                        letterPick = LetterPick(glyph: glyph)
+                    } label: {
+                        Text(glyph)
+                            .font(Typo.georgian(22, weight: 600))
+                            .foregroundStyle(mine ? Palette.night : Palette.locked)
+                            .frame(maxWidth: .infinity)
+                            .aspectRatio(1, contentMode: .fit)
+                            .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(mine ? Palette.amber : Palette.cellar))
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(mine ? "Letter \(glyph)" : "Letter \(glyph), not harvested yet")
                 }
             }
         }

@@ -11,6 +11,7 @@ Bundle `com.keremsekerci.kartuli`, team `Y2QMC43SDB`, minimum iOS 17. There is n
 - Sentences: five short units ("This is…", "Where is…?", "I am…", "I want…", "Do you want…?", 19 sentences) that open after lessons 3, 5, 6, 8 and 10. Each one: meet the frame, fill the missing word, then listen and pick the meaning. A finished unit is sealed in its own qvevri and comes back through the same rests as the words.
 - Street signs: three rounds of ten signs (after lessons 4, 8 and 11). A learned word is shown on a wall sign; pick what it says. No lives, a combo that lasts only for the round, and up to three stars from signs read right.
 - Home: letters harvested, a path of all eleven lessons (finished ones can be played again), the cellar and the sentence units.
+- Letters: tapping a letter on Home opens it up close, with its sound and the words you already know that use it.
 - Profile (the round button, top left): your name in Georgian, your seat, counts of letters, served words, resting qvevri and days played, the reminder setting, and erase with a confirmation.
 - The cellar (მარანი): each finished lesson seals its words in a qvevri. It rests 1, then 2, then 4 days. Opening it means recalling every word with no hints (optionally recording yourself, then hearing your take next to the Georgian clip; the take never leaves the device and is erased when the jar closes); a clean opening moves it up, a miss reseals it for a day, and after the last rest the words go to the table.
 
