@@ -7,6 +7,7 @@ struct ProfileView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var confirmErase = false
     @State private var titleTaps = 0
+    @State private var showPaywall = false
 
     var body: some View {
         let served = Cellar.servedWords(model.saved.jars)
@@ -132,6 +133,37 @@ struct ProfileView: View {
                     .padding(16)
                     .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Palette.cellar))
 
+                    HStack(spacing: 12) {
+                        Image(systemName: model.isPremium ? "checkmark.seal.fill" : "lock.fill")
+                            .font(.system(size: 18, weight: .bold))
+                            .foregroundStyle(model.isPremium ? Palette.vine : Palette.amber)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(model.isPremium ? "Everything is unlocked" : "Free: the first \(Access.freeLessons) lessons")
+                                .font(Typo.display(15))
+                            if !model.isPremium {
+                                Text("One payment opens the rest.")
+                                    .font(Typo.label(13))
+                                    .foregroundStyle(Palette.muted)
+                            }
+                        }
+                        Spacer(minLength: 0)
+                        if !model.isPremium {
+                            Button {
+                                showPaywall = true
+                            } label: {
+                                Text("See")
+                                    .font(Typo.display(14))
+                                    .foregroundStyle(Palette.night)
+                                    .padding(.horizontal, 16)
+                                    .frame(height: 44)
+                                    .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Palette.amber))
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                    .padding(16)
+                    .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Palette.cellar))
+
                     if titleTaps >= 7 || model.saved.fastRest {
                     VStack(alignment: .leading, spacing: 14) {
                         Text("TESTING")
@@ -143,6 +175,16 @@ struct ProfileView: View {
                                 Text("Fast rest")
                                     .font(Typo.display(16))
                                 Text("A qvevri rests one minute per day instead of a real day.")
+                                    .font(Typo.label(13))
+                                    .foregroundStyle(Palette.muted)
+                            }
+                        }
+                        .tint(Palette.vine)
+                        Toggle(isOn: Binding(get: { model.saved.testerPremium == true }, set: { model.saved.testerPremium = $0 })) {
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text("Unlocked (testing)")
+                                    .font(Typo.display(16))
+                                Text("Behaves as if the purchase were owned. Turn off to see the paywall.")
                                     .font(Typo.label(13))
                                     .foregroundStyle(Palette.muted)
                             }
@@ -190,6 +232,10 @@ struct ProfileView: View {
             .foregroundStyle(Palette.text)
         }
         .task { await model.refreshReminderState() }
+        .sheet(isPresented: $showPaywall) {
+            PaywallView()
+                .environmentObject(model)
+        }
         .confirmationDialog("Erase every letter, word and qvevri?", isPresented: $confirmErase, titleVisibility: .visible) {
             Button("Erase everything", role: .destructive) {
                 model.reset()
