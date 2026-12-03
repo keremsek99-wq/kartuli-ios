@@ -1,0 +1,37 @@
+name: Audio check
+
+# Sends every bundled clip to Azure's Georgian speech recognition and writes down what it heard.
+# Runs when the branch audio/verify is pushed (or by hand) and leaves the report on audio/report.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - audio/verify
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Listen to every clip
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: python3 scripts/verify_audio.py
+      - name: Publish the report on audio/report
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B audio/report
+          git add -f audio-report.md audio-report.json
+          git commit -m "Audio check report"
+          git push --force origin audio/report
