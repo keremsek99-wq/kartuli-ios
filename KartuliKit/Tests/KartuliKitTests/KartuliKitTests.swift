@@ -311,4 +311,20 @@ final class KartuliKitTests: XCTestCase {
             }
         }
     }
+
+    func testFreeTierAndWhatThePurchaseAdds() {
+        XCTAssertTrue(Access.isFree(lessonID: 3))
+        XCTAssertFalse(Access.isFree(lessonID: 4))
+        XCTAssertTrue(Access.isFree(phraseUnitID: 1))
+        XCTAssertFalse(Access.isFree(phraseUnitID: 2))
+        // The free sentence unit must be reachable with free lessons only.
+        XCTAssertLessThanOrEqual(Phrasebook.units[0].unlockAfterLesson, Access.freeLessons)
+        let offer = Access.offer
+        XCTAssertEqual(offer.letters, 33 - Curriculum.lettersOwned(afterLessons: Access.freeLessons).count)
+        XCTAssertEqual(offer.lessons, Curriculum.lessons.count - Access.freeLessons)
+        XCTAssertEqual(offer.words + Curriculum.lessons.prefix(Access.freeLessons).reduce(0) { $0 + $1.words.count },
+                       Curriculum.lessons.reduce(0) { $0 + $1.words.count })
+        XCTAssertEqual(offer.signRounds, SignRound.all.count)
+        XCTAssertGreaterThan(offer.sentences, 0)
+    }
 }

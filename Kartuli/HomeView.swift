@@ -7,6 +7,12 @@ struct HomeView: View {
     @State private var showOptions = false
     @State private var showTable = false
     @State private var letterPick: LetterPick?
+    @State private var showPaywall = false
+
+    /// Open a paid part of the app, or the paywall when it is not owned yet.
+    private func go(_ route: AppModel.Route, free: Bool) {
+        if free || model.isPremium { model.route = route } else { showPaywall = true }
+    }
 
     var body: some View {
         TimelineView(.periodic(from: .now, by: 15)) { context in
@@ -48,6 +54,10 @@ struct HomeView: View {
         .task { await model.refreshReminderState() }
         .sheet(isPresented: $showOptions) {
             ProfileView()
+                .environmentObject(model)
+        }
+        .sheet(isPresented: $showPaywall) {
+            PaywallView()
                 .environmentObject(model)
         }
         .sheet(item: $letterPick) { pick in
@@ -148,7 +158,7 @@ struct HomeView: View {
                             Button {
                                 guard finished || next else { return }
                                 Haptic.tap()
-                                model.route = .lesson(lesson.id)
+                                go(.lesson(lesson.id), free: model.canOpen(lessonID: lesson.id))
                             } label: {
                                 VStack(spacing: 6) {
                                     Text(lesson.isWordPack ? String((lesson.rounds.first?.word.glyph ?? "").prefix(2)) : lesson.letters.prefix(2).map { $0.glyph }.joined())
@@ -191,9 +201,13 @@ struct HomeView: View {
         if let next = model.nextLesson {
             Button {
                 Haptic.tap()
-                model.route = .lesson(next.id)
+                go(.lesson(next.id), free: model.canOpen(lessonID: next.id))
             } label: {
                 HStack(spacing: 12) {
+                    if !model.canOpen(lessonID: next.id) {
+                        Image(systemName: "lock.fill")
+                            .font(.system(size: 15, weight: .bold))
+                    }
                     Text(next.title ?? "Lesson \(next.id)")
                         .font(Typo.display(19))
                     if !next.isWordPack {
@@ -252,7 +266,7 @@ struct HomeView: View {
                 Button {
                     guard open else { return }
                     Haptic.tap()
-                    model.route = .signs(round.id)
+                    go(.signs(round.id), free: Access.isFree(signRoundID: round.id))
                 } label: {
                     HStack(spacing: 12) {
                         Image(systemName: open ? "signpost.right.fill" : "lock.fill")
@@ -311,7 +325,7 @@ struct HomeView: View {
                 Button {
                     guard open else { return }
                     Haptic.tap()
-                    model.route = .phrases(unit.id)
+                    go(.phrases(unit.id), free: Access.isFree(phraseUnitID: unit.id))
                 } label: {
                     HStack(spacing: 12) {
                         Image(systemName: finished ? "checkmark" : (open ? "text.bubble.fill" : "lock.fill"))

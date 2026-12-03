@@ -38,6 +38,9 @@ MORE TO DO
 • Record yourself and hear your voice next to the Georgian recording
 • Tap any letter to see it up close with the words that use it
 
+FREE TO START
+The first three lessons, their words and the first sentence unit are free. One payment unlocks the rest: no subscription, nothing to cancel.
+
 PRIVATE BY DESIGN
 No account, no ads, no tracking. Your progress stays on your device. Voice takes never leave it.
 
@@ -62,7 +65,20 @@ Answer the questionnaire truthfully; the rating follows from it. One answer need
 Data collection: **No, we do not collect data from this app.**
 
 ## Price
-Free. There are no in-app purchases in 1.0.0.
+The app is free to download.
+
+## In-app purchase (create in App Store Connect before submitting)
+- Type: **Non-consumable**
+- Reference name: Kartuli Full
+- Product ID: `com.keremsekerci.kartuli.full` (must match exactly; it is `Access.productID` in the code)
+- Price: suggested USD 6.99 (see the pricing note in the pull request that added the paywall)
+- Display name (30): Kartuli Full
+- Description (45): All 33 letters, every word and sentence
+- Family Sharing: on
+- Review screenshot: the paywall screen
+- Review note: Unlocks lessons 4 to 16, sentence units 2 to 5 and the street-sign rounds. Lessons 1 to 3 and the first sentence unit are free. One payment, no subscription.
+
+A first in-app purchase has to be submitted together with an app version, from the version page ("In-App Purchases and Subscriptions" section).
 
 ## What's new
 First release.
@@ -73,7 +89,8 @@ Kartuli teaches the Georgian alphabet, 78 words and 19 sentences. No account or 
 - Microphone: used only in the "cellar" when the user taps "Record yourself (optional)". The take is a temporary local file, never uploaded, erased on the next word and when the screen closes.
 - Notifications: local only, to say that a jar is ready to open. The request appears after the first lesson is finished.
 - To reach the cellar quickly: finish lesson 1 (about three minutes). The jar opens the next day.
-- All audio was generated with Azure AI Speech and is bundled in the app. The app makes no network requests.
+- In-app purchase: one non-consumable, "Kartuli Full". The paywall appears when a locked lesson is tapped (lesson 4 on Home after finishing lesson 3) and from Profile. "Restore a purchase" is on the paywall.
+- All audio was generated with Azure AI Speech and is bundled in the app. Apart from StoreKit, the app makes no network requests.
 
 ## Screenshots needed (not in this repository)
 iPhone 6.9-inch, 1320 × 2868 or 1290 × 2796, at least three. Suggested: the name screen, a lesson (read a word), the cellar, a sentence unit, Home with the lesson path.

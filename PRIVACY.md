@@ -14,6 +14,10 @@ Nothing. Kartuli has no accounts, no analytics, no advertising and no third-part
 - **Voice takes.** In the cellar you can choose to record yourself saying a word so you can hear it next to the Georgian recording. The take is a temporary file on your device. It is never uploaded, and it is erased when you move to the next word and when you close the jar. The microphone is used only while you are recording, and only if you tap the record button and allow it.
 - **Reminders.** If you allow notifications, the app schedules them on your device to tell you when a jar is ready to open. No server is involved.
 
+## Purchases
+
+The one-time purchase is handled by Apple. Kartuli learns only whether the purchase is owned on your Apple account; it never sees your payment details and stores nothing about the purchase outside your device.
+
 ## Audio
 
 The Georgian recordings in the app were generated ahead of time and ship inside the app. Playing them sends nothing anywhere.

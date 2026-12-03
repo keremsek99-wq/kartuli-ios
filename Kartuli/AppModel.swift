@@ -1,3 +1,4 @@
+import Combine
 import Foundation
 import SwiftUI
 import KartuliKit
@@ -28,6 +29,8 @@ final class AppModel: ObservableObject {
         var signStars: [String: Int]?
         /// The learner's own correction of their name's spelling. Used only while it still fits the name.
         var nameSpelling: [String]?
+        /// Tester switch: behave as if the purchase were owned.
+        var testerPremium: Bool?
     }
 
     private static let key = "kartuli.saved.v1"
@@ -42,6 +45,16 @@ final class AppModel: ObservableObject {
     @Published var remindersAllowed: Bool?
     @Published var route: Route
 
+    let store = Store()
+    private var storeWatch: AnyCancellable?
+
+    /// True once the one-time purchase is owned (or a tester has switched it on).
+    var isPremium: Bool { store.owned || saved.testerPremium == true }
+
+    func canOpen(lessonID: Int) -> Bool {
+        isPremium || Access.isFree(lessonID: lessonID) || lessonID <= saved.completedLessons
+    }
+
     init() {
         var loaded = Saved()
         if let data = UserDefaults.standard.data(forKey: Self.key),
@@ -53,6 +66,8 @@ final class AppModel: ObservableObject {
         Self.markToday(in: &loaded)
         saved = loaded
         route = loaded.completedLessons > 0 ? .home : .welcome
+        // Screens watch the model, so pass the store's changes on.
+        storeWatch = store.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }
         // didSet does not run inside init, so keep the seal time of a jar added just now.
         if (try? JSONEncoder().encode(loaded)) != before { persist() }
     }
@@ -106,6 +121,7 @@ final class AppModel: ObservableObject {
 
     /// Tester shortcut: finish every remaining lesson at once, sealing a jar for each as play would.
     func finishAllLessons() {
+        saved.testerPremium = true
         for lesson in Curriculum.lessons.sorted(by: { $0.id < $1.id }) where lesson.id > saved.completedLessons {
             finish(lesson)
         }

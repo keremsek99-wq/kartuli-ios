@@ -13,6 +13,7 @@ Bundle `com.keremsekerci.kartuli`, team `Y2QMC43SDB`, minimum iOS 17. There is n
 - Street signs: four rounds of ten signs (after lessons 4, 8, 11 and 16). A learned word is shown on a wall sign; pick what it says. No lives, a combo that lasts only for the round, and up to three stars from signs read right.
 - Home: letters harvested, a path of all eleven lessons (finished ones can be played again), the cellar and the sentence units.
 - Letters: tapping a letter on Home opens it up close, with its sound and the words you already know that use it.
+- Free and paid: lessons 1 to 3 and the first sentence unit are free. One non-consumable purchase (`com.keremsekerci.kartuli.full`, StoreKit 2, no server) unlocks the rest. The rules are in `KartuliKit/Access.swift`; the paywall counts what it offers from the content itself.
 - Profile (the round button, top left): your name in Georgian, your seat, counts of letters, served words, resting qvevri and days played, the reminder setting, and erase with a confirmation.
 - The cellar (მარანი): each finished lesson seals its words in a qvevri. It rests 1, then 2, then 4 days. The first opening asks what each word means (the skill the lesson taught); later openings ask you to say the Georgian. Either way it means recalling every word with no hints (optionally recording yourself, then hearing your take next to the Georgian clip; the take never leaves the device and is erased when the jar closes); a clean opening moves it up, a miss reseals it for a day, and after the last rest the words go to the table.
 
