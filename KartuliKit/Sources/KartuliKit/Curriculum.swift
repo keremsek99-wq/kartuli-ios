@@ -43,8 +43,19 @@ public struct Round: Sendable {
 
 public struct Lesson: Sendable, Identifiable {
     public let id: Int
+    /// Set for word packs, the lessons after the alphabet that teach words and no new letters.
+    public let title: String?
     public let rounds: [Round]
     public let bonusWords: [Word]
+
+    public init(id: Int, title: String? = nil, rounds: [Round], bonusWords: [Word] = []) {
+        self.id = id
+        self.title = title
+        self.rounds = rounds
+        self.bonusWords = bonusWords
+    }
+
+    public var isWordPack: Bool { title != nil }
 
     public var letters: [Letter] { rounds.flatMap { $0.letters } }
     public var words: [Word] { rounds.map { $0.word } + bonusWords }
@@ -314,6 +325,62 @@ public enum Curriculum {
                 Word("ხაჭაპური", "khach’ap’uri", "cheese bread"),
                 Word("გაუმარჯოს", "gaumarjos", "cheers"),
                 Word("ქართული", "kartuli", "Georgian")
+            ]
+        ),
+        // Word packs: after the alphabet, lessons teach words only.
+        Lesson(
+            id: 12,
+            title: "Numbers 1 to 5",
+            rounds: [
+                Round(letters: [], word: Word("ერთი", "erti", "one"), wrongMeaning: "two"),
+                Round(letters: [], word: Word("ორი", "ori", "two"), wrongMeaning: "three"),
+                Round(letters: [], word: Word("სამი", "sami", "three"), wrongMeaning: "five"),
+                Round(letters: [], word: Word("ოთხი", "otkhi", "four"), wrongMeaning: "three"),
+                Round(letters: [], word: Word("ხუთი", "khuti", "five"), wrongMeaning: "four")
+            ]
+        ),
+        Lesson(
+            id: 13,
+            title: "Numbers 6 to 10",
+            rounds: [
+                Round(letters: [], word: Word("ექვსი", "ekvsi", "six"), wrongMeaning: "seven"),
+                Round(letters: [], word: Word("შვიდი", "shvidi", "seven"), wrongMeaning: "six"),
+                Round(letters: [], word: Word("რვა", "rva", "eight"), wrongMeaning: "nine"),
+                Round(letters: [], word: Word("ცხრა", "tskhra", "nine"), wrongMeaning: "eight"),
+                Round(letters: [], word: Word("ათი", "ati", "ten"), wrongMeaning: "one")
+            ]
+        ),
+        Lesson(
+            id: 14,
+            title: "Hello and thanks",
+            rounds: [
+                Round(letters: [], word: Word("ნახვამდის", "nakhvamdis", "goodbye"), wrongMeaning: "hello"),
+                Round(letters: [], word: Word("გმადლობთ", "gmadlobt", "thank you (polite)"), wrongMeaning: "you are welcome"),
+                Round(letters: [], word: Word("ბოდიში", "bodishi", "sorry"), wrongMeaning: "please"),
+                Round(letters: [], word: Word("კარგი", "k’argi", "good, okay"), wrongMeaning: "bad"),
+                Round(letters: [], word: Word("დიახ", "diakh", "yes (polite)"), wrongMeaning: "maybe")
+            ]
+        ),
+        Lesson(
+            id: 15,
+            title: "At the table",
+            rounds: [
+                Round(letters: [], word: Word("ხინკალი", "khink’ali", "khinkali, dumplings"), wrongMeaning: "soup"),
+                Round(letters: [], word: Word("ლობიო", "lobio", "beans"), wrongMeaning: "meat"),
+                Round(letters: [], word: Word("ლუდი", "ludi", "beer"), wrongMeaning: "juice"),
+                Round(letters: [], word: Word("მარილი", "marili", "salt"), wrongMeaning: "pepper"),
+                Round(letters: [], word: Word("გემრიელი", "gemrieli", "tasty"), wrongMeaning: "salty")
+            ]
+        ),
+        Lesson(
+            id: 16,
+            title: "Today and tomorrow",
+            rounds: [
+                Round(letters: [], word: Word("დღეს", "dghes", "today"), wrongMeaning: "tomorrow"),
+                Round(letters: [], word: Word("ხვალ", "khval", "tomorrow"), wrongMeaning: "yesterday"),
+                Round(letters: [], word: Word("გუშინ", "gushin", "yesterday"), wrongMeaning: "today"),
+                Round(letters: [], word: Word("დილა", "dila", "morning"), wrongMeaning: "night"),
+                Round(letters: [], word: Word("ღამე", "ghame", "night"), wrongMeaning: "morning")
             ]
         )
     ]

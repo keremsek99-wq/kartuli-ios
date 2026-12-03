@@ -96,7 +96,7 @@ final class AppModel: ObservableObject {
         next.jars.append(
             Jar(
                 id: "lesson-\(lesson.id)",
-                label: lesson.letters.map { $0.glyph }.joined(),
+                label: lesson.isWordPack ? (lesson.rounds.first?.word.glyph ?? "") : lesson.letters.map { $0.glyph }.joined(),
                 words: lesson.words,
                 sealedAt: Date()
             )

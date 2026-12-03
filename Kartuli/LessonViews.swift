@@ -39,6 +39,9 @@ struct LessonView: View {
                 case .spell: built.append(.spell(index))
                 case .match: built.append(.match(index))
                 }
+            } else if lesson.isWordPack, index % 2 == 0 {
+                // Word packs have no look-alike drill; every other word is spelled instead.
+                built.append(.spell(index))
             }
         }
         // The lesson's other words are read here too. They used to turn up for the first time in the
@@ -402,7 +405,7 @@ struct WinStep: View {
                 Text("ყოჩაღ")
                     .font(Typo.georgian(40))
                     .foregroundStyle(Palette.amber)
-                Text(lesson.id == 1 ? "You just read Georgian" : "Lesson \(lesson.id) done")
+                Text(lesson.id == 1 ? "You just read Georgian" : (lesson.title.map { "\($0): done" } ?? "Lesson \(lesson.id) done"))
                     .font(Typo.display(26))
             }
             .padding(.top, 20)
