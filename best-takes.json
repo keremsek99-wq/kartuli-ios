@@ -1,0 +1,1647 @@
+[
+ {
+  "text": "ა",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ა"
+ },
+ {
+  "text": "მ",
+  "voice": "eka",
+  "passed": true,
+  "how": "მა, მა at -15%",
+  "heard": "მა მა"
+ },
+ {
+  "text": "მამა",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "მამა"
+ },
+ {
+  "text": "მამა",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "მამა"
+ },
+ {
+  "text": "დ",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "და"
+ },
+ {
+  "text": "ე",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ეჰ"
+ },
+ {
+  "text": "დედა",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "დედაა"
+ },
+ {
+  "text": "დედა",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "დედა"
+ },
+ {
+  "text": "მე",
+  "voice": "eka",
+  "passed": true,
+  "how": "მე at -18%",
+  "heard": "მე"
+ },
+ {
+  "text": "მე",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "მე! at -10%",
+  "heard": "მე"
+ },
+ {
+  "text": "და",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "და"
+ },
+ {
+  "text": "და",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "და"
+ },
+ {
+  "text": "ი",
+  "voice": "eka",
+  "passed": false,
+  "how": "",
+  "heard": "პ კი"
+ },
+ {
+  "text": "ი",
+  "voice": "giorgi",
+  "passed": false,
+  "how": "",
+  "heard": "კი კი"
+ },
+ {
+  "text": "ს",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "საა"
+ },
+ {
+  "text": "ის",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ის"
+ },
+ {
+  "text": "ის",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ის"
+ },
+ {
+  "text": "ო",
+  "voice": "eka",
+  "passed": false,
+  "how": "",
+  "heard": "ა ვა"
+ },
+ {
+  "text": "ო",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ოჰ"
+ },
+ {
+  "text": "მოდა",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "მოდა"
+ },
+ {
+  "text": "მოდა",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "მოდა"
+ },
+ {
+  "text": "სად",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "საად"
+ },
+ {
+  "text": "სად",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "სად"
+ },
+ {
+  "text": "დიდი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "დიდი"
+ },
+ {
+  "text": "დიდი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "დიდი"
+ },
+ {
+  "text": "რ",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "რა"
+ },
+ {
+  "text": "ლ",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ლა"
+ },
+ {
+  "text": "ლარი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ლარი"
+ },
+ {
+  "text": "ლარი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ლარი"
+ },
+ {
+  "text": "ნ",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ნა"
+ },
+ {
+  "text": "ნელა",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ნელა"
+ },
+ {
+  "text": "ნელა",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ნელა"
+ },
+ {
+  "text": "არა",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "არა"
+ },
+ {
+  "text": "არა",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "არა at -18%",
+  "heard": "არა"
+ },
+ {
+  "text": "რა",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "რა"
+ },
+ {
+  "text": "რა",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "რა! at -10%",
+  "heard": "რა"
+ },
+ {
+  "text": "ბ",
+  "voice": "eka",
+  "passed": false,
+  "how": "",
+  "heard": "და და"
+ },
+ {
+  "text": "ბ",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "ბა at 0%",
+  "heard": "ბა"
+ },
+ {
+  "text": "უ",
+  "voice": "eka",
+  "passed": false,
+  "how": "",
+  "heard": "ტუ ნუ"
+ },
+ {
+  "text": "უ",
+  "voice": "giorgi",
+  "passed": false,
+  "how": "",
+  "heard": "ოო ოჰ"
+ },
+ {
+  "text": "ბაბუა",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ბაბუა"
+ },
+ {
+  "text": "ბაბუა",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ბაბუა"
+ },
+ {
+  "text": "მადლობა",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "მადლობა"
+ },
+ {
+  "text": "მადლობა",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "მადლობა"
+ },
+ {
+  "text": "ბებია",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ბებია"
+ },
+ {
+  "text": "ბებია",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "ბებია at 0%",
+  "heard": "ბებია"
+ },
+ {
+  "text": "კ",
+  "voice": "eka",
+  "passed": true,
+  "how": "კა, კა at -15%",
+  "heard": "კა კა"
+ },
+ {
+  "text": "კი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "კი"
+ },
+ {
+  "text": "კი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "კი! at -10%",
+  "heard": "კი"
+ },
+ {
+  "text": "ქ",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ქა"
+ },
+ {
+  "text": "ქალაქი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ქალაქი"
+ },
+ {
+  "text": "ქალაქი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ქალაქი"
+ },
+ {
+  "text": "კარი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "კარი"
+ },
+ {
+  "text": "კარი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "კარი"
+ },
+ {
+  "text": "ქარი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ქარი"
+ },
+ {
+  "text": "ქარი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ქარი"
+ },
+ {
+  "text": "გ",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "გა"
+ },
+ {
+  "text": "ვ",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ვა"
+ },
+ {
+  "text": "გვარი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "გვარი"
+ },
+ {
+  "text": "გვარი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "გვარი"
+ },
+ {
+  "text": "თ",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "თა"
+ },
+ {
+  "text": "თბილისი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "თბილისი"
+ },
+ {
+  "text": "თბილისი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "თბილისი"
+ },
+ {
+  "text": "საქართველო",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "საქართველო"
+ },
+ {
+  "text": "საქართველო",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "საქართველო"
+ },
+ {
+  "text": "გოგო",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "გოგო"
+ },
+ {
+  "text": "გოგო",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "გოგო"
+ },
+ {
+  "text": "ვარდი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ვარდი"
+ },
+ {
+  "text": "ვარდი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ვარდი"
+ },
+ {
+  "text": "პ",
+  "voice": "eka",
+  "passed": false,
+  "how": "",
+  "heard": "კა კა"
+ },
+ {
+  "text": "პ",
+  "voice": "giorgi",
+  "passed": false,
+  "how": "",
+  "heard": "ვა ვა"
+ },
+ {
+  "text": "პური",
+  "voice": "eka",
+  "passed": false,
+  "how": "",
+  "heard": "ფური"
+ },
+ {
+  "text": "პური",
+  "voice": "giorgi",
+  "passed": false,
+  "how": "",
+  "heard": "ფური"
+ },
+ {
+  "text": "ფ",
+  "voice": "eka",
+  "passed": true,
+  "how": "ფა, ფა at -15%",
+  "heard": "ფა ფა"
+ },
+ {
+  "text": "ტ",
+  "voice": "eka",
+  "passed": true,
+  "how": "ტა at 0%",
+  "heard": "ტა"
+ },
+ {
+  "text": "ფოტო",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ფოტო"
+ },
+ {
+  "text": "ფოტო",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ფოტო"
+ },
+ {
+  "text": "ფული",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ფული"
+ },
+ {
+  "text": "ფული",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ფული"
+ },
+ {
+  "text": "ტაქსი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ტაქსი"
+ },
+ {
+  "text": "ტაქსი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ტაქსი"
+ },
+ {
+  "text": "კაფე",
+  "voice": "eka",
+  "passed": true,
+  "how": "კაფე. at -12%",
+  "heard": "კაფე"
+ },
+ {
+  "text": "კაფე",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "კაფე"
+ },
+ {
+  "text": "ზ",
+  "voice": "eka",
+  "passed": true,
+  "how": "ზა at -12%",
+  "heard": "ზა"
+ },
+ {
+  "text": "ხ",
+  "voice": "eka",
+  "passed": false,
+  "how": "",
+  "heard": "ჰა ჰა"
+ },
+ {
+  "text": "ხ",
+  "voice": "giorgi",
+  "passed": false,
+  "how": "",
+  "heard": "ჰა ჰა"
+ },
+ {
+  "text": "ხაზი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ხაზი"
+ },
+ {
+  "text": "ხაზი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ხაზი"
+ },
+ {
+  "text": "ყ",
+  "voice": "eka",
+  "passed": false,
+  "how": "",
+  "heard": "ჰა ჰა"
+ },
+ {
+  "text": "ყ",
+  "voice": "giorgi",
+  "passed": false,
+  "how": "",
+  "heard": "ჰა ღა"
+ },
+ {
+  "text": "ყავა",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ყავა"
+ },
+ {
+  "text": "ყავა",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ყავა"
+ },
+ {
+  "text": "ხო",
+  "voice": "eka",
+  "passed": false,
+  "how": "",
+  "heard": "ჰო"
+ },
+ {
+  "text": "ხო",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ხო"
+ },
+ {
+  "text": "ხილი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ხილი"
+ },
+ {
+  "text": "ხილი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ხილი"
+ },
+ {
+  "text": "ყველი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ყველი"
+ },
+ {
+  "text": "ყველი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ყველი"
+ },
+ {
+  "text": "ზამთარი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ზამთარი"
+ },
+ {
+  "text": "ზამთარი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ზამთარი"
+ },
+ {
+  "text": "ღ",
+  "voice": "eka",
+  "passed": false,
+  "how": "",
+  "heard": "ღა რა"
+ },
+ {
+  "text": "ღ",
+  "voice": "giorgi",
+  "passed": false,
+  "how": "",
+  "heard": "რა და"
+ },
+ {
+  "text": "ღვინო",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ღვინო"
+ },
+ {
+  "text": "ღვინო",
+  "voice": "giorgi",
+  "passed": false,
+  "how": "",
+  "heard": "ვინო"
+ },
+ {
+  "text": "შ",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "შა"
+ },
+ {
+  "text": "ჩ",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ჩა"
+ },
+ {
+  "text": "ჩაშუშული",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ჩაშუშული"
+ },
+ {
+  "text": "ჩაშუშული",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ჩაშუშული"
+ },
+ {
+  "text": "შაქარი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "შაქარი"
+ },
+ {
+  "text": "შაქარი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "შაქარი"
+ },
+ {
+  "text": "ზღვა",
+  "voice": "eka",
+  "passed": true,
+  "how": "ზღვა at 0%",
+  "heard": "ზღვა"
+ },
+ {
+  "text": "ზღვა",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ზღვა"
+ },
+ {
+  "text": "ჩაი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ჩაი"
+ },
+ {
+  "text": "ჩაი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ჩაი"
+ },
+ {
+  "text": "ც",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ცა"
+ },
+ {
+  "text": "ცა",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ცა"
+ },
+ {
+  "text": "ცა",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ცა"
+ },
+ {
+  "text": "ძ",
+  "voice": "eka",
+  "passed": true,
+  "how": "ძა, ძა at -15%",
+  "heard": "ძა ძა"
+ },
+ {
+  "text": "ძმა",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ძმა"
+ },
+ {
+  "text": "ძმა",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ძმა"
+ },
+ {
+  "text": "წ",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "წა"
+ },
+ {
+  "text": "წყალი",
+  "voice": "eka",
+  "passed": true,
+  "how": "წყალი! at -10%",
+  "heard": "წყალი"
+ },
+ {
+  "text": "წყალი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "წყალი"
+ },
+ {
+  "text": "ძაღლი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ძაღლი"
+ },
+ {
+  "text": "ძაღლი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ძაღლი"
+ },
+ {
+  "text": "კაცი",
+  "voice": "eka",
+  "passed": true,
+  "how": "კაცი at -8%",
+  "heard": "კაცი"
+ },
+ {
+  "text": "კაცი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "კაცი"
+ },
+ {
+  "text": "წელი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "წელი"
+ },
+ {
+  "text": "წელი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "წელი"
+ },
+ {
+  "text": "ჭ",
+  "voice": "eka",
+  "passed": true,
+  "how": "ჭა at -12%",
+  "heard": "ჭა"
+ },
+ {
+  "text": "ჭიქა",
+  "voice": "eka",
+  "passed": true,
+  "how": "ჭიქა at -8%",
+  "heard": "ჭიქა"
+ },
+ {
+  "text": "ჭიქა",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ჭიქა"
+ },
+ {
+  "text": "ჯ",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ჯა"
+ },
+ {
+  "text": "გამარჯობა",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "გამარჯობა"
+ },
+ {
+  "text": "გამარჯობა",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "გამარჯობა"
+ },
+ {
+  "text": "ჟ",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ჟა"
+ },
+ {
+  "text": "ჟურნალი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ჟურნალი"
+ },
+ {
+  "text": "ჟურნალი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ჟურნალი"
+ },
+ {
+  "text": "ჰ",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ჰა"
+ },
+ {
+  "text": "ჰაერი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ჰაერი"
+ },
+ {
+  "text": "ჰაერი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ჰაერი"
+ },
+ {
+  "text": "ხაჭაპური",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ხაჭაპური"
+ },
+ {
+  "text": "ხაჭაპური",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ხაჭაპური"
+ },
+ {
+  "text": "გაუმარჯოს",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "გაუმარჯოს"
+ },
+ {
+  "text": "გაუმარჯოს",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "გაუმარჯოს"
+ },
+ {
+  "text": "ქართული",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ქართული"
+ },
+ {
+  "text": "ქართული",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ქართული"
+ },
+ {
+  "text": "ერთი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ერთი"
+ },
+ {
+  "text": "ერთი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ერთი"
+ },
+ {
+  "text": "ორი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ორი"
+ },
+ {
+  "text": "ორი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ორი"
+ },
+ {
+  "text": "სამი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "სამი"
+ },
+ {
+  "text": "სამი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "სამი"
+ },
+ {
+  "text": "ოთხი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ოთხი"
+ },
+ {
+  "text": "ოთხი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ოთხი"
+ },
+ {
+  "text": "ხუთი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ხუთი"
+ },
+ {
+  "text": "ხუთი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ხუთი"
+ },
+ {
+  "text": "ექვსი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ექვსი"
+ },
+ {
+  "text": "ექვსი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ექვსი"
+ },
+ {
+  "text": "შვიდი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "შვიდი"
+ },
+ {
+  "text": "შვიდი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "შვიდი"
+ },
+ {
+  "text": "რვა",
+  "voice": "eka",
+  "passed": true,
+  "how": "რვა! at -10%",
+  "heard": "რვა"
+ },
+ {
+  "text": "რვა",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "რვა"
+ },
+ {
+  "text": "ცხრა",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ცხრა"
+ },
+ {
+  "text": "ცხრა",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ცხრა"
+ },
+ {
+  "text": "ათი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ათი"
+ },
+ {
+  "text": "ათი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ათი"
+ },
+ {
+  "text": "ნახვამდის",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ნახვამდის"
+ },
+ {
+  "text": "ნახვამდის",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ნახვამდის"
+ },
+ {
+  "text": "გმადლობთ",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "გმადლობთ"
+ },
+ {
+  "text": "გმადლობთ",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "გმადლობთ"
+ },
+ {
+  "text": "ბოდიში",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ბოდიში"
+ },
+ {
+  "text": "ბოდიში",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ბოდიში"
+ },
+ {
+  "text": "კარგი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "კარგი"
+ },
+ {
+  "text": "კარგი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "კარგი"
+ },
+ {
+  "text": "დიახ",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "დიახ"
+ },
+ {
+  "text": "დიახ",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "დიახ"
+ },
+ {
+  "text": "ხინკალი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ხინკალი"
+ },
+ {
+  "text": "ხინკალი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ხინკალი"
+ },
+ {
+  "text": "ლობიო",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ლობიო"
+ },
+ {
+  "text": "ლობიო",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ლობიო"
+ },
+ {
+  "text": "ლუდი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ლუდი"
+ },
+ {
+  "text": "ლუდი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ლუდი"
+ },
+ {
+  "text": "მარილი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "მარილი"
+ },
+ {
+  "text": "მარილი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "მარილი"
+ },
+ {
+  "text": "გემრიელი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "გემრიელი"
+ },
+ {
+  "text": "გემრიელი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "გემრიელი"
+ },
+ {
+  "text": "დღეს",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "დღეს"
+ },
+ {
+  "text": "დღეს",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "დღეს"
+ },
+ {
+  "text": "ხვალ",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ხვალ"
+ },
+ {
+  "text": "ხვალ",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ხვალ"
+ },
+ {
+  "text": "გუშინ",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "გუშინ"
+ },
+ {
+  "text": "გუშინ",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "გუშინ"
+ },
+ {
+  "text": "დილა",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "დილა"
+ },
+ {
+  "text": "დილა",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "დილა"
+ },
+ {
+  "text": "ღამე",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ღამე"
+ },
+ {
+  "text": "ღამე",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ღამე"
+ },
+ {
+  "text": "ეს რა არის?",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ეს რა არის"
+ },
+ {
+  "text": "ეს რა არის?",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ეს რა არის"
+ },
+ {
+  "text": "ეს არის ლარი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ეს არის ლარი"
+ },
+ {
+  "text": "ეს არის ლარი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ეს არის ლარი"
+ },
+ {
+  "text": "ეს არის მამა",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ეს არის მამა"
+ },
+ {
+  "text": "ეს არის მამა",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ეს არის მამა"
+ },
+ {
+  "text": "ეს არის დედა",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ეს არის დედა"
+ },
+ {
+  "text": "ეს არის დედა",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ეს არის დედა"
+ },
+ {
+  "text": "სად არის კარი?",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "სად არის კარი"
+ },
+ {
+  "text": "სად არის კარი?",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "სად არის კარი"
+ },
+ {
+  "text": "კარი აქ არის",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "კარი აქ არის"
+ },
+ {
+  "text": "კარი აქ არის",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "კარი აქ არის"
+ },
+ {
+  "text": "სად არის ბებია?",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "სად არის ბებიაა"
+ },
+ {
+  "text": "სად არის ბებია?",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "სად არის ბებია"
+ },
+ {
+  "text": "ბებია იქ არის",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ბებია იქ არის"
+ },
+ {
+  "text": "ბებია იქ არის",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ბებია იქ არის"
+ },
+ {
+  "text": "მე მქვია",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "მე მქვია"
+ },
+ {
+  "text": "მე მქვია",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "მე მქვია"
+ },
+ {
+  "text": "მე აქ ვარ",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "მე აქ ვარ"
+ },
+ {
+  "text": "მე აქ ვარ",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "მე აქ ვარ"
+ },
+ {
+  "text": "ეს არის თბილისი",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ეს არის თბილისი"
+ },
+ {
+  "text": "ეს არის თბილისი",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ეს არის თბილისი"
+ },
+ {
+  "text": "ყავა მინდა",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ყავა მინდა"
+ },
+ {
+  "text": "ყავა მინდა",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ყავა მინდა"
+ },
+ {
+  "text": "პური მინდა",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "პური მინდა"
+ },
+ {
+  "text": "პური მინდა",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "პური მინდა"
+ },
+ {
+  "text": "ტაქსი მინდა",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ტაქსი მინდა"
+ },
+ {
+  "text": "ტაქსი მინდა",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ტაქსი მინდა"
+ },
+ {
+  "text": "ყავა არ მინდა",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ყავა არ მინდა"
+ },
+ {
+  "text": "ყავა არ მინდა",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ყავა არ მინდა"
+ },
+ {
+  "text": "ჩაი გინდა?",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ჩაი გინდა"
+ },
+ {
+  "text": "ჩაი გინდა?",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ჩაი გინდა"
+ },
+ {
+  "text": "კი, მინდა",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "კი მინდა"
+ },
+ {
+  "text": "კი, მინდა",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "კი მინდა"
+ },
+ {
+  "text": "წყალი მინდა",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "წყალი მინდა"
+ },
+ {
+  "text": "წყალი მინდა",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "წყალი მინდა"
+ },
+ {
+  "text": "ღვინო არ მინდა, მადლობა",
+  "voice": "eka",
+  "passed": true,
+  "how": "kept",
+  "heard": "ღვინო არ მინდა მადლობა"
+ },
+ {
+  "text": "ღვინო არ მინდა, მადლობა",
+  "voice": "giorgi",
+  "passed": true,
+  "how": "kept",
+  "heard": "ღვინო არ მინდა მადლობა"
+ }
+]
