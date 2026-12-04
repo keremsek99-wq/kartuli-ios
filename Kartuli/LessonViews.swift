@@ -399,7 +399,7 @@ struct SealStep: View {
                 .opacity(settled ? 1 : 0)
             Text("Sealed")
                 .font(Typo.display(34))
-            Text("\(lesson.words.count) words are resting in your cellar. Open the qvevri \(model.saved.fastRest ? "in a minute" : "tomorrow") and say them with no hints.")
+            Text("\(lesson.words.count) words are resting in your cellar. Open the qvevri \(model.fastRest ? "in a minute" : "tomorrow") and say them with no hints.")
                 .font(Typo.label(16, weight: .medium))
                 .foregroundStyle(Palette.muted)
                 .multilineTextAlignment(.center)
@@ -452,7 +452,7 @@ struct WinStep: View {
                 Text(lesson.id == 1 ? "You just read Georgian" : (lesson.title.map { "\($0): done" } ?? "Lesson \(lesson.id) done"))
                     .font(Typo.display(26))
                 if lesson.id == model.saved.completedLessons + 1 {
-                    Text("\(lesson.words.count) words go into a qvevri · open it \(model.saved.fastRest ? "in a minute" : "tomorrow")")
+                    Text("\(lesson.words.count) words go into a qvevri · open it \(model.fastRest ? "in a minute" : "tomorrow")")
                         .font(Typo.label(13))
                         .foregroundStyle(Palette.violet)
                         .multilineTextAlignment(.center)

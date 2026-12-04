@@ -48,8 +48,11 @@ final class AppModel: ObservableObject {
     let store = Store()
     private var storeWatch: AnyCancellable?
 
-    /// True once the one-time purchase is owned (or a tester has switched it on).
-    var isPremium: Bool { store.owned || saved.testerPremium == true }
+    /// True once the one-time purchase is owned (or, outside the App Store, a tester has switched it on).
+    var isPremium: Bool { store.owned || (Build.isTester && saved.testerPremium == true) }
+
+    /// The tester's one-minute day. Ignored in an App Store install even if an older build saved it as on.
+    var fastRest: Bool { Build.isTester && saved.fastRest }
 
     func canOpen(lessonID: Int) -> Bool {
         isPremium || Access.isFree(lessonID: lessonID) || lessonID <= saved.completedLessons
@@ -79,7 +82,7 @@ final class AppModel: ObservableObject {
     }
 
     /// Length of one rest "day". Testers can shorten it to a minute.
-    var restUnit: TimeInterval { saved.fastRest ? 60 : 86_400 }
+    var restUnit: TimeInterval { fastRest ? 60 : 86_400 }
 
     var ownedLetters: [String] { Curriculum.lettersOwned(afterLessons: saved.completedLessons) }
 

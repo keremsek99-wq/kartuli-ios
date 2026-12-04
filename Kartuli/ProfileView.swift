@@ -20,7 +20,7 @@ struct ProfileView: View {
                     HStack {
                         Text("Profile")
                             .font(Typo.display(28))
-                            // Seven taps on the title reveal the tester options. They stay out of sight otherwise.
+                            // In debug and TestFlight builds, seven taps on the title reveal the tester options. App Store installs never show them.
                             .onTapGesture { titleTaps += 1 }
                         Spacer()
                         Button {
@@ -164,7 +164,7 @@ struct ProfileView: View {
                     .padding(16)
                     .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Palette.cellar))
 
-                    if titleTaps >= 7 || model.saved.fastRest {
+                    if Build.isTester && (titleTaps >= 7 || model.saved.fastRest) {
                     VStack(alignment: .leading, spacing: 14) {
                         Text("TESTING")
                             .font(Typo.label(12))
