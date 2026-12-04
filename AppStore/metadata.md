@@ -6,7 +6,7 @@ Text to paste into App Store Connect. Character limits are Apple's.
 Kartuli: Learn Georgian
 
 ## Subtitle (30)
-Read Georgian in minutes a day
+Alphabet, words & phrases
 
 ## Promotional text (170)
 Learn the 33 Georgian letters, your first 78 words and 19 sentences. No streaks to break: what you learn rests in a wine jar and comes back when it is time to recall it.
@@ -47,7 +47,9 @@ No account, no ads, no tracking. Your progress stays on your device. Voice takes
 Two recorded voices, female and male.
 
 ## Keywords (100)
-georgian,learn georgian,kartuli,alphabet,tbilisi,georgia,language,mkhedruli,letters,read,qartuli
+language,letters,mkhedruli,read,write,speak,vocabulary,lessons,travel,tbilisi,qartuli,course,georgia
+
+Words already in the name or subtitle (georgian, learn, kartuli, alphabet, words, phrases) are not repeated: Apple indexes them from there.
 
 ## Support URL
 https://github.com/keremsek99-wq/kartuli-ios/issues
@@ -94,3 +96,10 @@ Kartuli teaches the Georgian alphabet, 78 words and 19 sentences. No account or 
 
 ## Screenshots needed (not in this repository)
 iPhone 6.9-inch, 1320 × 2868 or 1290 × 2796, at least three. Suggested: the name screen, a lesson (read a word), the cellar, a sentence unit, Home with the lesson path.
+
+## Localizations (since 1.0.1)
+The app itself is in English; the store page is also in Turkish and Russian, and the Turkish and Russian descriptions say so.
+
+- Turkish: name "Kartuli: Gürcüce Öğren", subtitle "Alfabe, kelimeler ve cümleler", keywords "gürcü,dil,dili,harfler,tiflis,batum,gürcistan,seyahat,okuma,yazma,konuşma,ders,georgian,mkhedruli".
+- Russian: name "Kartuli: учим грузинский", subtitle "Алфавит, слова и фразы", keywords "язык,буквы,учить,изучение,грузия,тбилиси,батуми,чтение,письмо,разговорник,уроки,картули,georgian".
+- Screenshots are shared with English for now.
