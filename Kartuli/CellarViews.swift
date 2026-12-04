@@ -47,7 +47,7 @@ struct CellarView: View {
                         ScrollView(showsIndicators: false) {
                             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3), spacing: 12) {
                                 ForEach(model.saved.jars) { jar in
-                                    JarCard(jar: jar, status: Cellar.status(of: jar, now: now, unit: model.restUnit), fast: model.saved.fastRest)
+                                    JarCard(jar: jar, status: Cellar.status(of: jar, now: now, unit: model.restUnit), fast: model.fastRest)
                                 }
                             }
                         }
