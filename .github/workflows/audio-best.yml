@@ -1,0 +1,40 @@
+name: Audio best takes
+
+# Re-records every clip the Georgian recognizer cannot read back, keeps the first take it hears
+# correctly and updates voices.json. Runs when audio/best-request is pushed (or by hand) and
+# leaves the clips and best-takes.md on the branch audio/best.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - audio/best-request
+
+permissions:
+  contents: write
+
+jobs:
+  takes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Find the best take for every clip
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: python3 scripts/best_takes.py
+      - name: Publish on audio/best
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B audio/best
+          git add -A Kartuli/Audio
+          git add -f best-takes.md best-takes.json || true
+          git commit -m "Audio: keep only takes the recognizer hears correctly" || echo "nothing to commit"
+          git push --force origin audio/best
