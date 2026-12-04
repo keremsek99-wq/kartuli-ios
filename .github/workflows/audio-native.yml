@@ -1,0 +1,35 @@
+name: Native audio search
+
+# Looks on Wikimedia Commons for native-speaker recordings of every letter, word and sentence,
+# downloads them as trimmed MP3s and leaves them with a report on the branch audio/native.
+# Runs when the branch audio/native-request is pushed (or by hand).
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - audio/native-request
+
+permissions:
+  contents: write
+
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Search Commons and download
+        run: python3 scripts/find_native_audio.py
+      - name: Publish on audio/native
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B audio/native
+          git add -f native native-report.md native-report.json
+          git commit -m "Native recordings from Wikimedia Commons"
+          git push --force origin audio/native
