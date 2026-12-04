@@ -16,6 +16,7 @@ import subprocess
 import sys
 import time
 import urllib.parse
+import urllib.error
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -25,7 +26,7 @@ SOURCES = [
 ]
 OUT = os.path.join(ROOT, "native")
 API = "https://commons.wikimedia.org/w/api.php"
-UA = "KartuliAudioFinder/1.0 (https://github.com/keremsek99-wq/kartuli-ios)"
+UA = "KartuliAudioFinder/1.1 (https://github.com/keremsek99-wq/kartuli-ios/issues) python-urllib"
 VOWELS = set("აეიოუ")
 
 # The traditional letter names, which native speakers record when they read the alphabet aloud.
@@ -129,6 +130,24 @@ def details(files):
     return info
 
 
+def download(url, path):
+    """Fetch one file politely: Wikimedia answers 429 when asked too fast, so wait and retry."""
+    for attempt in range(6):
+        try:
+            request = urllib.request.Request(url, headers={"User-Agent": UA})
+            with urllib.request.urlopen(request, timeout=120) as response, open(path, "wb") as handle:
+                handle.write(response.read())
+            return True
+        except urllib.error.HTTPError as error:
+            wait = int(error.headers.get("Retry-After") or 0) or 10 * (attempt + 1)
+            print("download", error.code, "waiting", wait, file=sys.stderr)
+            time.sleep(min(wait, 90))
+        except Exception as error:
+            print("download", error, file=sys.stderr)
+            time.sleep(5)
+    return False
+
+
 def convert(src, dst):
     # Mono, trimmed at both ends, loudness matched so every clip plays at the same level.
     filters = (
@@ -176,14 +195,14 @@ def main():
             if not hit.get("url"):
                 continue
             raw = os.path.join(tmp, re.sub(r"[^A-Za-z0-9._-]", "_", hit["file"]))
-            request = urllib.request.Request(hit["url"], headers={"User-Agent": UA})
-            with urllib.request.urlopen(request, timeout=120) as response, open(raw, "wb") as handle:
-                handle.write(response.read())
+            if not download(hit["url"], raw):
+                hit["error"] = "download failed"
+                continue
             speaker = re.sub(r"[^A-Za-z0-9]", "", hit["speaker"]) or "unknown"
             mp3 = "native_%s_%s.mp3" % (speaker.lower(), code(hit["says"]))
             convert(raw, os.path.join(OUT, mp3))
             hit["clip"] = mp3
-            time.sleep(0.2)
+            time.sleep(2)
     subprocess.run(["rm", "-rf", tmp])
 
     speakers = {}
