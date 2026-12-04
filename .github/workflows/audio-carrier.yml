@@ -1,0 +1,39 @@
+name: Audio carrier takes
+
+# Re-records the items no single take could fix by cutting them out of a carrier utterance.
+# Leaves the clips and carrier-takes.md on the branch audio/carrier.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - audio/carrier-request
+
+permissions:
+  contents: write
+
+jobs:
+  takes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: Cut the hard items out of longer utterances
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: python3 scripts/carrier_takes.py
+      - name: Publish on audio/carrier
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B audio/carrier
+          git add -A Kartuli/Audio
+          git add -f carrier-takes.md || true
+          git commit -m "Audio: hard items cut from longer utterances" || echo "nothing to commit"
+          git push --force origin audio/carrier
