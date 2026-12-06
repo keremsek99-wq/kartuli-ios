@@ -2,12 +2,12 @@ name: Export strings
 
 # Builds the app with the compiler's string extraction on and exports every translatable string
 # (SwiftUI literals, String(localized:)) as XLIFF for Turkish and Russian. Publishes the result on
-# the branch strings/exported. Runs on pushes to feature/tr-ru, or by hand.
+# the branch strings/exported. Runs on pushes to feature branches, or by hand.
 on:
   workflow_dispatch:
   push:
     branches:
-      - feature/tr-ru
+      - "feature/**"
 
 permissions:
   contents: write

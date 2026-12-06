@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - feature/tr-ru
+      - "feature/**"
 
 permissions:
   contents: write
