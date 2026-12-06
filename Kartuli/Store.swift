@@ -71,7 +71,7 @@ final class Store: ObservableObject {
                     await refreshOwned()
                     phase = .ready
                 } else {
-                    phase = .failed("The purchase could not be verified.")
+                    phase = .failed(String(localized: "The purchase could not be verified."))
                 }
             case .pending:
                 phase = .pending
@@ -81,7 +81,7 @@ final class Store: ObservableObject {
                 phase = .ready
             }
         } catch {
-            phase = .failed("The purchase did not go through. You have not been charged.")
+            phase = .failed(String(localized: "The purchase did not go through. You have not been charged."))
         }
     }
 

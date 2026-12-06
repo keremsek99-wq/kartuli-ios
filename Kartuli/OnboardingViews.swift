@@ -73,7 +73,7 @@ struct WhyView: View {
                                     .font(Typo.georgian(84))
                                     .foregroundStyle(reason.ink)
                                     .accessibilityHidden(true)
-                                Text(reason.title)
+                                Text(loc: reason.title)
                                     .font(Typo.display(18))
                                     .foregroundStyle(Palette.text)
                             }

@@ -19,7 +19,7 @@ struct Press3D: ButtonStyle {
 }
 
 struct PrimaryButton: View {
-    let title: String
+    let title: LocalizedStringKey
     var enabled: Bool = true
     var fill: Color = Palette.amber
     var edge: Color = Palette.amberEdge
@@ -161,12 +161,25 @@ struct Qvevri: View {
 }
 
 struct Chip: View {
-    let text: String
+    let text: Text
     var ink: Color = Palette.amber
     var fill: Color = Palette.cellar
 
+    init(text: LocalizedStringKey, ink: Color = Palette.amber, fill: Color = Palette.cellar) {
+        self.text = Text(text)
+        self.ink = ink
+        self.fill = fill
+    }
+
+    /// For text that is not English to translate, such as a romanization.
+    init(verbatim: String, ink: Color = Palette.amber, fill: Color = Palette.cellar) {
+        self.text = Text(verbatim: verbatim)
+        self.ink = ink
+        self.fill = fill
+    }
+
     var body: some View {
-        Text(text)
+        text
             .font(Typo.display(15))
             .foregroundStyle(ink)
             .padding(.horizontal, 12)
@@ -187,5 +200,18 @@ struct Screen<Content: View>: View {
                 .padding(.bottom, 18)
         }
         .foregroundStyle(Palette.text)
+    }
+}
+
+/// Looks up English text that comes from data (a word's meaning, a lesson title) in Localizable.strings.
+/// Text written as a literal in a view is translated by SwiftUI itself and does not need this.
+func loc(_ english: String) -> String {
+    Bundle.main.localizedString(forKey: english, value: english, table: nil)
+}
+
+extension Text {
+    /// A Text for English that comes from data rather than a literal, translated when a translation exists.
+    init(loc english: String) {
+        self.init(verbatim: loc(english))
     }
 }

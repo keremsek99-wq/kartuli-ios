@@ -82,7 +82,7 @@ private func sentence(_ phrase: Phrase, name: String, filled: String?, gapInk: C
 }
 
 private func meaning(_ phrase: Phrase, latinName: String) -> String {
-    phrase.endsWithName && !latinName.isEmpty ? "\(phrase.meaning) \(latinName)" : phrase.meaning
+    phrase.endsWithName && !latinName.isEmpty ? "\(loc(phrase.meaning)) \(latinName)" : loc(phrase.meaning)
 }
 
 private struct SpeakerButton: View {
@@ -118,7 +118,7 @@ private struct PhraseIntroStep: View {
                 .font(Typo.display(30))
                 .fixedSize(horizontal: false, vertical: true)
             VStack(spacing: 18) {
-                Text(unit.title.uppercased())
+                Text(verbatim: loc(unit.title).uppercased(with: Locale.current))
                     .font(Typo.label(13))
                     .tracking(1)
                     .foregroundStyle(Palette.violet)
@@ -138,7 +138,7 @@ private struct PhraseIntroStep: View {
                     VStack(alignment: .leading, spacing: 2) {
                         sentence(first, name: name, filled: first.gap, gapInk: Palette.text)
                             .font(Typo.georgian(24, weight: 600))
-                        Text(first.meaning)
+                        Text(loc: first.meaning)
                             .font(Typo.label(14))
                             .foregroundStyle(Palette.muted)
                     }
@@ -267,7 +267,7 @@ private struct PhraseHearStep: View {
                         picked = option
                         if isRight { Haptic.good() } else { Haptic.bad() }
                     } label: {
-                        Text(option)
+                        Text(loc: option)
                             .font(Typo.display(19))
                             .multilineTextAlignment(.center)
                             .foregroundStyle(show ? Palette.night : Palette.text)
@@ -286,7 +286,7 @@ private struct PhraseHearStep: View {
             }
             Spacer(minLength: 0)
             VStack(alignment: .leading, spacing: 12) {
-                Text(done ? (right ? "Good ear." : "It meant: \(phrase.meaning)") : "Listen, then pick the meaning")
+                Text(done ? (right ? "Good ear." : "It meant: \(loc(phrase.meaning))") : "Listen, then pick the meaning")
                     .font(Typo.display(19))
                     .foregroundStyle(done ? (right ? Palette.vine : Palette.amber) : Palette.muted)
                     .fixedSize(horizontal: false, vertical: true)

@@ -78,12 +78,12 @@ struct ProfileView: View {
                             Text(seat.georgian)
                                 .font(Typo.georgian(30))
                                 .foregroundStyle(Palette.amber)
-                            Text("Your seat: \(seat.english)")
+                            Text("Your seat: \(loc(seat.english))")
                                 .font(Typo.label(14))
                                 .foregroundStyle(Palette.muted)
                         }
                         if let next = Seat.next(served: served) {
-                            Text("\(next.remaining) more on the table to sit as \(next.seat.english)")
+                            Text("\(next.remaining) more on the table to sit as \(loc(next.seat.english))")
                                 .font(Typo.label(13))
                                 .foregroundStyle(Palette.muted)
                                 .multilineTextAlignment(.center)
@@ -247,7 +247,7 @@ struct ProfileView: View {
         }
     }
 
-    private var reminderText: String {
+    private var reminderText: LocalizedStringKey {
         switch model.remindersAllowed {
         case .some(true): return "You get one message when a qvevri is ready."
         case .some(false): return "Off. Turn notifications on for Kartuli in the Settings app."
@@ -255,9 +255,9 @@ struct ProfileView: View {
         }
     }
 
-    private func stat(_ value: String, _ label: String, _ ink: Color) -> some View {
+    private func stat(_ value: String, _ label: LocalizedStringKey, _ ink: Color) -> some View {
         VStack(spacing: 2) {
-            Text(value)
+            Text(verbatim: value)
                 .font(Typo.display(28))
                 .foregroundStyle(ink)
             Text(label)

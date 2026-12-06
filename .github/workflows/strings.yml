@@ -1,0 +1,52 @@
+name: Export strings
+
+# Builds the app with the compiler's string extraction on and exports every translatable string
+# (SwiftUI literals, String(localized:)) as XLIFF for Turkish and Russian. Publishes the result on
+# the branch strings/exported. Runs on pushes to feature branches, or by hand.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "feature/**"
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Select Xcode 26.5
+        run: sudo xcode-select -s /Applications/Xcode_26.5.app
+      - name: Unit tests
+        run: swift test --package-path KartuliKit
+      - name: Generate project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Export localizations
+        run: |
+          set -euo pipefail
+          xcodebuild -exportLocalizations \
+            -project Kartuli.xcodeproj \
+            -localizationPath "${RUNNER_TEMP}/loc" \
+            -exportLanguage en -exportLanguage tr -exportLanguage ru \
+            SWIFT_EMIT_LOC_STRINGS=YES \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM=""
+          ls -R "${RUNNER_TEMP}/loc" | head -40
+      - name: Publish on strings/exported
+        run: |
+          set -euo pipefail
+          mkdir -p exported
+          for lang in en tr ru; do
+            cp "${RUNNER_TEMP}/loc/${lang}.xcloc/Localized Contents/${lang}.xliff" "exported/${lang}.xliff"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan strings/exported
+          git rm -rq --cached .
+          git add -f exported
+          git commit -qm "Exported strings for ${GITHUB_SHA}"
+          git push --force origin strings/exported

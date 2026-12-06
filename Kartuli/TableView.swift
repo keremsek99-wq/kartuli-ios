@@ -45,7 +45,7 @@ struct TableView: View {
                                     .font(Typo.georgian(15))
                                     .lineLimit(1)
                                     .minimumScaleFactor(0.7)
-                                Text(mine ? "\(step.english) · you" : step.english)
+                                (mine ? Text("\(loc(step.english)) · you") : Text(loc: step.english))
                                     .font(Typo.label(11))
                             }
                             .foregroundStyle(mine ? Palette.night : Palette.muted)
@@ -58,7 +58,7 @@ struct TableView: View {
                         let span = max(next.seat.threshold - seat.threshold, 1)
                         ProgressView(value: Double(served - seat.threshold), total: Double(span))
                             .tint(Palette.amber)
-                        Text("\(next.remaining) more words to sit as \(next.seat.english)")
+                        Text("\(next.remaining) more words to sit as \(loc(next.seat.english))")
                             .font(Typo.label(12))
                             .foregroundStyle(Palette.muted)
                     } else {
@@ -88,7 +88,7 @@ struct TableView: View {
                                             Text(word.glyph)
                                                 .font(Typo.georgian(22, weight: 600))
                                                 .foregroundStyle(Palette.night)
-                                            Text("\(word.latin) · \(word.meaning)")
+                                            Text("\(word.latin) · \(loc(word.meaning))")
                                                 .font(Typo.label(13))
                                                 .foregroundStyle(Palette.night.opacity(0.75))
                                         }

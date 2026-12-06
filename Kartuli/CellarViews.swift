@@ -74,9 +74,9 @@ struct JarCard: View {
 
     private var caption: String {
         switch status {
-        case .served: return "on the table"
-        case .ready: return "ready"
-        case .resting(let left): return fast ? "\(left) min" : (left == 1 ? "tomorrow" : "\(left) days")
+        case .served: return String(localized: "on the table")
+        case .ready: return String(localized: "ready")
+        case .resting(let left): return fast ? String(localized: "\(left) min") : (left == 1 ? String(localized: "tomorrow") : String(localized: "\(left) days"))
         }
     }
 
@@ -96,7 +96,7 @@ struct JarCard: View {
                 .foregroundStyle(isReady ? Palette.amber : (isServed ? Palette.text : Palette.muted))
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
-            Text(caption)
+            Text(verbatim: caption)
                 .font(Typo.label(11))
                 .foregroundStyle(isReady ? Palette.amber : (isServed ? Palette.vine : Palette.violet))
         }
@@ -171,7 +171,7 @@ struct OpenJarView: View {
                         .multilineTextAlignment(.center)
                         .minimumScaleFactor(0.5)
                         .lineLimit(word.glyph.contains(" ") ? 2 : 1)
-                    Text("\(word.latin) · \(word.meaning)")
+                    Text("\(word.latin) · \(loc(word.meaning))")
                         .font(Typo.display(18, weight: 600))
                         .foregroundStyle(Palette.muted)
                 } else if reading {
@@ -181,7 +181,7 @@ struct OpenJarView: View {
                         .minimumScaleFactor(0.5)
                         .lineLimit(word.glyph.contains(" ") ? 2 : 1)
                 } else {
-                    Text(word.meaning)
+                    Text(loc: word.meaning)
                         .font(Typo.display(40))
                         .multilineTextAlignment(.center)
                         .minimumScaleFactor(0.5)
@@ -197,7 +197,7 @@ struct OpenJarView: View {
                         compareButton("You", icon: "person.wave.2.fill", fill: Palette.pomegranate, edge: Palette.pomegranateEdge) {
                             voice.playTake()
                         }
-                        compareButton("Georgian", icon: "speaker.wave.2.fill", fill: Palette.sky, edge: Palette.skyEdge) {
+                        compareButton("Georgian voice", icon: "speaker.wave.2.fill", fill: Palette.sky, edge: Palette.skyEdge) {
                             Speaker.shared.say(word.glyph)
                         }
                     }
@@ -258,7 +258,7 @@ struct OpenJarView: View {
         }
     }
 
-    private func compareButton(_ title: String, icon: String, fill: Color, edge: Color, action: @escaping () -> Void) -> some View {
+    private func compareButton(_ title: LocalizedStringKey, icon: String, fill: Color, edge: Color, action: @escaping () -> Void) -> some View {
         Button {
             Haptic.tap()
             action()
