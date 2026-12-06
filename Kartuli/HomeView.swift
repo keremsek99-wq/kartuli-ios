@@ -54,6 +54,18 @@ struct HomeView: View {
                 .environmentObject(model)
         }
         .task { await model.refreshReminderState() }
+        #if DEBUG
+        .onAppear {
+            switch model.demoSheet {
+            case "paywall": showPaywall = true
+            case "cellar": showCellar = true
+            case "profile": showOptions = true
+            case "table": showTable = true
+            default: break
+            }
+            model.demoSheet = nil
+        }
+        #endif
         .task(id: model.reviewDue) {
             // Ask after Home has settled, right after a lesson the learner just finished.
             guard model.reviewDue else { return }

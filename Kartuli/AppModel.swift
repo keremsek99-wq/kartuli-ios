@@ -74,13 +74,66 @@ final class AppModel: ObservableObject {
         let before = try? JSONEncoder().encode(loaded)
         Self.sealMissingPhraseJars(in: &loaded)
         Self.markToday(in: &loaded)
+        var startRoute: Route = loaded.completedLessons > 0 ? .home : .welcome
+        #if DEBUG
+        if let demo = Self.demoState() {
+            loaded = demo.saved
+            startRoute = demo.route
+            demoSheet = demo.sheet
+        }
+        #endif
         saved = loaded
-        route = loaded.completedLessons > 0 ? .home : .welcome
+        route = startRoute
         // Screens watch the model, so pass the store's changes on.
         storeWatch = store.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }
         // didSet does not run inside init, so keep the seal time of a jar added just now.
         if (try? JSONEncoder().encode(loaded)) != before { persist() }
     }
+
+    #if DEBUG
+    /// A sheet Home opens on launch, for screenshots (see demoState).
+    var demoSheet: String?
+
+    /// Debug builds only: launch arguments that put the app on a given screen with sample progress, so CI can
+    /// take screenshots of every screen in every language. `-demoScreen home|welcome|name|lesson|phrases|signs|
+    /// paywall|cellar|profile|table`, `-demoName Nino`, `-demoLessons 5`. Nothing here exists in a Release build.
+    private static func demoState() -> (saved: Saved, route: Route, sheet: String?)? {
+        let defaults = UserDefaults.standard
+        guard let screen = defaults.string(forKey: "demoScreen") else { return nil }
+        var demo = Saved()
+        demo.name = defaults.string(forKey: "demoName") ?? "Nino"
+        let lessons = max(0, min(defaults.integer(forKey: "demoLessons"), Curriculum.lessons.count))
+        demo.completedLessons = lessons
+        let now = Date()
+        for lesson in Curriculum.lessons.sorted(by: { $0.id < $1.id }) where lesson.id <= lessons {
+            // A mix of served, ready and resting jars, so the cellar and the table both have something to show.
+            let served = lesson.id <= 2
+            let ready = lesson.id % 2 == 1 && !served
+            demo.jars.append(Jar(
+                id: "lesson-\(lesson.id)",
+                label: lesson.isWordPack ? (lesson.rounds.first?.word.glyph ?? "") : lesson.letters.map { $0.glyph }.joined(),
+                words: lesson.words,
+                sealedAt: now.addingTimeInterval(ready ? -3 * 86_400 : -3_600),
+                restDays: ready ? 2 : 4,
+                served: served
+            ))
+        }
+        demo.playedDays = (0..<max(lessons, 1)).map { "2026-11-\(String(format: "%02d", $0 + 1))" }
+        demo.reviewAsks = Array(reviewLessons)
+        let route: Route
+        var sheet: String?
+        switch screen {
+        case "welcome": route = .welcome
+        case "name": route = .name
+        case "lesson": route = .lesson(min(lessons + 1, Curriculum.lessons.count))
+        case "phrases": route = .phrases(1)
+        case "signs": route = .signs(1)
+        case "paywall", "cellar", "profile", "table": route = .home; sheet = screen
+        default: route = .home
+        }
+        return (demo, route, sheet)
+    }
+    #endif
 
     private func persist() {
         if let data = try? JSONEncoder().encode(saved) {

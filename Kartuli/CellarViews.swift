@@ -197,7 +197,7 @@ struct OpenJarView: View {
                         compareButton("You", icon: "person.wave.2.fill", fill: Palette.pomegranate, edge: Palette.pomegranateEdge) {
                             voice.playTake()
                         }
-                        compareButton("Georgian", icon: "speaker.wave.2.fill", fill: Palette.sky, edge: Palette.skyEdge) {
+                        compareButton("Georgian voice", icon: "speaker.wave.2.fill", fill: Palette.sky, edge: Palette.skyEdge) {
                             Speaker.shared.say(word.glyph)
                         }
                     }

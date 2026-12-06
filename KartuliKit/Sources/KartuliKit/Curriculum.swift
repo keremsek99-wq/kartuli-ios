@@ -71,7 +71,7 @@ public enum Curriculum {
             id: 1,
             rounds: [
                 Round(
-                    letters: [Letter("ა", "a", "as in father"), Letter("მ", "m", "as in moon")],
+                    letters: [Letter("ა", "a", "as in father"), Letter("მ", "m", "as in man")],
                     word: Word("მამა", "mama", "father"),
                     wrongMeaning: "mother",
                     findTarget: "მ",
@@ -131,7 +131,7 @@ public enum Curriculum {
             id: 4,
             rounds: [
                 Round(
-                    letters: [Letter("ბ", "b", "as in bed"), Letter("უ", "u", "as in moon")],
+                    letters: [Letter("ბ", "b", "as in boy"), Letter("უ", "u", "as in moon")],
                     word: Word("ბაბუა", "babua", "grandfather"),
                     wrongMeaning: "grandmother",
                     findTarget: "ბ",
