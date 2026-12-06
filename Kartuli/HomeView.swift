@@ -1,8 +1,10 @@
+import StoreKit
 import SwiftUI
 import KartuliKit
 
 struct HomeView: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.requestReview) private var requestReview
     @State private var showCellar = false
     @State private var showOptions = false
     @State private var showTable = false
@@ -52,6 +54,13 @@ struct HomeView: View {
                 .environmentObject(model)
         }
         .task { await model.refreshReminderState() }
+        .task(id: model.reviewDue) {
+            // Ask after Home has settled, right after a lesson the learner just finished.
+            guard model.reviewDue else { return }
+            try? await Task.sleep(for: .seconds(1))
+            model.reviewDue = false
+            requestReview()
+        }
         .sheet(isPresented: $showOptions) {
             ProfileView()
                 .environmentObject(model)
@@ -208,7 +217,7 @@ struct HomeView: View {
                         Image(systemName: "lock.fill")
                             .font(.system(size: 15, weight: .bold))
                     }
-                    Text(next.title ?? "Lesson \(next.id)")
+                    (next.title.map { Text(loc: $0) } ?? Text("Lesson \(next.id)"))
                         .font(Typo.display(19))
                     if !next.isWordPack {
                         Text(next.letters.map { $0.glyph }.joined(separator: " "))
@@ -275,7 +284,7 @@ struct HomeView: View {
                             .frame(width: 36, height: 36)
                             .background(Circle().fill(open ? Palette.sky : Palette.raised))
                         VStack(alignment: .leading, spacing: 1) {
-                            Text(round.title)
+                            Text(loc: round.title)
                                 .font(Typo.display(16))
                                 .foregroundStyle(open ? Palette.text : Palette.locked)
                             Text(open ? "Read 10 signs" : "Opens after lesson \(round.afterLesson)")
@@ -334,10 +343,10 @@ struct HomeView: View {
                             .frame(width: 36, height: 36)
                             .background(Circle().fill(finished ? Palette.vine : (open ? Palette.violet : Palette.raised)))
                         VStack(alignment: .leading, spacing: 1) {
-                            Text(open ? unit.frame : unit.title)
+                            Text(verbatim: open ? unit.frame : loc(unit.title))
                                 .font(open ? Typo.georgian(18, weight: 600) : Typo.display(16))
                                 .foregroundStyle(open ? Palette.text : Palette.locked)
-                            Text(open ? unit.title : "Opens after lesson \(unit.unlockAfterLesson)")
+                            (open ? Text(loc: unit.title) : Text("Opens after lesson \(unit.unlockAfterLesson)"))
                                 .font(Typo.label(12))
                                 .foregroundStyle(open ? Palette.muted : Palette.locked)
                         }

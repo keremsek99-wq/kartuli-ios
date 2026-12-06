@@ -60,7 +60,7 @@ struct TraceStep: View {
                 Text(passed ? "That’s it" : "Trace the letter")
                     .font(Typo.display(30))
                 Spacer()
-                Chip(text: letter.latin, ink: Palette.night, fill: Palette.amber)
+                Chip(verbatim: letter.latin, ink: Palette.night, fill: Palette.amber)
             }
             GeometryReader { proxy in
                 let area = CGRect(origin: .zero, size: proxy.size).insetBy(dx: 54, dy: 54)

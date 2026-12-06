@@ -85,7 +85,7 @@ struct SignRoundView: View {
                     Button {
                         pick(option)
                     } label: {
-                        Text(option)
+                        Text(loc: option)
                             .font(Typo.display(18))
                             .multilineTextAlignment(.center)
                             .minimumScaleFactor(0.7)
@@ -105,7 +105,7 @@ struct SignRoundView: View {
             }
             Spacer(minLength: 0)
             VStack(alignment: .leading, spacing: 12) {
-                Text(done ? (right ? "Read it." : "It says: \(question?.word.meaning ?? "")") : "Read the sign, pick the meaning")
+                Text(done ? (right ? "Read it." : "It says: \(loc(question?.word.meaning ?? ""))") : "Read the sign, pick the meaning")
                     .font(Typo.display(19))
                     .foregroundStyle(done ? (right ? Palette.vine : Palette.amber) : Palette.muted)
                     .fixedSize(horizontal: false, vertical: true)
@@ -158,7 +158,7 @@ struct SignRoundView: View {
                 .font(Typo.display(30))
                 .multilineTextAlignment(.center)
             Text(stars == 3
-                 ? "Every sign on \(round.title)."
+                 ? "Every sign on \(loc(round.title))."
                  : "Stars come from signs read right. \(SignRoundView.needed(for: stars + 1, of: total)) for the next star.")
                 .font(Typo.label(16, weight: .medium))
                 .foregroundStyle(Palette.muted)

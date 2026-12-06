@@ -54,7 +54,7 @@ struct LetterSheet: View {
                     if mine, let letter {
                         Text(letter.latin)
                             .font(Typo.display(30))
-                        Text(letter.hint)
+                        Text(loc: letter.hint)
                             .font(Typo.label(15))
                             .foregroundStyle(Palette.muted)
                             .multilineTextAlignment(.center)
@@ -94,7 +94,7 @@ struct LetterSheet: View {
                                                 .font(Typo.label(13))
                                                 .foregroundStyle(Palette.muted)
                                             Spacer(minLength: 6)
-                                            Text(word.meaning)
+                                            Text(loc: word.meaning)
                                                 .font(Typo.label(14))
                                                 .foregroundStyle(Palette.muted)
                                                 .lineLimit(1)
@@ -111,7 +111,7 @@ struct LetterSheet: View {
                             }
                         }
                     } else {
-                        Text(lessonID.map { "Comes in lesson \($0)" } ?? "Not harvested yet")
+                        (lessonID.map { Text("Comes in lesson \($0)") } ?? Text("Not harvested yet"))
                             .font(Typo.display(20))
                             .foregroundStyle(Palette.muted)
                     }

@@ -31,8 +31,21 @@ public enum NameTransliterator {
         families.contains { $0.contains(glyph) }
     }
 
-    public static func glyphs(for name: String) -> [String] {
-        let lowered = name.lowercased().folding(options: .diacriticInsensitive, locale: nil)
+    /// Letters with one sound that diacritic folding would lose (Turkish ş is sh, not s) and the Cyrillic alphabet.
+    private static let specials: [Character: String] = [
+        "ş": "შ", "ç": "ჩ", "ğ": "ღ", "ı": "ი", "ö": "ო", "ü": "უ",
+        "а": "ა", "б": "ბ", "в": "ვ", "г": "გ", "д": "დ", "е": "ე", "ё": "იო", "ж": "ჟ", "з": "ზ",
+        "и": "ი", "й": "ი", "к": "კ", "л": "ლ", "м": "მ", "н": "ნ", "о": "ო", "п": "პ", "р": "რ",
+        "с": "ს", "т": "ტ", "у": "უ", "ф": "ფ", "х": "ხ", "ц": "ც", "ч": "ჩ", "ш": "შ", "щ": "შჩ",
+        "ы": "ი", "э": "ე", "ю": "იუ", "я": "ია", "ъ": "", "ь": ""
+    ]
+
+    /// Turkish spelling: c is the j sound, and k, p, t are breathy, as Georgian writes Turkish names (ქემალ, თაქსიმი).
+    private static let turkishSingles: [Character: String] = ["c": "ჯ", "k": "ქ", "p": "ფ", "t": "თ"]
+
+    /// - Parameter turkish: read the name with Turkish spelling rules (the learner's device is set to Turkish).
+    public static func glyphs(for name: String, turkish: Bool = false) -> [String] {
+        let lowered = turkish ? name.lowercased(with: Locale(identifier: "tr")) : name.lowercased()
         let chars = Array(lowered)
         var out: [String] = []
         var index = 0
@@ -48,7 +61,16 @@ public enum NameTransliterator {
                     continue
                 }
             }
-            if let mapped = singles[current] {
+            let mapped: String?
+            if let special = specials[current] {
+                mapped = special
+            } else {
+                let folded = String(current).folding(options: .diacriticInsensitive, locale: nil).first ?? current
+                mapped = (turkish ? turkishSingles[folded] : nil) ?? singles[folded]
+            }
+            if var mapped {
+                // Cyrillic я, ю, ё after и are one sound, not two (Юлия -> იულია, not იულიია).
+                if mapped.count > 1, mapped.hasPrefix("ი"), out.last == "ი" { mapped.removeFirst() }
                 // Georgian does not double letters the way English spelling does (Anna -> ანა).
                 if lastSource != current {
                     out.append(contentsOf: mapped.map { String($0) })

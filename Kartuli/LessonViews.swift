@@ -182,7 +182,7 @@ struct MeetStep: View {
                             VStack(spacing: 2) {
                                 Text(on ? letter.latin : " ")
                                     .font(Typo.display(26))
-                                Text(on ? letter.hint : " ")
+                                Text(verbatim: on ? loc(letter.hint) : " ")
                                     .font(Typo.label(13))
                                     .multilineTextAlignment(.center)
                                 // A lone consonant is recorded with ა, so say what is actually heard.
@@ -217,7 +217,7 @@ struct MeetStep: View {
 struct ReadStep: View {
     let round: Round
     let lessonID: Int
-    var title = "Read it out loud"
+    var title: LocalizedStringKey = "Read it out loud"
     var onResult: (Bool) -> Void = { _ in }
     let onNext: () -> Void
     @State private var picked: String?
@@ -275,7 +275,7 @@ struct ReadStep: View {
                         if isRight { Haptic.good() } else { Haptic.bad() }
                         onResult(isRight)
                     } label: {
-                        Text(option)
+                        Text(loc: option)
                             .font(Typo.display(options.count > 2 ? 17 : 19))
                             .multilineTextAlignment(.center)
                             .minimumScaleFactor(0.7)
@@ -295,7 +295,7 @@ struct ReadStep: View {
             }
             Spacer(minLength: 0)
             VStack(alignment: .leading, spacing: 12) {
-                Text(done ? (right ? "Yes. \(round.word.glyph) is \(round.word.meaning)" : "Plot twist: \(round.word.glyph) is \(round.word.meaning)") : "Take a guess")
+                Text(done ? (right ? "Yes. \(round.word.glyph) is \(loc(round.word.meaning))" : "Plot twist: \(round.word.glyph) is \(loc(round.word.meaning))") : "Take a guess")
                     .font(Typo.display(19))
                     .foregroundStyle(done ? (right ? Palette.vine : Palette.amber) : Palette.muted)
                     .fixedSize(horizontal: false, vertical: true)
@@ -399,7 +399,7 @@ struct SealStep: View {
                 .opacity(settled ? 1 : 0)
             Text("Sealed")
                 .font(Typo.display(34))
-            Text("\(lesson.words.count) words are resting in your cellar. Open the qvevri \(model.fastRest ? "in a minute" : "tomorrow") and say them with no hints.")
+            Text(model.fastRest ? "\(lesson.words.count) words are resting in your cellar. Open the qvevri in a minute and say them with no hints." : "\(lesson.words.count) words are resting in your cellar. Open the qvevri tomorrow and say them with no hints.")
                 .font(Typo.label(16, weight: .medium))
                 .foregroundStyle(Palette.muted)
                 .multilineTextAlignment(.center)
@@ -449,10 +449,10 @@ struct WinStep: View {
                 Text("ყოჩაღ")
                     .font(Typo.georgian(40))
                     .foregroundStyle(Palette.amber)
-                Text(lesson.id == 1 ? "You just read Georgian" : (lesson.title.map { "\($0): done" } ?? "Lesson \(lesson.id) done"))
+                (lesson.id == 1 ? Text("You just read Georgian") : (lesson.title.map { Text("\(loc($0)): done") } ?? Text("Lesson \(lesson.id) done")))
                     .font(Typo.display(26))
                 if lesson.id == model.saved.completedLessons + 1 {
-                    Text("\(lesson.words.count) words go into a qvevri · open it \(model.fastRest ? "in a minute" : "tomorrow")")
+                    Text(model.fastRest ? "\(lesson.words.count) words go into a qvevri · open it in a minute" : "\(lesson.words.count) words go into a qvevri · open it tomorrow")
                         .font(Typo.label(13))
                         .foregroundStyle(Palette.violet)
                         .multilineTextAlignment(.center)
@@ -472,7 +472,7 @@ struct WinStep: View {
                             .font(Typo.georgian(22, weight: 600))
                             .lineLimit(1)
                             .minimumScaleFactor(0.5)
-                        Text(word.meaning)
+                        Text(loc: word.meaning)
                             .font(Typo.label(12))
                             .foregroundStyle(Palette.muted)
                             .lineLimit(1)

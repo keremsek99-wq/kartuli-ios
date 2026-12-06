@@ -36,7 +36,7 @@ struct SpellStep: View {
                 .font(Typo.display(30))
             VStack(spacing: 16) {
                 HStack(spacing: 12) {
-                    Text(word.meaning)
+                    Text(loc: word.meaning)
                         .font(Typo.display(26))
                         .multilineTextAlignment(.center)
                         .minimumScaleFactor(0.6)
@@ -123,7 +123,7 @@ struct SpellStep: View {
 
 /// Pair each letter with its sound: pick a letter, then the sound it makes.
 struct MatchStep: View {
-    var title = "Match the sounds"
+    var title: LocalizedStringKey = "Match the sounds"
     /// Called once when the step appears, so the letters stay put while it is on screen.
     let letters: () -> [Letter]
     let onNext: () -> Void

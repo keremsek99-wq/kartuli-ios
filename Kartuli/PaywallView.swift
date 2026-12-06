@@ -40,7 +40,7 @@ struct PaywallView: View {
                             }
                         }
                     }
-                    Text(dark > 0 ? "\(dark) \(dark == 1 ? "letter" : "letters") of your name \(dark == 1 ? "is" : "are") still dark" : "Read all of Georgian")
+                    Text(dark == 0 ? "Read all of Georgian" : (dark == 1 ? "One letter of your name is still dark" : "\(dark) letters of your name are still dark"))
                         .font(Typo.display(28))
                         .multilineTextAlignment(.center)
                         .fixedSize(horizontal: false, vertical: true)
@@ -114,7 +114,7 @@ struct PaywallView: View {
         default:
             VStack(spacing: 10) {
                 if case .failed(let message) = store.phase {
-                    Text(message)
+                    Text(verbatim: message)
                         .font(Typo.label(14))
                         .foregroundStyle(Palette.pomegranate)
                         .multilineTextAlignment(.center)
@@ -133,7 +133,7 @@ struct PaywallView: View {
         }
     }
 
-    private func line(_ title: String, _ detail: String, _ ink: Color) -> some View {
+    private func line(_ title: LocalizedStringKey, _ detail: LocalizedStringKey, _ ink: Color) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Circle()
                 .fill(ink)

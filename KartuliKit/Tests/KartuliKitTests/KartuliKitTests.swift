@@ -58,6 +58,16 @@ final class KartuliKitTests: XCTestCase {
         XCTAssertEqual(NameTransliterator.glyphs(for: "Emma").joined(), "ემა")
         XCTAssertEqual(NameTransliterator.glyphs(for: "Sasha").joined(), "საშა")
         XCTAssertEqual(NameTransliterator.glyphs(for: "  ").joined(), "")
+        // Turkish letters keep their sound instead of losing the diacritic.
+        XCTAssertEqual(NameTransliterator.glyphs(for: "Şükrü").joined(), "შუკრუ")
+        XCTAssertEqual(NameTransliterator.glyphs(for: "Çağrı").joined(), "ჩაღრი")
+        XCTAssertEqual(NameTransliterator.glyphs(for: "Kerem", turkish: true).joined(), "ქერემ")
+        XCTAssertEqual(NameTransliterator.glyphs(for: "Cem", turkish: true).joined(), "ჯემ")
+        XCTAssertEqual(NameTransliterator.glyphs(for: "IŞIL", turkish: true).joined(), "იშილ")
+        // Cyrillic names.
+        XCTAssertEqual(NameTransliterator.glyphs(for: "Ирина").joined(), "ირინა")
+        XCTAssertEqual(NameTransliterator.glyphs(for: "Юлия").joined(), "იულია")
+        XCTAssertEqual(NameTransliterator.glyphs(for: "Наталья").joined(), "ნატალია")
     }
 
     func testJarRestsThenClimbsThenIsServed() {

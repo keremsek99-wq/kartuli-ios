@@ -31,6 +31,8 @@ final class AppModel: ObservableObject {
         var nameSpelling: [String]?
         /// Tester switch: behave as if the purchase were owned.
         var testerPremium: Bool?
+        /// Lessons after which the system rating prompt has already been asked for.
+        var reviewAsks: [Int]?
     }
 
     private static let key = "kartuli.saved.v1"
@@ -44,6 +46,11 @@ final class AppModel: ObservableObject {
     /// nil until the system has been asked what the learner chose.
     @Published var remindersAllowed: Bool?
     @Published var route: Route
+    /// Set when a lesson worth asking about has just been finished; Home asks once it is on screen.
+    @Published var reviewDue = false
+
+    /// First finishes after which a rating is asked for. The system shows the prompt at most three times a year.
+    static let reviewLessons: Set<Int> = [2, 6, 12]
 
     let store = Store()
     private var storeWatch: AnyCancellable?
@@ -89,7 +96,7 @@ final class AppModel: ObservableObject {
     var nextLesson: Lesson? { Curriculum.lesson(saved.completedLessons + 1) }
 
     var nameGlyphs: [String] {
-        let base = NameTransliterator.glyphs(for: saved.name)
+        let base = NameTransliterator.glyphs(for: saved.name, turkish: Locale.current.language.languageCode?.identifier == "tr")
         if let fixed = saved.nameSpelling, fixed.count == base.count { return fixed }
         return base
     }
@@ -109,6 +116,10 @@ final class AppModel: ObservableObject {
     func finish(_ lesson: Lesson) {
         guard lesson.id == saved.completedLessons + 1 else { return }
         var next = saved
+        if Self.reviewLessons.contains(lesson.id), !(next.reviewAsks ?? []).contains(lesson.id) {
+            next.reviewAsks = (next.reviewAsks ?? []) + [lesson.id]
+            reviewDue = true
+        }
         next.completedLessons = lesson.id
         Self.markToday(in: &next)
         next.jars.append(
