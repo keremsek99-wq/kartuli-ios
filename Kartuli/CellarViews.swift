@@ -171,7 +171,7 @@ struct OpenJarView: View {
                         .multilineTextAlignment(.center)
                         .minimumScaleFactor(0.5)
                         .lineLimit(word.glyph.contains(" ") ? 2 : 1)
-                    Text("\(word.latin) · \(word.meaning)")
+                    Text("\(word.latin) · \(loc(word.meaning))")
                         .font(Typo.display(18, weight: 600))
                         .foregroundStyle(Palette.muted)
                 } else if reading {

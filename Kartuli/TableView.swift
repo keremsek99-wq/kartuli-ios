@@ -88,7 +88,7 @@ struct TableView: View {
                                             Text(word.glyph)
                                                 .font(Typo.georgian(22, weight: 600))
                                                 .foregroundStyle(Palette.night)
-                                            Text("\(word.latin) · \(word.meaning)")
+                                            Text("\(word.latin) · \(loc(word.meaning))")
                                                 .font(Typo.label(13))
                                                 .foregroundStyle(Palette.night.opacity(0.75))
                                         }
