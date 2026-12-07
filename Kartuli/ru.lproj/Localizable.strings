@@ -25,6 +25,7 @@
 "%lld words are resting in your cellar. Open the qvevri tomorrow and say them with no hints." = "В погребе настаиваются слова: %lld. Открой кувшин завтра и назови их без подсказок.";
 "%lld words go into a qvevri · open it in a minute" = "Слов в кувшин: %lld · открой через минуту";
 "%lld words go into a qvevri · open it tomorrow" = "Слов в кувшин: %lld · открой завтра";
+"A new Georgian word every day, letter by letter." = "Каждый день новое грузинское слово, буква за буквой.";
 "A qvevri is ready to open" = "Кувшин готов к открытию";
 "A qvevri rests one minute per day instead of a real day." = "Кувшин настаивается минуту вместо целого дня.";
 "A sign in Georgian" = "Вывеска на грузинском";
@@ -223,6 +224,7 @@
 "This is…" = "Это…";
 "To the table" = "На стол";
 "Today and tomorrow" = "Сегодня и завтра";
+"Today's word" = "Слово дня";
 "Trace the letter" = "Обведи букву";
 "Trace to continue" = "Обведи, чтобы продолжить";
 "Travel" = "Путешествия";
@@ -252,6 +254,7 @@
 "Who is this?" = "Кто это?";
 "Who? When?" = "Кто? Когда?";
 "Why Georgian?" = "Почему грузинский?";
+"Word of the day" = "Слово дня";
 "YOUR NAME, %@" = "ТВОЁ ИМЯ, %@";
 "Yes, I do" = "Да, хочу";
 "Yes. %@ is %@" = "Да. %@ — это «%@»";

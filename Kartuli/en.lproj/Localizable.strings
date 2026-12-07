@@ -25,6 +25,7 @@
 "%lld words are resting in your cellar. Open the qvevri tomorrow and say them with no hints." = "%lld words are resting in your cellar. Open the qvevri tomorrow and say them with no hints.";
 "%lld words go into a qvevri · open it in a minute" = "%lld words go into a qvevri · open it in a minute";
 "%lld words go into a qvevri · open it tomorrow" = "%lld words go into a qvevri · open it tomorrow";
+"A new Georgian word every day, letter by letter." = "A new Georgian word every day, letter by letter.";
 "A qvevri is ready to open" = "A qvevri is ready to open";
 "A qvevri rests one minute per day instead of a real day." = "A qvevri rests one minute per day instead of a real day.";
 "A sign in Georgian" = "A sign in Georgian";
@@ -223,6 +224,7 @@
 "This is…" = "This is…";
 "To the table" = "To the table";
 "Today and tomorrow" = "Today and tomorrow";
+"Today's word" = "Today's word";
 "Trace the letter" = "Trace the letter";
 "Trace to continue" = "Trace to continue";
 "Travel" = "Travel";
@@ -252,6 +254,7 @@
 "Who is this?" = "Who is this?";
 "Who? When?" = "Who? When?";
 "Why Georgian?" = "Why Georgian?";
+"Word of the day" = "Word of the day";
 "YOUR NAME, %@" = "YOUR NAME, %@";
 "Yes, I do" = "Yes, I do";
 "Yes. %@ is %@" = "Yes. %@ is %@";

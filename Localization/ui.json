@@ -842,5 +842,17 @@
  "you hear it as %@ა": [
   "%@ა gibi duyulur",
   "слышится как %@ა"
+ ],
+ "Today's word": [
+  "Günün kelimesi",
+  "Слово дня"
+ ],
+ "Word of the day": [
+  "Günün kelimesi",
+  "Слово дня"
+ ],
+ "A new Georgian word every day, letter by letter.": [
+  "Her gün yeni bir Gürcüce kelime, harf harf.",
+  "Каждый день новое грузинское слово, буква за буквой."
  ]
 }

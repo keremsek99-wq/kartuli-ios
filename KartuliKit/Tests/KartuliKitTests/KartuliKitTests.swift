@@ -337,4 +337,31 @@ final class KartuliKitTests: XCTestCase {
         XCTAssertEqual(offer.signRounds, SignRound.all.count)
         XCTAssertGreaterThan(offer.sentences, 0)
     }
+
+    func testDailyWordCoversEveryWordOnceAndChangesAtMidnight() {
+        let all = Set(Curriculum.lessons.flatMap { $0.words }.map { $0.glyph })
+        XCTAssertEqual(Set(DailyWord.order.map { $0.glyph }), all)
+        XCTAssertEqual(DailyWord.order.count, all.count)
+
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Asia/Tbilisi")!
+        let morning = calendar.date(from: DateComponents(year: 2026, month: 12, day: 7, hour: 0, minute: 1))!
+        let evening = calendar.date(from: DateComponents(year: 2026, month: 12, day: 7, hour: 23, minute: 59))!
+        let next = calendar.date(from: DateComponents(year: 2026, month: 12, day: 8, hour: 0, minute: 1))!
+        XCTAssertEqual(DailyWord.word(for: morning, calendar: calendar), DailyWord.word(for: evening, calendar: calendar))
+        XCTAssertNotEqual(DailyWord.word(for: evening, calendar: calendar), DailyWord.word(for: next, calendar: calendar))
+
+        var seen = Set<String>()
+        for offset in 0..<DailyWord.order.count {
+            let day = calendar.date(byAdding: .day, value: offset, to: morning)!
+            seen.insert(DailyWord.word(for: day, calendar: calendar).glyph)
+        }
+        XCTAssertEqual(seen.count, DailyWord.order.count)
+    }
+
+    func testEveryWordCanBeSpelledLetterByLetter() {
+        for word in DailyWord.order {
+            XCTAssertEqual(DailyWord.letters(of: word).count, word.glyph.count, word.glyph)
+        }
+    }
 }

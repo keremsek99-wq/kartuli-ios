@@ -96,7 +96,7 @@ final class AppModel: ObservableObject {
 
     /// Debug builds only: launch arguments that put the app on a given screen with sample progress, so CI can
     /// take screenshots of every screen in every language. `-demoScreen home|welcome|name|lesson|phrases|signs|
-    /// paywall|cellar|profile|table`, `-demoName Nino`, `-demoLessons 5`. Nothing here exists in a Release build.
+    /// paywall|cellar|profile|table|widget`, `-demoName Nino`, `-demoLessons 5`. Nothing here exists in a Release build.
     private static func demoState() -> (saved: Saved, route: Route, sheet: String?)? {
         let defaults = UserDefaults.standard
         guard let screen = defaults.string(forKey: "demoScreen") else { return nil }
