@@ -415,6 +415,39 @@ public enum Curriculum {
                 Round(letters: [], word: Word("ბარათი", "barati", "card"), wrongMeaning: "cash"),
                 Round(letters: [], word: Word("რამდენი", "ramdeni", "how much"), wrongMeaning: "when")
             ]
+        ),
+        Lesson(
+            id: 20,
+            title: "Getting around",
+            rounds: [
+                Round(letters: [], word: Word("ავტობუსი", "avt’obusi", "bus"), wrongMeaning: "tram"),
+                Round(letters: [], word: Word("მატარებელი", "mat’arebeli", "train"), wrongMeaning: "plane"),
+                Round(letters: [], word: Word("სადგური", "sadguri", "station"), wrongMeaning: "bridge"),
+                Round(letters: [], word: Word("აეროპორტი", "aerop’ort’i", "airport"), wrongMeaning: "harbour"),
+                Round(letters: [], word: Word("ბილეთი", "bileti", "ticket"), wrongMeaning: "passport")
+            ]
+        ),
+        Lesson(
+            id: 21,
+            title: "Questions",
+            rounds: [
+                Round(letters: [], word: Word("ვინ", "vin", "who"), wrongMeaning: "what"),
+                Round(letters: [], word: Word("როდის", "rodis", "when"), wrongMeaning: "where"),
+                Round(letters: [], word: Word("რატომ", "rat’om", "why"), wrongMeaning: "how"),
+                Round(letters: [], word: Word("როგორ", "rogor", "how"), wrongMeaning: "why"),
+                Round(letters: [], word: Word("რომელი", "romeli", "which"), wrongMeaning: "who")
+            ]
+        ),
+        Lesson(
+            id: 22,
+            title: "People",
+            rounds: [
+                Round(letters: [], word: Word("ქალი", "kali", "woman"), wrongMeaning: "girl"),
+                Round(letters: [], word: Word("ბავშვი", "bavshvi", "child"), wrongMeaning: "brother"),
+                Round(letters: [], word: Word("მეგობარი", "megobari", "friend"), wrongMeaning: "neighbour"),
+                Round(letters: [], word: Word("ექიმი", "ekimi", "doctor"), wrongMeaning: "teacher"),
+                Round(letters: [], word: Word("სახელი", "sakheli", "first name"), wrongMeaning: "surname")
+            ]
         )
     ]
 

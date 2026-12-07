@@ -120,6 +120,24 @@ public enum Phrasebook {
                 Phrase("ეს იაფია", "es iapia", "This is cheap", gap: "იაფია", wrong: ["ძვირია", "დიდია"]),
             ]
         ),
+        PhraseUnit(
+            id: 8, title: "I need…", frame: "… მჭირდება", frameLatin: "mch’irdeba", unlockAfterLesson: 20,
+            phrases: [
+                Phrase("ბილეთი მჭირდება", "bileti mch’irdeba", "I need a ticket", gap: "მჭირდება", wrong: ["არის", "ვარ"]),
+                Phrase("ტაქსი მჭირდება", "t’aksi mch’irdeba", "I need a taxi", gap: "ტაქსი", wrong: ["ავტობუსი", "მატარებელი"]),
+                Phrase("სად არის სადგური?", "sad aris sadguri?", "Where is the station?", gap: "სადგური", wrong: ["აეროპორტი", "ბაზარი"]),
+                Phrase("აეროპორტი შორს არის?", "aerop’ort’i shors aris?", "Is the airport far?", gap: "აეროპორტი", wrong: ["სადგური", "მეტრო"]),
+            ]
+        ),
+        PhraseUnit(
+            id: 9, title: "Who? When?", frame: "როდის არის …?", frameLatin: "rodis aris", unlockAfterLesson: 22,
+            phrases: [
+                Phrase("როდის არის მატარებელი?", "rodis aris mat’arebeli?", "When is the train?", gap: "როდის", wrong: ["ვინ", "რატომ"]),
+                Phrase("ვინ არის ეს?", "vin aris es?", "Who is this?", gap: "ვინ", wrong: ["როდის", "რომელი"]),
+                Phrase("რა გქვია?", "ra gkvia?", "What is your name?", gap: "გქვია", wrong: ["მქვია", "ვარ"]),
+                Phrase("ეს ჩემი მეგობარია", "es chemi megobaria", "This is my friend", gap: "მეგობარია", wrong: ["ექიმია", "ბავშვია"]),
+            ]
+        ),
     ]
 
     public static func unit(_ id: Int) -> PhraseUnit? {
