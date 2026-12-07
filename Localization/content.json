@@ -842,5 +842,133 @@
  "My name is…": [
   "Benim adım…",
   "Меня зовут…"
+ ],
+ "Getting around": [
+  "Ulaşım",
+  "Транспорт"
+ ],
+ "Questions": [
+  "Sorular",
+  "Вопросы"
+ ],
+ "People": [
+  "İnsanlar",
+  "Люди"
+ ],
+ "train": [
+  "tren",
+  "поезд"
+ ],
+ "station": [
+  "istasyon",
+  "станция"
+ ],
+ "airport": [
+  "havalimanı",
+  "аэропорт"
+ ],
+ "ticket": [
+  "bilet",
+  "билет"
+ ],
+ "who": [
+  "kim",
+  "кто"
+ ],
+ "why": [
+  "neden",
+  "почему"
+ ],
+ "how": [
+  "nasıl",
+  "как"
+ ],
+ "which": [
+  "hangi",
+  "который"
+ ],
+ "woman": [
+  "kadın",
+  "женщина"
+ ],
+ "child": [
+  "çocuk",
+  "ребёнок"
+ ],
+ "friend": [
+  "arkadaş",
+  "друг"
+ ],
+ "doctor": [
+  "doktor",
+  "врач"
+ ],
+ "tram": [
+  "tramvay",
+  "трамвай"
+ ],
+ "plane": [
+  "uçak",
+  "самолёт"
+ ],
+ "harbour": [
+  "liman",
+  "порт"
+ ],
+ "passport": [
+  "pasaport",
+  "паспорт"
+ ],
+ "neighbour": [
+  "komşu",
+  "сосед"
+ ],
+ "teacher": [
+  "öğretmen",
+  "учитель"
+ ],
+ "I need a ticket": [
+  "Bilet lazım",
+  "Мне нужен билет"
+ ],
+ "I need a taxi": [
+  "Taksi lazım",
+  "Мне нужно такси"
+ ],
+ "Where is the station?": [
+  "İstasyon nerede?",
+  "Где станция?"
+ ],
+ "Is the airport far?": [
+  "Havalimanı uzak mı?",
+  "Аэропорт далеко?"
+ ],
+ "When is the train?": [
+  "Tren ne zaman?",
+  "Когда поезд?"
+ ],
+ "Who is this?": [
+  "Bu kim?",
+  "Кто это?"
+ ],
+ "What is your name?": [
+  "Adın ne?",
+  "Как тебя зовут?"
+ ],
+ "This is my friend": [
+  "Bu benim arkadaşım",
+  "Это мой друг"
+ ],
+ "I need…": [
+  "… lazım",
+  "Мне нужно…"
+ ],
+ "Who? When?": [
+  "Kim? Ne zaman?",
+  "Кто? Когда?"
+ ],
+ "Station": [
+  "İstasyon",
+  "Станция"
  ]
 }

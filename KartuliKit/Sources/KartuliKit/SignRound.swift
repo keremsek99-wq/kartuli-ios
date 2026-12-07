@@ -13,6 +13,7 @@ public struct SignRound: Identifiable, Hashable, Sendable {
         SignRound(id: 3, title: "Old town", afterLesson: 11),
         SignRound(id: 4, title: "New town", afterLesson: 16),
         SignRound(id: 5, title: "City centre", afterLesson: 19),
+        SignRound(id: 6, title: "Station", afterLesson: 22),
     ]
 
     public static func round(_ id: Int) -> SignRound? {
