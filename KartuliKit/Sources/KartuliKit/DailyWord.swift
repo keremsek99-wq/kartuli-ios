@@ -15,8 +15,20 @@ public enum DailyWord {
 
     /// The same word all day in the given calendar's time zone, and the next one after midnight.
     public static func word(for date: Date, calendar: Calendar = .current) -> Word {
-        let day = calendar.ordinality(of: .day, in: .era, for: date) ?? 0
+        let day = dayNumber(of: date, in: calendar.timeZone)
         return order[((day % order.count) + order.count) % order.count]
+    }
+
+    /// Days since 1 January 1970 for the local date in `timeZone`. Counted by hand: the calendar's
+    /// ordinality of a day in its era ignores the time zone on some platforms.
+    static func dayNumber(of date: Date, in timeZone: TimeZone) -> Int {
+        var local = Calendar(identifier: .gregorian)
+        local.timeZone = timeZone
+        let parts = local.dateComponents([.year, .month, .day], from: date)
+        var utc = Calendar(identifier: .gregorian)
+        utc.timeZone = TimeZone(identifier: "UTC") ?? timeZone
+        let midnight = utc.date(from: parts) ?? date
+        return Int((midnight.timeIntervalSince1970 / 86_400).rounded(.down))
     }
 
     private static let lettersByGlyph: [String: Letter] = {
