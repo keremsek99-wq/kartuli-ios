@@ -159,6 +159,10 @@ def main():
         print("AZURE_SPEECH_KEY and AZURE_SPEECH_REGION must be set.")
         return 2
     only = [t for t in os.environ.get("ONLY_TEXTS", "").split("|") if t]
+    listed = os.path.join(gen.ROOT, "audio-only.txt")
+    if not only and os.path.exists(listed):
+        with open(listed, encoding="utf-8") as handle:
+            only = [line.strip() for line in handle if line.strip()]
     items = only or gen.texts()
     voices_path = os.path.join(gen.OUT, "voices.json")
     with open(voices_path, encoding="utf-8") as handle:

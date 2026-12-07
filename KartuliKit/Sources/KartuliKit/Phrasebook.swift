@@ -101,6 +101,25 @@ public enum Phrasebook {
                 Phrase("ღვინო არ მინდა, მადლობა", "ghvino ar minda, madloba", "No wine for me, thanks", gap: "მადლობა", wrong: ["გინდა", "კი"]),
             ]
         ),
+        PhraseUnit(
+            id: 6, title: "Left or right?", frame: "… არის", frameLatin: "aris", unlockAfterLesson: 18,
+            phrases: [
+                Phrase("სად არის მეტრო?", "sad aris met’ro?", "Where is the metro?", gap: "მეტრო", wrong: ["ბაზარი", "ქუჩა"]),
+                Phrase("მეტრო მარცხნივ არის", "met’ro martskhniv aris", "The metro is on the left", gap: "მარცხნივ", wrong: ["მარჯვნივ", "შორს"]),
+                Phrase("სასტუმრო მარჯვნივ არის", "sast’umro marjvniv aris", "The hotel is on the right", gap: "მარჯვნივ", wrong: ["მარცხნივ", "ახლოს"]),
+                Phrase("ბაზარი შორს არის?", "bazari shors aris?", "Is the market far?", gap: "შორს", wrong: ["ახლოს", "აქ"]),
+                Phrase("არა, ახლოს არის", "ara, akhlos aris", "No, it is near", gap: "ახლოს", wrong: ["შორს", "იქ"]),
+            ]
+        ),
+        PhraseUnit(
+            id: 7, title: "How much?", frame: "რა ღირს …?", frameLatin: "ra ghirs", unlockAfterLesson: 19,
+            phrases: [
+                Phrase("რა ღირს?", "ra ghirs?", "How much is it?", gap: "ღირს", wrong: ["არის", "მინდა"]),
+                Phrase("რა ღირს ყავა?", "ra ghirs q’ava?", "How much is the coffee?", gap: "ყავა", wrong: ["ჩაი", "ღვინო"]),
+                Phrase("ეს ძვირია", "es dzviria", "This is expensive", gap: "ძვირია", wrong: ["იაფია", "კარგია"]),
+                Phrase("ეს იაფია", "es iapia", "This is cheap", gap: "იაფია", wrong: ["ძვირია", "დიდია"]),
+            ]
+        ),
     ]
 
     public static func unit(_ id: Int) -> PhraseUnit? {
