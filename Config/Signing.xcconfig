@@ -1,3 +1,4 @@
-// The profile name is filled by the TestFlight workflow after it decodes the App Store profile.
+// The profile names are filled by the TestFlight workflow after it decodes the App Store profiles.
 // Unsigned CI leaves it empty and builds with CODE_SIGNING_ALLOWED=NO.
 KARTULI_PROFILE_APP =
+KARTULI_PROFILE_WIDGET =

@@ -25,6 +25,7 @@
 "%lld words are resting in your cellar. Open the qvevri tomorrow and say them with no hints." = "%lld kelime mahzeninde dinleniyor. Küpü yarın aç ve onları ipucu olmadan söyle.";
 "%lld words go into a qvevri · open it in a minute" = "%lld kelime küpe giriyor · bir dakika sonra aç";
 "%lld words go into a qvevri · open it tomorrow" = "%lld kelime küpe giriyor · yarın aç";
+"A new Georgian word every day, letter by letter." = "Her gün yeni bir Gürcüce kelime, harf harf.";
 "A qvevri is ready to open" = "Bir küp açılmaya hazır";
 "A qvevri rests one minute per day instead of a real day." = "Küp gerçek bir gün yerine her gün için bir dakika dinlenir.";
 "A sign in Georgian" = "Gürcüce bir tabela";
@@ -223,6 +224,7 @@
 "This is…" = "Bu…";
 "To the table" = "Sofraya";
 "Today and tomorrow" = "Bugün ve yarın";
+"Today's word" = "Günün kelimesi";
 "Trace the letter" = "Harfin üzerinden geç";
 "Trace to continue" = "Devam etmek için üzerinden geç";
 "Travel" = "Seyahat";
@@ -252,6 +254,7 @@
 "Who is this?" = "Bu kim?";
 "Who? When?" = "Kim? Ne zaman?";
 "Why Georgian?" = "Neden Gürcüce?";
+"Word of the day" = "Günün kelimesi";
 "YOUR NAME, %@" = "ADIN, %@";
 "Yes, I do" = "Evet, istiyorum";
 "Yes. %@ is %@" = "Evet. %@, “%@” demek";

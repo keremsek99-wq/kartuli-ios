@@ -18,6 +18,18 @@ struct RootView: View {
     @EnvironmentObject private var model: AppModel
 
     var body: some View {
+        #if DEBUG
+        if UserDefaults.standard.string(forKey: "demoScreen") == "widget" {
+            WidgetGalleryView()
+        } else {
+            routes
+        }
+        #else
+        routes
+        #endif
+    }
+
+    private var routes: some View {
         Group {
             switch model.route {
             case .welcome:

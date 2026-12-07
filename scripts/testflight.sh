@@ -133,8 +133,28 @@ security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN
 security list-keychains -d user -s "$KEYCHAIN_PATH"
 security default-keychain -s "$KEYCHAIN_PATH"
 
+# The widget extension's profile is fetched, or created the first time, with the App Store Connect key
+# (scripts/asc_signing.py), so it needs no secret of its own.
+WIDGET_ID="${BUNDLE_ID}.widget"
+WIDGET_PROFILE="${RUNNER_TEMP}/widget.mobileprovision"
+python3 scripts/asc_signing.py "$WIDGET_ID" "Kartuli Widget" "Kartuli Widget App Store" \
+  "${RUNNER_TEMP}/dist.p12" "$WIDGET_PROFILE"
+security cms -D -i "$WIDGET_PROFILE" > "${RUNNER_TEMP}/profile-widget.plist"
+NAME_WIDGET="$(/usr/libexec/PlistBuddy -c 'Print Name' "${RUNNER_TEMP}/profile-widget.plist")"
+WIDGET_UUID="$(/usr/libexec/PlistBuddy -c 'Print UUID' "${RUNNER_TEMP}/profile-widget.plist")"
+case "$NAME_WIDGET" in
+  ""|*[!A-Za-z0-9\ ._-]*)
+    echo "Widget profile name is empty or has characters this workflow will not embed."
+    exit 1
+    ;;
+esac
+mkdir -p "${HOME}/Library/MobileDevice/Provisioning Profiles"
+cp "$WIDGET_PROFILE" "${HOME}/Library/MobileDevice/Provisioning Profiles/${WIDGET_UUID}.mobileprovision"
+echo "Widget profile: name='${NAME_WIDGET}'"
+
 cat > Config/Signing.xcconfig <<XCCONFIG
 KARTULI_PROFILE_APP = ${NAME_APP}
+KARTULI_PROFILE_WIDGET = ${NAME_WIDGET}
 XCCONFIG
 
 cat > "${RUNNER_TEMP}/ExportOptions.plist" <<PLIST
@@ -156,6 +176,8 @@ cat > "${RUNNER_TEMP}/ExportOptions.plist" <<PLIST
 	<dict>
 		<key>${BUNDLE_ID}</key>
 		<string>${NAME_APP}</string>
+		<key>${WIDGET_ID}</key>
+		<string>${NAME_WIDGET}</string>
 	</dict>
 </dict>
 </plist>
@@ -197,6 +219,14 @@ echo "ASC_APP_ID is set. Uploading build ${BUILD_NUMBER}."
 mkdir -p "${HOME}/.private_keys"
 printf '%s' "$ASC_KEY_P8_BASE64" | base64 --decode > "${HOME}/.private_keys/AuthKey_${ASC_KEY_ID}.p8"
 chmod 600 "${HOME}/.private_keys/AuthKey_${ASC_KEY_ID}.p8"
+
+# A push to a signing/ branch proves signing and Apple's checks without adding a TestFlight build.
+if [[ "${GITHUB_REF:-}" == refs/heads/signing/* ]]; then
+  echo "Signing branch: validating with App Store Connect instead of uploading."
+  xcrun altool --validate-app -f "$IPA" -t ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
+  echo "Validation passed for build ${BUILD_NUMBER}. Nothing was uploaded."
+  exit 0
+fi
 
 if ! xcrun altool --upload-app -f "$IPA" -t ios --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"; then
   echo "Upload failed."
