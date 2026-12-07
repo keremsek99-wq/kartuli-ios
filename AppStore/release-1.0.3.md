@@ -38,8 +38,9 @@ Learn the 33 Georgian letters, 108 words and 36 sentences. No streaks to break: 
 ```
 language,letters,mkhedruli,read,write,speak,vocabulary,lessons,travel,tbilisi,qartuli,course,georgia
 ```
-**What's New** (312/4000)
+**What's New** (394/4000)
 ```
+A new widget puts a Georgian word of the day on your home screen and lock screen.
 The app now speaks Turkish and Russian: menus, lessons and meanings follow your iPhone's language.
 Six new lessons: around town, directions, shopping, transport, questions and people.
 Four new sentence units and two new street-sign rounds.
@@ -109,8 +110,9 @@ Alfabe, kelimeler ve cümleler
 ```
 gürcü,dil,dili,harfler,tiflis,batum,gürcistan,seyahat,okuma,yazma,konuşma,ders,georgian,mkhedruli
 ```
-**What's New** (278/4000)
+**What's New** (350/4000)
 ```
+Yeni widget: ana ekranda ve kilit ekranında her gün bir Gürcüce kelime.
 Uygulama artık Türkçe ve Rusça: menüler, dersler ve anlamlar iPhone'unun diline göre gösterilir.
 6 yeni ders: şehirde, yön tarifi, alışveriş, ulaşım, sorular ve insanlar.
 4 yeni cümle bölümü ve 2 yeni tabela turu.
@@ -171,8 +173,9 @@ Kartuli: учим грузинский
 ```
 язык,буквы,учить,изучение,грузия,тбилиси,батуми,чтение,письмо,разговорник,уроки,картули,georgian
 ```
-**What's New** (302/4000)
+**What's New** (379/4000)
 ```
+Новый виджет: грузинское слово дня на экране «Домой» и на экране блокировки.
 Приложение теперь на русском и турецком: меню, уроки и значения слов показываются на языке вашего iPhone.
 6 новых уроков: город, направления, покупки, транспорт, вопросы и люди.
 4 новых блока фраз и 2 новых раунда с вывесками.
@@ -233,8 +236,9 @@ Die 33 georgischen Buchstaben, 108 Wörter und 36 Sätze. Keine Serie, die reiß
 ```
 georgische,sprache,schrift,buchstaben,vokabeln,tiflis,tbilissi,georgien,reise,sprachkurs,lesen
 ```
-**What's New** (204/4000)
+**What's New** (284/4000)
 ```
+Neues Widget: jeden Tag ein georgisches Wort auf dem Home- und Sperrbildschirm.
 Sechs neue Lektionen: in der Stadt, Wegbeschreibung, Einkaufen, Verkehr, Fragen und Menschen.
 Vier neue Satzeinheiten und zwei neue Runden mit Straßenschildern.
 Menüs jetzt auch auf Türkisch und Russisch.
@@ -294,8 +298,9 @@ Kartuli: вивчай грузинську
 ```
 грузинська,мова,абетка,літери,вчити,розмовник,грузія,тбілісі,батумі,уроки,картулі,вимова,georgian
 ```
-**What's New** (160/4000)
+**What's New** (237/4000)
 ```
+Новий віджет: грузинське слово дня на головному екрані та екрані блокування.
 6 нових уроків: місто, напрямки, покупки, транспорт, запитання та люди.
 4 нові блоки фраз і 2 нові раунди з вивісками.
 Меню тепер також турецькою та російською.
@@ -355,8 +360,9 @@ Las 33 letras georgianas, 108 palabras y 36 frases. Sin rachas que romper: lo qu
 ```
 idioma,aprender,phrasebook,script,beginner,pronunciation,abc,batumi,caucasus,expat,trip,learning
 ```
-**What's New** (155/4000)
+**What's New** (243/4000)
 ```
+Nuevo widget: una palabra georgiana al día en la pantalla de inicio y en la de bloqueo.
 Seis lecciones nuevas: la ciudad, direcciones, compras, transporte, preguntas y personas.
 Cuatro unidades de frases nuevas y dos rondas nuevas de letreros.
 ```
@@ -399,6 +405,6 @@ Dos voces grabadas, femenina y masculina.
 
 ## Before submitting
 
-- Build: the latest 1.0.3 TestFlight build.
+- Build: 3701 or later (1.0.3, includes the widget).
 - Screenshots: upload `AppStore/screenshots/en`, `tr` and `ru` to their localizations (6.9-inch slot).
 - Review notes: unchanged from 1.0.2, plus: "Lessons 17 to 22, sentence units 6 to 9 and sign rounds 5 and 6 are new and part of Kartuli Full."
