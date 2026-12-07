@@ -1,0 +1,66 @@
+name: Audio for new content
+
+# Records clips only for course text that has none yet: synthesizes them, trims the silence,
+# then checks each with Georgian speech recognition and re-records any take it hears wrongly
+# (scripts/best_takes.py). Push a branch named audio/new-<anything>; the clips, the updated
+# voices.json and best-takes.md land on audio/new-result.
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "audio/new-*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: audio
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+      - name: List the text without clips
+        run: |
+          python3 - <<'PY'
+          import os, sys
+          sys.path.insert(0, "scripts")
+          import generate_audio as gen
+          missing = [t for t in gen.texts()
+                     if not any(os.path.exists(os.path.join(gen.OUT, gen.clip_name(v, t))) for v in gen.VOICES)]
+          open("audio-only.txt", "w", encoding="utf-8").write("\n".join(missing) + "\n")
+          print(len(missing), "items without clips:", " ".join(missing))
+          PY
+      - name: Synthesize
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: python3 scripts/generate_audio.py
+      - name: Trim the new clips
+        run: |
+          set -euo pipefail
+          new=$(git status --porcelain Kartuli/Audio | awk '/\.mp3$/ {print $2}')
+          if [ -n "$new" ]; then scripts/trim_audio.sh $new; fi
+      - name: Check and re-record
+        env:
+          AZURE_SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          AZURE_SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: python3 scripts/best_takes.py
+      - name: Publish on audio/new-result
+        if: always()
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B audio/new-result
+          git add -A Kartuli/Audio
+          git add -f best-takes.md audio-only.txt || true
+          git commit -m "Audio for new content" || echo "nothing to commit"
+          git push --force origin audio/new-result

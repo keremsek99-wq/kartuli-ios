@@ -382,6 +382,39 @@ public enum Curriculum {
                 Round(letters: [], word: Word("დილა", "dila", "morning"), wrongMeaning: "night"),
                 Round(letters: [], word: Word("ღამე", "ghame", "night"), wrongMeaning: "morning")
             ]
+        ),
+        Lesson(
+            id: 17,
+            title: "Around town",
+            rounds: [
+                Round(letters: [], word: Word("ქუჩა", "kucha", "street"), wrongMeaning: "bridge"),
+                Round(letters: [], word: Word("მეტრო", "met’ro", "metro"), wrongMeaning: "bus"),
+                Round(letters: [], word: Word("სასტუმრო", "sast’umro", "hotel"), wrongMeaning: "hospital"),
+                Round(letters: [], word: Word("მაღაზია", "maghazia", "shop"), wrongMeaning: "bank"),
+                Round(letters: [], word: Word("ბაზარი", "bazari", "market"), wrongMeaning: "park")
+            ]
+        ),
+        Lesson(
+            id: 18,
+            title: "Which way?",
+            rounds: [
+                Round(letters: [], word: Word("მარცხნივ", "martskhniv", "on the left"), wrongMeaning: "on the right"),
+                Round(letters: [], word: Word("მარჯვნივ", "marjvniv", "on the right"), wrongMeaning: "on the left"),
+                Round(letters: [], word: Word("პირდაპირ", "p’irdap’ir", "straight on"), wrongMeaning: "back"),
+                Round(letters: [], word: Word("ახლოს", "akhlos", "near"), wrongMeaning: "far"),
+                Round(letters: [], word: Word("შორს", "shors", "far"), wrongMeaning: "near")
+            ]
+        ),
+        Lesson(
+            id: 19,
+            title: "Shopping",
+            rounds: [
+                Round(letters: [], word: Word("ფასი", "pasi", "price"), wrongMeaning: "receipt"),
+                Round(letters: [], word: Word("ძვირი", "dzviri", "expensive"), wrongMeaning: "cheap"),
+                Round(letters: [], word: Word("იაფი", "iapi", "cheap"), wrongMeaning: "expensive"),
+                Round(letters: [], word: Word("ბარათი", "barati", "card"), wrongMeaning: "cash"),
+                Round(letters: [], word: Word("რამდენი", "ramdeni", "how much"), wrongMeaning: "when")
+            ]
         )
     ]
 
