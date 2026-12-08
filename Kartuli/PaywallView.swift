@@ -5,6 +5,7 @@ import KartuliKit
 struct PaywallView: View {
     @EnvironmentObject private var model: AppModel
     @Environment(\.dismiss) private var dismiss
+    @State private var restoring = false
 
     var body: some View {
         let store = model.store
@@ -52,7 +53,7 @@ struct PaywallView: View {
 
                     VStack(alignment: .leading, spacing: 14) {
                         line("\(offer.letters) more letters", "the whole alphabet, 33 in all", Palette.amber)
-                        line("\(offer.words) more words", "food, numbers, greetings, days", Palette.vine)
+                        line("\(offer.words) more words", "food, numbers, greetings, town, directions, shopping, transport, people", Palette.vine)
                         line("\(offer.sentences) more sentences", "ask where, say what you want", Palette.sky)
                         line("\(offer.signRounds) street-sign rounds", "read ten signs in a row", Palette.pomegranate)
                         line("Every qvevri", "all of it comes back through the cellar", Palette.violet)
@@ -63,26 +64,15 @@ struct PaywallView: View {
 
                     action(store)
 
-                    Button {
-                        Task {
-                            await store.restore()
-                            if model.isPremium { dismiss() }
-                        }
-                    } label: {
-                        Text("Restore a purchase")
-                            .font(Typo.display(15))
-                            .foregroundStyle(Palette.muted)
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 44)
-                    }
-                    .buttonStyle(.plain)
+                    RestorePurchaseButton(busy: $restoring) { dismiss() }
                 }
                 .padding(24)
             }
             .foregroundStyle(Palette.text)
         }
         .onChange(of: model.isPremium) { _, unlocked in
-            if unlocked { dismiss() }
+            // After a restore the paywall closes once the learner has read that it worked.
+            if unlocked && !restoring { dismiss() }
         }
         .task {
             if store.product == nil { await store.loadProduct() }

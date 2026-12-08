@@ -16,7 +16,6 @@
 "%lld of %lld slipped. It rests one more day, then you try again." = "Ускользнуло: %lld из %lld. Кувшин постоит ещё день, потом попробуй снова.";
 "%lld of 3 stars" = "Звёзд: %lld из 3";
 "%lld of 33 letters" = "Букв: %lld из 33";
-"%lld on the table" = "На столе: %lld";
 "%lld qvevri ready to open" = "Готово к открытию: %lld";
 "%lld ready" = "Готово: %lld";
 "%lld served" = "Подано: %lld";
@@ -35,10 +34,13 @@
 "Back to the cellar" = "Обратно в погреб";
 "Behaves as if the purchase were owned. Turn off to see the paywall." = "Работает так, будто покупка сделана. Выключи, чтобы увидеть экран оплаты.";
 "Best run: %lld in a row" = "Лучшая серия: %lld подряд";
+"Checking your purchases…" = "Проверяем покупки…";
 "City centre" = "Центр города";
 "Clear the drawing" = "Стереть рисунок";
 "Close" = "Закрыть";
 "Comes in lesson %lld" = "Появится в уроке %lld";
+"Continue" = "Продолжить";
+"Could not restore" = "Не удалось восстановить";
 "Do you want tea?" = "Хочешь чаю?";
 "Do you want…?" = "Хочешь…?";
 "Done" = "Готово";
@@ -51,6 +53,7 @@
 "Every sign on %@." = "%@: прочитаны все вывески.";
 "Every word was there. This jar rests longer before the next opening." = "Все слова на месте. До следующего открытия кувшин постоит дольше.";
 "Everything is unlocked" = "Всё открыто";
+"Everything is unlocked again on this device." = "На этом устройстве снова всё открыто.";
 "Family" = "Семья";
 "Fast rest" = "Быстрая выдержка";
 "Finish a lesson and its words are sealed here to rest." = "Закончи урок, и его слова запечатают здесь настаиваться.";
@@ -71,6 +74,7 @@
 "Hear the word" = "Послушать слово";
 "Hear when a qvevri is ready to open." = "Узнавай, когда кувшин готов к открытию.";
 "Hello and thanks" = "Привет и спасибо";
+"Hide finished" = "Скрыть пройденные";
 "How much is it?" = "Сколько стоит?";
 "How much is the coffee?" = "Сколько стоит кофе?";
 "How much?" = "Сколько?";
@@ -97,13 +101,13 @@
 "It meant: %@" = "Значение: %@";
 "It says: %@" = "Здесь написано: %@";
 "It was %@. Listen once more." = "Это была %@. Послушай ещё раз.";
+"Kartuli Full · opens after lesson %lld" = "Kartuli Full · откроется после урока %lld";
 "Keep going" = "Продолжить";
 "Keep my progress" = "Сохранить прогресс";
 "LETTERS HARVESTED" = "СОБРАННЫЕ БУКВЫ";
-"Leave" = "Выйти";
-"Leave this lesson?" = "Выйти из урока?";
 "Left or right?" = "Налево или направо?";
 "Lesson %lld" = "Урок %lld";
+"Lesson %lld and everything after it open with one payment. What you have learned stays yours." = "Урок %lld и всё дальше открываются одним платежом. Всё выученное остаётся с тобой.";
 "Lesson %lld done" = "Урок %lld пройден";
 "Lesson %lld, locked" = "Урок %lld, закрыт";
 "Letter %@" = "Буква %@";
@@ -124,6 +128,7 @@
 "New town" = "Новый город";
 "Next" = "Дальше";
 "Next sign" = "Следующая вывеска";
+"No purchase found" = "Покупка не найдена";
 "No wine for me, thanks" = "Вина не надо, спасибо";
 "No, it is near" = "Нет, близко";
 "Not harvested yet" = "Ещё не собрана";
@@ -135,6 +140,7 @@
 "Now read a word" = "Теперь прочитай слово";
 "Numbers 1 to 5" = "Числа от 1 до 5";
 "Numbers 6 to 10" = "Числа от 6 до 10";
+"OK" = "ОК";
 "Off. Turn notifications on for Kartuli in the Settings app." = "Выключено. Включи уведомления Kartuli в приложении «Настройки».";
 "Old town" = "Старый город";
 "Once more" = "Ещё раз";
@@ -146,6 +152,7 @@
 "Open what’s ready" = "Открыть готовые";
 "Opens after lesson %lld" = "Откроется после урока %lld";
 "Option %@" = "Вариант %@";
+"Part of Kartuli Full" = "Входит в Kartuli Full";
 "People" = "Люди";
 "Pick a letter, then its sound" = "Выбери букву, потом её звук";
 "Pick the missing word" = "Выбери пропущенное слово";
@@ -154,6 +161,7 @@
 "Play the sound again" = "Повторить звук";
 "Plot twist: %@ is %@" = "Неожиданно: %@ — это «%@»";
 "Profile" = "Профиль";
+"Purchase restored" = "Покупка восстановлена";
 "Questions" = "Вопросы";
 "REMINDERS" = "НАПОМИНАНИЯ";
 "Read 10 signs" = "Прочитай 10 вывесок";
@@ -178,6 +186,7 @@
 "See the result" = "Посмотреть результат";
 "Sentences" = "Фразы";
 "Shopping" = "Покупки";
+"Show finished (%lld)" = "Показать пройденные (%lld)";
 "Skip for now" = "Пока пропустить";
 "Sound %@" = "Звук %@";
 "Spell it" = "Собери слово";
@@ -201,8 +210,10 @@
 "Tbilisi, the capital" = "Тбилиси, столица";
 "Tell me when a qvevri is ready" = "Сообщать, когда кувшин готов";
 "Tell me when it is ready" = "Сообщить, когда будет готово";
+"That was the last free lesson" = "Это был последний бесплатный урок";
 "That's it." = "Именно.";
 "That’s it" = "Именно так";
+"The App Store could not be reached. Check your connection and try again." = "Не удалось связаться с App Store. Проверь подключение и попробуй снова.";
 "The door is here" = "Дверь здесь";
 "The first %lld lessons are yours for good. One payment opens the rest." = "Первые %lld урока остаются твоими навсегда. Один платёж открывает остальное.";
 "The hotel is on the right" = "Гостиница справа";
@@ -213,6 +224,7 @@
 "The store cannot be reached right now." = "Магазин сейчас недоступен.";
 "The word was %@." = "Нужное слово: %@.";
 "These words are yours now." = "Теперь эти слова твои.";
+"This Apple Account has no Kartuli Full purchase. If you bought it with another account, sign in with that one and try again." = "На этом Аккаунте Apple нет покупки Kartuli Full. Если покупка сделана с другого аккаунта, войди в него и попробуй снова.";
 "This cannot be undone." = "Это нельзя отменить.";
 "This is Tbilisi" = "Это Тбилиси";
 "This is a lari" = "Это лари";
@@ -255,6 +267,7 @@
 "Who? When?" = "Кто? Когда?";
 "Why Georgian?" = "Почему грузинский?";
 "Word of the day" = "Слово дня";
+"Words learned: %lld" = "Выучено слов: %lld";
 "YOUR NAME, %@" = "ТВОЁ ИМЯ, %@";
 "Yes, I do" = "Да, хочу";
 "Yes. %@ is %@" = "Да. %@ — это «%@»";
@@ -269,7 +282,6 @@
 "Your cellar is empty" = "Погреб пуст";
 "Your letters make sentences now" = "Из твоих букв уже складываются фразы";
 "Your name in Georgian letters" = "Твоё имя грузинскими буквами";
-"Your place in it is not saved. You would start it again from the beginning." = "Место в уроке не сохранится. Придётся начать сначала.";
 "Your qvevri are resting" = "Кувшины настаиваются";
 "Your seat: %@" = "Твоё место: %@";
 "Your table" = "Твой стол";
@@ -343,7 +355,7 @@
 "fire" = "огонь";
 "first name" = "имя";
 "five" = "пять";
-"food, numbers, greetings, days" = "еда, числа, приветствия, дни";
+"food, numbers, greetings, town, directions, shopping, transport, people" = "еда, числа, приветствия, город, направления, покупки, транспорт, люди";
 "four" = "четыре";
 "friend" = "друг";
 "fruit" = "фрукты";

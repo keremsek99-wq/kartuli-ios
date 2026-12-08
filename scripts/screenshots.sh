@@ -16,7 +16,7 @@ xcrun simctl bootstatus "$UDID" -b
 xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
 xcrun simctl install "$UDID" "$APP"
 
-SCREENS="welcome name home lesson phrases signs paywall cellar profile table widget"
+SCREENS="welcome name home lesson phrases signs paywall cellar profile table letters widget"
 for LANG in en tr ru it es; do
   case "$LANG" in
     en) LOCALE=en_US; NAME=Nino ;;

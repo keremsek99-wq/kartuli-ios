@@ -18,12 +18,13 @@ struct LessonView: View {
     }
 
     @EnvironmentObject private var model: AppModel
+    @Environment(\.scenePhase) private var scenePhase
     let lesson: Lesson
     private let steps: [Step]
     @State private var position = 0
     @State private var sealing = false
     @State private var missed: [Round] = []
-    @State private var confirmQuit = false
+    @State private var resumed = false
 
     init(lesson: Lesson) {
         self.lesson = lesson
@@ -70,7 +71,26 @@ struct LessonView: View {
     }
 
     private func quit() {
+        keepPlace()
         model.route = model.saved.completedLessons > 0 ? .home : .name
+    }
+
+    /// Remember the step the learner is on, so leaving loses nothing.
+    private func keepPlace() {
+        guard position > 0, steps[position] != .win else { return }
+        let place = AppModel.LessonPlace(lessonID: lesson.id, position: position, steps: steps.count, missed: missed.map { $0.word.glyph })
+        if model.saved.lessonPlace != place { model.saved.lessonPlace = place }
+    }
+
+    /// Start where the learner left this lesson, if they did.
+    private func resume() {
+        guard !resumed else { return }
+        resumed = true
+        guard let place = model.saved.lessonPlace, place.lessonID == lesson.id, place.steps == steps.count,
+              place.position > 0, place.position < steps.count - 1 else { return }
+        let candidates = lesson.rounds + lesson.bonusWords.indices.compactMap { Practice.extraRound(lesson: lesson, index: $0) }
+        missed = place.missed.compactMap { glyph in candidates.first { $0.word.glyph == glyph } }
+        position = place.position
     }
 
     var body: some View {
@@ -78,10 +98,8 @@ struct LessonView: View {
         Screen {
             VStack(alignment: .leading, spacing: 20) {
                 if step != .win {
-                    CloseBar(total: steps.count - 1, done: position + 1) {
-                        // Leaving on the first step loses nothing, so it needs no question.
-                        if position == 0 { quit() } else { confirmQuit = true }
-                    }
+                    // Leaving keeps the learner's place, so it needs no question.
+                    CloseBar(total: steps.count - 1, done: position + 1, onClose: quit)
                 }
                 Group {
                     switch step {
@@ -141,11 +159,14 @@ struct LessonView: View {
             }
         }
         .animation(.easeInOut(duration: 0.2), value: position)
-        .confirmationDialog("Leave this lesson?", isPresented: $confirmQuit, titleVisibility: .visible) {
-            Button("Leave", role: .destructive) { quit() }
-            Button("Keep going", role: .cancel) {}
-        } message: {
-            Text("Your place in it is not saved. You would start it again from the beginning.")
+        .onAppear(perform: resume)
+        .onChange(of: position) { _, now in
+            // Finished: the next visit starts at the beginning again.
+            if steps[now] == .win, model.saved.lessonPlace?.lessonID == lesson.id { model.saved.lessonPlace = nil }
+        }
+        .onChange(of: scenePhase) { _, phase in
+            // The app may be closed from the background; keep the place before that can happen.
+            if phase != .active { keepPlace() }
         }
     }
 }
@@ -438,6 +459,7 @@ struct WinStep: View {
     @EnvironmentObject private var model: AppModel
     let lesson: Lesson
     let onDone: () -> Void
+    @State private var freeNoteClosed = false
 
     private var ownedAfter: [String] { Curriculum.lettersOwned(afterLessons: lesson.id) }
 
@@ -501,7 +523,44 @@ struct WinStep: View {
             } else {
                 Spacer(minLength: 0)
             }
+            // The last free lesson, finished for the first time: say plainly what comes next, once, and let it be closed.
+            if lesson.id == Access.freeLessons, lesson.id == model.saved.completedLessons + 1, !model.isPremium, !freeNoteClosed {
+                freeNote
+            }
             PrimaryButton(title: "Seal them in a qvevri", action: onDone)
         }
+    }
+
+    private var freeNote: some View {
+        HStack(alignment: .top, spacing: 12) {
+            Image(systemName: "lock.open.fill")
+                .font(.system(size: 17, weight: .bold))
+                .foregroundStyle(Palette.amber)
+                .padding(.top, 2)
+            VStack(alignment: .leading, spacing: 3) {
+                Text("That was the last free lesson")
+                    .font(Typo.display(16))
+                Text("Lesson \(Access.freeLessons + 1) and everything after it open with one payment. What you have learned stays yours.")
+                    .font(Typo.label(13))
+                    .foregroundStyle(Palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            Spacer(minLength: 0)
+            Button {
+                withAnimation(.easeInOut(duration: 0.2)) { freeNoteClosed = true }
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.system(size: 13, weight: .bold))
+                    .foregroundStyle(Palette.muted)
+                    .frame(width: 36, height: 36)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Close")
+        }
+        .padding(.leading, 14)
+        .padding(.vertical, 12)
+        .padding(.trailing, 4)
+        .foregroundStyle(Palette.text)
+        .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Palette.cellar))
     }
 }

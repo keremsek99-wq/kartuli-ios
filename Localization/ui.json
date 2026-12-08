@@ -101,12 +101,6 @@
   "Lettere: %lld su 33",
   "Letras: %lld de 33"
  ],
- "%lld on the table": [
-  "Sofrada %lld",
-  "На столе: %lld",
-  "A tavola: %lld",
-  "En la mesa: %lld"
- ],
  "%lld qvevri ready to open": [
   "Açılmaya hazır %lld küp",
   "Готово к открытию: %lld",
@@ -418,18 +412,6 @@
   "СОБРАННЫЕ БУКВЫ",
   "LETTERE RACCOLTE",
   "LETRAS COSECHADAS"
- ],
- "Leave": [
-  "Çık",
-  "Выйти",
-  "Esci",
-  "Salir"
- ],
- "Leave this lesson?": [
-  "Dersten çıkılsın mı?",
-  "Выйти из урока?",
-  "Uscire dalla lezione?",
-  "¿Salir de la lección?"
  ],
  "Lesson %lld": [
   "%lld. ders",
@@ -1169,12 +1151,6 @@
   "Il tuo nome in lettere georgiane",
   "Tu nombre en letras georgianas"
  ],
- "Your place in it is not saved. You would start it again from the beginning.": [
-  "Bulunduğun yer kaydedilmez. Dersi baştan başlarsın.",
-  "Место в уроке не сохранится. Придётся начать сначала.",
-  "Il punto in cui sei non viene salvato. Ricominceresti la lezione da capo.",
-  "No se guarda dónde te quedaste. Tendrías que empezar la lección desde el principio."
- ],
  "Your qvevri are resting": [
   "Küplerin dinleniyor",
   "Кувшины настаиваются",
@@ -1210,12 +1186,6 @@
   "дней занятий",
   "giorni di studio",
   "días de práctica"
- ],
- "food, numbers, greetings, days": [
-  "yemek, sayılar, selamlaşma, günler",
-  "еда, числа, приветствия, дни",
-  "cibo, numeri, saluti, giorni",
-  "comida, números, saludos, días"
  ],
  "letters": [
   "harf",
@@ -1282,5 +1252,107 @@
   "Каждый день новое грузинское слово, буква за буквой.",
   "Ogni giorno una nuova parola georgiana, lettera per lettera.",
   "Cada día una palabra georgiana nueva, letra por letra."
+ ],
+ "Checking your purchases…": [
+  "Satın alımların kontrol ediliyor…",
+  "Проверяем покупки…",
+  "Controllo degli acquisti…",
+  "Comprobando tus compras…"
+ ],
+ "Purchase restored": [
+  "Satın alma geri yüklendi",
+  "Покупка восстановлена",
+  "Acquisto ripristinato",
+  "Compra restaurada"
+ ],
+ "No purchase found": [
+  "Satın alma bulunamadı",
+  "Покупка не найдена",
+  "Nessun acquisto trovato",
+  "No se encontró ninguna compra"
+ ],
+ "Could not restore": [
+  "Geri yüklenemedi",
+  "Не удалось восстановить",
+  "Ripristino non riuscito",
+  "No se pudo restaurar"
+ ],
+ "Everything is unlocked again on this device.": [
+  "Bu cihazda her şey yeniden açıldı.",
+  "На этом устройстве снова всё открыто.",
+  "Su questo dispositivo è di nuovo tutto sbloccato.",
+  "Todo vuelve a estar desbloqueado en este dispositivo."
+ ],
+ "This Apple Account has no Kartuli Full purchase. If you bought it with another account, sign in with that one and try again.": [
+  "Bu Apple Hesabında Kartuli Full satın alımı yok. Başka bir hesapla aldıysan o hesapla giriş yap ve yeniden dene.",
+  "На этом Аккаунте Apple нет покупки Kartuli Full. Если покупка сделана с другого аккаунта, войди в него и попробуй снова.",
+  "Questo Account Apple non ha acquistato Kartuli Full. Se l'hai comprato con un altro account, accedi con quello e riprova.",
+  "Esta cuenta de Apple no tiene la compra de Kartuli Full. Si la hiciste con otra cuenta, inicia sesión con ella y vuelve a intentarlo."
+ ],
+ "The App Store could not be reached. Check your connection and try again.": [
+  "App Store'a ulaşılamadı. Bağlantını kontrol et ve yeniden dene.",
+  "Не удалось связаться с App Store. Проверь подключение и попробуй снова.",
+  "Impossibile raggiungere l'App Store. Controlla la connessione e riprova.",
+  "No se pudo conectar con el App Store. Revisa tu conexión y vuelve a intentarlo."
+ ],
+ "OK": [
+  "Tamam",
+  "ОК",
+  "OK",
+  "Aceptar"
+ ],
+ "food, numbers, greetings, town, directions, shopping, transport, people": [
+  "yemek, sayılar, selamlaşma, şehir, yön tarifi, alışveriş, ulaşım, insanlar",
+  "еда, числа, приветствия, город, направления, покупки, транспорт, люди",
+  "cibo, numeri, saluti, città, indicazioni, acquisti, trasporti, persone",
+  "comida, números, saludos, ciudad, direcciones, compras, transporte, personas"
+ ],
+ "That was the last free lesson": [
+  "Bu son ücretsiz dersti",
+  "Это был последний бесплатный урок",
+  "Era l'ultima lezione gratuita",
+  "Era la última lección gratuita"
+ ],
+ "Lesson %lld and everything after it open with one payment. What you have learned stays yours.": [
+  "%lld. ders ve sonrası tek ödemeyle açılır. Öğrendiklerin senin kalır.",
+  "Урок %lld и всё дальше открываются одним платежом. Всё выученное остаётся с тобой.",
+  "La lezione %lld e tutto il resto si aprono con un solo pagamento. Quello che hai imparato resta tuo.",
+  "La lección %lld y todo lo que sigue se abren con un solo pago. Lo que has aprendido sigue siendo tuyo."
+ ],
+ "Continue": [
+  "Devam et",
+  "Продолжить",
+  "Riprendi",
+  "Continuar"
+ ],
+ "Words learned: %lld": [
+  "Öğrenilen kelime: %lld",
+  "Выучено слов: %lld",
+  "Parole imparate: %lld",
+  "Palabras aprendidas: %lld"
+ ],
+ "Part of Kartuli Full": [
+  "Kartuli Full'a dahil",
+  "Входит в Kartuli Full",
+  "Incluso in Kartuli Full",
+  "Incluido en Kartuli Full"
+ ],
+ "Kartuli Full · opens after lesson %lld": [
+  "Kartuli Full · %lld. dersten sonra açılır",
+  "Kartuli Full · откроется после урока %lld",
+  "Kartuli Full · si apre dopo la lezione %lld",
+  "Kartuli Full · se abre después de la lección %lld"
+ ],
+ "Hide finished": [
+  "Bitenleri gizle",
+  "Скрыть пройденные",
+  "Nascondi completati",
+  "Ocultar terminados"
+ ],
+ "Show finished (%lld)": [
+  "Bitenleri göster (%lld)",
+  "Показать пройденные (%lld)",
+  "Mostra completati (%lld)",
+  "Mostrar terminados (%lld)"
  ]
 }

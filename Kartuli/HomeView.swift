@@ -8,8 +8,10 @@ struct HomeView: View {
     @State private var showCellar = false
     @State private var showOptions = false
     @State private var showTable = false
-    @State private var letterPick: LetterPick?
+    @State private var showLetters = false
     @State private var showPaywall = false
+    @State private var showFinishedSigns = false
+    @State private var showFinishedPhrases = false
 
     /// Open a paid part of the app, or the paywall when it is not owned yet.
     private func go(_ route: AppModel.Route, free: Bool) {
@@ -39,7 +41,6 @@ struct HomeView: View {
                         }
                         signSection
                         phraseSection
-                        letters(owned: owned)
                     }
                     .padding(.bottom, 12)
                 }
@@ -61,6 +62,7 @@ struct HomeView: View {
             case "cellar": showCellar = true
             case "profile": showOptions = true
             case "table": showTable = true
+            case "letters": showLetters = true
             default: break
             }
             model.demoSheet = nil
@@ -81,30 +83,37 @@ struct HomeView: View {
             PaywallView()
                 .environmentObject(model)
         }
-        .sheet(item: $letterPick) { pick in
-            LetterSheet(glyph: pick.glyph)
+        .sheet(isPresented: $showLetters) {
+            LettersView()
                 .environmentObject(model)
-                .presentationDetents([.medium, .large])
         }
     }
 
+    /// The badge says it is the profile; the chip says what it counts (words recalled cleanly three times).
     private var header: some View {
-        HStack {
+        HStack(spacing: 10) {
             Button {
                 showOptions = true
             } label: {
-                Text(model.nameGlyphs.first ?? "ქ")
-                    .font(Typo.georgian(26))
-                    .foregroundStyle(Palette.night)
+                HStack(spacing: 10) {
+                    Text(model.nameGlyphs.first ?? "ქ")
+                        .font(Typo.georgian(24))
+                        .foregroundStyle(Palette.night)
+                        .frame(width: 44, height: 44)
+                        .background(RoundedRectangle(cornerRadius: 15, style: .continuous).fill(Palette.amber))
+                        .background(RoundedRectangle(cornerRadius: 15, style: .continuous).fill(Palette.amberEdge).offset(y: 4))
+                    Text("Profile")
+                        .font(Typo.display(16))
+                        .foregroundStyle(Palette.text)
+                }
+                .padding(.bottom, 4)
             }
-            .buttonStyle(Press3D(fill: Palette.amber, edge: Palette.amberEdge, radius: 15, depth: 4))
-            .frame(width: 44, height: 48)
-            .accessibilityLabel("Profile")
+            .buttonStyle(.plain)
             Spacer()
             Button {
                 showTable = true
             } label: {
-                Chip(text: "\(Cellar.servedWords(model.saved.jars)) on the table", ink: Palette.vine)
+                Chip(text: "Words learned: \(Cellar.servedWords(model.saved.jars))", ink: Palette.vine)
             }
             .buttonStyle(.plain)
         }
@@ -137,27 +146,43 @@ struct HomeView: View {
         .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Palette.cellar))
     }
 
+    /// The jar beside its count, not above it: the letters grid it used to sit over now opens from here.
     private func harvest(owned: Int) -> some View {
-        VStack(spacing: 6) {
-            Qvevri(level: Double(owned) / 33, clay: Palette.cellar, liquid: Palette.amber, lid: Palette.edge)
-                .frame(width: 150, height: 150)
-            // The count sits under the jar: inside it, the number crossed the wine line and half of it vanished.
-            HStack(alignment: .firstTextBaseline, spacing: 4) {
-                Text("\(owned)")
-                    .font(Typo.display(40))
+        Button {
+            Haptic.tap()
+            showLetters = true
+        } label: {
+            HStack(spacing: 16) {
+                Qvevri(level: Double(owned) / 33, clay: Palette.raised, liquid: Palette.amber, lid: Palette.edge)
+                    .frame(width: 84, height: 84)
+                VStack(alignment: .leading, spacing: 2) {
+                    // The count sits beside the jar: inside it, the number crossed the wine line and half of it vanished.
+                    HStack(alignment: .firstTextBaseline, spacing: 4) {
+                        Text("\(owned)")
+                            .font(Typo.display(36))
+                            .foregroundStyle(Palette.amber)
+                        Text("/ 33")
+                            .font(Typo.display(20))
+                            .foregroundStyle(Palette.muted)
+                    }
+                    Text("LETTERS HARVESTED")
+                        .font(Typo.label(12))
+                        .tracking(1)
+                        .foregroundStyle(Palette.muted)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 15, weight: .bold))
                     .foregroundStyle(Palette.amber)
-                Text("/ 33")
-                    .font(Typo.display(22))
-                    .foregroundStyle(Palette.muted)
             }
-            Text("LETTERS HARVESTED")
-                .font(Typo.label(13))
-                .tracking(1)
-                .foregroundStyle(Palette.muted)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 10)
+            .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Palette.cellar))
         }
-        .frame(maxWidth: .infinity)
+        .buttonStyle(.plain)
         .accessibilityElement()
         .accessibilityLabel("\(owned) of 33 letters")
+        .accessibilityAddTraits(.isButton)
     }
 
     /// Every lesson as a stop on a line: finished ones can be played again, the next one glows, the rest wait.
@@ -228,6 +253,11 @@ struct HomeView: View {
                     if !model.canOpen(lessonID: next.id) {
                         Image(systemName: "lock.fill")
                             .font(.system(size: 15, weight: .bold))
+                    } else if model.saved.lessonPlace?.lessonID == next.id {
+                        Text("Continue")
+                            .font(Typo.display(19))
+                        Text(verbatim: "·")
+                            .font(Typo.display(19))
                     }
                     (next.title.map { Text(loc: $0) } ?? Text("Lesson \(next.id)"))
                         .font(Typo.display(19))
@@ -277,12 +307,19 @@ struct HomeView: View {
     @ViewBuilder private var signSection: some View {
         let done = model.saved.completedLessons
         let firstLocked = SignRound.all.first { done < $0.afterLesson }?.id
-        let shown = SignRound.all.filter { done >= $0.afterLesson || $0.id == firstLocked }
+        let reachable = SignRound.all.filter { done >= $0.afterLesson || $0.id == firstLocked }
+        let finished = reachable.filter { model.signStars($0.id) == 3 }
+        let shown = showFinishedSigns ? reachable : reachable.filter { model.signStars($0.id) < 3 }
         VStack(alignment: .leading, spacing: 10) {
-            Text("Street signs")
-                .font(Typo.display(16))
+            HStack {
+                Text("Street signs")
+                    .font(Typo.display(16))
+                Spacer()
+                foldButton(count: finished.count, open: $showFinishedSigns, ink: Palette.sky)
+            }
             ForEach(shown) { round in
                 let open = done >= round.afterLesson
+                let paid = !model.isPremium && !Access.isFree(signRoundID: round.id)
                 let stars = model.signStars(round.id)
                 Button {
                     guard open else { return }
@@ -290,7 +327,7 @@ struct HomeView: View {
                     go(.signs(round.id), free: Access.isFree(signRoundID: round.id))
                 } label: {
                     HStack(spacing: 12) {
-                        Image(systemName: open ? "signpost.right.fill" : "lock.fill")
+                        Image(systemName: open && !paid ? "signpost.right.fill" : "lock.fill")
                             .font(.system(size: 15, weight: .bold))
                             .foregroundStyle(open ? Palette.night : Palette.locked)
                             .frame(width: 36, height: 36)
@@ -299,12 +336,10 @@ struct HomeView: View {
                             Text(loc: round.title)
                                 .font(Typo.display(16))
                                 .foregroundStyle(open ? Palette.text : Palette.locked)
-                            Text(open ? "Read 10 signs" : "Opens after lesson \(round.afterLesson)")
-                                .font(Typo.label(12))
-                                .foregroundStyle(open ? Palette.muted : Palette.locked)
+                            lockNote(open: open, paid: paid, afterLesson: round.afterLesson, openText: "Read 10 signs")
                         }
                         Spacer()
-                        if open {
+                        if open && !paid {
                             HStack(spacing: 2) {
                                 ForEach(0..<3, id: \.self) { slot in
                                     Image(systemName: slot < stars ? "star.fill" : "star")
@@ -330,18 +365,22 @@ struct HomeView: View {
     private var phraseSection: some View {
         let done = model.saved.donePhrases ?? []
         return VStack(alignment: .leading, spacing: 10) {
+            // Open units and the next one to come; the rest would only make the screen longer. Finished ones fold away.
+            let firstLocked = Phrasebook.units.first { model.saved.completedLessons < $0.unlockAfterLesson }?.id
+            let reachable = Phrasebook.units.filter { model.saved.completedLessons >= $0.unlockAfterLesson || $0.id == firstLocked }
+            let finishedCount = reachable.filter { done.contains($0.id) }.count
             HStack {
                 Text("Sentences")
                     .font(Typo.display(16))
                 Spacer()
+                foldButton(count: finishedCount, open: $showFinishedPhrases, ink: Palette.violet)
                 Text("\(done.count) / \(Phrasebook.units.count)")
                     .font(Typo.display(15))
                     .foregroundStyle(Palette.violet)
             }
-            // Open units and the next one to come; the rest would only make the screen longer.
-            let firstLocked = Phrasebook.units.first { model.saved.completedLessons < $0.unlockAfterLesson }?.id
-            ForEach(Phrasebook.units.filter { model.saved.completedLessons >= $0.unlockAfterLesson || $0.id == firstLocked }) { unit in
+            ForEach(reachable.filter { showFinishedPhrases || !done.contains($0.id) }) { unit in
                 let open = model.saved.completedLessons >= unit.unlockAfterLesson
+                let paid = !model.isPremium && !Access.isFree(phraseUnitID: unit.id)
                 let finished = done.contains(unit.id)
                 Button {
                     guard open else { return }
@@ -349,7 +388,7 @@ struct HomeView: View {
                     go(.phrases(unit.id), free: Access.isFree(phraseUnitID: unit.id))
                 } label: {
                     HStack(spacing: 12) {
-                        Image(systemName: finished ? "checkmark" : (open ? "text.bubble.fill" : "lock.fill"))
+                        Image(systemName: finished ? "checkmark" : (open && !paid ? "text.bubble.fill" : "lock.fill"))
                             .font(.system(size: 15, weight: .bold))
                             .foregroundStyle(open ? Palette.night : Palette.locked)
                             .frame(width: 36, height: 36)
@@ -358,9 +397,13 @@ struct HomeView: View {
                             Text(verbatim: open ? unit.frame : loc(unit.title))
                                 .font(open ? Typo.georgian(18, weight: 600) : Typo.display(16))
                                 .foregroundStyle(open ? Palette.text : Palette.locked)
-                            (open ? Text(loc: unit.title) : Text("Opens after lesson \(unit.unlockAfterLesson)"))
-                                .font(Typo.label(12))
-                                .foregroundStyle(open ? Palette.muted : Palette.locked)
+                            if open && !paid {
+                                Text(loc: unit.title)
+                                    .font(Typo.label(12))
+                                    .foregroundStyle(Palette.muted)
+                            } else {
+                                lockNote(open: open, paid: paid, afterLesson: unit.unlockAfterLesson, openText: "Read 10 signs")
+                            }
                         }
                         Spacer()
                         if open {
@@ -380,35 +423,35 @@ struct HomeView: View {
         }
     }
 
-    private func letters(owned: [String]) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            HStack {
-                Text("Letters")
-                    .font(Typo.display(16))
-                Spacer()
-                Text("\(owned.count) / 33")
-                    .font(Typo.display(15))
-                    .foregroundStyle(Palette.amber)
+    /// Under a locked or paid row: when it opens, and whether it is part of Kartuli Full.
+    @ViewBuilder private func lockNote(open: Bool, paid: Bool, afterLesson: Int, openText: LocalizedStringKey) -> some View {
+        Group {
+            if open && paid {
+                Text("Part of Kartuli Full")
+            } else if open {
+                Text(openText)
+            } else if paid {
+                Text("Kartuli Full · opens after lesson \(afterLesson)")
+            } else {
+                Text("Opens after lesson \(afterLesson)")
             }
-            // Seven across, so each letter is big enough to tap.
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 7), count: 7), spacing: 7) {
-                ForEach(Curriculum.teachingOrder, id: \.self) { glyph in
-                    let mine = owned.contains(glyph)
-                    Button {
-                        Haptic.tap()
-                        letterPick = LetterPick(glyph: glyph)
-                    } label: {
-                        Text(glyph)
-                            .font(Typo.georgian(22, weight: 600))
-                            .foregroundStyle(mine ? Palette.night : Palette.locked)
-                            .frame(maxWidth: .infinity)
-                            .aspectRatio(1, contentMode: .fit)
-                            .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(mine ? Palette.amber : Palette.cellar))
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(mine ? "Letter \(glyph)" : "Letter \(glyph), not harvested yet")
-                }
+        }
+        .font(Typo.label(12))
+        .foregroundStyle(open && !paid ? Palette.muted : Palette.locked)
+    }
+
+    /// "Finished (3)": shows or folds away the rows already done, so Home stays short as the course goes on.
+    @ViewBuilder private func foldButton(count: Int, open: Binding<Bool>, ink: Color) -> some View {
+        if count > 0 {
+            Button {
+                withAnimation(.easeInOut(duration: 0.2)) { open.wrappedValue.toggle() }
+            } label: {
+                Text(open.wrappedValue ? "Hide finished" : "Show finished (\(count))")
+                    .font(Typo.label(13))
+                    .foregroundStyle(ink)
+                    .frame(height: 32)
             }
+            .buttonStyle(.plain)
         }
     }
 }

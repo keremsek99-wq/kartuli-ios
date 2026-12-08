@@ -16,7 +16,6 @@
 "%lld of %lld slipped. It rests one more day, then you try again." = "%2$lld kelimeden %1$lld tanesi kaçtı. Küp bir gün daha dinlenecek, sonra yeniden dene.";
 "%lld of 3 stars" = "3 yıldızdan %lld";
 "%lld of 33 letters" = "33 harften %lld";
-"%lld on the table" = "Sofrada %lld";
 "%lld qvevri ready to open" = "Açılmaya hazır %lld küp";
 "%lld ready" = "%lld hazır";
 "%lld served" = "%lld ikram edildi";
@@ -35,10 +34,13 @@
 "Back to the cellar" = "Mahzene dön";
 "Behaves as if the purchase were owned. Turn off to see the paywall." = "Satın alınmış gibi davranır. Ödeme ekranını görmek için kapat.";
 "Best run: %lld in a row" = "En iyi seri: %lld üst üste";
+"Checking your purchases…" = "Satın alımların kontrol ediliyor…";
 "City centre" = "Şehir merkezi";
 "Clear the drawing" = "Çizimi temizle";
 "Close" = "Kapat";
 "Comes in lesson %lld" = "%lld. derste geliyor";
+"Continue" = "Devam et";
+"Could not restore" = "Geri yüklenemedi";
 "Do you want tea?" = "Çay ister misin?";
 "Do you want…?" = "… ister misin?";
 "Done" = "Tamam";
@@ -51,6 +53,7 @@
 "Every sign on %@." = "%@: her tabela okundu.";
 "Every word was there. This jar rests longer before the next opening." = "Her kelime yerindeydi. Bu küp bir sonraki açılıştan önce daha uzun dinlenecek.";
 "Everything is unlocked" = "Her şey açık";
+"Everything is unlocked again on this device." = "Bu cihazda her şey yeniden açıldı.";
 "Family" = "Aile";
 "Fast rest" = "Hızlı dinlenme";
 "Finish a lesson and its words are sealed here to rest." = "Bir dersi bitir, kelimeleri dinlenmek üzere burada mühürlenir.";
@@ -71,6 +74,7 @@
 "Hear the word" = "Kelimeyi dinle";
 "Hear when a qvevri is ready to open." = "Bir küp açılmaya hazır olunca haber al.";
 "Hello and thanks" = "Merhaba ve teşekkürler";
+"Hide finished" = "Bitenleri gizle";
 "How much is it?" = "Ne kadar?";
 "How much is the coffee?" = "Kahve ne kadar?";
 "How much?" = "Ne kadar?";
@@ -97,13 +101,13 @@
 "It meant: %@" = "Anlamı: %@";
 "It says: %@" = "Yazan: %@";
 "It was %@. Listen once more." = "Doğrusu %@. Bir kez daha dinle.";
+"Kartuli Full · opens after lesson %lld" = "Kartuli Full · %lld. dersten sonra açılır";
 "Keep going" = "Devam et";
 "Keep my progress" = "İlerlememi koru";
 "LETTERS HARVESTED" = "TOPLANAN HARFLER";
-"Leave" = "Çık";
-"Leave this lesson?" = "Dersten çıkılsın mı?";
 "Left or right?" = "Sol mu, sağ mı?";
 "Lesson %lld" = "%lld. ders";
+"Lesson %lld and everything after it open with one payment. What you have learned stays yours." = "%lld. ders ve sonrası tek ödemeyle açılır. Öğrendiklerin senin kalır.";
 "Lesson %lld done" = "%lld. ders tamam";
 "Lesson %lld, locked" = "%lld. ders, kilitli";
 "Letter %@" = "%@ harfi";
@@ -124,6 +128,7 @@
 "New town" = "Yeni şehir";
 "Next" = "İleri";
 "Next sign" = "Sonraki tabela";
+"No purchase found" = "Satın alma bulunamadı";
 "No wine for me, thanks" = "Şarap istemiyorum, teşekkürler";
 "No, it is near" = "Hayır, yakın";
 "Not harvested yet" = "Henüz toplanmadı";
@@ -135,6 +140,7 @@
 "Now read a word" = "Şimdi bir kelime oku";
 "Numbers 1 to 5" = "1'den 5'e sayılar";
 "Numbers 6 to 10" = "6'dan 10'a sayılar";
+"OK" = "Tamam";
 "Off. Turn notifications on for Kartuli in the Settings app." = "Kapalı. Ayarlar uygulamasından Kartuli bildirimlerini aç.";
 "Old town" = "Eski şehir";
 "Once more" = "Bir kez daha";
@@ -146,6 +152,7 @@
 "Open what’s ready" = "Hazır olanları aç";
 "Opens after lesson %lld" = "%lld. dersten sonra açılır";
 "Option %@" = "Seçenek %@";
+"Part of Kartuli Full" = "Kartuli Full'a dahil";
 "People" = "İnsanlar";
 "Pick a letter, then its sound" = "Bir harf seç, sonra sesini";
 "Pick the missing word" = "Eksik kelimeyi seç";
@@ -154,6 +161,7 @@
 "Play the sound again" = "Sesi tekrar çal";
 "Plot twist: %@ is %@" = "Sürpriz: %@, “%@” demek";
 "Profile" = "Profil";
+"Purchase restored" = "Satın alma geri yüklendi";
 "Questions" = "Sorular";
 "REMINDERS" = "HATIRLATMALAR";
 "Read 10 signs" = "10 tabela oku";
@@ -178,6 +186,7 @@
 "See the result" = "Sonucu gör";
 "Sentences" = "Cümleler";
 "Shopping" = "Alışveriş";
+"Show finished (%lld)" = "Bitenleri göster (%lld)";
 "Skip for now" = "Şimdilik geç";
 "Sound %@" = "Ses %@";
 "Spell it" = "Yaz";
@@ -201,8 +210,10 @@
 "Tbilisi, the capital" = "Tiflis, başkent";
 "Tell me when a qvevri is ready" = "Bir küp hazır olunca haber ver";
 "Tell me when it is ready" = "Hazır olunca haber ver";
+"That was the last free lesson" = "Bu son ücretsiz dersti";
 "That's it." = "İşte bu.";
 "That’s it" = "İşte bu";
+"The App Store could not be reached. Check your connection and try again." = "App Store'a ulaşılamadı. Bağlantını kontrol et ve yeniden dene.";
 "The door is here" = "Kapı burada";
 "The first %lld lessons are yours for good. One payment opens the rest." = "İlk %lld ders sonsuza dek senin. Tek ödeme gerisini açar.";
 "The hotel is on the right" = "Otel sağda";
@@ -213,6 +224,7 @@
 "The store cannot be reached right now." = "Mağazaya şu anda ulaşılamıyor.";
 "The word was %@." = "Doğru kelime: %@.";
 "These words are yours now." = "Bu kelimeler artık senin.";
+"This Apple Account has no Kartuli Full purchase. If you bought it with another account, sign in with that one and try again." = "Bu Apple Hesabında Kartuli Full satın alımı yok. Başka bir hesapla aldıysan o hesapla giriş yap ve yeniden dene.";
 "This cannot be undone." = "Bu geri alınamaz.";
 "This is Tbilisi" = "Burası Tiflis";
 "This is a lari" = "Bu bir lari";
@@ -255,6 +267,7 @@
 "Who? When?" = "Kim? Ne zaman?";
 "Why Georgian?" = "Neden Gürcüce?";
 "Word of the day" = "Günün kelimesi";
+"Words learned: %lld" = "Öğrenilen kelime: %lld";
 "YOUR NAME, %@" = "ADIN, %@";
 "Yes, I do" = "Evet, istiyorum";
 "Yes. %@ is %@" = "Evet. %@, “%@” demek";
@@ -269,7 +282,6 @@
 "Your cellar is empty" = "Mahzenin boş";
 "Your letters make sentences now" = "Harflerin artık cümle kuruyor";
 "Your name in Georgian letters" = "Gürcü harfleriyle adın";
-"Your place in it is not saved. You would start it again from the beginning." = "Bulunduğun yer kaydedilmez. Dersi baştan başlarsın.";
 "Your qvevri are resting" = "Küplerin dinleniyor";
 "Your seat: %@" = "Yerin: %@";
 "Your table" = "Sofran";
@@ -343,7 +355,7 @@
 "fire" = "ateş";
 "first name" = "ad";
 "five" = "beş";
-"food, numbers, greetings, days" = "yemek, sayılar, selamlaşma, günler";
+"food, numbers, greetings, town, directions, shopping, transport, people" = "yemek, sayılar, selamlaşma, şehir, yön tarifi, alışveriş, ulaşım, insanlar";
 "four" = "dört";
 "friend" = "arkadaş";
 "fruit" = "meyve";
