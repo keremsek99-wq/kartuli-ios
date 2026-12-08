@@ -1,974 +1,1460 @@
 {
  "as in father": [
   "baba'daki a gibi",
-  "как а в слове «мама»"
+  "как а в слове «мама»",
+  "a come in casa",
+  "a como en casa"
  ],
  "as in man": [
   "masa'daki m gibi",
-  "как м в слове «мама»"
+  "как м в слове «мама»",
+  "m come in mamma",
+  "m como en mamá"
  ],
  "as in door": [
   "dere'deki d gibi",
-  "как д в слове «дом»"
+  "как д в слове «дом»",
+  "d come in dado",
+  "d como en dedo"
  ],
  "as in bed": [
   "ev'deki e gibi",
-  "как э в слове «это»"
+  "как э в слове «это»",
+  "e come in bene",
+  "e como en mesa"
  ],
  "as in machine": [
   "iz'deki i gibi",
-  "как и в слове «мир»"
+  "как и в слове «мир»",
+  "i come in vino",
+  "i como en vino"
  ],
  "as in sun": [
   "su'daki s gibi",
-  "как с в слове «сок»"
+  "как с в слове «сок»",
+  "s come in sole",
+  "s como en sol"
  ],
  "as in more": [
   "ok'taki o gibi",
-  "как о в слове «дом»"
+  "как о в слове «дом»",
+  "o come in oro",
+  "o como en oro"
  ],
  "rolled, as in Spanish pero": [
   "dil ucunda titreyen r",
-  "раскатистое, как р в слове «рыба»"
+  "раскатистое, как р в слове «рыба»",
+  "r vibrata, come in rosa",
+  "r simple, como en pero"
  ],
  "as in lamp": [
   "lamba'daki l gibi",
-  "как л в слове «лампа»"
+  "как л в слове «лампа»",
+  "l come in luna",
+  "l como en luna"
  ],
  "as in no": [
   "ne'deki n gibi",
-  "как н в слове «нос»"
+  "как н в слове «нос»",
+  "n come in naso",
+  "n como en nariz"
  ],
  "as in boy": [
   "bal'daki b gibi",
-  "как б в слове «бок»"
+  "как б в слове «бок»",
+  "b come in bocca",
+  "b como en boca"
  ],
  "as in moon": [
   "un'daki u gibi",
-  "как у в слове «зуб»"
+  "как у в слове «зуб»",
+  "u come in uva",
+  "u como en uva"
  ],
  "sharp k, no puff of air": [
   "sert k, nefes çıkmadan",
-  "резкое к, без придыхания"
+  "резкое к, без придыхания",
+  "k secca, senza soffio d'aria",
+  "k seca, sin soplo de aire"
  ],
  "breathy, as in key": [
   "nefesli, kedi'deki k gibi",
-  "с придыханием, как английское k в key"
+  "с придыханием, как английское k в key",
+  "k con un soffio, come l'inglese key",
+  "k con soplo de aire, como en inglés key"
  ],
  "as in go": [
   "göl'deki g gibi",
-  "как г в слове «год»"
+  "как г в слове «год»",
+  "g come in gatto",
+  "g como en gato"
  ],
  "as in vine": [
   "var'daki v gibi",
-  "как в в слове «вода»"
+  "как в в слове «вода»",
+  "v come in vino",
+  "v con labio y dientes, como en inglés vine"
  ],
  "breathy, as in top": [
   "nefesli, tas'taki t gibi",
-  "с придыханием, как английское t в top"
+  "с придыханием, как английское t в top",
+  "t con un soffio, come l'inglese top",
+  "t con soplo de aire, como en inglés top"
  ],
  "sharp p, no puff of air": [
   "sert p, nefes çıkmadan",
-  "резкое п, без придыхания"
+  "резкое п, без придыхания",
+  "p secca, senza soffio d'aria",
+  "p seca, sin soplo de aire"
  ],
  "breathy, as in pot": [
   "nefesli, para'daki p gibi",
-  "с придыханием, как английское p в pot"
+  "с придыханием, как английское p в pot",
+  "p con un soffio, come l'inglese pot",
+  "p con soplo de aire, como en inglés pot"
  ],
  "sharp t, no puff of air": [
   "sert t, nefes çıkmadan",
-  "резкое т, без придыхания"
+  "резкое т, без придыхания",
+  "t secca, senza soffio d'aria",
+  "t seca, sin soplo de aire"
  ],
  "as in zoo": [
   "zil'deki z gibi",
-  "как з в слове «зал»"
+  "как з в слове «зал»",
+  "s sonora, come in rosa",
+  "z sonora, como en inglés zoo"
  ],
  "as in Scottish loch": [
   "boğazdan, hırıltılı bir h",
-  "как х в слове «хлеб»"
+  "как х в слове «хлеб»",
+  "h roca, come nel tedesco Bach",
+  "como la j de jamón"
  ],
  "a k from deep in the throat": [
   "boğazın derininden bir k",
-  "к из глубины горла"
+  "к из глубины горла",
+  "una k dal fondo della gola",
+  "una k desde el fondo de la garganta"
  ],
  "a gargled g, like a French r": [
   "Fransızca r gibi gırtlaktan bir ğ",
-  "гортанное г, как французское r"
+  "гортанное г, как французское r",
+  "g gutturale, come la r francese",
+  "como la g suave de lago, más gutural"
  ],
  "as in ship": [
   "şeker'deki ş gibi",
-  "как ш в слове «шар»"
+  "как ш в слове «шар»",
+  "sc come in scena",
+  "sh, como en inglés ship"
  ],
  "breathy, as in chip": [
   "nefesli, çay'daki ç gibi",
-  "с придыханием, как ч в слове «чай»"
+  "с придыханием, как ч в слове «чай»",
+  "c dolce con un soffio, come in cena",
+  "ch con soplo de aire, como en chico"
  ],
  "as in cats": [
   "ts sesi, nefesli",
-  "как ц в слове «цвет»"
+  "как ц в слове «цвет»",
+  "z come in pizza",
+  "ts con soplo de aire, como en inglés cats"
  ],
  "as in kids": [
   "yumuşak dz sesi",
-  "звонкое дз"
+  "звонкое дз",
+  "z come in zero",
+  "dz, como en inglés kids"
  ],
  "sharp ts, no puff of air": [
   "sert ts, nefes çıkmadan",
-  "резкое ц, без придыхания"
+  "резкое ц, без придыхания",
+  "z secca, senza soffio d'aria",
+  "ts seca, sin soplo de aire"
  ],
  "sharp ch, no puff of air": [
   "sert ç, nefes çıkmadan",
-  "резкое ч, без придыхания"
+  "резкое ч, без придыхания",
+  "c dolce secca, senza soffio d'aria",
+  "ch seca, sin soplo de aire"
  ],
  "as in jam": [
   "can'daki c gibi",
-  "как дж в слове «джем»"
+  "как дж в слове «джем»",
+  "g come in gelato",
+  "como la j inglesa de jam"
  ],
  "as in measure": [
   "jilet'teki j gibi",
-  "как ж в слове «жук»"
+  "как ж в слове «жук»",
+  "j come nel francese jour",
+  "como la j francesa de jour"
  ],
  "as in hat": [
   "hava'daki h gibi",
-  "лёгкое х, как английское h"
+  "лёгкое х, как английское h",
+  "h aspirata, come l'inglese hat",
+  "h aspirada, como en inglés hat"
  ],
  "father": [
   "baba",
-  "папа"
+  "папа",
+  "papà",
+  "papá"
  ],
  "mother": [
   "anne",
-  "мама"
+  "мама",
+  "mamma",
+  "mamá"
  ],
  "I, me": [
   "ben",
-  "я"
+  "я",
+  "io, me",
+  "yo, me"
  ],
  "and": [
   "ve",
-  "и"
+  "и",
+  "e",
+  "y"
  ],
  "he, she, it": [
   "o",
-  "он, она, оно"
+  "он, она, оно",
+  "lui, lei, esso",
+  "él, ella, eso"
  ],
  "fashion": [
   "moda",
-  "мода"
+  "мода",
+  "moda",
+  "moda"
  ],
  "where": [
   "nerede",
-  "где"
+  "где",
+  "dove",
+  "dónde"
  ],
  "big": [
   "büyük",
-  "большой"
+  "большой",
+  "grande",
+  "grande"
  ],
  "lari, Georgian money": [
   "lari, Gürcü parası",
-  "лари, грузинские деньги"
+  "лари, грузинские деньги",
+  "lari, la moneta georgiana",
+  "lari, la moneda georgiana"
  ],
  "slowly": [
   "yavaş",
-  "медленно"
+  "медленно",
+  "piano, lentamente",
+  "despacio"
  ],
  "no": [
   "hayır",
-  "нет"
+  "нет",
+  "no",
+  "no"
  ],
  "what": [
   "ne",
-  "что"
+  "что",
+  "che cosa",
+  "qué"
  ],
  "grandfather": [
   "dede",
-  "дедушка"
+  "дедушка",
+  "nonno",
+  "abuelo"
  ],
  "thank you": [
   "teşekkürler",
-  "спасибо"
+  "спасибо",
+  "grazie",
+  "gracias"
  ],
  "grandmother": [
   "nine",
-  "бабушка"
+  "бабушка",
+  "nonna",
+  "abuela"
  ],
  "yes": [
   "evet",
-  "да"
+  "да",
+  "sì",
+  "sí"
  ],
  "city": [
   "şehir",
-  "город"
+  "город",
+  "città",
+  "ciudad"
  ],
  "door": [
   "kapı",
-  "дверь"
+  "дверь",
+  "porta",
+  "puerta"
  ],
  "wind": [
   "rüzgâr",
-  "ветер"
+  "ветер",
+  "vento",
+  "viento"
  ],
  "surname": [
   "soyadı",
-  "фамилия"
+  "фамилия",
+  "cognome",
+  "apellido"
  ],
  "Tbilisi, the capital": [
   "Tiflis, başkent",
-  "Тбилиси, столица"
+  "Тбилиси, столица",
+  "Tbilisi, la capitale",
+  "Tiflis, la capital"
  ],
  "Georgia": [
   "Gürcistan",
-  "Грузия"
+  "Грузия",
+  "Georgia",
+  "Georgia"
  ],
  "girl": [
   "kız",
-  "девочка"
+  "девочка",
+  "ragazza",
+  "chica"
  ],
  "rose": [
   "gül",
-  "роза"
+  "роза",
+  "rosa",
+  "rosa"
  ],
  "bread": [
   "ekmek",
-  "хлеб"
+  "хлеб",
+  "pane",
+  "pan"
  ],
  "photo": [
   "fotoğraf",
-  "фото"
+  "фото",
+  "foto",
+  "foto"
  ],
  "money": [
   "para",
-  "деньги"
+  "деньги",
+  "soldi",
+  "dinero"
  ],
  "taxi": [
   "taksi",
-  "такси"
+  "такси",
+  "taxi",
+  "taxi"
  ],
  "café": [
   "kafe",
-  "кафе"
+  "кафе",
+  "caffetteria",
+  "cafetería"
  ],
  "line": [
   "çizgi",
-  "линия"
+  "линия",
+  "linea",
+  "línea"
  ],
  "coffee": [
   "kahve",
-  "кофе"
+  "кофе",
+  "caffè",
+  "café"
  ],
  "yeah": [
   "he",
-  "ага"
+  "ага",
+  "già",
+  "ajá"
  ],
  "fruit": [
   "meyve",
-  "фрукты"
+  "фрукты",
+  "frutta",
+  "fruta"
  ],
  "cheese": [
   "peynir",
-  "сыр"
+  "сыр",
+  "formaggio",
+  "queso"
  ],
  "winter": [
   "kış",
-  "зима"
+  "зима",
+  "inverno",
+  "invierno"
  ],
  "wine": [
   "şarap",
-  "вино"
+  "вино",
+  "vino",
+  "vino"
  ],
  "a meat stew": [
   "et yahnisi",
-  "мясное рагу"
+  "мясное рагу",
+  "uno stufato di carne",
+  "un guiso de carne"
  ],
  "sugar": [
   "şeker",
-  "сахар"
+  "сахар",
+  "zucchero",
+  "azúcar"
  ],
  "sea": [
   "deniz",
-  "море"
+  "море",
+  "mare",
+  "mar"
  ],
  "tea": [
   "çay",
-  "чай"
+  "чай",
+  "tè",
+  "té"
  ],
  "sky": [
   "gökyüzü",
-  "небо"
+  "небо",
+  "cielo",
+  "cielo"
  ],
  "brother": [
   "erkek kardeş",
-  "брат"
+  "брат",
+  "fratello",
+  "hermano"
  ],
  "water": [
   "su",
-  "вода"
+  "вода",
+  "acqua",
+  "agua"
  ],
  "dog": [
   "köpek",
-  "собака"
+  "собака",
+  "cane",
+  "perro"
  ],
  "man": [
   "adam",
-  "мужчина"
+  "мужчина",
+  "uomo",
+  "hombre"
  ],
  "year": [
   "yıl",
-  "год"
+  "год",
+  "anno",
+  "año"
  ],
  "a glass": [
   "bardak",
-  "стакан"
+  "стакан",
+  "un bicchiere",
+  "un vaso"
  ],
  "hello": [
   "merhaba",
-  "здравствуйте"
+  "здравствуйте",
+  "salve",
+  "hola"
  ],
  "magazine": [
   "dergi",
-  "журнал"
+  "журнал",
+  "rivista",
+  "revista"
  ],
  "air": [
   "hava",
-  "воздух"
+  "воздух",
+  "aria",
+  "aire"
  ],
  "cheese bread": [
   "peynirli ekmek",
-  "хлеб с сыром"
+  "хлеб с сыром",
+  "pane al formaggio",
+  "pan de queso"
  ],
  "cheers": [
   "şerefe",
-  "за здоровье"
+  "за здоровье",
+  "salute",
+  "salud"
  ],
  "Georgian": [
   "Gürcüce",
-  "грузинский"
+  "грузинский",
+  "georgiano",
+  "georgiano"
  ],
  "one": [
   "bir",
-  "один"
+  "один",
+  "uno",
+  "uno"
  ],
  "two": [
   "iki",
-  "два"
+  "два",
+  "due",
+  "dos"
  ],
  "three": [
   "üç",
-  "три"
+  "три",
+  "tre",
+  "tres"
  ],
  "four": [
   "dört",
-  "четыре"
+  "четыре",
+  "quattro",
+  "cuatro"
  ],
  "five": [
   "beş",
-  "пять"
+  "пять",
+  "cinque",
+  "cinco"
  ],
  "six": [
   "altı",
-  "шесть"
+  "шесть",
+  "sei",
+  "seis"
  ],
  "seven": [
   "yedi",
-  "семь"
+  "семь",
+  "sette",
+  "siete"
  ],
  "eight": [
   "sekiz",
-  "восемь"
+  "восемь",
+  "otto",
+  "ocho"
  ],
  "nine": [
   "dokuz",
-  "девять"
+  "девять",
+  "nove",
+  "nueve"
  ],
  "ten": [
   "on",
-  "десять"
+  "десять",
+  "dieci",
+  "diez"
  ],
  "goodbye": [
   "hoşça kal",
-  "до свидания"
+  "до свидания",
+  "arrivederci",
+  "adiós"
  ],
  "thank you (polite)": [
   "teşekkür ederim",
-  "благодарю"
+  "благодарю",
+  "la ringrazio",
+  "se lo agradezco"
  ],
  "sorry": [
   "özür dilerim",
-  "извините"
+  "извините",
+  "scusa",
+  "perdón"
  ],
  "good, okay": [
   "iyi, tamam",
-  "хорошо"
+  "хорошо",
+  "bene, va bene",
+  "bien, de acuerdo"
  ],
  "yes (polite)": [
   "evet (kibar)",
-  "да (вежливо)"
+  "да (вежливо)",
+  "sì (formale)",
+  "sí (formal)"
  ],
  "khinkali, dumplings": [
   "hinkali, mantı",
-  "хинкали"
+  "хинкали",
+  "khinkali, ravioli georgiani",
+  "khinkali, empanadillas georgianas"
  ],
  "beans": [
   "fasulye",
-  "фасоль"
+  "фасоль",
+  "fagioli",
+  "alubias, frijoles"
  ],
  "beer": [
   "bira",
-  "пиво"
+  "пиво",
+  "birra",
+  "cerveza"
  ],
  "salt": [
   "tuz",
-  "соль"
+  "соль",
+  "sale",
+  "sal"
  ],
  "tasty": [
   "lezzetli",
-  "вкусный"
+  "вкусный",
+  "buono, gustoso",
+  "rico, sabroso"
  ],
  "today": [
   "bugün",
-  "сегодня"
+  "сегодня",
+  "oggi",
+  "hoy"
  ],
  "tomorrow": [
   "yarın",
-  "завтра"
+  "завтра",
+  "domani",
+  "mañana"
  ],
  "yesterday": [
   "dün",
-  "вчера"
+  "вчера",
+  "ieri",
+  "ayer"
  ],
  "morning": [
   "sabah",
-  "утро"
+  "утро",
+  "mattina",
+  "la mañana"
  ],
  "night": [
   "gece",
-  "ночь"
+  "ночь",
+  "notte",
+  "noche"
  ],
  "quickly": [
   "hızlı",
-  "быстро"
+  "быстро",
+  "in fretta",
+  "rápido"
  ],
  "village": [
   "köy",
-  "деревня"
+  "деревня",
+  "villaggio",
+  "pueblo"
  ],
  "first name": [
   "ad",
-  "имя"
+  "имя",
+  "nome",
+  "nombre"
  ],
  "Georgia, the country": [
   "Gürcistan, ülke",
-  "Грузия, страна"
+  "Грузия, страна",
+  "Georgia, il paese",
+  "Georgia, el país"
  ],
  "letter": [
   "mektup",
-  "письмо"
+  "письмо",
+  "lettera",
+  "carta"
  ],
  "circle": [
   "daire",
-  "круг"
+  "круг",
+  "cerchio",
+  "círculo"
  ],
  "a soup": [
   "bir çorba",
-  "суп"
+  "суп",
+  "una zuppa",
+  "una sopa"
  ],
  "sister": [
   "kız kardeş",
-  "сестра"
+  "сестра",
+  "sorella",
+  "hermana"
  ],
  "a plate": [
   "tabak",
-  "тарелка"
+  "тарелка",
+  "un piatto",
+  "un plato"
  ],
  "newspaper": [
   "gazete",
-  "газета"
+  "газета",
+  "giornale",
+  "periódico"
  ],
  "fire": [
   "ateş",
-  "огонь"
+  "огонь",
+  "fuoco",
+  "fuego"
  ],
  "you are welcome": [
   "rica ederim",
-  "не за что"
+  "не за что",
+  "prego",
+  "de nada"
  ],
  "please": [
   "lütfen",
-  "пожалуйста"
+  "пожалуйста",
+  "per favore",
+  "por favor"
  ],
  "bad": [
   "kötü",
-  "плохо"
+  "плохо",
+  "male",
+  "mal"
  ],
  "maybe": [
   "belki",
-  "может быть"
+  "может быть",
+  "forse",
+  "quizás"
  ],
  "soup": [
   "çorba",
-  "суп"
+  "суп",
+  "zuppa",
+  "sopa"
  ],
  "meat": [
   "et",
-  "мясо"
+  "мясо",
+  "carne",
+  "carne"
  ],
  "juice": [
   "meyve suyu",
-  "сок"
+  "сок",
+  "succo",
+  "zumo, jugo"
  ],
  "pepper": [
   "biber",
-  "перец"
+  "перец",
+  "pepe",
+  "pimienta"
  ],
  "salty": [
   "tuzlu",
-  "солёный"
+  "солёный",
+  "salato",
+  "salado"
  ],
  "Numbers 1 to 5": [
   "1'den 5'e sayılar",
-  "Числа от 1 до 5"
+  "Числа от 1 до 5",
+  "Numeri da 1 a 5",
+  "Números del 1 al 5"
  ],
  "Numbers 6 to 10": [
   "6'dan 10'a sayılar",
-  "Числа от 6 до 10"
+  "Числа от 6 до 10",
+  "Numeri da 6 a 10",
+  "Números del 6 al 10"
  ],
  "Hello and thanks": [
   "Merhaba ve teşekkürler",
-  "Привет и спасибо"
+  "Привет и спасибо",
+  "Ciao e grazie",
+  "Hola y gracias"
  ],
  "At the table": [
   "Sofrada",
-  "За столом"
+  "За столом",
+  "A tavola",
+  "En la mesa"
  ],
  "Today and tomorrow": [
   "Bugün ve yarın",
-  "Сегодня и завтра"
+  "Сегодня и завтра",
+  "Oggi e domani",
+  "Hoy y mañana"
  ],
  "What is this?": [
   "Bu ne?",
-  "Что это?"
+  "Что это?",
+  "Che cos'è?",
+  "¿Qué es esto?"
  ],
  "This is a lari": [
   "Bu bir lari",
-  "Это лари"
+  "Это лари",
+  "Questo è un lari",
+  "Esto es un lari"
  ],
  "This is father": [
   "Bu baba",
-  "Это папа"
+  "Это папа",
+  "Questo è papà",
+  "Este es papá"
  ],
  "This is mother": [
   "Bu anne",
-  "Это мама"
+  "Это мама",
+  "Questa è mamma",
+  "Esta es mamá"
  ],
  "Where is the door?": [
   "Kapı nerede?",
-  "Где дверь?"
+  "Где дверь?",
+  "Dov'è la porta?",
+  "¿Dónde está la puerta?"
  ],
  "The door is here": [
   "Kapı burada",
-  "Дверь здесь"
+  "Дверь здесь",
+  "La porta è qui",
+  "La puerta está aquí"
  ],
  "Where is grandma?": [
   "Nine nerede?",
-  "Где бабушка?"
+  "Где бабушка?",
+  "Dov'è la nonna?",
+  "¿Dónde está la abuela?"
  ],
  "Grandma is there": [
   "Nine orada",
-  "Бабушка там"
+  "Бабушка там",
+  "La nonna è lì",
+  "La abuela está allí"
  ],
  "My name is": [
   "Benim adım",
-  "Меня зовут"
+  "Меня зовут",
+  "Mi chiamo",
+  "Me llamo"
  ],
  "I am here": [
   "Ben buradayım",
-  "Я здесь"
+  "Я здесь",
+  "Sono qui",
+  "Estoy aquí"
  ],
  "This is Tbilisi": [
   "Burası Tiflis",
-  "Это Тбилиси"
+  "Это Тбилиси",
+  "Questa è Tbilisi",
+  "Esto es Tiflis"
  ],
  "I want coffee": [
   "Kahve istiyorum",
-  "Я хочу кофе"
+  "Я хочу кофе",
+  "Voglio un caffè",
+  "Quiero café"
  ],
  "I want bread": [
   "Ekmek istiyorum",
-  "Я хочу хлеба"
+  "Я хочу хлеба",
+  "Voglio del pane",
+  "Quiero pan"
  ],
  "I want a taxi": [
   "Taksi istiyorum",
-  "Мне нужно такси"
+  "Мне нужно такси",
+  "Voglio un taxi",
+  "Quiero un taxi"
  ],
  "I don't want coffee": [
   "Kahve istemiyorum",
-  "Я не хочу кофе"
+  "Я не хочу кофе",
+  "Non voglio il caffè",
+  "No quiero café"
  ],
  "Do you want tea?": [
   "Çay ister misin?",
-  "Хочешь чаю?"
+  "Хочешь чаю?",
+  "Vuoi del tè?",
+  "¿Quieres té?"
  ],
  "Yes, I do": [
   "Evet, istiyorum",
-  "Да, хочу"
+  "Да, хочу",
+  "Sì, lo voglio",
+  "Sí, quiero"
  ],
  "I want water": [
   "Su istiyorum",
-  "Я хочу воды"
+  "Я хочу воды",
+  "Voglio dell'acqua",
+  "Quiero agua"
  ],
  "No wine for me, thanks": [
   "Şarap istemiyorum, teşekkürler",
-  "Вина не надо, спасибо"
+  "Вина не надо, спасибо",
+  "Niente vino per me, grazie",
+  "Vino no, gracias"
  ],
  "This is…": [
   "Bu…",
-  "Это…"
+  "Это…",
+  "Questo è…",
+  "Esto es…"
  ],
  "Where is…?": [
   "… nerede?",
-  "Где…?"
+  "Где…?",
+  "Dov'è…?",
+  "¿Dónde está…?"
  ],
  "I am…": [
   "Ben…",
-  "Я…"
+  "Я…",
+  "Io sono…",
+  "Soy… / estoy…"
  ],
  "I want…": [
   "… istiyorum",
-  "Я хочу…"
+  "Я хочу…",
+  "Voglio…",
+  "Quiero…"
  ],
  "Do you want…?": [
   "… ister misin?",
-  "Хочешь…?"
+  "Хочешь…?",
+  "Vuoi…?",
+  "¿Quieres…?"
  ],
  "First street": [
   "Birinci sokak",
-  "Первая улица"
+  "Первая улица",
+  "Prima via",
+  "Primera calle"
  ],
  "Market street": [
   "Çarşı sokağı",
-  "Рыночная улица"
+  "Рыночная улица",
+  "Via del mercato",
+  "Calle del mercado"
  ],
  "Old town": [
   "Eski şehir",
-  "Старый город"
+  "Старый город",
+  "Città vecchia",
+  "Casco antiguo"
  ],
  "New town": [
   "Yeni şehir",
-  "Новый город"
+  "Новый город",
+  "Città nuova",
+  "Ciudad nueva"
  ],
  "guest": [
   "misafir",
-  "гость"
+  "гость",
+  "ospite",
+  "invitado"
  ],
  "cupbearer": [
   "sâki",
-  "виночерпий"
+  "виночерпий",
+  "coppiere",
+  "copero"
  ],
  "toastmaster": [
   "tamada",
-  "тамада"
+  "тамада",
+  "tamada",
+  "tamada"
  ],
  "Family": [
   "Aile",
-  "Семья"
+  "Семья",
+  "Famiglia",
+  "Familia"
  ],
  "Travel": [
   "Seyahat",
-  "Путешествия"
+  "Путешествия",
+  "Viaggio",
+  "Viaje"
  ],
  "Roots": [
   "Kökler",
-  "Корни"
+  "Корни",
+  "Radici",
+  "Raíces"
  ],
  "The script": [
   "Yazı",
-  "Письменность"
+  "Письменность",
+  "La scrittura",
+  "La escritura"
  ],
  "street": [
   "sokak",
-  "улица"
+  "улица",
+  "via, strada",
+  "calle"
  ],
  "bridge": [
   "köprü",
-  "мост"
+  "мост",
+  "ponte",
+  "puente"
  ],
  "metro": [
   "metro",
-  "метро"
+  "метро",
+  "metro",
+  "metro"
  ],
  "bus": [
   "otobüs",
-  "автобус"
+  "автобус",
+  "autobus",
+  "autobús"
  ],
  "hotel": [
   "otel",
-  "гостиница"
+  "гостиница",
+  "hotel",
+  "hotel"
  ],
  "hospital": [
   "hastane",
-  "больница"
+  "больница",
+  "ospedale",
+  "hospital"
  ],
  "shop": [
   "dükkân",
-  "магазин"
+  "магазин",
+  "negozio",
+  "tienda"
  ],
  "bank": [
   "banka",
-  "банк"
+  "банк",
+  "banca",
+  "banco"
  ],
  "market": [
   "pazar",
-  "рынок"
+  "рынок",
+  "mercato",
+  "mercado"
  ],
  "park": [
   "park",
-  "парк"
+  "парк",
+  "parco",
+  "parque"
  ],
  "on the left": [
   "solda",
-  "слева"
+  "слева",
+  "a sinistra",
+  "a la izquierda"
  ],
  "on the right": [
   "sağda",
-  "справа"
+  "справа",
+  "a destra",
+  "a la derecha"
  ],
  "straight on": [
   "dümdüz",
-  "прямо"
+  "прямо",
+  "dritto",
+  "recto, derecho"
  ],
  "back": [
   "geri",
-  "назад"
+  "назад",
+  "indietro",
+  "atrás"
  ],
  "near": [
   "yakın",
-  "близко"
+  "близко",
+  "vicino",
+  "cerca"
  ],
  "far": [
   "uzak",
-  "далеко"
+  "далеко",
+  "lontano",
+  "lejos"
  ],
  "price": [
   "fiyat",
-  "цена"
+  "цена",
+  "prezzo",
+  "precio"
  ],
  "receipt": [
   "fiş",
-  "чек"
+  "чек",
+  "scontrino",
+  "recibo, tique"
  ],
  "expensive": [
   "pahalı",
-  "дорогой"
+  "дорогой",
+  "caro",
+  "caro"
  ],
  "cheap": [
   "ucuz",
-  "дешёвый"
+  "дешёвый",
+  "economico",
+  "barato"
  ],
  "card": [
   "kart",
-  "карта"
+  "карта",
+  "carta",
+  "tarjeta"
  ],
  "cash": [
   "nakit",
-  "наличные"
+  "наличные",
+  "contanti",
+  "efectivo"
  ],
  "how much": [
   "ne kadar",
-  "сколько"
+  "сколько",
+  "quanto",
+  "cuánto"
  ],
  "when": [
   "ne zaman",
-  "когда"
+  "когда",
+  "quando",
+  "cuándo"
  ],
  "Around town": [
   "Şehirde",
-  "По городу"
+  "По городу",
+  "In città",
+  "Por la ciudad"
  ],
  "Which way?": [
   "Hangi yöne?",
-  "Куда идти?"
+  "Куда идти?",
+  "Da che parte?",
+  "¿Por dónde?"
  ],
  "Shopping": [
   "Alışveriş",
-  "Покупки"
+  "Покупки",
+  "Acquisti",
+  "De compras"
  ],
  "Where is the metro?": [
   "Metro nerede?",
-  "Где метро?"
+  "Где метро?",
+  "Dov'è la metro?",
+  "¿Dónde está el metro?"
  ],
  "The metro is on the left": [
   "Metro solda",
-  "Метро слева"
+  "Метро слева",
+  "La metro è a sinistra",
+  "El metro está a la izquierda"
  ],
  "The hotel is on the right": [
   "Otel sağda",
-  "Гостиница справа"
+  "Гостиница справа",
+  "L'hotel è a destra",
+  "El hotel está a la derecha"
  ],
  "Is the market far?": [
   "Pazar uzak mı?",
-  "Рынок далеко?"
+  "Рынок далеко?",
+  "Il mercato è lontano?",
+  "¿El mercado está lejos?"
  ],
  "No, it is near": [
   "Hayır, yakın",
-  "Нет, близко"
+  "Нет, близко",
+  "No, è vicino",
+  "No, está cerca"
  ],
  "How much is it?": [
   "Ne kadar?",
-  "Сколько стоит?"
+  "Сколько стоит?",
+  "Quanto costa?",
+  "¿Cuánto cuesta?"
  ],
  "How much is the coffee?": [
   "Kahve ne kadar?",
-  "Сколько стоит кофе?"
+  "Сколько стоит кофе?",
+  "Quanto costa il caffè?",
+  "¿Cuánto cuesta el café?"
  ],
  "This is expensive": [
   "Bu pahalı",
-  "Это дорого"
+  "Это дорого",
+  "È caro",
+  "Es caro"
  ],
  "This is cheap": [
   "Bu ucuz",
-  "Это дёшево"
+  "Это дёшево",
+  "È economico",
+  "Es barato"
  ],
  "Left or right?": [
   "Sol mu, sağ mı?",
-  "Налево или направо?"
+  "Налево или направо?",
+  "Sinistra o destra?",
+  "¿Izquierda o derecha?"
  ],
  "How much?": [
   "Ne kadar?",
-  "Сколько?"
+  "Сколько?",
+  "Quanto?",
+  "¿Cuánto?"
  ],
  "City centre": [
   "Şehir merkezi",
-  "Центр города"
+  "Центр города",
+  "Centro città",
+  "Centro de la ciudad"
  ],
  "My name is…": [
   "Benim adım…",
-  "Меня зовут…"
+  "Меня зовут…",
+  "Mi chiamo…",
+  "Me llamo…"
  ],
  "Getting around": [
   "Ulaşım",
-  "Транспорт"
+  "Транспорт",
+  "Trasporti",
+  "Transporte"
  ],
  "Questions": [
   "Sorular",
-  "Вопросы"
+  "Вопросы",
+  "Domande",
+  "Preguntas"
  ],
  "People": [
   "İnsanlar",
-  "Люди"
+  "Люди",
+  "Persone",
+  "Personas"
  ],
  "train": [
   "tren",
-  "поезд"
+  "поезд",
+  "treno",
+  "tren"
  ],
  "station": [
   "istasyon",
-  "станция"
+  "станция",
+  "stazione",
+  "estación"
  ],
  "airport": [
   "havalimanı",
-  "аэропорт"
+  "аэропорт",
+  "aeroporto",
+  "aeropuerto"
  ],
  "ticket": [
   "bilet",
-  "билет"
+  "билет",
+  "biglietto",
+  "billete, boleto"
  ],
  "who": [
   "kim",
-  "кто"
+  "кто",
+  "chi",
+  "quién"
  ],
  "why": [
   "neden",
-  "почему"
+  "почему",
+  "perché",
+  "por qué"
  ],
  "how": [
   "nasıl",
-  "как"
+  "как",
+  "come",
+  "cómo"
  ],
  "which": [
   "hangi",
-  "который"
+  "который",
+  "quale",
+  "cuál"
  ],
  "woman": [
   "kadın",
-  "женщина"
+  "женщина",
+  "donna",
+  "mujer"
  ],
  "child": [
   "çocuk",
-  "ребёнок"
+  "ребёнок",
+  "bambino",
+  "niño"
  ],
  "friend": [
   "arkadaş",
-  "друг"
+  "друг",
+  "amico",
+  "amigo"
  ],
  "doctor": [
   "doktor",
-  "врач"
+  "врач",
+  "medico",
+  "médico"
  ],
  "tram": [
   "tramvay",
-  "трамвай"
+  "трамвай",
+  "tram",
+  "tranvía"
  ],
  "plane": [
   "uçak",
-  "самолёт"
+  "самолёт",
+  "aereo",
+  "avión"
  ],
  "harbour": [
   "liman",
-  "порт"
+  "порт",
+  "porto",
+  "puerto"
  ],
  "passport": [
   "pasaport",
-  "паспорт"
+  "паспорт",
+  "passaporto",
+  "pasaporte"
  ],
  "neighbour": [
   "komşu",
-  "сосед"
+  "сосед",
+  "vicino di casa",
+  "vecino"
  ],
  "teacher": [
   "öğretmen",
-  "учитель"
+  "учитель",
+  "insegnante",
+  "profesor"
  ],
  "I need a ticket": [
   "Bilet lazım",
-  "Мне нужен билет"
+  "Мне нужен билет",
+  "Mi serve un biglietto",
+  "Necesito un billete"
  ],
  "I need a taxi": [
   "Taksi lazım",
-  "Мне нужно такси"
+  "Мне нужно такси",
+  "Mi serve un taxi",
+  "Necesito un taxi"
  ],
  "Where is the station?": [
   "İstasyon nerede?",
-  "Где станция?"
+  "Где станция?",
+  "Dov'è la stazione?",
+  "¿Dónde está la estación?"
  ],
  "Is the airport far?": [
   "Havalimanı uzak mı?",
-  "Аэропорт далеко?"
+  "Аэропорт далеко?",
+  "L'aeroporto è lontano?",
+  "¿El aeropuerto está lejos?"
  ],
  "When is the train?": [
   "Tren ne zaman?",
-  "Когда поезд?"
+  "Когда поезд?",
+  "Quando parte il treno?",
+  "¿Cuándo sale el tren?"
  ],
  "Who is this?": [
   "Bu kim?",
-  "Кто это?"
+  "Кто это?",
+  "Chi è?",
+  "¿Quién es?"
  ],
  "What is your name?": [
   "Adın ne?",
-  "Как тебя зовут?"
+  "Как тебя зовут?",
+  "Come ti chiami?",
+  "¿Cómo te llamas?"
  ],
  "This is my friend": [
   "Bu benim arkadaşım",
-  "Это мой друг"
+  "Это мой друг",
+  "Questo è il mio amico",
+  "Este es mi amigo"
  ],
  "I need…": [
   "… lazım",
-  "Мне нужно…"
+  "Мне нужно…",
+  "Mi serve…",
+  "Necesito…"
  ],
  "Who? When?": [
   "Kim? Ne zaman?",
-  "Кто? Когда?"
+  "Кто? Когда?",
+  "Chi? Quando?",
+  "¿Quién? ¿Cuándo?"
  ],
  "Station": [
   "İstasyon",
-  "Станция"
+  "Станция",
+  "Stazione",
+  "Estación"
  ]
 }

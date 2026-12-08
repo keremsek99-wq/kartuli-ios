@@ -43,15 +43,50 @@ public enum NameTransliterator {
     /// Turkish spelling: c is the j sound, and k, p, t are breathy, as Georgian writes Turkish names (ქემალ, თაქსიმი).
     private static let turkishSingles: [Character: String] = ["c": "ჯ", "k": "ქ", "p": "ფ", "t": "თ"]
 
+    /// Italian and Spanish spelling rules that depend on the next letter (ci, gi, ge, qu…), applied in order
+    /// before the letter-by-letter pass. Each hit is written straight in Georgian.
+    private static let spellingRules: [String: [(String, String)]] = [
+        "it": [
+            ("sci(?=[aouàòù])", "შ"), ("sc(?=[eiéèìí])", "შ"),
+            ("ch(?=[eiéèìí])", "კ"), ("gh(?=[eiéèìí])", "გ"),
+            ("ci(?=[aouàòù])", "ჩ"), ("c(?=[eiéèìí])", "ჩ"),
+            ("gi(?=[aouàòù])", "ჯ"), ("g(?=[eiéèìí])", "ჯ"),
+            ("gli", "ლი"), ("gn", "ნი"), ("qu", "კვ"), ("z+", "ც"),
+            ("(?<=[aeiouàèéìòù])s(?=[aeiouàèéìòù])", "ზ"), ("h", ""),
+        ],
+        "es": [
+            ("ch", "ჩ"), ("gü", "გუ"), ("gu(?=[eiéí])", "გ"), ("qu(?=[eiéí])", "კ"),
+            ("g(?=[eiéí])", "ხ"), ("j", "ხ"), ("c(?=[eiéí])", "ს"), ("z", "ს"),
+            ("ll", "ლი"), ("ñ", "ნი"), ("h", ""),
+        ],
+    ]
+
     /// - Parameter turkish: read the name with Turkish spelling rules (the learner's device is set to Turkish).
-    public static func glyphs(for name: String, turkish: Bool = false) -> [String] {
-        let lowered = turkish ? name.lowercased(with: Locale(identifier: "tr")) : name.lowercased()
+    public static func glyphs(for name: String, turkish: Bool) -> [String] {
+        glyphs(for: name, language: turkish ? "tr" : nil)
+    }
+
+    /// - Parameter language: the device's language code. Turkish, Italian and Spanish have their own spelling rules
+    ///   (Turkish c is ჯ, Italian gi is ჯ, Spanish j is ხ); any other language reads the name letter by letter.
+    public static func glyphs(for name: String, language: String? = nil) -> [String] {
+        let turkish = language == "tr"
+        var lowered = (turkish ? name.lowercased(with: Locale(identifier: "tr")) : name.lowercased()).precomposedStringWithCanonicalMapping
+        for (pattern, georgian) in spellingRules[language ?? ""] ?? [] {
+            lowered = lowered.replacingOccurrences(of: pattern, with: georgian, options: .regularExpression)
+        }
         let chars = Array(lowered)
         var out: [String] = []
         var index = 0
         var lastSource: Character?
         while index < chars.count {
             let current = chars[index]
+            // Already Georgian: written by a spelling rule above.
+            if let scalar = current.unicodeScalars.first, (0x10D0...0x10FF).contains(scalar.value) {
+                out.append(String(current))
+                lastSource = nil
+                index += 1
+                continue
+            }
             if index + 1 < chars.count {
                 let pair = String([current, chars[index + 1]])
                 if let hit = digraphs.first(where: { $0.0 == pair }) {
