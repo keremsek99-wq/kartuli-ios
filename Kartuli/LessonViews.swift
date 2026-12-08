@@ -85,6 +85,9 @@ struct LessonView: View {
     private func resume() {
         guard !resumed else { return }
         resumed = true
+        #if DEBUG
+        if AppModel.demoScreen == "lessonwin" { position = steps.count - 1; return }
+        #endif
         guard let place = model.place(inLesson: lesson.id), place.steps == steps.count,
               place.position > 0, place.position < steps.count - 1 else { return }
         let candidates = lesson.rounds + lesson.bonusWords.indices.compactMap { Practice.extraRound(lesson: lesson, index: $0) }

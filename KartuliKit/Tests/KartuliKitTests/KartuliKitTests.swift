@@ -91,6 +91,16 @@ final class KartuliKitTests: XCTestCase {
         XCTAssertEqual(NameTransliterator.glyphs(for: "Ирина").joined(), "ირინა")
         XCTAssertEqual(NameTransliterator.glyphs(for: "Юлия").joined(), "იულია")
         XCTAssertEqual(NameTransliterator.glyphs(for: "Наталья").joined(), "ნატალია")
+        // A final -ий / -ій is one ი, and Ukrainian і, є, ґ are read on any device.
+        XCTAssertEqual(NameTransliterator.glyphs(for: "Дмитрий").joined(), "დმიტრი")
+        XCTAssertEqual(NameTransliterator.glyphs(for: "Олексій").joined(), "ოლეკსი")
+        XCTAssertEqual(NameTransliterator.glyphs(for: "Мар'яна").joined(), "მარიანა")
+        XCTAssertEqual(NameTransliterator.glyphs(for: "Ґанна").joined(), "განა")
+        // On a Ukrainian device г is a soft h; elsewhere it stays გ.
+        for (name, georgian) in [("Ганна", "ჰანა"), ("Ольга", "ოლჰა"), ("Сергій", "სერჰი"), ("Євген", "იევჰენ")] {
+            XCTAssertEqual(NameTransliterator.glyphs(for: name, language: "uk").joined(), georgian, name)
+        }
+        XCTAssertEqual(NameTransliterator.glyphs(for: "Ольга", language: "ru").joined(), "ოლგა")
     }
 
     func testJarRestsThenClimbsThenIsServed() {
