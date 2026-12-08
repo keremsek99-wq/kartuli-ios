@@ -111,7 +111,7 @@ struct NameView: View {
     @State private var name = ""
     @FocusState private var focused: Bool
 
-    private var glyphs: [String] { NameTransliterator.glyphs(for: name) }
+    private var glyphs: [String] { NameTransliterator.glyphs(for: name, language: Locale.current.language.languageCode?.identifier) }
 
     var body: some View {
         Screen {
