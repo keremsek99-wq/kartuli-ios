@@ -31,6 +31,8 @@ for LANG in en tr ru it es de uk; do
     LESSONS=5
     [ "$SCREEN" = paywall ] && LESSONS=3
     [ "$SCREEN" = lessonwin ] && LESSONS=2
+    # The next lesson must be free, or Home shows a lock instead of Continue.
+    [ "$SCREEN" = continue ] && LESSONS=1
     xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
     xcrun simctl launch "$UDID" "$BUNDLE" \
       -AppleLanguages "($LANG)" -AppleLocale "$LOCALE" \
