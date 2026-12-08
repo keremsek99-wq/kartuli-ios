@@ -517,6 +517,9 @@ struct WinStep: View {
                     Text(lit == nameGlyphs.count ? "You can read your whole name." : "\(lit) of \(nameGlyphs.count) letters are yours.")
                         .font(Typo.display(19))
                         .multilineTextAlignment(.center)
+                        // One line; a longer translation shrinks a little instead of being cut off.
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
                 }
                 .foregroundStyle(Palette.night)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
