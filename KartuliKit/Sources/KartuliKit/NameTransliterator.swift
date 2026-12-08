@@ -59,6 +59,14 @@ public enum NameTransliterator {
             ("g(?=[eiéí])", "ხ"), ("j", "ხ"), ("c(?=[eiéí])", "ს"), ("z", "ს"),
             ("ll", "ლი"), ("ñ", "ნი"), ("h", ""),
         ],
+        // German: sch, st- and sp- at the start, ch as in Bach (Chr- stays hard), z and tz are ც, ei and eu are
+        // two sounds, ie is one, w is ვ, j is ი, s before a vowel is voiced, h after a vowel only lengthens it.
+        "de": [
+            ("tsch", "ჩ"), ("sch", "შ"), ("^st", "შტ"), ("^sp", "შპ"), ("^chr", "კრ"), ("ch", "ხ"), ("ck", "კ"),
+            ("t+h", "ტ"), ("tz", "ც"), ("z", "ც"), ("ei", "აი"), ("ai", "აი"), ("eu", "ოი"), ("äu", "ოი"),
+            ("ie", "ი"), ("ä", "ე"), ("ß", "ს"), ("w", "ვ"), ("j", "ი"), ("ph", "ფ"), ("qu", "კვ"),
+            ("^s(?=[aeiouäöüy])", "ზ"), ("(?<=[aeiouäöüy])s(?=[aeiouäöüy])", "ზ"), ("(?<=[aeiouäöüy])h(?![aeiouäöüy])", ""),
+        ],
     ]
 
     /// - Parameter turkish: read the name with Turkish spelling rules (the learner's device is set to Turkish).
@@ -66,8 +74,9 @@ public enum NameTransliterator {
         glyphs(for: name, language: turkish ? "tr" : nil)
     }
 
-    /// - Parameter language: the device's language code. Turkish, Italian and Spanish have their own spelling rules
-    ///   (Turkish c is ჯ, Italian gi is ჯ, Spanish j is ხ); any other language reads the name letter by letter.
+    /// - Parameter language: the device's language code. Turkish, Italian, Spanish and German have their own spelling
+    ///   rules (Turkish c is ჯ, Italian gi is ჯ, Spanish j is ხ, German sch is შ); any other language reads the name
+    ///   letter by letter.
     public static func glyphs(for name: String, language: String? = nil) -> [String] {
         let turkish = language == "tr"
         var lowered = (turkish ? name.lowercased(with: Locale(identifier: "tr")) : name.lowercased()).precomposedStringWithCanonicalMapping

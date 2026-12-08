@@ -17,13 +17,14 @@ xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --ba
 xcrun simctl install "$UDID" "$APP"
 
 SCREENS="welcome name home lesson phrases signs paywall cellar profile table letters widget"
-for LANG in en tr ru it es; do
+for LANG in en tr ru it es de; do
   case "$LANG" in
     en) LOCALE=en_US; NAME=Nino ;;
     tr) LOCALE=tr_TR; NAME="Ayşe" ;;
     ru) LOCALE=ru_RU; NAME="Ирина" ;;
     it) LOCALE=it_IT; NAME="Giulia" ;;
     es) LOCALE=es_ES; NAME="José" ;;
+    de) LOCALE=de_DE; NAME="Stefan" ;;
   esac
   for SCREEN in $SCREENS; do
     LESSONS=5

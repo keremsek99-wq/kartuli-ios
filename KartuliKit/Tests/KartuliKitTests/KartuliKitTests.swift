@@ -77,6 +77,13 @@ final class KartuliKitTests: XCTestCase {
         for (name, georgian) in spanish {
             XCTAssertEqual(NameTransliterator.glyphs(for: name, language: "es").joined(), georgian, name)
         }
+        // German spelling: sch, st-, ei, ie, z, w and j as German reads them.
+        let german = ["Stefan": "შტეფან", "Lukas": "ლუკას", "Jürgen": "იურგენ", "Sabine": "ზაბინე", "Heinz": "ჰაინც",
+                      "Matthias": "მატიას", "Sophie": "ზოფი", "Katharina": "კატარინა", "Johannes": "იოჰანეს",
+                      "Christian": "კრისტიან", "Michael": "მიხაელ", "Moritz": "მორიც", "Anja": "ანია", "Uwe": "უვე"]
+        for (name, georgian) in german {
+            XCTAssertEqual(NameTransliterator.glyphs(for: name, language: "de").joined(), georgian, name)
+        }
         // Any other language reads letter by letter, as before.
         XCTAssertEqual(NameTransliterator.glyphs(for: "Giulia", language: "en").joined(), "გიულია")
         XCTAssertEqual(NameTransliterator.glyphs(for: "IŞIL", turkish: true).joined(), "იშილ")

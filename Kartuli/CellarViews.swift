@@ -35,6 +35,13 @@ struct CellarView: View {
                         }
                         .accessibilityLabel("Close")
                     }
+                    if !model.saved.jars.isEmpty {
+                        // The cellar in plain words, for anyone who has not met the idea before.
+                        Text("Each lesson's words rest here, then come back for a review: after a day, then two, then four. Words you remember three times go to your table.")
+                            .font(Typo.label(14))
+                            .foregroundStyle(Palette.muted)
+                            .fixedSize(horizontal: false, vertical: true)
+                    }
                     if model.saved.jars.isEmpty {
                         Spacer()
                         Text("Finish a lesson and its words are sealed here to rest.")

@@ -97,9 +97,9 @@ struct ProfileView: View {
 
                     LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 2), spacing: 12) {
                         stat("\(model.ownedLetters.count)/33", "letters", Palette.amber)
-                        stat("\(served)", "on the table", Palette.vine)
+                        stat("\(served)", "words learned", Palette.vine)
                         // Some of these may be ready rather than resting, so the label only says where they are.
-                        stat("\(inCellar)", "qvevri in the cellar", Palette.violet)
+                        stat("\(inCellar)", "lessons in review", Palette.violet)
                         stat("\((model.saved.playedDays ?? []).count)", "days played", Palette.sky)
                     }
 
@@ -256,9 +256,9 @@ struct ProfileView: View {
 
     private var reminderText: LocalizedStringKey {
         switch model.remindersAllowed {
-        case .some(true): return "You get one message when a qvevri is ready."
+        case .some(true): return "You get one message when a review is due."
         case .some(false): return "Off. Turn notifications on for Kartuli in the Settings app."
-        case .none: return "Hear when a qvevri is ready to open."
+        case .none: return "Get one reminder when a review is due."
         }
     }
 
