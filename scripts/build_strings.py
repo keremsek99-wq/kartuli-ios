@@ -3,7 +3,7 @@
 
 Localization/ui.json holds the interface text, keyed by the English that SwiftUI and String(localized:)
 look up (with %@ / %lld where values go). Localization/content.json holds the course's English data
-(meanings, letter hints, titles), looked up by loc(). Each entry is [Turkish, Russian].
+(meanings, letter hints, titles), looked up by loc(). Each entry is [Turkish, Russian, Italian, Spanish].
 
 Checks that every translation keeps the same placeholders as its English key, and, given an exported
 XLIFF (scripts/build_strings.py exported/en.xliff), that no interface string is left untranslated.
@@ -15,7 +15,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LANGS = ["tr", "ru"]
+LANGS = ["tr", "ru", "it", "es"]
 INFO = {
     "NSMicrophoneUsageDescription": "Record yourself saying a word so you can hear it next to the Georgian recording. The take stays on this device and is erased when you close the qvevri.",
 }
@@ -45,6 +45,9 @@ def main():
                 problems.append(f"two translations for {key!r}")
             merged[key] = values
     for key, values in merged.items():
+        if len(values) != len(LANGS):
+            problems.append(f"{key!r} has {len(values)} translations, expected {len(LANGS)} ({', '.join(LANGS)})")
+            continue
         for lang, value in zip(LANGS, values):
             if placeholders(key) != placeholders(value):
                 problems.append(f"{lang}: placeholders differ in {key!r} -> {value!r}")

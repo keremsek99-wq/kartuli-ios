@@ -63,6 +63,22 @@ final class KartuliKitTests: XCTestCase {
         XCTAssertEqual(NameTransliterator.glyphs(for: "Çağrı").joined(), "ჩაღრი")
         XCTAssertEqual(NameTransliterator.glyphs(for: "Kerem", turkish: true).joined(), "ქერემ")
         XCTAssertEqual(NameTransliterator.glyphs(for: "Cem", turkish: true).joined(), "ჯემ")
+        // Italian spelling: c and g soften before e and i, ch and gh stay hard, gn and gli are one sound.
+        let italian = ["Giulia": "ჯულია", "Giorgio": "ჯორჯო", "Luca": "ლუკა", "Michele": "მიკელე", "Lorenzo": "ლორენცო",
+                       "Francesca": "ფრანჩესკა", "Chiara": "კიარა", "Pasquale": "პასკვალე", "Luisa": "ლუიზა",
+                       "Alessandro": "ალესანდრო", "Agnese": "ანიეზე"]
+        for (name, georgian) in italian {
+            XCTAssertEqual(NameTransliterator.glyphs(for: name, language: "it").joined(), georgian, name)
+        }
+        // Spanish spelling: j and ge/gi are ხ, gu and qu drop the u before e and i, h is silent.
+        let spanish = ["José": "ხოსე", "Juan": "ხუან", "Miguel": "მიგელ", "Lucía": "ლუსია", "Guillermo": "გილიერმო",
+                       "Raquel": "რაკელ", "Hugo": "უგო", "Ángel": "ანხელ", "Carlos": "კარლოს", "Begoña": "ბეგონია",
+                       "Jorge": "ხორხე", "Chema": "ჩემა", "González": "გონსალეს"]
+        for (name, georgian) in spanish {
+            XCTAssertEqual(NameTransliterator.glyphs(for: name, language: "es").joined(), georgian, name)
+        }
+        // Any other language reads letter by letter, as before.
+        XCTAssertEqual(NameTransliterator.glyphs(for: "Giulia", language: "en").joined(), "გიულია")
         XCTAssertEqual(NameTransliterator.glyphs(for: "IŞIL", turkish: true).joined(), "იშილ")
         // Cyrillic names.
         XCTAssertEqual(NameTransliterator.glyphs(for: "Ирина").joined(), "ირინა")

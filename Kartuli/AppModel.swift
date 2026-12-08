@@ -149,7 +149,7 @@ final class AppModel: ObservableObject {
     var nextLesson: Lesson? { Curriculum.lesson(saved.completedLessons + 1) }
 
     var nameGlyphs: [String] {
-        let base = NameTransliterator.glyphs(for: saved.name, turkish: Locale.current.language.languageCode?.identifier == "tr")
+        let base = NameTransliterator.glyphs(for: saved.name, language: Locale.current.language.languageCode?.identifier)
         if let fixed = saved.nameSpelling, fixed.count == base.count { return fixed }
         return base
     }
