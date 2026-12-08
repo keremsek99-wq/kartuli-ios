@@ -136,7 +136,7 @@ def main():
 
     # 1b. Capabilities the app's entitlements need, turned on before any profile is made.
     if wanted:
-        have = {c["attributes"].get("capabilityType") for c in api.all(f"/bundleIds/{bundle['id']}/bundleIdCapabilities?limit=200")}
+        have = {c["attributes"].get("capabilityType") for c in api.all(f"/bundleIds/{bundle['id']}/bundleIdCapabilities")}
         for capability in wanted:
             if capability in have:
                 print(f"Capability {capability} is on.")
@@ -164,7 +164,7 @@ def main():
     print(f"Distribution certificate found (expires {certificate['attributes'].get('expirationDate', '?')[:10]}).")
 
     # 3. An active App Store profile for this bundle ID with that certificate, or a new one.
-    profiles = api.all(f"/bundleIds/{bundle['id']}/profiles?limit=200")
+    profiles = api.all(f"/bundleIds/{bundle['id']}/profiles")
     profile = None
     for candidate in profiles:
         attributes = candidate["attributes"]
@@ -172,7 +172,7 @@ def main():
             continue
         if attributes.get("profileState") != "ACTIVE":
             continue
-        certs = api.all(f"/profiles/{candidate['id']}/certificates?limit=200")
+        certs = api.all(f"/profiles/{candidate['id']}/certificates")
         if any(c["id"] == certificate["id"] for c in certs):
             profile = candidate
             break
