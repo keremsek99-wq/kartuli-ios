@@ -16,8 +16,8 @@ xcrun simctl bootstatus "$UDID" -b
 xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
 xcrun simctl install "$UDID" "$APP"
 
-SCREENS="welcome name home lesson phrases signs paywall cellar profile table letters widget"
-for LANG in en tr ru it es de; do
+SCREENS="welcome name home lesson phrases signs paywall cellar profile table letters widget lessonwin continue locked"
+for LANG in en tr ru it es de uk; do
   case "$LANG" in
     en) LOCALE=en_US; NAME=Nino ;;
     tr) LOCALE=tr_TR; NAME="Ayşe" ;;
@@ -25,10 +25,12 @@ for LANG in en tr ru it es de; do
     it) LOCALE=it_IT; NAME="Giulia" ;;
     es) LOCALE=es_ES; NAME="José" ;;
     de) LOCALE=de_DE; NAME="Stefan" ;;
+    uk) LOCALE=uk_UA; NAME="Ольга" ;;
   esac
   for SCREEN in $SCREENS; do
     LESSONS=5
     [ "$SCREEN" = paywall ] && LESSONS=3
+    [ "$SCREEN" = lessonwin ] && LESSONS=2
     xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
     xcrun simctl launch "$UDID" "$BUNDLE" \
       -AppleLanguages "($LANG)" -AppleLocale "$LOCALE" \

@@ -37,8 +37,14 @@ public enum NameTransliterator {
         "а": "ა", "б": "ბ", "в": "ვ", "г": "გ", "д": "დ", "е": "ე", "ё": "იო", "ж": "ჟ", "з": "ზ",
         "и": "ი", "й": "ი", "к": "კ", "л": "ლ", "м": "მ", "н": "ნ", "о": "ო", "п": "პ", "р": "რ",
         "с": "ს", "т": "ტ", "у": "უ", "ф": "ფ", "х": "ხ", "ц": "ც", "ч": "ჩ", "ш": "შ", "щ": "შჩ",
-        "ы": "ი", "э": "ე", "ю": "იუ", "я": "ია", "ъ": "", "ь": ""
+        "ы": "ი", "э": "ე", "ю": "იუ", "я": "ია", "ъ": "", "ь": "",
+        // Ukrainian letters Russian does not have: і and ї are ი, є is იე, ґ is a hard g.
+        "і": "ი", "ї": "ი", "є": "იე", "ґ": "გ"
     ]
+
+    /// Cyrillic spelling rules for every device language: a final -ий / -ій / -ый is one ი, as Georgian
+    /// writes it (Дмитрий -> დმიტრი, Андрій -> ანდრი).
+    private static let cyrillicRules: [(String, String)] = [("[иіы]й(?=\\s|$)", "ი")]
 
     /// Turkish spelling: c is the j sound, and k, p, t are breathy, as Georgian writes Turkish names (ქემალ, თაქსიმი).
     private static let turkishSingles: [Character: String] = ["c": "ჯ", "k": "ქ", "p": "ფ", "t": "თ"]
@@ -67,6 +73,8 @@ public enum NameTransliterator {
             ("ie", "ი"), ("ä", "ე"), ("ß", "ს"), ("w", "ვ"), ("j", "ი"), ("ph", "ფ"), ("qu", "კვ"),
             ("^s(?=[aeiouäöüy])", "ზ"), ("(?<=[aeiouäöüy])s(?=[aeiouäöüy])", "ზ"), ("(?<=[aeiouäöüy])h(?![aeiouäöüy])", ""),
         ],
+        // Ukrainian: г is a soft h (Ганна -> ჰანა, Ольга -> ოლჰა); ґ stays a hard g.
+        "uk": [("г", "ჰ")],
     ]
 
     /// - Parameter turkish: read the name with Turkish spelling rules (the learner's device is set to Turkish).
@@ -74,13 +82,13 @@ public enum NameTransliterator {
         glyphs(for: name, language: turkish ? "tr" : nil)
     }
 
-    /// - Parameter language: the device's language code. Turkish, Italian, Spanish and German have their own spelling
-    ///   rules (Turkish c is ჯ, Italian gi is ჯ, Spanish j is ხ, German sch is შ); any other language reads the name
-    ///   letter by letter.
+    /// - Parameter language: the device's language code. Turkish, Italian, Spanish, German and Ukrainian have their own
+    ///   spelling rules (Turkish c is ჯ, Italian gi is ჯ, Spanish j is ხ, German sch is შ, Ukrainian г is ჰ); any other
+    ///   language reads the name letter by letter.
     public static func glyphs(for name: String, language: String? = nil) -> [String] {
         let turkish = language == "tr"
         var lowered = (turkish ? name.lowercased(with: Locale(identifier: "tr")) : name.lowercased()).precomposedStringWithCanonicalMapping
-        for (pattern, georgian) in spellingRules[language ?? ""] ?? [] {
+        for (pattern, georgian) in cyrillicRules + (spellingRules[language ?? ""] ?? []) {
             lowered = lowered.replacingOccurrences(of: pattern, with: georgian, options: .regularExpression)
         }
         let chars = Array(lowered)

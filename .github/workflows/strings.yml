@@ -32,7 +32,7 @@ jobs:
           xcodebuild -exportLocalizations \
             -project Kartuli.xcodeproj \
             -localizationPath "${RUNNER_TEMP}/loc" \
-            -exportLanguage en -exportLanguage tr -exportLanguage ru -exportLanguage it -exportLanguage es -exportLanguage de \
+            -exportLanguage en -exportLanguage tr -exportLanguage ru -exportLanguage it -exportLanguage es -exportLanguage de -exportLanguage uk \
             SWIFT_EMIT_LOC_STRINGS=YES \
             CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" DEVELOPMENT_TEAM=""
           ls -R "${RUNNER_TEMP}/loc" | head -40
@@ -40,7 +40,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p exported
-          for lang in en tr ru it es de; do
+          for lang in en tr ru it es de uk; do
             cp "${RUNNER_TEMP}/loc/${lang}.xcloc/Localized Contents/${lang}.xliff" "exported/${lang}.xliff"
           done
           git config user.name "github-actions[bot]"

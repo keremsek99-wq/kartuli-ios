@@ -4,7 +4,7 @@ name: Retry
 # code can fix that, so this starts the run again, up to three attempts in all.
 on:
   workflow_run:
-    workflows: [CI, TestFlight]
+    workflows: [CI, TestFlight, Screenshots]
     types: [completed]
 
 permissions:

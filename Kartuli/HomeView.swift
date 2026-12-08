@@ -242,6 +242,9 @@ struct HomeView: View {
             }
             .onAppear {
                 proxy.scrollTo(min(done + 1, Curriculum.lessons.count), anchor: .center)
+                #if DEBUG
+                if AppModel.demoScreen == "locked" { lockedTap = min(done + 2, Curriculum.lessons.count) }
+                #endif
             }
             .overlay(alignment: .bottom) {
                 if let id = lockedTap {
@@ -252,6 +255,9 @@ struct HomeView: View {
             }
             .task(id: lockedTap) {
                 guard lockedTap != nil else { return }
+                #if DEBUG
+                if AppModel.demoScreen == "locked" { return }
+                #endif
                 try? await Task.sleep(for: .seconds(3))
                 withAnimation(.easeInOut(duration: 0.2)) { lockedTap = nil }
             }

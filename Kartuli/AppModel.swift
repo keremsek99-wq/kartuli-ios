@@ -82,6 +82,11 @@ final class AppModel: ObservableObject {
 
     let store = Store()
     private var storeWatch: AnyCancellable?
+    private var cloudWatch: NSObjectProtocol?
+    /// Set by reset(): the next save may replace the iCloud copy with an empty one.
+    private var allowEmptyCloud = false
+    /// Debug demo mode only: sample progress must never reach, or be replaced by, the learner's iCloud copy.
+    private var cloudOff = false
 
     /// True once the one-time purchase is owned (or, outside the App Store, a tester has switched it on).
     var isPremium: Bool { store.owned || (Build.isTester && saved.testerPremium == true) }
@@ -99,6 +104,10 @@ final class AppModel: ObservableObject {
            let decoded = try? JSONDecoder().decode(Saved.self, from: data) {
             loaded = decoded
         }
+        // A reinstall or a new phone: the learner's iCloud copy is further along than this device, so start from it.
+        if let cloud = CloudProgress.load(), CloudProgress.score(cloud) > CloudProgress.score(loaded) {
+            loaded = cloud
+        }
         let before = try? JSONEncoder().encode(loaded)
         Self.sealMissingPhraseJars(in: &loaded)
         Self.markToday(in: &loaded)
@@ -108,6 +117,7 @@ final class AppModel: ObservableObject {
             loaded = demo.saved
             startRoute = demo.route
             demoSheet = demo.sheet
+            cloudOff = true
         }
         #endif
         saved = loaded
@@ -116,15 +126,34 @@ final class AppModel: ObservableObject {
         storeWatch = store.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }
         // didSet does not run inside init, so keep the seal time of a jar added just now.
         if (try? JSONEncoder().encode(loaded)) != before { persist() }
+        // iCloud can arrive a few seconds after a fresh install, or from the learner's other device.
+        cloudWatch = NotificationCenter.default.addObserver(
+            forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification,
+            object: NSUbiquitousKeyValueStore.default,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in self?.adoptCloudIfAhead() }
+        }
+        NSUbiquitousKeyValueStore.default.synchronize()
+    }
+
+    /// Take the iCloud copy when it holds more progress than this device, and leave the first screens if it does.
+    private func adoptCloudIfAhead() {
+        guard !cloudOff, let cloud = CloudProgress.load(), CloudProgress.score(cloud) > CloudProgress.score(saved) else { return }
+        saved = cloud
+        if cloud.completedLessons > 0, [.welcome, .why, .name].contains(route) { route = .home }
     }
 
     #if DEBUG
     /// A sheet Home opens on launch, for screenshots (see demoState).
     var demoSheet: String?
 
+    /// The `-demoScreen` launch argument, for views that show a passing state on purpose (lessonwin, locked).
+    static var demoScreen: String? { UserDefaults.standard.string(forKey: "demoScreen") }
+
     /// Debug builds only: launch arguments that put the app on a given screen with sample progress, so CI can
     /// take screenshots of every screen in every language. `-demoScreen home|welcome|name|lesson|phrases|signs|
-    /// paywall|cellar|profile|table|letters|widget`, `-demoName Nino`, `-demoLessons 5`. Nothing here exists in a Release build.
+    /// paywall|cellar|profile|table|letters|widget|lessonwin|continue|locked`, `-demoName Nino`, `-demoLessons 5`. Nothing here exists in a Release build.
     private static func demoState() -> (saved: Saved, route: Route, sheet: String?)? {
         let defaults = UserDefaults.standard
         guard let screen = defaults.string(forKey: "demoScreen") else { return nil }
@@ -154,6 +183,12 @@ final class AppModel: ObservableObject {
         case "welcome": route = .welcome
         case "name": route = .name
         case "lesson": route = .lesson(min(lessons + 1, Curriculum.lessons.count))
+        // The end of the next lesson (with -demoLessons 2: lesson 3, the last free one, and its note).
+        case "lessonwin": route = .lesson(min(lessons + 1, Curriculum.lessons.count))
+        // Home with the next lesson left halfway, so its button says Continue.
+        case "continue":
+            route = .home
+            demo.lessonPlaces = [LessonPlace(lessonID: min(lessons + 1, Curriculum.lessons.count), position: 2, steps: 0, missed: [])]
         case "phrases": route = .phrases(1)
         case "signs": route = .signs(1)
         case "paywall", "cellar", "profile", "table", "letters": route = .home; sheet = screen
@@ -165,6 +200,11 @@ final class AppModel: ObservableObject {
 
     private func persist() {
         if let data = try? JSONEncoder().encode(saved) {
+            // Never let an empty or behind device overwrite the learner's progress in iCloud; erasing on purpose may.
+            if !cloudOff, allowEmptyCloud || CloudProgress.score(saved) >= (CloudProgress.load().map(CloudProgress.score) ?? 0) {
+                CloudProgress.save(data)
+            }
+            allowEmptyCloud = false
             UserDefaults.standard.set(data, forKey: Self.key)
         }
     }
@@ -286,6 +326,8 @@ final class AppModel: ObservableObject {
     }
 
     func reset() {
+        // Erasing on purpose also erases the iCloud copy; otherwise it would come back on the next launch.
+        allowEmptyCloud = true
         saved = Saved()
         route = .welcome
     }
