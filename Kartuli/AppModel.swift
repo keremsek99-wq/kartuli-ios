@@ -33,8 +33,25 @@ final class AppModel: ObservableObject {
         var testerPremium: Bool?
         /// Lessons after which the system rating prompt has already been asked for.
         var reviewAsks: [Int]?
-        /// Where the learner left a lesson, so it starts there next time instead of from the beginning.
-        var lessonPlace: LessonPlace?
+        /// Where the learner left lessons, so each starts there next time instead of from the beginning.
+        /// The most recent few are kept.
+        var lessonPlaces: [LessonPlace]?
+    }
+
+    func place(inLesson id: Int) -> LessonPlace? {
+        saved.lessonPlaces?.first { $0.lessonID == id }
+    }
+
+    func keep(_ place: LessonPlace) {
+        var places = (saved.lessonPlaces ?? []).filter { $0.lessonID != place.lessonID }
+        places.insert(place, at: 0)
+        let kept = Array(places.prefix(5))
+        if kept != saved.lessonPlaces { saved.lessonPlaces = kept }
+    }
+
+    func forgetPlace(inLesson id: Int) {
+        guard let places = saved.lessonPlaces, places.contains(where: { $0.lessonID == id }) else { return }
+        saved.lessonPlaces = places.filter { $0.lessonID != id }
     }
 
     struct LessonPlace: Codable, Equatable {

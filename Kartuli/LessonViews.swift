@@ -78,15 +78,14 @@ struct LessonView: View {
     /// Remember the step the learner is on, so leaving loses nothing.
     private func keepPlace() {
         guard position > 0, steps[position] != .win else { return }
-        let place = AppModel.LessonPlace(lessonID: lesson.id, position: position, steps: steps.count, missed: missed.map { $0.word.glyph })
-        if model.saved.lessonPlace != place { model.saved.lessonPlace = place }
+        model.keep(AppModel.LessonPlace(lessonID: lesson.id, position: position, steps: steps.count, missed: missed.map { $0.word.glyph }))
     }
 
     /// Start where the learner left this lesson, if they did.
     private func resume() {
         guard !resumed else { return }
         resumed = true
-        guard let place = model.saved.lessonPlace, place.lessonID == lesson.id, place.steps == steps.count,
+        guard let place = model.place(inLesson: lesson.id), place.steps == steps.count,
               place.position > 0, place.position < steps.count - 1 else { return }
         let candidates = lesson.rounds + lesson.bonusWords.indices.compactMap { Practice.extraRound(lesson: lesson, index: $0) }
         missed = place.missed.compactMap { glyph in candidates.first { $0.word.glyph == glyph } }
@@ -162,7 +161,7 @@ struct LessonView: View {
         .onAppear(perform: resume)
         .onChange(of: position) { _, now in
             // Finished: the next visit starts at the beginning again.
-            if steps[now] == .win, model.saved.lessonPlace?.lessonID == lesson.id { model.saved.lessonPlace = nil }
+            if steps[now] == .win { model.forgetPlace(inLesson: lesson.id) }
         }
         .onChange(of: scenePhase) { _, phase in
             // The app may be closed from the background; keep the place before that can happen.
@@ -420,7 +419,7 @@ struct SealStep: View {
                 .opacity(settled ? 1 : 0)
             Text("Sealed")
                 .font(Typo.display(34))
-            Text(model.fastRest ? "\(lesson.words.count) words are resting in your cellar. Open the qvevri in a minute and say them with no hints." : "\(lesson.words.count) words are resting in your cellar. Open the qvevri tomorrow and say them with no hints.")
+            Text(model.fastRest ? "These \(lesson.words.count) words come back in a minute for a review with no hints. That is how they stick." : "These \(lesson.words.count) words come back tomorrow for a review with no hints. That is how they stick.")
                 .font(Typo.label(16, weight: .medium))
                 .foregroundStyle(Palette.muted)
                 .multilineTextAlignment(.center)
@@ -474,7 +473,7 @@ struct WinStep: View {
                 (lesson.id == 1 ? Text("You just read Georgian") : (lesson.title.map { Text("\(loc($0)): done") } ?? Text("Lesson \(lesson.id) done")))
                     .font(Typo.display(26))
                 if lesson.id == model.saved.completedLessons + 1 {
-                    Text(model.fastRest ? "\(lesson.words.count) words go into a qvevri · open it in a minute" : "\(lesson.words.count) words go into a qvevri · open it tomorrow")
+                    Text(model.fastRest ? "\(lesson.words.count) words to review in a minute" : "\(lesson.words.count) words to review tomorrow")
                         .font(Typo.label(13))
                         .foregroundStyle(Palette.violet)
                         .multilineTextAlignment(.center)

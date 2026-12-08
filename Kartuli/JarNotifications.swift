@@ -27,8 +27,8 @@ enum JarNotifications {
             if let last = lastScheduled, entry.due.timeIntervalSince(last) < unit * 0.8 { continue }
             lastScheduled = entry.due
             let content = UNMutableNotificationContent()
-            content.title = String(localized: "A qvevri is ready to open")
-            content.body = String(localized: "\(entry.jar.label) has rested. Can you still say its words?")
+            content.title = String(localized: "Time to review")
+            content.body = String(localized: "Words from \(entry.jar.label) are ready. Can you still say them? It takes a minute.")
             content.sound = .default
             let trigger = UNTimeIntervalNotificationTrigger(timeInterval: entry.due.timeIntervalSince(now), repeats: false)
             center.add(UNNotificationRequest(identifier: entry.jar.id, content: content, trigger: trigger))

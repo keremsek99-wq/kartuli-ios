@@ -10,6 +10,7 @@ struct HomeView: View {
     @State private var showTable = false
     @State private var showLetters = false
     @State private var showPaywall = false
+    @State private var lockedTap: Int?
     @State private var showFinishedSigns = false
     @State private var showFinishedPhrases = false
 
@@ -124,7 +125,7 @@ struct HomeView: View {
             Image(systemName: "bell.fill")
                 .font(.system(size: 20, weight: .bold))
                 .foregroundStyle(Palette.amber)
-            Text("Tell me when a qvevri is ready")
+            Text("Remind me when a review is due")
                 .font(Typo.display(16))
                 .fixedSize(horizontal: false, vertical: true)
             Spacer()
@@ -202,9 +203,12 @@ struct HomeView: View {
                                     .padding(.bottom, 22)
                             }
                             Button {
-                                guard finished || next else { return }
                                 Haptic.tap()
-                                go(.lesson(lesson.id), free: model.canOpen(lessonID: lesson.id))
+                                if finished || next {
+                                    go(.lesson(lesson.id), free: model.canOpen(lessonID: lesson.id))
+                                } else {
+                                    withAnimation(.easeInOut(duration: 0.2)) { lockedTap = lesson.id }
+                                }
                             } label: {
                                 VStack(spacing: 6) {
                                     Text(lesson.isWordPack ? String((lesson.rounds.first?.word.glyph ?? "").prefix(2)) : lesson.letters.prefix(2).map { $0.glyph }.joined())
@@ -229,7 +233,6 @@ struct HomeView: View {
                                 .frame(height: 86)
                             }
                             .buttonStyle(.plain)
-                            .disabled(!(finished || next))
                             .accessibilityLabel(finished ? "Play lesson \(lesson.id) again" : (next ? "Start lesson \(lesson.id)" : "Lesson \(lesson.id), locked"))
                         }
                         .id(lesson.id)
@@ -240,7 +243,34 @@ struct HomeView: View {
             .onAppear {
                 proxy.scrollTo(min(done + 1, Curriculum.lessons.count), anchor: .center)
             }
+            .overlay(alignment: .bottom) {
+                if let id = lockedTap {
+                    lockedNote(id)
+                        .transition(.opacity)
+                        .offset(y: 30)
+                }
+            }
+            .task(id: lockedTap) {
+                guard lockedTap != nil else { return }
+                try? await Task.sleep(for: .seconds(3))
+                withAnimation(.easeInOut(duration: 0.2)) { lockedTap = nil }
+            }
         }
+        .padding(.bottom, lockedTap == nil ? 0 : 30)
+    }
+
+    /// Answer to a tap on a lesson that is not open yet.
+    private func lockedNote(_ id: Int) -> some View {
+        let paid = !model.isPremium && !Access.isFree(lessonID: id)
+        return HStack(spacing: 8) {
+            Image(systemName: "lock.fill")
+                .font(.system(size: 12, weight: .bold))
+            Text(paid ? "Lesson \(id) opens after lesson \(id - 1). It is part of Kartuli Full." : "Lesson \(id) opens after lesson \(id - 1).")
+                .font(Typo.label(13))
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .foregroundStyle(Palette.muted)
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     @ViewBuilder private var playButton: some View {
@@ -253,7 +283,7 @@ struct HomeView: View {
                     if !model.canOpen(lessonID: next.id) {
                         Image(systemName: "lock.fill")
                             .font(.system(size: 15, weight: .bold))
-                    } else if model.saved.lessonPlace?.lessonID == next.id {
+                    } else if model.place(inLesson: next.id) != nil {
                         Text("Continue")
                             .font(Typo.display(19))
                         Text(verbatim: "·")
@@ -271,7 +301,7 @@ struct HomeView: View {
             .buttonStyle(Press3D())
             .frame(height: 66)
         } else {
-            Text("Every lesson is done. Keep opening your qvevri to bring every word to the table.")
+            Text("Every lesson is done. Keep reviewing until every word is learned.")
                 .font(Typo.display(17))
                 .foregroundStyle(Palette.muted)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -287,7 +317,7 @@ struct HomeView: View {
             HStack(spacing: 10) {
                 Qvevri(level: 0.8)
                     .frame(width: 38, height: 38)
-                Text(ready > 0 ? "\(ready) qvevri ready to open" : (model.saved.jars.isEmpty ? "Your cellar is empty" : "Your qvevri are resting"))
+                Text(ready > 0 ? "Reviews ready: \(ready)" : (model.saved.jars.isEmpty ? "Nothing to review yet" : "No review due yet"))
                     .font(Typo.display(16))
                     .foregroundStyle(Palette.text)
                 Spacer()

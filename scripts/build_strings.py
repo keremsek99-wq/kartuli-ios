@@ -3,7 +3,7 @@
 
 Localization/ui.json holds the interface text, keyed by the English that SwiftUI and String(localized:)
 look up (with %@ / %lld where values go). Localization/content.json holds the course's English data
-(meanings, letter hints, titles), looked up by loc(). Each entry is [Turkish, Russian, Italian, Spanish].
+(meanings, letter hints, titles), looked up by loc(). Each entry is [Turkish, Russian, Italian, Spanish, German].
 
 Checks that every translation keeps the same placeholders as its English key, and, given an exported
 XLIFF (scripts/build_strings.py exported/en.xliff), that no interface string is left untranslated.
@@ -15,7 +15,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-LANGS = ["tr", "ru", "it", "es"]
+LANGS = ["tr", "ru", "it", "es", "de"]
 INFO = {
     "NSMicrophoneUsageDescription": "Record yourself saying a word so you can hear it next to the Georgian recording. The take stays on this device and is erased when you close the qvevri.",
 }

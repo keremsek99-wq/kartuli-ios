@@ -1,481 +1,498 @@
 {
- "%@ has rested. Can you still say its words?": [
-  "%@ dinlendi. Kelimelerini hâlâ söyleyebiliyor musun?",
-  "Кувшин %@ настоялся. Помнишь его слова?",
-  "%@ ha riposato. Sai ancora dire le sue parole?",
-  "%@ ha reposado. ¿Aún sabes decir sus palabras?"
- ],
  "%@ · you": [
   "%@ · sen",
   "%@ · ты",
   "%@ · tu",
-  "%@ · tú"
+  "%@ · tú",
+  "%@ · du"
  ],
  "%@: done": [
   "%@: tamam",
   "%@: готово",
   "%@: fatto",
-  "%@: hecho"
+  "%@: hecho",
+  "%@: geschafft"
  ],
  "%lld days": [
   "%lld gün",
   "%lld дн.",
   "%lld giorni",
-  "%lld días"
+  "%lld días",
+  "%lld Tage"
  ],
  "%lld in a row": [
   "%lld üst üste",
   "%lld подряд",
   "%lld di fila",
-  "%lld seguidas"
+  "%lld seguidas",
+  "%lld in Folge"
  ],
  "%lld letters of your name are still dark": [
   "Adının %lld harfi hâlâ karanlık",
   "Букв твоего имени в темноте: %lld",
   "Lettere del tuo nome ancora al buio: %lld",
-  "Letras de tu nombre aún a oscuras: %lld"
+  "Letras de tu nombre aún a oscuras: %lld",
+  "Buchstaben deines Namens noch im Dunkeln: %lld"
  ],
  "%lld min": [
   "%lld dk",
   "%lld мин",
   "%lld min",
-  "%lld min"
+  "%lld min",
+  "%lld Min."
  ],
  "%lld more letters": [
   "%lld harf daha",
   "Буквы: ещё %lld",
   "Lettere: ancora %lld",
-  "Letras: %lld más"
+  "Letras: %lld más",
+  "Buchstaben: noch %lld"
  ],
  "%lld more on the table to sit as %@": [
   "%2$@ olarak oturmak için sofraya %1$lld kelime daha",
   "До места «%2$@» осталось слов на столе: %1$lld",
   "Parole a tavola che mancano per sederti come %2$@: %1$lld",
-  "Palabras en la mesa que faltan para sentarte como %2$@: %1$lld"
+  "Palabras en la mesa que faltan para sentarte como %2$@: %1$lld",
+  "Wörter auf der Tafel bis zum Platz als %2$@: %1$lld"
  ],
  "%lld more sentences": [
   "%lld cümle daha",
   "Фразы: ещё %lld",
   "Frasi: ancora %lld",
-  "Frases: %lld más"
+  "Frases: %lld más",
+  "Sätze: noch %lld"
  ],
  "%lld more words": [
   "%lld kelime daha",
   "Слова: ещё %lld",
   "Parole: ancora %lld",
-  "Palabras: %lld más"
+  "Palabras: %lld más",
+  "Wörter: noch %lld"
  ],
  "%lld more words to sit as %@": [
   "%2$@ olmak için %1$lld kelime daha",
   "До места «%2$@» осталось слов: %1$lld",
   "Parole che mancano per sederti come %2$@: %1$lld",
-  "Palabras que faltan para sentarte como %2$@: %1$lld"
+  "Palabras que faltan para sentarte como %2$@: %1$lld",
+  "Wörter bis zum Platz als %2$@: %1$lld"
  ],
  "%lld of %lld letters are yours.": [
   "%2$lld harfin %1$lld tanesi artık senin.",
   "Твои буквы: %lld из %lld.",
   "Lettere tue: %lld su %lld.",
-  "Letras tuyas: %lld de %lld."
+  "Letras tuyas: %lld de %lld.",
+  "Deine Buchstaben: %lld von %lld."
  ],
  "%lld of %lld signs read": [
   "%2$lld tabeladan %1$lld tanesi okundu",
   "Прочитано вывесок: %lld из %lld",
   "Insegne lette: %lld su %lld",
-  "Letreros leídos: %lld de %lld"
+  "Letreros leídos: %lld de %lld",
+  "Gelesene Schilder: %lld von %lld"
  ],
  "%lld of %lld slipped. It rests one more day, then you try again.": [
   "%2$lld kelimeden %1$lld tanesi kaçtı. Küp bir gün daha dinlenecek, sonra yeniden dene.",
   "Ускользнуло: %lld из %lld. Кувшин постоит ещё день, потом попробуй снова.",
   "Sfuggite: %lld su %lld. L'anfora riposa un altro giorno, poi riprova.",
-  "Se escaparon: %lld de %lld. La tinaja reposa un día más y luego vuelves a intentarlo."
+  "Se escaparon: %lld de %lld. La tinaja reposa un día más y luego vuelves a intentarlo.",
+  "Entwischt: %lld von %lld. Der Krug ruht noch einen Tag, dann versuchst du es wieder."
  ],
  "%lld of 3 stars": [
   "3 yıldızdan %lld",
   "Звёзд: %lld из 3",
   "Stelle: %lld su 3",
-  "Estrellas: %lld de 3"
+  "Estrellas: %lld de 3",
+  "Sterne: %lld von 3"
  ],
  "%lld of 33 letters": [
   "33 harften %lld",
   "Букв: %lld из 33",
   "Lettere: %lld su 33",
-  "Letras: %lld de 33"
- ],
- "%lld qvevri ready to open": [
-  "Açılmaya hazır %lld küp",
-  "Готово к открытию: %lld",
-  "Anfore pronte da aprire: %lld",
-  "Tinajas listas para abrir: %lld"
+  "Letras: %lld de 33",
+  "Buchstaben: %lld von 33"
  ],
  "%lld ready": [
   "%lld hazır",
   "Готово: %lld",
   "Pronte: %lld",
-  "Listas: %lld"
+  "Listas: %lld",
+  "Bereit: %lld"
  ],
  "%lld served": [
   "%lld ikram edildi",
   "Подано: %lld",
   "Servite: %lld",
-  "Servidas: %lld"
+  "Servidas: %lld",
+  "Aufgetischt: %lld"
  ],
  "%lld street-sign rounds": [
   "%lld sokak tabelası turu",
   "Раунды с вывесками: %lld",
   "Giri di insegne stradali: %lld",
-  "Rondas de letreros: %lld"
- ],
- "%lld words are resting in your cellar. Open the qvevri in a minute and say them with no hints.": [
-  "%lld kelime mahzeninde dinleniyor. Küpü bir dakika sonra aç ve onları ipucu olmadan söyle.",
-  "В погребе настаиваются слова: %lld. Открой кувшин через минуту и назови их без подсказок.",
-  "Parole che riposano nella tua cantina: %lld. Apri l'anfora tra un minuto e dille senza aiuti.",
-  "Palabras reposando en tu bodega: %lld. Abre la tinaja en un minuto y dilas sin pistas."
- ],
- "%lld words are resting in your cellar. Open the qvevri tomorrow and say them with no hints.": [
-  "%lld kelime mahzeninde dinleniyor. Küpü yarın aç ve onları ipucu olmadan söyle.",
-  "В погребе настаиваются слова: %lld. Открой кувшин завтра и назови их без подсказок.",
-  "Parole che riposano nella tua cantina: %lld. Apri l'anfora domani e dille senza aiuti.",
-  "Palabras reposando en tu bodega: %lld. Abre la tinaja mañana y dilas sin pistas."
- ],
- "%lld words go into a qvevri · open it in a minute": [
-  "%lld kelime küpe giriyor · bir dakika sonra aç",
-  "Слов в кувшин: %lld · открой через минуту",
-  "Parole nell'anfora: %lld · aprila tra un minuto",
-  "Palabras a la tinaja: %lld · ábrela en un minuto"
- ],
- "%lld words go into a qvevri · open it tomorrow": [
-  "%lld kelime küpe giriyor · yarın aç",
-  "Слов в кувшин: %lld · открой завтра",
-  "Parole nell'anfora: %lld · aprila domani",
-  "Palabras a la tinaja: %lld · ábrela mañana"
- ],
- "A qvevri is ready to open": [
-  "Bir küp açılmaya hazır",
-  "Кувшин готов к открытию",
-  "Un'anfora è pronta da aprire",
-  "Una tinaja está lista para abrir"
+  "Rondas de letreros: %lld",
+  "Runden mit Straßenschildern: %lld"
  ],
  "A qvevri rests one minute per day instead of a real day.": [
   "Küp gerçek bir gün yerine her gün için bir dakika dinlenir.",
   "Кувшин настаивается минуту вместо целого дня.",
   "Un'anfora riposa un minuto invece di un giorno vero.",
-  "Una tinaja reposa un minuto en lugar de un día entero."
+  "Una tinaja reposa un minuto en lugar de un día entero.",
+  "Ein Krug ruht eine Minute statt eines ganzen Tages."
  ],
  "A sign in Georgian": [
   "Gürcüce bir tabela",
   "Вывеска на грузинском",
   "Un'insegna in georgiano",
-  "Un letrero en georgiano"
+  "Un letrero en georgiano",
+  "Ein Schild auf Georgisch"
  ],
  "All paired.": [
   "Hepsi eşleşti.",
   "Все пары собраны.",
   "Tutte le coppie fatte.",
-  "Todas emparejadas."
+  "Todas emparejadas.",
+  "Alle Paare gefunden."
  ],
  "Back to the cellar": [
   "Mahzene dön",
   "Обратно в погреб",
   "Torna in cantina",
-  "Volver a la bodega"
+  "Volver a la bodega",
+  "Zurück in den Keller"
  ],
  "Behaves as if the purchase were owned. Turn off to see the paywall.": [
   "Satın alınmış gibi davranır. Ödeme ekranını görmek için kapat.",
   "Работает так, будто покупка сделана. Выключи, чтобы увидеть экран оплаты.",
   "Funziona come se l'acquisto fosse fatto. Spegnilo per vedere la schermata di pagamento.",
-  "Funciona como si la compra estuviera hecha. Apágalo para ver la pantalla de pago."
+  "Funciona como si la compra estuviera hecha. Apágalo para ver la pantalla de pago.",
+  "Verhält sich, als wäre der Kauf erfolgt. Ausschalten, um die Kaufseite zu sehen."
  ],
  "Best run: %lld in a row": [
   "En iyi seri: %lld üst üste",
   "Лучшая серия: %lld подряд",
   "Serie migliore: %lld di fila",
-  "Mejor racha: %lld seguidas"
+  "Mejor racha: %lld seguidas",
+  "Beste Serie: %lld in Folge"
  ],
  "Clear the drawing": [
   "Çizimi temizle",
   "Стереть рисунок",
   "Cancella il disegno",
-  "Borrar el dibujo"
+  "Borrar el dibujo",
+  "Zeichnung löschen"
  ],
  "Close": [
   "Kapat",
   "Закрыть",
   "Chiudi",
-  "Cerrar"
+  "Cerrar",
+  "Schließen"
  ],
  "Comes in lesson %lld": [
   "%lld. derste geliyor",
   "Появится в уроке %lld",
   "Arriva nella lezione %lld",
-  "Llega en la lección %lld"
+  "Llega en la lección %lld",
+  "Kommt in Lektion %lld"
  ],
  "Done": [
   "Tamam",
   "Готово",
   "Fatto",
-  "Hecho"
+  "Hecho",
+  "Fertig"
  ],
  "Drawing area for the letter %@": [
   "%@ harfi için çizim alanı",
   "Поле для буквы %@",
   "Area di disegno per la lettera %@",
-  "Zona de dibujo para la letra %@"
+  "Zona de dibujo para la letra %@",
+  "Zeichenfläche für den Buchstaben %@"
  ],
  "Erase every letter, word and qvevri?": [
   "Tüm harfler, kelimeler ve küpler silinsin mi?",
   "Стереть все буквы, слова и кувшины?",
   "Cancellare ogni lettera, parola e anfora?",
-  "¿Borrar todas las letras, palabras y tinajas?"
+  "¿Borrar todas las letras, palabras y tinajas?",
+  "Alle Buchstaben, Wörter und Krüge löschen?"
  ],
  "Erase everything": [
   "Her şeyi sil",
   "Стереть всё",
   "Cancella tutto",
-  "Borrar todo"
+  "Borrar todo",
+  "Alles löschen"
  ],
  "Erase progress and start over": [
   "İlerlemeyi sil ve baştan başla",
   "Стереть прогресс и начать заново",
   "Cancella i progressi e ricomincia",
-  "Borrar el progreso y empezar de nuevo"
- ],
- "Every lesson is done. Keep opening your qvevri to bring every word to the table.": [
-  "Bütün dersler bitti. Her kelimeyi sofraya getirmek için küplerini açmaya devam et.",
-  "Все уроки пройдены. Открывай кувшины, чтобы все слова попали на стол.",
-  "Hai finito tutte le lezioni. Continua ad aprire le anfore per portare ogni parola a tavola.",
-  "Has terminado todas las lecciones. Sigue abriendo tus tinajas para llevar cada palabra a la mesa."
+  "Borrar el progreso y empezar de nuevo",
+  "Fortschritt löschen und neu beginnen"
  ],
  "Every qvevri": [
   "Bütün küpler",
   "Все кувшины",
   "Ogni anfora",
-  "Cada tinaja"
+  "Cada tinaja",
+  "Jeder Krug"
  ],
  "Every sign on %@.": [
   "%@: her tabela okundu.",
   "%@: прочитаны все вывески.",
   "%@: hai letto ogni insegna.",
-  "%@: leíste todos los letreros."
+  "%@: leíste todos los letreros.",
+  "%@: jedes Schild gelesen."
  ],
  "Every word was there. This jar rests longer before the next opening.": [
   "Her kelime yerindeydi. Bu küp bir sonraki açılıştan önce daha uzun dinlenecek.",
   "Все слова на месте. До следующего открытия кувшин постоит дольше.",
   "C'erano tutte le parole. Quest'anfora riposerà più a lungo prima della prossima apertura.",
-  "Estaban todas las palabras. Esta tinaja reposará más tiempo antes de abrirse otra vez."
+  "Estaban todas las palabras. Esta tinaja reposará más tiempo antes de abrirse otra vez.",
+  "Alle Wörter waren da. Dieser Krug ruht vor dem nächsten Öffnen länger."
  ],
  "Everything is unlocked": [
   "Her şey açık",
   "Всё открыто",
   "È tutto sbloccato",
-  "Todo está desbloqueado"
+  "Todo está desbloqueado",
+  "Alles ist freigeschaltet"
  ],
  "Fast rest": [
   "Hızlı dinlenme",
   "Быстрая выдержка",
   "Riposo veloce",
-  "Reposo rápido"
+  "Reposo rápido",
+  "Schnelles Ruhen"
  ],
  "Finish a lesson and its words are sealed here to rest.": [
   "Bir dersi bitir, kelimeleri dinlenmek üzere burada mühürlenir.",
   "Закончи урок, и его слова запечатают здесь настаиваться.",
   "Finisci una lezione e le sue parole vengono sigillate qui a riposare.",
-  "Termina una lección y sus palabras se sellan aquí para reposar."
+  "Termina una lección y sus palabras se sellan aquí para reposar.",
+  "Beende eine Lektion, und ihre Wörter werden hier zum Ruhen versiegelt."
  ],
  "First name": [
   "Adın",
   "Имя",
   "Nome",
-  "Nombre"
+  "Nombre",
+  "Vorname"
  ],
  "Free: the first %lld lessons": [
   "Ücretsiz: ilk %lld ders",
   "Бесплатно: первые %lld урока",
   "Gratis: le prime %lld lezioni",
-  "Gratis: las primeras %lld lecciones"
+  "Gratis: las primeras %lld lecciones",
+  "Kostenlos: die ersten %lld Lektionen"
  ],
  "Georgian voice": [
   "Gürcü ses",
   "Грузинский голос",
   "Voce georgiana",
-  "Voz georgiana"
+  "Voz georgiana",
+  "Georgische Stimme"
  ],
  "Good ear.": [
   "Kulağın iyi.",
   "Хороший слух.",
   "Buon orecchio.",
-  "Buen oído."
+  "Buen oído.",
+  "Gutes Gehör."
  ],
  "Hear %@": [
   "Dinle: %@",
   "Послушать: %@",
   "Ascolta %@",
-  "Escuchar %@"
+  "Escuchar %@",
+  "%@ anhören"
  ],
  "Hear it": [
   "Dinle",
   "Послушать",
   "Ascolta",
-  "Escuchar"
+  "Escuchar",
+  "Anhören"
  ],
  "Hear it (as %@ა)": [
   "Dinle (%@ა olarak)",
   "Послушать (как %@ა)",
   "Ascolta (come %@ა)",
-  "Escuchar (como %@ა)"
+  "Escuchar (como %@ა)",
+  "Anhören (als %@ა)"
  ],
  "Hear the letter %@": [
   "%@ harfini dinle",
   "Послушать букву %@",
   "Ascolta la lettera %@",
-  "Escuchar la letra %@"
+  "Escuchar la letra %@",
+  "Buchstaben %@ anhören"
  ],
  "Hear the word": [
   "Kelimeyi dinle",
   "Послушать слово",
   "Ascolta la parola",
-  "Escuchar la palabra"
- ],
- "Hear when a qvevri is ready to open.": [
-  "Bir küp açılmaya hazır olunca haber al.",
-  "Узнавай, когда кувшин готов к открытию.",
-  "Ricevi un avviso quando un'anfora è pronta da aprire.",
-  "Recibe un aviso cuando una tinaja esté lista para abrir."
+  "Escuchar la palabra",
+  "Wort anhören"
  ],
  "I had it": [
   "Bildim",
   "Получилось",
   "Lo sapevo",
-  "Lo sabía"
+  "Lo sabía",
+  "Ich wusste es"
  ],
  "I know it · lift the lid": [
   "Biliyorum · kapağı kaldır",
   "Знаю · поднять крышку",
   "La so · alza il coperchio",
-  "Lo sé · levanta la tapa"
+  "Lo sé · levanta la tapa",
+  "Ich weiß es · Deckel heben"
  ],
  "I said it · lift the lid": [
   "Söyledim · kapağı kaldır",
   "Готово · поднять крышку",
   "L'ho detta · alza il coperchio",
-  "Ya la dije · levanta la tapa"
+  "Ya la dije · levanta la tapa",
+  "Gesagt · Deckel heben"
  ],
  "IN GEORGIAN": [
   "GÜRCÜCE",
   "ПО-ГРУЗИНСКИ",
   "IN GEORGIANO",
-  "EN GEORGIANO"
+  "EN GEORGIANO",
+  "AUF GEORGISCH"
  ],
  "IN WORDS YOU KNOW": [
   "BİLDİĞİN KELİMELERDE",
   "В ЗНАКОМЫХ СЛОВАХ",
   "IN PAROLE CHE CONOSCI",
-  "EN PALABRAS QUE CONOCES"
+  "EN PALABRAS QUE CONOCES",
+  "IN WÖRTERN, DIE DU KENNST"
  ],
  "It means…": [
   "Anlamı…",
   "Это значит…",
   "Significa…",
-  "Significa…"
+  "Significa…",
+  "Es bedeutet …"
  ],
  "It meant: %@": [
   "Anlamı: %@",
   "Значение: %@",
   "Significava: %@",
-  "Significaba: %@"
+  "Significaba: %@",
+  "Es bedeutete: %@"
  ],
  "It says: %@": [
   "Yazan: %@",
   "Здесь написано: %@",
   "C'è scritto: %@",
-  "Dice: %@"
+  "Dice: %@",
+  "Da steht: %@"
  ],
  "It was %@. Listen once more.": [
   "Doğrusu %@. Bir kez daha dinle.",
   "Это была %@. Послушай ещё раз.",
   "Era %@. Ascolta ancora una volta.",
-  "Era %@. Escucha otra vez."
+  "Era %@. Escucha otra vez.",
+  "Es war %@. Hör noch einmal hin."
  ],
  "Keep going": [
   "Devam et",
   "Продолжить",
   "Continua",
-  "Seguir"
+  "Seguir",
+  "Weitermachen"
  ],
  "Keep my progress": [
   "İlerlememi koru",
   "Сохранить прогресс",
   "Tieni i miei progressi",
-  "Conservar mi progreso"
+  "Conservar mi progreso",
+  "Fortschritt behalten"
  ],
  "LETTERS HARVESTED": [
   "TOPLANAN HARFLER",
   "СОБРАННЫЕ БУКВЫ",
   "LETTERE RACCOLTE",
-  "LETRAS COSECHADAS"
+  "LETRAS COSECHADAS",
+  "GEERNTETE BUCHSTABEN"
  ],
  "Lesson %lld": [
   "%lld. ders",
   "Урок %lld",
   "Lezione %lld",
-  "Lección %lld"
+  "Lección %lld",
+  "Lektion %lld"
  ],
  "Lesson %lld done": [
   "%lld. ders tamam",
   "Урок %lld пройден",
   "Lezione %lld finita",
-  "Lección %lld terminada"
+  "Lección %lld terminada",
+  "Lektion %lld geschafft"
  ],
  "Lesson %lld, locked": [
   "%lld. ders, kilitli",
   "Урок %lld, закрыт",
   "Lezione %lld, bloccata",
-  "Lección %lld, bloqueada"
+  "Lección %lld, bloqueada",
+  "Lektion %lld, gesperrt"
  ],
  "Letter %@": [
   "%@ harfi",
   "Буква %@",
   "Lettera %@",
-  "Letra %@"
+  "Letra %@",
+  "Buchstabe %@"
  ],
  "Letter %@, not harvested yet": [
   "%@ harfi, henüz toplanmadı",
   "Буква %@, ещё не собрана",
   "Lettera %@, non ancora raccolta",
-  "Letra %@, aún sin cosechar"
+  "Letra %@, aún sin cosechar",
+  "Buchstabe %@, noch nicht geerntet"
  ],
  "Letter %lld": [
   "%lld. harf",
   "Буква %lld",
   "Lettera %lld",
-  "Letra %lld"
+  "Letra %lld",
+  "Buchstabe %lld"
  ],
  "Letter %lld, tap to switch its form": [
   "%lld. harf, değiştirmek için dokun",
   "Буква %lld, нажми, чтобы сменить",
   "Lettera %lld, tocca per cambiarla",
-  "Letra %lld, toca para cambiarla"
+  "Letra %lld, toca para cambiarla",
+  "Buchstabe %lld, tippen zum Wechseln"
  ],
  "Letter tile %lld": [
   "%lld. harf kutusu",
   "Плитка %lld",
   "Tessera %lld",
-  "Ficha %lld"
+  "Ficha %lld",
+  "Feld %lld"
  ],
  "Letters": [
   "Harfler",
   "Буквы",
   "Lettere",
-  "Letras"
+  "Letras",
+  "Buchstaben"
  ],
  "Listen, then pick the meaning": [
   "Dinle, sonra anlamını seç",
   "Послушай и выбери значение",
   "Ascolta, poi scegli il significato",
-  "Escucha y elige el significado"
+  "Escucha y elige el significado",
+  "Hör zu und wähle die Bedeutung"
  ],
  "Marani": [
   "Marani",
   "Марани",
+  "Marani",
   "Marani",
   "Marani"
  ],
@@ -483,876 +500,1120 @@
   "Kalan dersleri bitmiş sayar ve küplerini mühürler; sonraki ekranlar test edilebilir.",
   "Отмечает оставшиеся уроки пройденными и запечатывает их кувшины, чтобы проверить следующие экраны.",
   "Segna come finite le lezioni rimaste e sigilla le loro anfore, per poter provare le schermate successive.",
-  "Marca como terminadas las lecciones restantes y sella sus tinajas para poder probar las pantallas siguientes."
+  "Marca como terminadas las lecciones restantes y sella sus tinajas para poder probar las pantallas siguientes.",
+  "Markiert die übrigen Lektionen als erledigt und versiegelt ihre Krüge, damit spätere Seiten getestet werden können."
  ],
  "Match the sounds": [
   "Sesleri eşleştir",
   "Сопоставь звуки",
   "Abbina i suoni",
-  "Empareja los sonidos"
+  "Empareja los sonidos",
+  "Ordne die Laute zu"
  ],
  "NO HINTS · SAY IT IN GEORGIAN": [
   "İPUCU YOK · GÜRCÜCE SÖYLE",
   "БЕЗ ПОДСКАЗОК · СКАЖИ ПО-ГРУЗИНСКИ",
   "NIENTE AIUTI · DILLO IN GEORGIANO",
-  "SIN PISTAS · DILO EN GEORGIANO"
+  "SIN PISTAS · DILO EN GEORGIANO",
+  "KEINE HILFEN · SAG ES AUF GEORGISCH"
  ],
  "NO HINTS · WHAT DOES IT MEAN?": [
   "İPUCU YOK · ANLAMI NE?",
   "БЕЗ ПОДСКАЗОК · ЧТО ЭТО ЗНАЧИТ?",
   "NIENTE AIUTI · CHE COSA SIGNIFICA?",
-  "SIN PISTAS · ¿QUÉ SIGNIFICA?"
+  "SIN PISTAS · ¿QUÉ SIGNIFICA?",
+  "KEINE HILFEN · WAS BEDEUTET ES?"
  ],
  "Next": [
   "İleri",
   "Дальше",
   "Avanti",
-  "Siguiente"
+  "Siguiente",
+  "Weiter"
  ],
  "Next sign": [
   "Sonraki tabela",
   "Следующая вывеска",
   "Prossima insegna",
-  "Siguiente letrero"
+  "Siguiente letrero",
+  "Nächstes Schild"
  ],
  "Not harvested yet": [
   "Henüz toplanmadı",
   "Ещё не собрана",
   "Non ancora raccolta",
-  "Aún sin cosechar"
+  "Aún sin cosechar",
+  "Noch nicht geerntet"
  ],
  "Not now": [
   "Şimdi değil",
   "Не сейчас",
   "Non ora",
-  "Ahora no"
+  "Ahora no",
+  "Nicht jetzt"
  ],
  "Not yet": [
   "Henüz değil",
   "Пока нет",
   "Non ancora",
-  "Todavía no"
- ],
- "Nothing is on the table yet. Words arrive here after a qvevri has been opened cleanly three times.": [
-  "Sofrada henüz bir şey yok. Kelimeler, bir küp üç kez hatasız açıldıktan sonra buraya gelir.",
-  "На столе пока пусто. Слова попадают сюда, когда кувшин трижды открыт без ошибок.",
-  "Sulla tavola non c'è ancora niente. Le parole arrivano qui dopo che un'anfora è stata aperta senza errori tre volte.",
-  "La mesa todavía está vacía. Las palabras llegan aquí cuando una tinaja se ha abierto tres veces sin errores."
+  "Todavía no",
+  "Noch nicht"
  ],
  "Nothing is ready yet": [
   "Henüz hazır olan yok",
   "Пока ничего не готово",
   "Non c'è ancora niente di pronto",
-  "Todavía no hay nada listo"
+  "Todavía no hay nada listo",
+  "Noch ist nichts bereit"
  ],
  "Now pick its sound": [
   "Şimdi sesini seç",
   "Теперь выбери звук",
   "Ora scegli il suo suono",
-  "Ahora elige su sonido"
+  "Ahora elige su sonido",
+  "Wähle jetzt seinen Laut"
  ],
  "Now read a word": [
   "Şimdi bir kelime oku",
   "Теперь прочитай слово",
   "Ora leggi una parola",
-  "Ahora lee una palabra"
+  "Ahora lee una palabra",
+  "Lies jetzt ein Wort"
  ],
  "Off. Turn notifications on for Kartuli in the Settings app.": [
   "Kapalı. Ayarlar uygulamasından Kartuli bildirimlerini aç.",
   "Выключено. Включи уведомления Kartuli в приложении «Настройки».",
   "Disattivate. Attiva le notifiche di Kartuli nell'app Impostazioni.",
-  "Desactivadas. Activa las notificaciones de Kartuli en la app Ajustes."
+  "Desactivadas. Activa las notificaciones de Kartuli en la app Ajustes.",
+  "Aus. Schalte Mitteilungen für Kartuli in der App „Einstellungen“ ein."
  ],
  "Once more": [
   "Bir kez daha",
   "Ещё раз",
   "Ancora una volta",
-  "Otra vez"
+  "Otra vez",
+  "Noch einmal"
  ],
  "One letter of your name is still dark": [
   "Adının bir harfi hâlâ karanlık",
   "Одна буква твоего имени ещё в темноте",
   "Una lettera del tuo nome è ancora al buio",
-  "Una letra de tu nombre sigue a oscuras"
+  "Una letra de tu nombre sigue a oscuras",
+  "Ein Buchstabe deines Namens ist noch im Dunkeln"
  ],
  "One moment…": [
   "Bir saniye…",
   "Минутку…",
   "Un momento…",
-  "Un momento…"
+  "Un momento…",
+  "Einen Moment …"
  ],
  "One payment opens the rest.": [
   "Tek ödeme gerisini açar.",
   "Один платёж открывает остальное.",
   "Un solo pagamento apre il resto.",
-  "Un solo pago abre el resto."
+  "Un solo pago abre el resto.",
+  "Eine Zahlung öffnet den Rest."
  ],
  "One payment. No subscription, nothing to cancel.": [
   "Tek ödeme. Abonelik yok, iptal edilecek bir şey yok.",
   "Один платёж. Без подписки, нечего отменять.",
   "Un solo pagamento. Nessun abbonamento, niente da disdire.",
-  "Un solo pago. Sin suscripción, nada que cancelar."
+  "Un solo pago. Sin suscripción, nada que cancelar.",
+  "Eine Zahlung. Kein Abo, nichts zu kündigen."
  ],
  "Open every lesson": [
   "Bütün dersleri aç",
   "Открыть все уроки",
   "Apri tutte le lezioni",
-  "Abrir todas las lecciones"
+  "Abrir todas las lecciones",
+  "Alle Lektionen öffnen"
  ],
  "Open what’s ready": [
   "Hazır olanları aç",
   "Открыть готовые",
   "Apri quelle pronte",
-  "Abrir las que están listas"
+  "Abrir las que están listas",
+  "Bereite öffnen"
  ],
  "Opens after lesson %lld": [
   "%lld. dersten sonra açılır",
   "Откроется после урока %lld",
   "Si apre dopo la lezione %lld",
-  "Se abre después de la lección %lld"
+  "Se abre después de la lección %lld",
+  "Öffnet nach Lektion %lld"
  ],
  "Option %@": [
   "Seçenek %@",
   "Вариант %@",
   "Opzione %@",
-  "Opción %@"
+  "Opción %@",
+  "Option %@"
  ],
  "Pick a letter, then its sound": [
   "Bir harf seç, sonra sesini",
   "Выбери букву, потом её звук",
   "Scegli una lettera, poi il suo suono",
-  "Elige una letra y luego su sonido"
+  "Elige una letra y luego su sonido",
+  "Wähle einen Buchstaben, dann seinen Laut"
  ],
  "Pick the missing word": [
   "Eksik kelimeyi seç",
   "Выбери пропущенное слово",
   "Scegli la parola mancante",
-  "Elige la palabra que falta"
+  "Elige la palabra que falta",
+  "Wähle das fehlende Wort"
  ],
  "Play again": [
   "Tekrar oyna",
   "Пройти снова",
   "Gioca di nuovo",
-  "Jugar otra vez"
+  "Jugar otra vez",
+  "Noch mal spielen"
  ],
  "Play lesson %lld again": [
   "%lld. dersi tekrar oyna",
   "Пройти урок %lld снова",
   "Rifai la lezione %lld",
-  "Repetir la lección %lld"
+  "Repetir la lección %lld",
+  "Lektion %lld wiederholen"
  ],
  "Play the sound again": [
   "Sesi tekrar çal",
   "Повторить звук",
   "Riascolta il suono",
-  "Volver a escuchar el sonido"
+  "Volver a escuchar el sonido",
+  "Laut noch einmal abspielen"
  ],
  "Plot twist: %@ is %@": [
   "Sürpriz: %@, “%@” demek",
   "Неожиданно: %@ — это «%@»",
   "Sorpresa: %@ significa “%@”",
-  "Sorpresa: %@ significa «%@»"
+  "Sorpresa: %@ significa «%@»",
+  "Überraschung: %@ heißt „%@“"
  ],
  "Profile": [
   "Profil",
   "Профиль",
   "Profilo",
-  "Perfil"
+  "Perfil",
+  "Profil"
  ],
  "REMINDERS": [
   "HATIRLATMALAR",
   "НАПОМИНАНИЯ",
   "PROMEMORIA",
-  "RECORDATORIOS"
+  "RECORDATORIOS",
+  "ERINNERUNGEN"
  ],
  "Read 10 signs": [
   "10 tabela oku",
   "Прочитай 10 вывесок",
   "Leggi 10 insegne",
-  "Lee 10 letreros"
+  "Lee 10 letreros",
+  "Lies 10 Schilder"
  ],
  "Read all of Georgian": [
   "Gürcücenin tamamını oku",
   "Читай всё по-грузински",
   "Leggi tutto il georgiano",
-  "Lee todo el georgiano"
+  "Lee todo el georgiano",
+  "Lies alles auf Georgisch"
  ],
  "Read it out loud": [
   "Sesli oku",
   "Прочитай вслух",
   "Leggila ad alta voce",
-  "Léela en voz alta"
+  "Léela en voz alta",
+  "Lies es laut vor"
  ],
  "Read it.": [
   "Okudun.",
   "Прочитано.",
   "Letta.",
-  "Bien leído."
+  "Bien leído.",
+  "Gelesen."
  ],
  "Read the sign, pick the meaning": [
   "Tabelayı oku, anlamını seç",
   "Прочитай вывеску, выбери значение",
   "Leggi l'insegna, scegli il significato",
-  "Lee el letrero y elige el significado"
+  "Lee el letrero y elige el significado",
+  "Lies das Schild, wähle die Bedeutung"
  ],
  "Read your first Georgian word in a minute.": [
   "İlk Gürcüce kelimeni bir dakikada oku.",
   "Прочитай первое грузинское слово за минуту.",
   "Leggi la tua prima parola georgiana in un minuto.",
-  "Lee tu primera palabra en georgiano en un minuto."
+  "Lee tu primera palabra en georgiano en un minuto.",
+  "Lies dein erstes georgisches Wort in einer Minute."
  ],
  "Record again": [
   "Yeniden kaydet",
   "Записать снова",
   "Registra di nuovo",
-  "Grabar otra vez"
+  "Grabar otra vez",
+  "Neu aufnehmen"
  ],
  "Record yourself (optional)": [
   "Kendini kaydet (isteğe bağlı)",
   "Записать себя (по желанию)",
   "Registrati (facoltativo)",
-  "Grábate (opcional)"
+  "Grábate (opcional)",
+  "Dich aufnehmen (optional)"
  ],
  "Record yourself saying a word so you can hear it next to the Georgian recording. The take stays on this device and is erased when you close the qvevri.": [
   "Bir kelimeyi söylerken kendini kaydet, Gürcüce kaydın yanında dinle. Kayıt bu cihazda kalır ve küpü kapattığında silinir.",
   "Запиши, как ты произносишь слово, и сравни с грузинской записью. Запись остаётся на этом устройстве и удаляется, когда ты закрываешь кувшин.",
   "Registrati mentre dici una parola, così puoi ascoltarla accanto alla registrazione georgiana. La registrazione resta su questo dispositivo e viene cancellata quando chiudi l'anfora.",
-  "Grábate diciendo una palabra para escucharla junto a la grabación en georgiano. La grabación se queda en este dispositivo y se borra al cerrar la tinaja."
+  "Grábate diciendo una palabra para escucharla junto a la grabación en georgiano. La grabación se queda en este dispositivo y se borra al cerrar la tinaja.",
+  "Nimm dich auf, wie du ein Wort sagst, und hör es neben der georgischen Aufnahme. Die Aufnahme bleibt auf diesem Gerät und wird gelöscht, wenn du den Krug schließt."
  ],
  "Record yourself saying it": [
   "Söylerken kendini kaydet",
   "Запиши, как ты это говоришь",
   "Registrati mentre la dici",
-  "Grábate mientras la dices"
+  "Grábate mientras la dices",
+  "Nimm dich dabei auf"
  ],
  "Restore a purchase": [
   "Satın alımı geri yükle",
   "Восстановить покупку",
   "Ripristina un acquisto",
-  "Restaurar una compra"
+  "Restaurar una compra",
+  "Kauf wiederherstellen"
  ],
  "Say it in Georgian": [
   "Gürcüce söyle",
   "Скажи по-грузински",
   "Dillo in georgiano",
-  "Dilo en georgiano"
+  "Dilo en georgiano",
+  "Sag es auf Georgisch"
  ],
  "Seal them in a qvevri": [
   "Küpe mühürle",
   "Запечатать в кувшин",
   "Sigillale in un'anfora",
-  "Séllalas en una tinaja"
+  "Séllalas en una tinaja",
+  "In einem Krug versiegeln"
  ],
  "Sealed": [
   "Mühürlendi",
   "Запечатано",
   "Sigillata",
-  "Sellada"
+  "Sellada",
+  "Versiegelt"
  ],
  "Sealed again": [
   "Yeniden mühürlendi",
   "Снова запечатано",
   "Sigillata di nuovo",
-  "Sellada otra vez"
+  "Sellada otra vez",
+  "Wieder versiegelt"
  ],
  "Sealed for longer": [
   "Daha uzun mühürlendi",
   "Запечатано подольше",
   "Sigillata più a lungo",
-  "Sellada por más tiempo"
+  "Sellada por más tiempo",
+  "Länger versiegelt"
  ],
  "Sealed in a qvevri. Open it when it has rested.": [
   "Bir küpe mühürlendi. Dinlenince aç.",
   "Запечатано в кувшин. Открой, когда настоится.",
   "Sigillata in un'anfora. Aprila quando avrà riposato.",
-  "Sellada en una tinaja. Ábrela cuando haya reposado."
+  "Sellada en una tinaja. Ábrela cuando haya reposado.",
+  "In einem Krug versiegelt. Öffne ihn, wenn er geruht hat."
  ],
  "See": [
   "Gör",
   "Смотреть",
   "Vedi",
-  "Ver"
+  "Ver",
+  "Ansehen"
  ],
  "See the result": [
   "Sonucu gör",
   "Посмотреть результат",
   "Vedi il risultato",
-  "Ver el resultado"
+  "Ver el resultado",
+  "Ergebnis ansehen"
  ],
  "Sentences": [
   "Cümleler",
   "Фразы",
   "Frasi",
-  "Frases"
+  "Frases",
+  "Sätze"
  ],
  "Skip for now": [
   "Şimdilik geç",
   "Пока пропустить",
   "Salta per ora",
-  "Omitir por ahora"
+  "Omitir por ahora",
+  "Vorerst überspringen"
  ],
  "Sound %@": [
   "Ses %@",
   "Звук %@",
   "Suono %@",
-  "Sonido %@"
+  "Sonido %@",
+  "Laut %@"
  ],
  "Spell it": [
   "Yaz",
   "Собери слово",
   "Componila",
-  "Deletréala"
+  "Deletréala",
+  "Buchstabiere es"
  ],
  "Spelled wrong? Tap an underlined letter to switch it.": [
   "Yanlış mı yazıldı? Değiştirmek için altı çizili bir harfe dokun.",
   "Написано неверно? Нажми на подчёркнутую букву, чтобы её сменить.",
   "Scritta male? Tocca una lettera sottolineata per cambiarla.",
-  "¿Mal escrita? Toca una letra subrayada para cambiarla."
+  "¿Mal escrita? Toca una letra subrayada para cambiarla.",
+  "Falsch geschrieben? Tippe auf einen unterstrichenen Buchstaben, um ihn zu wechseln."
  ],
  "Stars come from signs read right. %lld for the next star.": [
   "Yıldızlar doğru okunan tabelalardan gelir. Sonraki yıldız için %lld.",
   "Звёзды — за верно прочитанные вывески. До следующей звезды: %lld.",
   "Le stelle arrivano dalle insegne lette giuste. Per la prossima stella: %lld.",
-  "Las estrellas salen de los letreros bien leídos. Para la próxima estrella: %lld."
+  "Las estrellas salen de los letreros bien leídos. Para la próxima estrella: %lld.",
+  "Sterne gibt es für richtig gelesene Schilder. Bis zum nächsten Stern: %lld."
  ],
  "Start": [
   "Başla",
   "Начать",
   "Inizia",
-  "Empezar"
+  "Empezar",
+  "Los"
  ],
  "Start lesson %lld": [
   "%lld. derse başla",
   "Начать урок %lld",
   "Inizia la lezione %lld",
-  "Empezar la lección %lld"
+  "Empezar la lección %lld",
+  "Lektion %lld starten"
  ],
  "Start lesson 1": [
   "1. derse başla",
   "Начать урок 1",
   "Inizia la lezione 1",
-  "Empezar la lección 1"
+  "Empezar la lección 1",
+  "Lektion 1 starten"
  ],
  "Step %lld of %lld": [
   "Adım %lld / %lld",
   "Шаг %lld из %lld",
   "Passo %lld di %lld",
-  "Paso %lld de %lld"
+  "Paso %lld de %lld",
+  "Schritt %lld von %lld"
  ],
  "Stop": [
   "Durdur",
   "Стоп",
   "Stop",
-  "Parar"
+  "Parar",
+  "Stopp"
  ],
  "Stop recording": [
   "Kaydı durdur",
   "Остановить запись",
   "Ferma la registrazione",
-  "Detener la grabación"
+  "Detener la grabación",
+  "Aufnahme stoppen"
  ],
  "Street signs": [
   "Sokak tabelaları",
   "Уличные вывески",
   "Insegne stradali",
-  "Letreros de la calle"
+  "Letreros de la calle",
+  "Straßenschilder"
  ],
  "TESTING": [
   "TEST",
   "ТЕСТИРОВАНИЕ",
   "TEST",
-  "PRUEBAS"
+  "PRUEBAS",
+  "TESTS"
  ],
  "Take a guess": [
   "Tahmin et",
   "Попробуй угадать",
   "Prova a indovinare",
-  "Adivina"
+  "Adivina",
+  "Rate mal"
  ],
  "Tap each letter to hear it": [
   "Dinlemek için her harfe dokun",
   "Нажми на каждую букву, чтобы услышать её",
   "Tocca ogni lettera per ascoltarla",
-  "Toca cada letra para escucharla"
+  "Toca cada letra para escucharla",
+  "Tippe auf jeden Buchstaben, um ihn zu hören"
  ],
  "Tap every": [
   "Hepsini bul",
   "Найди все",
   "Tocca ogni",
-  "Toca cada"
+  "Toca cada",
+  "Tippe auf jedes"
  ],
  "Tap the letter to hear it": [
   "Dinlemek için harfe dokun",
   "Нажми на букву, чтобы услышать её",
   "Tocca la lettera per ascoltarla",
-  "Toca la letra para escucharla"
+  "Toca la letra para escucharla",
+  "Tippe auf den Buchstaben, um ihn zu hören"
  ],
  "Tap the letter you hear": [
   "Duyduğun harfe dokun",
   "Нажми на букву, которую слышишь",
   "Tocca la lettera che senti",
-  "Toca la letra que oyes"
+  "Toca la letra que oyes",
+  "Tippe auf den Buchstaben, den du hörst"
  ],
  "Tap the letters in order": [
   "Harflere sırayla dokun",
   "Нажимай буквы по порядку",
   "Tocca le lettere in ordine",
-  "Toca las letras en orden"
- ],
- "Tell me when a qvevri is ready": [
-  "Bir küp hazır olunca haber ver",
-  "Сообщать, когда кувшин готов",
-  "Avvisami quando un'anfora è pronta",
-  "Avísame cuando una tinaja esté lista"
+  "Toca las letras en orden",
+  "Tippe die Buchstaben der Reihe nach an"
  ],
  "Tell me when it is ready": [
   "Hazır olunca haber ver",
   "Сообщить, когда будет готово",
   "Avvisami quando è pronta",
-  "Avísame cuando esté lista"
+  "Avísame cuando esté lista",
+  "Sag mir Bescheid, wenn er bereit ist"
  ],
  "That's it.": [
   "İşte bu.",
   "Именно.",
   "Esatto.",
-  "Eso es."
+  "Eso es.",
+  "Genau."
  ],
  "That’s it": [
   "İşte bu",
   "Именно так",
   "Esatto",
-  "Eso es"
+  "Eso es",
+  "Genau"
  ],
  "The first %lld lessons are yours for good. One payment opens the rest.": [
   "İlk %lld ders sonsuza dek senin. Tek ödeme gerisini açar.",
   "Первые %lld урока остаются твоими навсегда. Один платёж открывает остальное.",
   "Le prime %lld lezioni restano tue per sempre. Un solo pagamento apre il resto.",
-  "Las primeras %lld lecciones son tuyas para siempre. Un solo pago abre el resto."
+  "Las primeras %lld lecciones son tuyas para siempre. Un solo pago abre el resto.",
+  "Die ersten %lld Lektionen gehören dir für immer. Eine Zahlung öffnet den Rest."
  ],
  "The purchase could not be verified.": [
   "Satın alma doğrulanamadı.",
   "Не удалось подтвердить покупку.",
   "Non è stato possibile verificare l'acquisto.",
-  "No se ha podido verificar la compra."
+  "No se ha podido verificar la compra.",
+  "Der Kauf konnte nicht bestätigt werden."
  ],
  "The purchase did not go through. You have not been charged.": [
   "Satın alma gerçekleşmedi. Ücret alınmadı.",
   "Покупка не прошла. Деньги не списаны.",
   "L'acquisto non è andato a buon fine. Non ti è stato addebitato nulla.",
-  "La compra no se ha completado. No se te ha cobrado nada."
+  "La compra no se ha completado. No se te ha cobrado nada.",
+  "Der Kauf ist nicht durchgegangen. Dir wurde nichts berechnet."
  ],
  "The store cannot be reached right now.": [
   "Mağazaya şu anda ulaşılamıyor.",
   "Магазин сейчас недоступен.",
   "Impossibile raggiungere lo store in questo momento.",
-  "No se puede conectar con la tienda en este momento."
+  "No se puede conectar con la tienda en este momento.",
+  "Der Store ist gerade nicht erreichbar."
  ],
  "The word was %@.": [
   "Doğru kelime: %@.",
   "Нужное слово: %@.",
   "La parola era %@.",
-  "La palabra era %@."
+  "La palabra era %@.",
+  "Das Wort war %@."
  ],
  "These words are yours now.": [
   "Bu kelimeler artık senin.",
   "Теперь эти слова твои.",
   "Ora queste parole sono tue.",
-  "Ahora estas palabras son tuyas."
+  "Ahora estas palabras son tuyas.",
+  "Diese Wörter gehören jetzt dir."
  ],
  "This cannot be undone.": [
   "Bu geri alınamaz.",
   "Это нельзя отменить.",
   "Non si può annullare.",
-  "No se puede deshacer."
+  "No se puede deshacer.",
+  "Das lässt sich nicht rückgängig machen."
  ],
  "To the table": [
   "Sofraya",
   "На стол",
   "In tavola",
-  "A la mesa"
+  "A la mesa",
+  "Auf die Tafel"
  ],
  "Trace the letter": [
   "Harfin üzerinden geç",
   "Обведи букву",
   "Ripassa la lettera",
-  "Traza la letra"
+  "Traza la letra",
+  "Zeichne den Buchstaben nach"
  ],
  "Trace to continue": [
   "Devam etmek için üzerinden geç",
   "Обведи, чтобы продолжить",
   "Ripassala per continuare",
-  "Trázala para seguir"
+  "Trázala para seguir",
+  "Nachzeichnen, um weiterzumachen"
  ],
  "Try again": [
   "Tekrar dene",
   "Попробовать снова",
   "Riprova",
-  "Reintentar"
+  "Reintentar",
+  "Noch einmal versuchen"
  ],
  "Try it": [
   "Dene",
   "Попробовать",
   "Prova",
-  "Probar"
+  "Probar",
+  "Ausprobieren"
  ],
  "Turn on": [
   "Aç",
   "Включить",
   "Attiva",
-  "Activar"
+  "Activar",
+  "Einschalten"
  ],
  "Type your name to see it.": [
   "Görmek için adını yaz.",
   "Введи имя, чтобы увидеть его.",
   "Scrivi il tuo nome per vederlo.",
-  "Escribe tu nombre para verlo."
+  "Escribe tu nombre para verlo.",
+  "Gib deinen Namen ein, um ihn zu sehen."
  ],
  "Unlock everything · %@": [
   "Hepsini aç · %@",
   "Открыть всё · %@",
   "Sblocca tutto · %@",
-  "Desbloquear todo · %@"
+  "Desbloquear todo · %@",
+  "Alles freischalten · %@"
  ],
  "Unlocked (testing)": [
   "Açık (test)",
   "Открыто (тест)",
   "Sbloccato (test)",
-  "Desbloqueado (pruebas)"
+  "Desbloqueado (pruebas)",
+  "Freigeschaltet (Test)"
  ],
  "WERE YOU RIGHT?": [
   "DOĞRU MUYDU?",
   "ПРАВИЛЬНО?",
   "AVEVI RAGIONE?",
-  "¿ACERTASTE?"
+  "¿ACERTASTE?",
+  "HATTEST DU RECHT?"
  ],
  "Waiting for approval. Everything opens by itself once the purchase is approved.": [
   "Onay bekleniyor. Satın alma onaylanınca her şey kendiliğinden açılır.",
   "Ждём подтверждения. Всё откроется само, когда покупку одобрят.",
   "In attesa di approvazione. Tutto si apre da solo quando l'acquisto viene approvato.",
-  "Esperando aprobación. Todo se abrirá solo cuando se apruebe la compra."
+  "Esperando aprobación. Todo se abrirá solo cuando se apruebe la compra.",
+  "Warte auf Bestätigung. Alles öffnet sich von selbst, sobald der Kauf bestätigt ist."
  ],
  "Walk it again": [
   "Yeniden yürü",
   "Пройти снова",
   "Rifai il giro",
-  "Recorrerla otra vez"
+  "Recorrerla otra vez",
+  "Die Straße noch einmal"
  ],
  "Warm up: letters you know": [
   "Isınma: bildiğin harfler",
   "Разминка: знакомые буквы",
   "Riscaldamento: lettere che conosci",
-  "Calentamiento: letras que conoces"
+  "Calentamiento: letras que conoces",
+  "Aufwärmen: Buchstaben, die du kennst"
  ],
  "What did you hear?": [
   "Ne duydun?",
   "Что прозвучало?",
   "Che cosa hai sentito?",
-  "¿Qué has oído?"
+  "¿Qué has oído?",
+  "Was hast du gehört?"
  ],
  "What does the sign say?": [
   "Tabelada ne yazıyor?",
   "Что написано на вывеске?",
   "Che cosa dice l'insegna?",
-  "¿Qué dice el letrero?"
+  "¿Qué dice el letrero?",
+  "Was steht auf dem Schild?"
  ],
  "What’s your name?": [
   "Adın ne?",
   "Как тебя зовут?",
   "Come ti chiami?",
-  "¿Cómo te llamas?"
+  "¿Cómo te llamas?",
+  "Wie heißt du?"
  ],
  "Which one did you hear?": [
   "Hangisini duydun?",
   "Какая из них прозвучала?",
   "Quale hai sentito?",
-  "¿Cuál has oído?"
+  "¿Cuál has oído?",
+  "Welchen hast du gehört?"
  ],
  "Why Georgian?": [
   "Neden Gürcüce?",
   "Почему грузинский?",
   "Perché il georgiano?",
-  "¿Por qué georgiano?"
+  "¿Por qué georgiano?",
+  "Warum Georgisch?"
  ],
  "YOUR NAME, %@": [
   "ADIN, %@",
   "ТВОЁ ИМЯ, %@",
   "IL TUO NOME, %@",
-  "TU NOMBRE, %@"
+  "TU NOMBRE, %@",
+  "DEIN NAME, %@"
  ],
  "Yes. %@ is %@": [
   "Evet. %@, “%@” demek",
   "Да. %@ — это «%@»",
   "Sì. %@ significa “%@”",
-  "Sí. %@ significa «%@»"
+  "Sí. %@ significa «%@»",
+  "Ja. %@ heißt „%@“"
  ],
  "You": [
   "Sen",
   "Ты",
   "Tu",
-  "Tú"
+  "Tú",
+  "Du"
  ],
  "You can read your whole name.": [
   "Adının tamamını okuyabilirsin.",
   "Ты можешь прочитать своё имя целиком.",
   "Sai leggere tutto il tuo nome.",
-  "Ya puedes leer tu nombre entero."
+  "Ya puedes leer tu nombre entero.",
+  "Du kannst deinen ganzen Namen lesen."
  ],
  "You can say these now": [
   "Bunları artık söyleyebilirsin",
   "Теперь ты можешь это сказать",
   "Ora sai dire queste",
-  "Ahora sabes decir estas"
+  "Ahora sabes decir estas",
+  "Das kannst du jetzt sagen"
  ],
  "You can’t read it yet.\nGive it 3 minutes.": [
   "Henüz okuyamazsın.\n3 dakika ver.",
   "Пока не получается прочитать.\nДай себе 3 минуты.",
   "Non riesci ancora a leggerlo.\nDagli 3 minuti.",
-  "Aún no puedes leerlo.\nDale 3 minutos."
- ],
- "You get one message when a qvevri is ready.": [
-  "Bir küp hazır olunca tek bir mesaj alırsın.",
-  "Одно сообщение, когда кувшин готов.",
-  "Ricevi un solo messaggio quando un'anfora è pronta.",
-  "Recibes un solo mensaje cuando una tinaja está lista."
+  "Aún no puedes leerlo.\nDale 3 minutos.",
+  "Du kannst ihn noch nicht lesen.\nGib dir 3 Minuten."
  ],
  "You just read Georgian": [
   "Az önce Gürcüce okudun",
   "Вот ты и читаешь по-грузински",
   "Hai appena letto il georgiano",
-  "Acabas de leer georgiano"
+  "Acabas de leer georgiano",
+  "Du hast gerade Georgisch gelesen"
  ],
  "You sit at the head of the table.": [
   "Sofranın başında oturuyorsun.",
   "Ты сидишь во главе стола.",
   "Siedi a capotavola.",
-  "Te sientas a la cabecera de la mesa."
+  "Te sientas a la cabecera de la mesa.",
+  "Du sitzt am Kopf der Tafel."
  ],
  "You wrote %@.": [
   "Senin cevabın: %@.",
   "Твой ответ: %@.",
   "Hai scritto %@.",
-  "Escribiste %@."
- ],
- "Your cellar is empty": [
-  "Mahzenin boş",
-  "Погреб пуст",
-  "La tua cantina è vuota",
-  "Tu bodega está vacía"
+  "Escribiste %@.",
+  "Du hast %@ geschrieben."
  ],
  "Your letters make sentences now": [
   "Harflerin artık cümle kuruyor",
   "Из твоих букв уже складываются фразы",
   "Le tue lettere ora formano frasi",
-  "Tus letras ya forman frases"
+  "Tus letras ya forman frases",
+  "Deine Buchstaben bilden jetzt Sätze"
  ],
  "Your name in Georgian letters": [
   "Gürcü harfleriyle adın",
   "Твоё имя грузинскими буквами",
   "Il tuo nome in lettere georgiane",
-  "Tu nombre en letras georgianas"
- ],
- "Your qvevri are resting": [
-  "Küplerin dinleniyor",
-  "Кувшины настаиваются",
-  "Le tue anfore riposano",
-  "Tus tinajas están reposando"
+  "Tu nombre en letras georgianas",
+  "Dein Name in georgischen Buchstaben"
  ],
  "Your seat: %@": [
   "Yerin: %@",
   "Твоё место: %@",
   "Il tuo posto: %@",
-  "Tu sitio: %@"
+  "Tu sitio: %@",
+  "Dein Platz: %@"
  ],
  "Your table": [
   "Sofran",
   "Твой стол",
   "La tua tavola",
-  "Tu mesa"
+  "Tu mesa",
+  "Deine Tafel"
  ],
  "all of it comes back through the cellar": [
   "hepsi mahzenden geri gelir",
   "всё возвращается через погреб",
   "tutto ritorna passando dalla cantina",
-  "todo vuelve a pasar por la bodega"
+  "todo vuelve a pasar por la bodega",
+  "alles kommt über den Keller zurück"
  ],
  "ask where, say what you want": [
   "nerede diye sor, ne istediğini söyle",
   "спроси, где, скажи, чего хочешь",
   "chiedi dov'è, di' cosa vuoi",
-  "pregunta dónde está, di lo que quieres"
+  "pregunta dónde está, di lo que quieres",
+  "frag, wo etwas ist, sag, was du willst"
  ],
  "days played": [
   "oynanan gün",
   "дней занятий",
   "giorni di studio",
-  "días de práctica"
+  "días de práctica",
+  "Lerntage"
  ],
  "letters": [
   "harf",
   "букв",
   "lettere",
-  "letras"
+  "letras",
+  "Buchstaben"
  ],
  "on the table": [
   "sofrada",
   "на столе",
   "a tavola",
-  "en la mesa"
- ],
- "qvevri in the cellar": [
-  "mahzendeki küp",
-  "кувшинов в погребе",
-  "anfore in cantina",
-  "tinajas en la bodega"
+  "en la mesa",
+  "auf der Tafel"
  ],
  "read ten signs in a row": [
   "art arda on tabela oku",
   "прочитай десять вывесок подряд",
   "leggi dieci insegne di fila",
-  "lee diez letreros seguidos"
+  "lee diez letreros seguidos",
+  "lies zehn Schilder in Folge"
  ],
  "ready": [
   "hazır",
   "готово",
   "pronta",
-  "lista"
+  "lista",
+  "bereit"
  ],
  "the whole alphabet, 33 in all": [
   "alfabenin tamamı, toplam 33",
   "весь алфавит, все 33",
   "tutto l'alfabeto, 33 lettere",
-  "todo el alfabeto, las 33 letras"
+  "todo el alfabeto, las 33 letras",
+  "das ganze Alphabet, alle 33"
  ],
  "tomorrow": [
   "yarın",
   "завтра",
   "domani",
-  "mañana"
+  "mañana",
+  "morgen"
  ],
  "you hear it as %@ა": [
   "%@ა gibi duyulur",
   "слышится как %@ა",
   "si sente come %@ა",
-  "suena como %@ა"
+  "suena como %@ა",
+  "klingt wie %@ა"
  ],
  "Today's word": [
   "Günün kelimesi",
   "Слово дня",
   "La parola del giorno",
-  "La palabra de hoy"
+  "La palabra de hoy",
+  "Wort des Tages"
  ],
  "Word of the day": [
   "Günün kelimesi",
   "Слово дня",
   "Parola del giorno",
-  "Palabra del día"
+  "Palabra del día",
+  "Wort des Tages"
  ],
  "A new Georgian word every day, letter by letter.": [
   "Her gün yeni bir Gürcüce kelime, harf harf.",
   "Каждый день новое грузинское слово, буква за буквой.",
   "Ogni giorno una nuova parola georgiana, lettera per lettera.",
-  "Cada día una palabra georgiana nueva, letra por letra."
+  "Cada día una palabra georgiana nueva, letra por letra.",
+  "Jeden Tag ein neues georgisches Wort, Buchstabe für Buchstabe."
  ],
  "Checking your purchases…": [
   "Satın alımların kontrol ediliyor…",
   "Проверяем покупки…",
   "Controllo degli acquisti…",
-  "Comprobando tus compras…"
+  "Comprobando tus compras…",
+  "Deine Käufe werden geprüft …"
  ],
  "Purchase restored": [
   "Satın alma geri yüklendi",
   "Покупка восстановлена",
   "Acquisto ripristinato",
-  "Compra restaurada"
+  "Compra restaurada",
+  "Kauf wiederhergestellt"
  ],
  "No purchase found": [
   "Satın alma bulunamadı",
   "Покупка не найдена",
   "Nessun acquisto trovato",
-  "No se encontró ninguna compra"
+  "No se encontró ninguna compra",
+  "Kein Kauf gefunden"
  ],
  "Could not restore": [
   "Geri yüklenemedi",
   "Не удалось восстановить",
   "Ripristino non riuscito",
-  "No se pudo restaurar"
+  "No se pudo restaurar",
+  "Wiederherstellen fehlgeschlagen"
  ],
  "Everything is unlocked again on this device.": [
   "Bu cihazda her şey yeniden açıldı.",
   "На этом устройстве снова всё открыто.",
   "Su questo dispositivo è di nuovo tutto sbloccato.",
-  "Todo vuelve a estar desbloqueado en este dispositivo."
+  "Todo vuelve a estar desbloqueado en este dispositivo.",
+  "Auf diesem Gerät ist wieder alles freigeschaltet."
  ],
  "This Apple Account has no Kartuli Full purchase. If you bought it with another account, sign in with that one and try again.": [
   "Bu Apple Hesabında Kartuli Full satın alımı yok. Başka bir hesapla aldıysan o hesapla giriş yap ve yeniden dene.",
   "На этом Аккаунте Apple нет покупки Kartuli Full. Если покупка сделана с другого аккаунта, войди в него и попробуй снова.",
   "Questo Account Apple non ha acquistato Kartuli Full. Se l'hai comprato con un altro account, accedi con quello e riprova.",
-  "Esta cuenta de Apple no tiene la compra de Kartuli Full. Si la hiciste con otra cuenta, inicia sesión con ella y vuelve a intentarlo."
+  "Esta cuenta de Apple no tiene la compra de Kartuli Full. Si la hiciste con otra cuenta, inicia sesión con ella y vuelve a intentarlo.",
+  "Dieser Apple Account hat Kartuli Full nicht gekauft. Wenn du mit einem anderen Account gekauft hast, melde dich damit an und versuch es erneut."
  ],
  "The App Store could not be reached. Check your connection and try again.": [
   "App Store'a ulaşılamadı. Bağlantını kontrol et ve yeniden dene.",
   "Не удалось связаться с App Store. Проверь подключение и попробуй снова.",
   "Impossibile raggiungere l'App Store. Controlla la connessione e riprova.",
-  "No se pudo conectar con el App Store. Revisa tu conexión y vuelve a intentarlo."
+  "No se pudo conectar con el App Store. Revisa tu conexión y vuelve a intentarlo.",
+  "Der App Store ist nicht erreichbar. Prüfe deine Verbindung und versuch es erneut."
  ],
  "OK": [
   "Tamam",
   "ОК",
   "OK",
-  "Aceptar"
+  "Aceptar",
+  "OK"
  ],
  "food, numbers, greetings, town, directions, shopping, transport, people": [
   "yemek, sayılar, selamlaşma, şehir, yön tarifi, alışveriş, ulaşım, insanlar",
   "еда, числа, приветствия, город, направления, покупки, транспорт, люди",
   "cibo, numeri, saluti, città, indicazioni, acquisti, trasporti, persone",
-  "comida, números, saludos, ciudad, direcciones, compras, transporte, personas"
+  "comida, números, saludos, ciudad, direcciones, compras, transporte, personas",
+  "Essen, Zahlen, Begrüßungen, Stadt, Wegbeschreibung, Einkaufen, Verkehr, Menschen"
  ],
  "That was the last free lesson": [
   "Bu son ücretsiz dersti",
   "Это был последний бесплатный урок",
   "Era l'ultima lezione gratuita",
-  "Era la última lección gratuita"
+  "Era la última lección gratuita",
+  "Das war die letzte kostenlose Lektion"
  ],
  "Lesson %lld and everything after it open with one payment. What you have learned stays yours.": [
   "%lld. ders ve sonrası tek ödemeyle açılır. Öğrendiklerin senin kalır.",
   "Урок %lld и всё дальше открываются одним платежом. Всё выученное остаётся с тобой.",
   "La lezione %lld e tutto il resto si aprono con un solo pagamento. Quello che hai imparato resta tuo.",
-  "La lección %lld y todo lo que sigue se abren con un solo pago. Lo que has aprendido sigue siendo tuyo."
+  "La lección %lld y todo lo que sigue se abren con un solo pago. Lo que has aprendido sigue siendo tuyo.",
+  "Lektion %lld und alles danach öffnen sich mit einer Zahlung. Was du gelernt hast, bleibt dir."
  ],
  "Continue": [
   "Devam et",
   "Продолжить",
   "Riprendi",
-  "Continuar"
+  "Continuar",
+  "Weitermachen"
  ],
  "Words learned: %lld": [
   "Öğrenilen kelime: %lld",
   "Выучено слов: %lld",
   "Parole imparate: %lld",
-  "Palabras aprendidas: %lld"
+  "Palabras aprendidas: %lld",
+  "Gelernte Wörter: %lld"
  ],
  "Part of Kartuli Full": [
   "Kartuli Full'a dahil",
   "Входит в Kartuli Full",
   "Incluso in Kartuli Full",
-  "Incluido en Kartuli Full"
+  "Incluido en Kartuli Full",
+  "Teil von Kartuli Full"
  ],
  "Kartuli Full · opens after lesson %lld": [
   "Kartuli Full · %lld. dersten sonra açılır",
   "Kartuli Full · откроется после урока %lld",
   "Kartuli Full · si apre dopo la lezione %lld",
-  "Kartuli Full · se abre después de la lección %lld"
+  "Kartuli Full · se abre después de la lección %lld",
+  "Kartuli Full · öffnet nach Lektion %lld"
  ],
  "Hide finished": [
   "Bitenleri gizle",
   "Скрыть пройденные",
   "Nascondi completati",
-  "Ocultar terminados"
+  "Ocultar terminados",
+  "Fertige ausblenden"
  ],
  "Show finished (%lld)": [
   "Bitenleri göster (%lld)",
   "Показать пройденные (%lld)",
   "Mostra completati (%lld)",
-  "Mostrar terminados (%lld)"
+  "Mostrar terminados (%lld)",
+  "Fertige zeigen (%lld)"
+ ],
+ "Lesson %lld opens after lesson %lld. It is part of Kartuli Full.": [
+  "%lld. ders %lld. dersten sonra açılır. Kartuli Full'a dahildir.",
+  "Урок %lld откроется после урока %lld. Он входит в Kartuli Full.",
+  "La lezione %lld si apre dopo la lezione %lld. Fa parte di Kartuli Full.",
+  "La lección %lld se abre después de la lección %lld. Forma parte de Kartuli Full.",
+  "Lektion %lld öffnet nach Lektion %lld. Sie ist Teil von Kartuli Full."
+ ],
+ "Lesson %lld opens after lesson %lld.": [
+  "%lld. ders %lld. dersten sonra açılır.",
+  "Урок %lld откроется после урока %lld.",
+  "La lezione %lld si apre dopo la lezione %lld.",
+  "La lección %lld se abre después de la lección %lld.",
+  "Lektion %lld öffnet nach Lektion %lld."
+ ],
+ "Reviews ready: %lld": [
+  "Hazır tekrar: %lld",
+  "Готово к повторению: %lld",
+  "Ripassi pronti: %lld",
+  "Repasos listos: %lld",
+  "Wiederholungen bereit: %lld"
+ ],
+ "Nothing to review yet": [
+  "Henüz tekrar edilecek bir şey yok",
+  "Повторять пока нечего",
+  "Ancora niente da ripassare",
+  "Todavía no hay nada que repasar",
+  "Noch nichts zu wiederholen"
+ ],
+ "No review due yet": [
+  "Henüz tekrar zamanı gelmedi",
+  "Время повторения ещё не пришло",
+  "Nessun ripasso per ora",
+  "Aún no toca repasar",
+  "Gerade keine Wiederholung fällig"
+ ],
+ "Remind me when a review is due": [
+  "Tekrar zamanı gelince hatırlat",
+  "Напомнить, когда пора повторять",
+  "Avvisami quando è ora di ripassare",
+  "Avísame cuando toque repasar",
+  "Erinnere mich, wenn eine Wiederholung fällig ist"
+ ],
+ "Every lesson is done. Keep reviewing until every word is learned.": [
+  "Bütün dersler bitti. Her kelime öğrenilene kadar tekrara devam et.",
+  "Все уроки пройдены. Повторяй, пока не выучишь все слова.",
+  "Hai finito tutte le lezioni. Continua a ripassare finché non avrai imparato ogni parola.",
+  "Has terminado todas las lecciones. Sigue repasando hasta aprender todas las palabras.",
+  "Alle Lektionen geschafft. Wiederhole weiter, bis du jedes Wort kannst."
+ ],
+ "Time to review": [
+  "Tekrar zamanı",
+  "Пора повторить",
+  "È ora di ripassare",
+  "Hora de repasar",
+  "Zeit zum Wiederholen"
+ ],
+ "Words from %@ are ready. Can you still say them? It takes a minute.": [
+  "%@ kelimeleri hazır. Hâlâ söyleyebiliyor musun? Bir dakika sürer.",
+  "Слова из %@ готовы. Ещё помнишь их? Это займёт минуту.",
+  "Le parole di %@ sono pronte. Sai ancora dirle? Ci vuole un minuto.",
+  "Las palabras de %@ están listas. ¿Aún sabes decirlas? Lleva un minuto.",
+  "Die Wörter von %@ sind bereit. Kannst du sie noch sagen? Es dauert eine Minute."
+ ],
+ "words learned": [
+  "öğrenilen kelime",
+  "выучено слов",
+  "parole imparate",
+  "palabras aprendidas",
+  "gelernte Wörter"
+ ],
+ "lessons in review": [
+  "tekrardaki ders",
+  "уроков на повторении",
+  "lezioni in ripasso",
+  "lecciones en repaso",
+  "Lektionen in Wiederholung"
+ ],
+ "You get one message when a review is due.": [
+  "Tekrar zamanı gelince tek bir mesaj alırsın.",
+  "Одно сообщение, когда пора повторять.",
+  "Ricevi un solo messaggio quando è ora di ripassare.",
+  "Recibes un solo mensaje cuando toca repasar.",
+  "Du bekommst eine Nachricht, wenn eine Wiederholung fällig ist."
+ ],
+ "Get one reminder when a review is due.": [
+  "Tekrar zamanı gelince tek bir hatırlatma al.",
+  "Одно напоминание, когда пора повторять.",
+  "Ricevi un promemoria quando è ora di ripassare.",
+  "Recibe un aviso cuando toque repasar.",
+  "Erhalte eine Erinnerung, wenn eine Wiederholung fällig ist."
+ ],
+ "%lld words to review in a minute": [
+  "Bir dakika sonra tekrar edilecek kelime: %lld",
+  "Слов к повторению через минуту: %lld",
+  "Parole da ripassare tra un minuto: %lld",
+  "Palabras para repasar en un minuto: %lld",
+  "Wörter zum Wiederholen in einer Minute: %lld"
+ ],
+ "%lld words to review tomorrow": [
+  "Yarın tekrar edilecek kelime: %lld",
+  "Слов к повторению завтра: %lld",
+  "Parole da ripassare domani: %lld",
+  "Palabras para repasar mañana: %lld",
+  "Wörter zum Wiederholen morgen: %lld"
+ ],
+ "These %lld words come back in a minute for a review with no hints. That is how they stick.": [
+  "Bu %lld kelime bir dakika sonra ipucusuz bir tekrar için geri gelir. Kalıcı olmalarını sağlayan bu.",
+  "Эти слова (%lld) вернутся через минуту на повторение без подсказок. Так они и запоминаются.",
+  "Queste %lld parole tornano tra un minuto per un ripasso senza aiuti. È così che restano.",
+  "Estas %lld palabras vuelven en un minuto para un repaso sin pistas. Así es como se quedan.",
+  "Diese %lld Wörter kommen in einer Minute zur Wiederholung ohne Hilfen zurück. So bleiben sie hängen."
+ ],
+ "These %lld words come back tomorrow for a review with no hints. That is how they stick.": [
+  "Bu %lld kelime yarın ipucusuz bir tekrar için geri gelir. Kalıcı olmalarını sağlayan bu.",
+  "Эти слова (%lld) вернутся завтра на повторение без подсказок. Так они и запоминаются.",
+  "Queste %lld parole tornano domani per un ripasso senza aiuti. È così che restano.",
+  "Estas %lld palabras vuelven mañana para un repaso sin pistas. Así es como se quedan.",
+  "Diese %lld Wörter kommen morgen zur Wiederholung ohne Hilfen zurück. So bleiben sie hängen."
+ ],
+ "Each lesson's words rest here, then come back for a review: after a day, then two, then four. Words you remember three times go to your table.": [
+  "Her dersin kelimeleri burada dinlenir, sonra tekrar için geri gelir: bir gün, sonra iki, sonra dört gün sonra. Üç kez hatırladığın kelimeler sofrana geçer.",
+  "Слова каждого урока настаиваются здесь и возвращаются на повторение: через день, потом через два, потом через четыре. Слова, которые ты вспомнишь трижды, переходят на твой стол.",
+  "Le parole di ogni lezione riposano qui e tornano per un ripasso: dopo un giorno, poi due, poi quattro. Quelle che ricordi tre volte passano sulla tua tavola.",
+  "Las palabras de cada lección reposan aquí y vuelven para un repaso: al cabo de un día, luego dos, luego cuatro. Las que recuerdas tres veces pasan a tu mesa.",
+  "Die Wörter jeder Lektion ruhen hier und kommen zur Wiederholung zurück: nach einem Tag, dann nach zwei, dann nach vier. Wörter, die du dreimal weißt, kommen auf deine Tafel."
+ ],
+ "Words you have learned: each one recalled with no hints in three reviews in a row. The more you learn, the better your seat.": [
+  "Öğrendiğin kelimeler: her biri art arda üç tekrarda ipucusuz hatırlandı. Ne kadar çok öğrenirsen yerin o kadar iyi olur.",
+  "Выученные слова: каждое вспомнено без подсказок три повторения подряд. Чем больше выучишь, тем почётнее место.",
+  "Le parole che hai imparato: ognuna ricordata senza aiuti in tre ripassi di fila. Più impari, migliore è il tuo posto.",
+  "Las palabras que has aprendido: cada una recordada sin pistas en tres repasos seguidos. Cuanto más aprendes, mejor es tu sitio.",
+  "Wörter, die du gelernt hast: jedes dreimal in Folge ohne Hilfen gewusst. Je mehr du lernst, desto besser dein Platz."
+ ],
+ "Nothing here yet. A word arrives after three reviews in a row with no hints.": [
+  "Henüz burada bir şey yok. Bir kelime, art arda üç ipucusuz tekrardan sonra gelir.",
+  "Пока пусто. Слово попадает сюда после трёх повторений подряд без подсказок.",
+  "Qui non c'è ancora niente. Una parola arriva dopo tre ripassi di fila senza aiuti.",
+  "Aquí todavía no hay nada. Una palabra llega tras tres repasos seguidos sin pistas.",
+  "Hier ist noch nichts. Ein Wort kommt nach drei Wiederholungen in Folge ohne Hilfen hierher."
  ]
 }

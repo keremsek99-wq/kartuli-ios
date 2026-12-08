@@ -36,6 +36,12 @@ struct TableView: View {
                     .accessibilityLabel("Close")
                 }
 
+                // The table in plain words: what these are and how a word gets here.
+                Text("Words you have learned: each one recalled with no hints in three reviews in a row. The more you learn, the better your seat.")
+                    .font(Typo.label(14))
+                    .foregroundStyle(Palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+
                 VStack(alignment: .leading, spacing: 10) {
                     HStack(spacing: 8) {
                         ForEach(Seat.ladder, id: \.english) { step in
@@ -72,7 +78,7 @@ struct TableView: View {
 
                 if servedJars.isEmpty {
                     Spacer()
-                    Text("Nothing is on the table yet. Words arrive here after a qvevri has been opened cleanly three times.")
+                    Text("Nothing here yet. A word arrives after three reviews in a row with no hints.")
                         .font(Typo.display(18))
                         .foregroundStyle(Palette.muted)
                         .multilineTextAlignment(.center)
