@@ -57,7 +57,7 @@ def main():
         ns = {"x": "urn:oasis:names:tc:xliff:document:1.2"}
         for unit in tree.iter("{urn:oasis:names:tc:xliff:document:1.2}trans-unit"):
             key = unit.find("x:source", ns).text or ""
-            if key not in merged and not SAME.match(key) and key not in ("Kartuli",) and key not in INFO.values():
+            if key not in merged and not SAME.match(key) and key not in ("Kartuli", "KartuliWidget") and key not in INFO.values():
                 problems.append(f"untranslated: {key!r}")
 
     if problems:
