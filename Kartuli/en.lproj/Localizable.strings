@@ -16,7 +16,6 @@
 "%lld of %lld slipped. It rests one more day, then you try again." = "%lld of %lld slipped. It rests one more day, then you try again.";
 "%lld of 3 stars" = "%lld of 3 stars";
 "%lld of 33 letters" = "%lld of 33 letters";
-"%lld on the table" = "%lld on the table";
 "%lld qvevri ready to open" = "%lld qvevri ready to open";
 "%lld ready" = "%lld ready";
 "%lld served" = "%lld served";
@@ -35,10 +34,13 @@
 "Back to the cellar" = "Back to the cellar";
 "Behaves as if the purchase were owned. Turn off to see the paywall." = "Behaves as if the purchase were owned. Turn off to see the paywall.";
 "Best run: %lld in a row" = "Best run: %lld in a row";
+"Checking your purchases…" = "Checking your purchases…";
 "City centre" = "City centre";
 "Clear the drawing" = "Clear the drawing";
 "Close" = "Close";
 "Comes in lesson %lld" = "Comes in lesson %lld";
+"Continue" = "Continue";
+"Could not restore" = "Could not restore";
 "Do you want tea?" = "Do you want tea?";
 "Do you want…?" = "Do you want…?";
 "Done" = "Done";
@@ -51,6 +53,7 @@
 "Every sign on %@." = "Every sign on %@.";
 "Every word was there. This jar rests longer before the next opening." = "Every word was there. This jar rests longer before the next opening.";
 "Everything is unlocked" = "Everything is unlocked";
+"Everything is unlocked again on this device." = "Everything is unlocked again on this device.";
 "Family" = "Family";
 "Fast rest" = "Fast rest";
 "Finish a lesson and its words are sealed here to rest." = "Finish a lesson and its words are sealed here to rest.";
@@ -71,6 +74,7 @@
 "Hear the word" = "Hear the word";
 "Hear when a qvevri is ready to open." = "Hear when a qvevri is ready to open.";
 "Hello and thanks" = "Hello and thanks";
+"Hide finished" = "Hide finished";
 "How much is it?" = "How much is it?";
 "How much is the coffee?" = "How much is the coffee?";
 "How much?" = "How much?";
@@ -97,13 +101,13 @@
 "It meant: %@" = "It meant: %@";
 "It says: %@" = "It says: %@";
 "It was %@. Listen once more." = "It was %@. Listen once more.";
+"Kartuli Full · opens after lesson %lld" = "Kartuli Full · opens after lesson %lld";
 "Keep going" = "Keep going";
 "Keep my progress" = "Keep my progress";
 "LETTERS HARVESTED" = "LETTERS HARVESTED";
-"Leave" = "Leave";
-"Leave this lesson?" = "Leave this lesson?";
 "Left or right?" = "Left or right?";
 "Lesson %lld" = "Lesson %lld";
+"Lesson %lld and everything after it open with one payment. What you have learned stays yours." = "Lesson %lld and everything after it open with one payment. What you have learned stays yours.";
 "Lesson %lld done" = "Lesson %lld done";
 "Lesson %lld, locked" = "Lesson %lld, locked";
 "Letter %@" = "Letter %@";
@@ -124,6 +128,7 @@
 "New town" = "New town";
 "Next" = "Next";
 "Next sign" = "Next sign";
+"No purchase found" = "No purchase found";
 "No wine for me, thanks" = "No wine for me, thanks";
 "No, it is near" = "No, it is near";
 "Not harvested yet" = "Not harvested yet";
@@ -135,6 +140,7 @@
 "Now read a word" = "Now read a word";
 "Numbers 1 to 5" = "Numbers 1 to 5";
 "Numbers 6 to 10" = "Numbers 6 to 10";
+"OK" = "OK";
 "Off. Turn notifications on for Kartuli in the Settings app." = "Off. Turn notifications on for Kartuli in the Settings app.";
 "Old town" = "Old town";
 "Once more" = "Once more";
@@ -146,6 +152,7 @@
 "Open what’s ready" = "Open what’s ready";
 "Opens after lesson %lld" = "Opens after lesson %lld";
 "Option %@" = "Option %@";
+"Part of Kartuli Full" = "Part of Kartuli Full";
 "People" = "People";
 "Pick a letter, then its sound" = "Pick a letter, then its sound";
 "Pick the missing word" = "Pick the missing word";
@@ -154,6 +161,7 @@
 "Play the sound again" = "Play the sound again";
 "Plot twist: %@ is %@" = "Plot twist: %@ is %@";
 "Profile" = "Profile";
+"Purchase restored" = "Purchase restored";
 "Questions" = "Questions";
 "REMINDERS" = "REMINDERS";
 "Read 10 signs" = "Read 10 signs";
@@ -178,6 +186,7 @@
 "See the result" = "See the result";
 "Sentences" = "Sentences";
 "Shopping" = "Shopping";
+"Show finished (%lld)" = "Show finished (%lld)";
 "Skip for now" = "Skip for now";
 "Sound %@" = "Sound %@";
 "Spell it" = "Spell it";
@@ -201,8 +210,10 @@
 "Tbilisi, the capital" = "Tbilisi, the capital";
 "Tell me when a qvevri is ready" = "Tell me when a qvevri is ready";
 "Tell me when it is ready" = "Tell me when it is ready";
+"That was the last free lesson" = "That was the last free lesson";
 "That's it." = "That's it.";
 "That’s it" = "That’s it";
+"The App Store could not be reached. Check your connection and try again." = "The App Store could not be reached. Check your connection and try again.";
 "The door is here" = "The door is here";
 "The first %lld lessons are yours for good. One payment opens the rest." = "The first %lld lessons are yours for good. One payment opens the rest.";
 "The hotel is on the right" = "The hotel is on the right";
@@ -213,6 +224,7 @@
 "The store cannot be reached right now." = "The store cannot be reached right now.";
 "The word was %@." = "The word was %@.";
 "These words are yours now." = "These words are yours now.";
+"This Apple Account has no Kartuli Full purchase. If you bought it with another account, sign in with that one and try again." = "This Apple Account has no Kartuli Full purchase. If you bought it with another account, sign in with that one and try again.";
 "This cannot be undone." = "This cannot be undone.";
 "This is Tbilisi" = "This is Tbilisi";
 "This is a lari" = "This is a lari";
@@ -255,6 +267,7 @@
 "Who? When?" = "Who? When?";
 "Why Georgian?" = "Why Georgian?";
 "Word of the day" = "Word of the day";
+"Words learned: %lld" = "Words learned: %lld";
 "YOUR NAME, %@" = "YOUR NAME, %@";
 "Yes, I do" = "Yes, I do";
 "Yes. %@ is %@" = "Yes. %@ is %@";
@@ -269,7 +282,6 @@
 "Your cellar is empty" = "Your cellar is empty";
 "Your letters make sentences now" = "Your letters make sentences now";
 "Your name in Georgian letters" = "Your name in Georgian letters";
-"Your place in it is not saved. You would start it again from the beginning." = "Your place in it is not saved. You would start it again from the beginning.";
 "Your qvevri are resting" = "Your qvevri are resting";
 "Your seat: %@" = "Your seat: %@";
 "Your table" = "Your table";
@@ -343,7 +355,7 @@
 "fire" = "fire";
 "first name" = "first name";
 "five" = "five";
-"food, numbers, greetings, days" = "food, numbers, greetings, days";
+"food, numbers, greetings, town, directions, shopping, transport, people" = "food, numbers, greetings, town, directions, shopping, transport, people";
 "four" = "four";
 "friend" = "friend";
 "fruit" = "fruit";

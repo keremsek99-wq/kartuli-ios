@@ -85,10 +85,29 @@ final class Store: ObservableObject {
         }
     }
 
-    /// Restore on a new device or after reinstalling.
-    func restore() async {
-        try? await AppStore.sync()
-        await refreshOwned()
+    enum RestoreOutcome: Equatable {
+        case restored
+        case notFound
+        case failed
+        /// The learner closed the App Store sign-in; nothing to say.
+        case cancelled
+    }
+
+    /// Restore on a new device or after reinstalling, and say what happened so the learner is never left guessing.
+    func restore() async -> RestoreOutcome {
+        var outcome: RestoreOutcome
+        do {
+            try await AppStore.sync()
+            await refreshOwned()
+            outcome = owned ? .restored : .notFound
+        } catch StoreKitError.userCancelled {
+            await refreshOwned()
+            outcome = owned ? .restored : .cancelled
+        } catch {
+            await refreshOwned()
+            outcome = owned ? .restored : .failed
+        }
         if phase == .purchasing || phase == .pending { phase = product == nil ? .unavailable : .ready }
+        return outcome
     }
 }

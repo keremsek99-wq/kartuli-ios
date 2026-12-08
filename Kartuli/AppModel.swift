@@ -33,6 +33,17 @@ final class AppModel: ObservableObject {
         var testerPremium: Bool?
         /// Lessons after which the system rating prompt has already been asked for.
         var reviewAsks: [Int]?
+        /// Where the learner left a lesson, so it starts there next time instead of from the beginning.
+        var lessonPlace: LessonPlace?
+    }
+
+    struct LessonPlace: Codable, Equatable {
+        var lessonID: Int
+        var position: Int
+        /// The lesson's step count when it was left; if a later build changes the lesson, the place is ignored.
+        var steps: Int
+        /// Words read wrong so far, which come round once more before the end.
+        var missed: [String]
     }
 
     private static let key = "kartuli.saved.v1"
@@ -96,7 +107,7 @@ final class AppModel: ObservableObject {
 
     /// Debug builds only: launch arguments that put the app on a given screen with sample progress, so CI can
     /// take screenshots of every screen in every language. `-demoScreen home|welcome|name|lesson|phrases|signs|
-    /// paywall|cellar|profile|table|widget`, `-demoName Nino`, `-demoLessons 5`. Nothing here exists in a Release build.
+    /// paywall|cellar|profile|table|letters|widget`, `-demoName Nino`, `-demoLessons 5`. Nothing here exists in a Release build.
     private static func demoState() -> (saved: Saved, route: Route, sheet: String?)? {
         let defaults = UserDefaults.standard
         guard let screen = defaults.string(forKey: "demoScreen") else { return nil }
@@ -128,7 +139,7 @@ final class AppModel: ObservableObject {
         case "lesson": route = .lesson(min(lessons + 1, Curriculum.lessons.count))
         case "phrases": route = .phrases(1)
         case "signs": route = .signs(1)
-        case "paywall", "cellar", "profile", "table": route = .home; sheet = screen
+        case "paywall", "cellar", "profile", "table", "letters": route = .home; sheet = screen
         default: route = .home
         }
         return (demo, route, sheet)

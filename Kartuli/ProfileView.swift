@@ -8,6 +8,7 @@ struct ProfileView: View {
     @State private var confirmErase = false
     @State private var titleTaps = 0
     @State private var showPaywall = false
+    @State private var restoring = false
 
     var body: some View {
         let served = Cellar.servedWords(model.saved.jars)
@@ -163,6 +164,12 @@ struct ProfileView: View {
                     }
                     .padding(16)
                     .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Palette.cellar))
+
+                    // Bought on another device, or reinstalled: the way back should not need the paywall.
+                    // Stays on screen until its answer has been read, even once the purchase is back.
+                    if !model.isPremium || restoring {
+                        RestorePurchaseButton(busy: $restoring)
+                    }
 
                     if Build.isTester && (titleTaps >= 7 || model.saved.fastRest) {
                     VStack(alignment: .leading, spacing: 14) {

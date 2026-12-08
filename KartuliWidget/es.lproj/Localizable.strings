@@ -16,7 +16,6 @@
 "%lld of %lld slipped. It rests one more day, then you try again." = "Se escaparon: %lld de %lld. La tinaja reposa un día más y luego vuelves a intentarlo.";
 "%lld of 3 stars" = "Estrellas: %lld de 3";
 "%lld of 33 letters" = "Letras: %lld de 33";
-"%lld on the table" = "En la mesa: %lld";
 "%lld qvevri ready to open" = "Tinajas listas para abrir: %lld";
 "%lld ready" = "Listas: %lld";
 "%lld served" = "Servidas: %lld";
@@ -35,10 +34,13 @@
 "Back to the cellar" = "Volver a la bodega";
 "Behaves as if the purchase were owned. Turn off to see the paywall." = "Funciona como si la compra estuviera hecha. Apágalo para ver la pantalla de pago.";
 "Best run: %lld in a row" = "Mejor racha: %lld seguidas";
+"Checking your purchases…" = "Comprobando tus compras…";
 "City centre" = "Centro de la ciudad";
 "Clear the drawing" = "Borrar el dibujo";
 "Close" = "Cerrar";
 "Comes in lesson %lld" = "Llega en la lección %lld";
+"Continue" = "Continuar";
+"Could not restore" = "No se pudo restaurar";
 "Do you want tea?" = "¿Quieres té?";
 "Do you want…?" = "¿Quieres…?";
 "Done" = "Hecho";
@@ -51,6 +53,7 @@
 "Every sign on %@." = "%@: leíste todos los letreros.";
 "Every word was there. This jar rests longer before the next opening." = "Estaban todas las palabras. Esta tinaja reposará más tiempo antes de abrirse otra vez.";
 "Everything is unlocked" = "Todo está desbloqueado";
+"Everything is unlocked again on this device." = "Todo vuelve a estar desbloqueado en este dispositivo.";
 "Family" = "Familia";
 "Fast rest" = "Reposo rápido";
 "Finish a lesson and its words are sealed here to rest." = "Termina una lección y sus palabras se sellan aquí para reposar.";
@@ -71,6 +74,7 @@
 "Hear the word" = "Escuchar la palabra";
 "Hear when a qvevri is ready to open." = "Recibe un aviso cuando una tinaja esté lista para abrir.";
 "Hello and thanks" = "Hola y gracias";
+"Hide finished" = "Ocultar terminados";
 "How much is it?" = "¿Cuánto cuesta?";
 "How much is the coffee?" = "¿Cuánto cuesta el café?";
 "How much?" = "¿Cuánto?";
@@ -97,13 +101,13 @@
 "It meant: %@" = "Significaba: %@";
 "It says: %@" = "Dice: %@";
 "It was %@. Listen once more." = "Era %@. Escucha otra vez.";
+"Kartuli Full · opens after lesson %lld" = "Kartuli Full · se abre después de la lección %lld";
 "Keep going" = "Seguir";
 "Keep my progress" = "Conservar mi progreso";
 "LETTERS HARVESTED" = "LETRAS COSECHADAS";
-"Leave" = "Salir";
-"Leave this lesson?" = "¿Salir de la lección?";
 "Left or right?" = "¿Izquierda o derecha?";
 "Lesson %lld" = "Lección %lld";
+"Lesson %lld and everything after it open with one payment. What you have learned stays yours." = "La lección %lld y todo lo que sigue se abren con un solo pago. Lo que has aprendido sigue siendo tuyo.";
 "Lesson %lld done" = "Lección %lld terminada";
 "Lesson %lld, locked" = "Lección %lld, bloqueada";
 "Letter %@" = "Letra %@";
@@ -124,6 +128,7 @@
 "New town" = "Ciudad nueva";
 "Next" = "Siguiente";
 "Next sign" = "Siguiente letrero";
+"No purchase found" = "No se encontró ninguna compra";
 "No wine for me, thanks" = "Vino no, gracias";
 "No, it is near" = "No, está cerca";
 "Not harvested yet" = "Aún sin cosechar";
@@ -135,6 +140,7 @@
 "Now read a word" = "Ahora lee una palabra";
 "Numbers 1 to 5" = "Números del 1 al 5";
 "Numbers 6 to 10" = "Números del 6 al 10";
+"OK" = "Aceptar";
 "Off. Turn notifications on for Kartuli in the Settings app." = "Desactivadas. Activa las notificaciones de Kartuli en la app Ajustes.";
 "Old town" = "Casco antiguo";
 "Once more" = "Otra vez";
@@ -146,6 +152,7 @@
 "Open what’s ready" = "Abrir las que están listas";
 "Opens after lesson %lld" = "Se abre después de la lección %lld";
 "Option %@" = "Opción %@";
+"Part of Kartuli Full" = "Incluido en Kartuli Full";
 "People" = "Personas";
 "Pick a letter, then its sound" = "Elige una letra y luego su sonido";
 "Pick the missing word" = "Elige la palabra que falta";
@@ -154,6 +161,7 @@
 "Play the sound again" = "Volver a escuchar el sonido";
 "Plot twist: %@ is %@" = "Sorpresa: %@ significa «%@»";
 "Profile" = "Perfil";
+"Purchase restored" = "Compra restaurada";
 "Questions" = "Preguntas";
 "REMINDERS" = "RECORDATORIOS";
 "Read 10 signs" = "Lee 10 letreros";
@@ -178,6 +186,7 @@
 "See the result" = "Ver el resultado";
 "Sentences" = "Frases";
 "Shopping" = "De compras";
+"Show finished (%lld)" = "Mostrar terminados (%lld)";
 "Skip for now" = "Omitir por ahora";
 "Sound %@" = "Sonido %@";
 "Spell it" = "Deletréala";
@@ -201,8 +210,10 @@
 "Tbilisi, the capital" = "Tiflis, la capital";
 "Tell me when a qvevri is ready" = "Avísame cuando una tinaja esté lista";
 "Tell me when it is ready" = "Avísame cuando esté lista";
+"That was the last free lesson" = "Era la última lección gratuita";
 "That's it." = "Eso es.";
 "That’s it" = "Eso es";
+"The App Store could not be reached. Check your connection and try again." = "No se pudo conectar con el App Store. Revisa tu conexión y vuelve a intentarlo.";
 "The door is here" = "La puerta está aquí";
 "The first %lld lessons are yours for good. One payment opens the rest." = "Las primeras %lld lecciones son tuyas para siempre. Un solo pago abre el resto.";
 "The hotel is on the right" = "El hotel está a la derecha";
@@ -213,6 +224,7 @@
 "The store cannot be reached right now." = "No se puede conectar con la tienda en este momento.";
 "The word was %@." = "La palabra era %@.";
 "These words are yours now." = "Ahora estas palabras son tuyas.";
+"This Apple Account has no Kartuli Full purchase. If you bought it with another account, sign in with that one and try again." = "Esta cuenta de Apple no tiene la compra de Kartuli Full. Si la hiciste con otra cuenta, inicia sesión con ella y vuelve a intentarlo.";
 "This cannot be undone." = "No se puede deshacer.";
 "This is Tbilisi" = "Esto es Tiflis";
 "This is a lari" = "Esto es un lari";
@@ -255,6 +267,7 @@
 "Who? When?" = "¿Quién? ¿Cuándo?";
 "Why Georgian?" = "¿Por qué georgiano?";
 "Word of the day" = "Palabra del día";
+"Words learned: %lld" = "Palabras aprendidas: %lld";
 "YOUR NAME, %@" = "TU NOMBRE, %@";
 "Yes, I do" = "Sí, quiero";
 "Yes. %@ is %@" = "Sí. %@ significa «%@»";
@@ -269,7 +282,6 @@
 "Your cellar is empty" = "Tu bodega está vacía";
 "Your letters make sentences now" = "Tus letras ya forman frases";
 "Your name in Georgian letters" = "Tu nombre en letras georgianas";
-"Your place in it is not saved. You would start it again from the beginning." = "No se guarda dónde te quedaste. Tendrías que empezar la lección desde el principio.";
 "Your qvevri are resting" = "Tus tinajas están reposando";
 "Your seat: %@" = "Tu sitio: %@";
 "Your table" = "Tu mesa";
@@ -343,7 +355,7 @@
 "fire" = "fuego";
 "first name" = "nombre";
 "five" = "cinco";
-"food, numbers, greetings, days" = "comida, números, saludos, días";
+"food, numbers, greetings, town, directions, shopping, transport, people" = "comida, números, saludos, ciudad, direcciones, compras, transporte, personas";
 "four" = "cuatro";
 "friend" = "amigo";
 "fruit" = "fruta";
