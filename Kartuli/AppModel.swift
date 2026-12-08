@@ -82,6 +82,9 @@ final class AppModel: ObservableObject {
 
     let store = Store()
     private var storeWatch: AnyCancellable?
+    private var cloudWatch: NSObjectProtocol?
+    /// Set by reset(): the next save may replace the iCloud copy with an empty one.
+    private var allowEmptyCloud = false
 
     /// True once the one-time purchase is owned (or, outside the App Store, a tester has switched it on).
     var isPremium: Bool { store.owned || (Build.isTester && saved.testerPremium == true) }
@@ -98,6 +101,10 @@ final class AppModel: ObservableObject {
         if let data = UserDefaults.standard.data(forKey: Self.key),
            let decoded = try? JSONDecoder().decode(Saved.self, from: data) {
             loaded = decoded
+        }
+        // A reinstall or a new phone: the learner's iCloud copy is further along than this device, so start from it.
+        if let cloud = CloudProgress.load(), CloudProgress.score(cloud) > CloudProgress.score(loaded) {
+            loaded = cloud
         }
         let before = try? JSONEncoder().encode(loaded)
         Self.sealMissingPhraseJars(in: &loaded)
@@ -116,6 +123,22 @@ final class AppModel: ObservableObject {
         storeWatch = store.objectWillChange.sink { [weak self] _ in self?.objectWillChange.send() }
         // didSet does not run inside init, so keep the seal time of a jar added just now.
         if (try? JSONEncoder().encode(loaded)) != before { persist() }
+        // iCloud can arrive a few seconds after a fresh install, or from the learner's other device.
+        cloudWatch = NotificationCenter.default.addObserver(
+            forName: NSUbiquitousKeyValueStore.didChangeExternallyNotification,
+            object: NSUbiquitousKeyValueStore.default,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in self?.adoptCloudIfAhead() }
+        }
+        NSUbiquitousKeyValueStore.default.synchronize()
+    }
+
+    /// Take the iCloud copy when it holds more progress than this device, and leave the first screens if it does.
+    private func adoptCloudIfAhead() {
+        guard let cloud = CloudProgress.load(), CloudProgress.score(cloud) > CloudProgress.score(saved) else { return }
+        saved = cloud
+        if cloud.completedLessons > 0, [.welcome, .why, .name].contains(route) { route = .home }
     }
 
     #if DEBUG
@@ -165,6 +188,11 @@ final class AppModel: ObservableObject {
 
     private func persist() {
         if let data = try? JSONEncoder().encode(saved) {
+            // Never let an empty or behind device overwrite the learner's progress in iCloud; erasing on purpose may.
+            if allowEmptyCloud || CloudProgress.score(saved) >= (CloudProgress.load().map(CloudProgress.score) ?? 0) {
+                CloudProgress.save(data)
+            }
+            allowEmptyCloud = false
             UserDefaults.standard.set(data, forKey: Self.key)
         }
     }
@@ -286,6 +314,8 @@ final class AppModel: ObservableObject {
     }
 
     func reset() {
+        // Erasing on purpose also erases the iCloud copy; otherwise it would come back on the next launch.
+        allowEmptyCloud = true
         saved = Saved()
         route = .welcome
     }

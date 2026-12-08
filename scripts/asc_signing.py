@@ -1,10 +1,13 @@
 #!/usr/bin/env python3
-"""Makes sure a bundle ID and its App Store provisioning profile exist, then writes the profile.
+"""Makes sure a bundle ID, its capabilities and its App Store provisioning profile exist, then writes the profile.
 
-Used by scripts/testflight.sh for the widget extension, so the profile never has to be made by hand
-or stored as a secret: it is fetched (or created once) with the App Store Connect API key.
+Used by scripts/testflight.sh for the app and the widget extension, so no profile has to be made by hand or
+stored as a secret: each is fetched (or created once) with the App Store Connect API key.
 
-    asc_signing.py <bundle id> <bundle name> <profile name> <distribution .p12> <output .mobileprovision>
+    asc_signing.py <bundle id> <bundle name> <profile name> <distribution .p12> <output .mobileprovision> [CAPABILITY,...]
+
+CAPABILITY is an App Store Connect capability type to turn on for the bundle ID first, such as ICLOUD.
+A profile made before a capability was turned on does not carry it, so give such a profile a new name.
 
 Reads ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8_BASE64 and IOS_DIST_P12_PASSWORD from the environment.
 Prints identifiers and states only, never a key, token or password. Standard library plus the
@@ -105,9 +108,10 @@ def certificate_serial(p12_path):
 
 
 def main():
-    if len(sys.argv) != 6:
+    if len(sys.argv) not in (6, 7):
         raise SystemExit(__doc__)
-    bundle_id, bundle_name, profile_name, p12_path, out_path = sys.argv[1:]
+    bundle_id, bundle_name, profile_name, p12_path, out_path = sys.argv[1:6]
+    wanted = [c for c in (sys.argv[6].split(",") if len(sys.argv) == 7 else []) if c]
     for name in ("ASC_KEY_ID", "ASC_ISSUER_ID", "ASC_KEY_P8_BASE64"):
         if not os.environ.get(name):
             raise SystemExit(f"Missing {name}.")
@@ -129,6 +133,23 @@ def main():
         bundle = api.call("POST", "/bundleIds", {"data": {"type": "bundleIds", "attributes": {
             "identifier": bundle_id, "name": bundle_name, "platform": "IOS"}}})["data"]
         print(f"Bundle ID {bundle_id} created.")
+
+    # 1b. Capabilities the app's entitlements need, turned on before any profile is made.
+    if wanted:
+        have = {c["attributes"].get("capabilityType") for c in api.all(f"/bundleIds/{bundle['id']}/bundleIdCapabilities?limit=200")}
+        for capability in wanted:
+            if capability in have:
+                print(f"Capability {capability} is on.")
+                continue
+            attributes = {"capabilityType": capability}
+            if capability == "ICLOUD":
+                attributes["settings"] = [{"key": "ICLOUD_VERSION", "options": [{"key": "XCODE_6"}]}]
+            api.call("POST", "/bundleIdCapabilities", {"data": {
+                "type": "bundleIdCapabilities",
+                "attributes": attributes,
+                "relationships": {"bundleId": {"data": {"type": "bundleIds", "id": bundle["id"]}}},
+            }})
+            print(f"Capability {capability} turned on.")
 
     # 2. The distribution certificate in the .p12.
     query = urllib.parse.urlencode({"filter[certificateType]": "DISTRIBUTION,IOS_DISTRIBUTION", "limit": 200})

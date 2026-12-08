@@ -38,55 +38,15 @@ note_missing() {
   echo "$1"
 }
 
+# PROFILE_APP_BASE64 is no longer needed: both profiles come from the App Store Connect API (see below).
 for secret in \
-  IOS_DIST_P12_BASE64 IOS_DIST_P12_PASSWORD PROFILE_APP_BASE64 \
+  IOS_DIST_P12_BASE64 IOS_DIST_P12_PASSWORD \
   ASC_KEY_ID ASC_ISSUER_ID ASC_KEY_P8_BASE64 APPLE_TEAM_ID
 do
   if [ -z "${!secret:-}" ]; then
     note_missing "Missing GitHub Actions secret: ${secret}"
   fi
 done
-
-NAME_APP=""
-
-decode_profile() {
-  local prov="${RUNNER_TEMP}/app.mobileprovision"
-  local plist="${RUNNER_TEMP}/profile-app.plist"
-  if ! printf '%s' "$PROFILE_APP_BASE64" | base64 --decode > "$prov"; then
-    note_missing "Could not decode PROFILE_APP_BASE64."
-    return
-  fi
-  if ! security cms -D -i "$prov" > "$plist" 2>/dev/null; then
-    note_missing "The profile could not be read as a signed plist."
-    return
-  fi
-  local name bundle uuid dest
-  name="$(/usr/libexec/PlistBuddy -c 'Print Name' "$plist" 2>/dev/null || true)"
-  bundle="$(/usr/libexec/PlistBuddy -c 'Print :Entitlements:application-identifier' "$plist" 2>/dev/null || true)"
-  bundle="${bundle#*.}"
-  echo "Profile: name='${name}' bundle='${bundle}'"
-  if [ "$bundle" != "$BUNDLE_ID" ]; then
-    note_missing "Profile bundle id is '${bundle}', expected ${BUNDLE_ID}."
-  fi
-  case "$name" in
-    ""|*[!A-Za-z0-9\ ._-]*)
-      note_missing "Profile name is empty or has characters this workflow will not embed."
-      ;;
-    *)
-      NAME_APP="$name"
-      uuid="$(/usr/libexec/PlistBuddy -c 'Print UUID' "$plist" 2>/dev/null || true)"
-      if [ -n "$uuid" ]; then
-        dest="${HOME}/Library/MobileDevice/Provisioning Profiles"
-        mkdir -p "$dest"
-        cp "$prov" "${dest}/${uuid}.mobileprovision"
-      fi
-      ;;
-  esac
-}
-
-if [ "$READY" -eq 1 ]; then
-  decode_profile
-fi
 
 # Run number times 100 plus the attempt, so a re-run never produces a number that a later
 # first attempt would fall below (run 16 attempt 2 was 162; run 17 would then have been 17).
@@ -133,23 +93,36 @@ security set-key-partition-list -S apple-tool:,apple:,codesign: -s -k "$KEYCHAIN
 security list-keychains -d user -s "$KEYCHAIN_PATH"
 security default-keychain -s "$KEYCHAIN_PATH"
 
-# The widget extension's profile is fetched, or created the first time, with the App Store Connect key
-# (scripts/asc_signing.py), so it needs no secret of its own.
+# Both profiles are fetched, or created the first time, with the App Store Connect key (scripts/asc_signing.py),
+# so neither needs a secret. The app's carries iCloud key-value storage, where progress is kept.
+install_profile() {
+  local file="$1" label="$2" plist name uuid
+  plist="${RUNNER_TEMP}/profile-${label}.plist"
+  security cms -D -i "$file" > "$plist"
+  name="$(/usr/libexec/PlistBuddy -c 'Print Name' "$plist")"
+  uuid="$(/usr/libexec/PlistBuddy -c 'Print UUID' "$plist")"
+  case "$name" in
+    ""|*[!A-Za-z0-9\ ._-]*)
+      echo "The ${label} profile name is empty or has characters this workflow will not embed." >&2
+      exit 1
+      ;;
+  esac
+  mkdir -p "${HOME}/Library/MobileDevice/Provisioning Profiles"
+  cp "$file" "${HOME}/Library/MobileDevice/Provisioning Profiles/${uuid}.mobileprovision"
+  echo "$name"
+}
+
+APP_PROFILE="${RUNNER_TEMP}/app.mobileprovision"
+python3 scripts/asc_signing.py "$BUNDLE_ID" "Kartuli" "Kartuli App Store iCloud" \
+  "${RUNNER_TEMP}/dist.p12" "$APP_PROFILE" ICLOUD
+NAME_APP="$(install_profile "$APP_PROFILE" app)"
+echo "App profile: name='${NAME_APP}'"
+
 WIDGET_ID="${BUNDLE_ID}.widget"
 WIDGET_PROFILE="${RUNNER_TEMP}/widget.mobileprovision"
 python3 scripts/asc_signing.py "$WIDGET_ID" "Kartuli Widget" "Kartuli Widget App Store" \
   "${RUNNER_TEMP}/dist.p12" "$WIDGET_PROFILE"
-security cms -D -i "$WIDGET_PROFILE" > "${RUNNER_TEMP}/profile-widget.plist"
-NAME_WIDGET="$(/usr/libexec/PlistBuddy -c 'Print Name' "${RUNNER_TEMP}/profile-widget.plist")"
-WIDGET_UUID="$(/usr/libexec/PlistBuddy -c 'Print UUID' "${RUNNER_TEMP}/profile-widget.plist")"
-case "$NAME_WIDGET" in
-  ""|*[!A-Za-z0-9\ ._-]*)
-    echo "Widget profile name is empty or has characters this workflow will not embed."
-    exit 1
-    ;;
-esac
-mkdir -p "${HOME}/Library/MobileDevice/Provisioning Profiles"
-cp "$WIDGET_PROFILE" "${HOME}/Library/MobileDevice/Provisioning Profiles/${WIDGET_UUID}.mobileprovision"
+NAME_WIDGET="$(install_profile "$WIDGET_PROFILE" widget)"
 echo "Widget profile: name='${NAME_WIDGET}'"
 
 cat > Config/Signing.xcconfig <<XCCONFIG

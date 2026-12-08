@@ -30,7 +30,7 @@ There is no streak. Time away is rest, not a penalty.
 - **Tracing is a first pass.** A trace passes when it covers most of the letter's outline without wandering. Stroke order is not checked. After two missed attempts the step can be skipped.
 - **Name spelling is letter-based**, so names whose English spelling hides the sound come out wrong. In Profile, a letter with a sharp or breathy twin can be switched by tapping it.
 - **Content is unreviewed.** Letter order, sound hints, word meanings and all 19 sentences need a native speaker's check.
-- Paywall and widgets are designed but not built. The sign rounds stand in for the designed boss round, without its illustrated street.
+- The sign rounds stand in for the designed boss round, without its illustrated street.
 
 ## Tester options
 
@@ -71,7 +71,7 @@ The **Audio** workflow (`.github/workflows/audio.yml`) runs on manual dispatch o
 | Secret | Use |
 |---|---|
 | `IOS_DIST_P12_BASE64`, `IOS_DIST_P12_PASSWORD` | Apple Distribution certificate |
-| `PROFILE_APP_BASE64` | App Store profile for `com.keremsekerci.kartuli` |
+| `PROFILE_APP_BASE64` | No longer used. The app and widget profiles are fetched, or created once, with the App Store Connect key (`scripts/asc_signing.py`); the app's carries iCloud key-value storage for progress. |
 | `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_KEY_P8_BASE64` | App Store Connect API key |
 | `ASC_APP_ID` | Apple ID of the Kartuli app record |
 | `APPLE_TEAM_ID` | `Y2QMC43SDB` |

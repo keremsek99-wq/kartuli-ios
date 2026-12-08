@@ -44,6 +44,7 @@ targets:
       - path: Kartuli
         excludes:
           - Info.plist
+          - Kartuli.entitlements
       # The widget's faces, for the debug widget gallery (-demoScreen widget).
       - path: KartuliWidget/WordCardViews.swift
     dependencies:
@@ -57,6 +58,7 @@ targets:
         INFOPLIST_FILE: Kartuli/Info.plist
         GENERATE_INFOPLIST_FILE: NO
         PROVISIONING_PROFILE_SPECIFIER: $(KARTULI_PROFILE_APP)
+        CODE_SIGN_ENTITLEMENTS: Kartuli/Kartuli.entitlements
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         TARGETED_DEVICE_FAMILY: "1"
