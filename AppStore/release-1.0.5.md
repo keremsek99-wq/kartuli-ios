@@ -6,7 +6,7 @@ Nothing in this file has been entered in App Store Connect. Kerem approves each 
 
 1. **Interface language.** The descriptions name English, Turkish and Russian (German, Ukrainian and Spanish pages say the app is in English). 1.0.5 adds Italian, Spanish, German and Ukrainian.
 2. **"Your progress stays on your device."** 1.0.5 also keeps a copy in the learner's own iCloud (key-value storage). PRIVACY.md needs the same change (separate pull request).
-3. **"Two recorded voices" / "the Georgian recording".** The voices are generated with Azure AI Speech. The replacement lines say so. If you would rather not mention it, delete the voices line instead; do not keep "recorded".
+3. **"Two recorded voices" / "the Georgian recording".** The voices are generated with Azure AI Speech. Kerem's decision (9 Dec 2026): delete the voices line in every language; the recording line is reworded.
 
 Promotional text, name, subtitle and keywords stay as they are (108 words and 36 sentences are unchanged).
 
@@ -86,7 +86,7 @@ I nomi italiani ora si scrivono correttamente in lettere georgiane.
 
 ## Description: lines to replace
 
-Each pair is "current line" then "new line". Everything else in the description stays. The current lines are the ones in `release-1.0.3.md`.
+Each pair is "current line" then "new line"; a single line marked "Delete" is removed. Everything else in the description stays. The current lines are the ones in `release-1.0.3.md`.
 
 ### English (U.S.) and English (U.K.)
 ```
@@ -103,8 +103,8 @@ No account, no ads, no tracking. Your progress stays on your device and in your 
 ```
 ```
 Two recorded voices, female and male.
-Two computer-generated Georgian voices, female and male.
 ```
+Delete this line (and the empty line before it).
 
 ### Turkish
 ```
@@ -121,8 +121,8 @@ Hesap yok, reklam yok, takip yok. İlerlemen cihazında ve kendi iCloud hesabın
 ```
 ```
 Kadın ve erkek olmak üzere iki kayıtlı ses.
-Bilgisayarla üretilmiş iki Gürcüce ses: kadın ve erkek.
 ```
+Delete this line (and the empty line before it).
 
 ### Russian
 ```
@@ -139,8 +139,8 @@ Kartuli учит читать и говорить по-грузински с н�
 ```
 ```
 Два записанных голоса: женский и мужской.
-Два синтезированных грузинских голоса: женский и мужской.
 ```
+Delete this line (and the empty line before it).
 
 ### German
 ```
@@ -157,8 +157,8 @@ Kein Konto, keine Werbung, kein Tracking. Dein Fortschritt bleibt auf deinem Ger
 ```
 ```
 Zwei aufgenommene Stimmen, weiblich und männlich.
-Zwei computergenerierte georgische Stimmen, weiblich und männlich.
 ```
+Delete this line (and the empty line before it).
 
 ### Ukrainian
 ```
@@ -175,8 +175,8 @@ Kartuli вчить читати й вимовляти грузинською з 
 ```
 ```
 Два записані голоси: жіночий і чоловічий.
-Два синтезовані грузинські голоси: жіночий і чоловічий.
 ```
+Delete this line (and the empty line before it).
 
 ### Spanish (Mexico)
 ```
@@ -193,21 +193,19 @@ Sin cuenta, sin anuncios, sin seguimiento. Tu progreso se queda en tu dispositiv
 ```
 ```
 Dos voces grabadas, femenina y masculina.
-Dos voces georgianas generadas por computadora, femenina y masculina.
 ```
+Delete this line (and the empty line before it).
 
-### Spanish (Spain): same as Mexico, except the voices line
-```
-Dos voces georgianas generadas por ordenador, femenina y masculina.
-```
+### Spanish (Spain)
+Same as Mexico. If the live text has a voices line, delete it.
 
 ### Italian (current lines not in the repo: find their counterparts in the live text)
 ```
 Menu e spiegazioni seguono la lingua del tuo iPhone: italiano, inglese, spagnolo, tedesco, ucraino, turco o russo.
 Registrati e confronta la tua voce con quella georgiana.
 Nessun account, nessuna pubblicità, nessun tracciamento. I tuoi progressi restano sul dispositivo e nel tuo iCloud. Le registrazioni della tua voce non lasciano mai il dispositivo.
-Due voci georgiane generate al computer, femminile e maschile.
 ```
+If the live text has a voices line, delete it.
 
 ## Notes for App Review (replace the current notes)
 ```
@@ -224,12 +222,26 @@ Kartuli teaches the Georgian alphabet, 108 words and 36 sentences. No account or
 
 Stays "Data Not Collected". Varsayım: progress in the user's own iCloud is not data collected by the developer (we cannot read it).
 
-## Screenshots (open, needs Kerem's approval, not started)
+## Screenshots (ready, not uploaded)
 
-- Italian, Spanish, German, Ukrainian pages use the English images. 1.0.5 can show the app in those languages: `scripts/screenshots.sh` already produces every screen in it, es, de and uk.
-- "See your name in Georgian" is image 6; moving it up is a choice for Kerem.
-- The home image shows "Sentences 1 / 5"; the app now has 9 units.
-- Any headline that says "recorded voices" needs the same change as the description.
+`AppStore/screenshots/<lang>/`, 1206x2622, for the 6.9-inch slot. Regenerate with `python3 AppStore/screenshots/generate.py`.
+
+| Localization | Folder |
+|---|---|
+| English (U.S.), English (U.K.) | `en` |
+| Turkish | `tr` |
+| Russian | `ru` |
+| Italian | `it` |
+| Spanish (Mexico), Spanish (Spain) | `es` |
+| German | `de` |
+| Ukrainian | `uk` |
+
+Changes from the 1.0.3 set:
+- Italian, Spanish, German and Ukrainian get their own images (they showed the English ones).
+- Order: read, **your name** (was 6th), home, cellar, spell, sentences.
+- Words inside the phone come from the app's own translations, so they match 1.0.5.
+- Home matches 1.0.5: labelled Profile, "Words learned: 12", "Reviews ready: 3", sentences 1 / 9 (was "12 on the table", "3 qvevri ready", 1 / 5).
+- No headline mentions recorded voices.
 
 ## Before submitting
 
