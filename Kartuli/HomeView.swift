@@ -321,8 +321,15 @@ struct HomeView: View {
             showCellar = true
         } label: {
             HStack(spacing: 10) {
-                Qvevri(level: 0.8)
-                    .frame(width: 38, height: 38)
+                Kvi(
+                    mood: ready > 0 ? .wake : .sleep,
+                    level: 0.8,
+                    clay: ready > 0 ? Palette.amberEdge : Palette.edge,
+                    liquid: ready > 0 ? Palette.amber : Palette.violetEdge,
+                    lid: ready > 0 ? Palette.text : Palette.violet,
+                    animated: ready > 0
+                )
+                .frame(width: 38, height: 38)
                 Text(ready > 0 ? "Reviews ready: \(ready)" : (model.saved.jars.isEmpty ? "Nothing to review yet" : "No review due yet"))
                     .font(Typo.display(16))
                     .foregroundStyle(Palette.text)

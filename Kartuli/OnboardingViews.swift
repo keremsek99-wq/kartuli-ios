@@ -8,19 +8,10 @@ struct WelcomeView: View {
         Screen {
             VStack(alignment: .leading, spacing: 10) {
                 Spacer()
-                ZStack {
-                    Circle()
-                        .stroke(Palette.amber.opacity(0.25), lineWidth: 8)
-                        .frame(width: 210, height: 210)
-                    Circle()
-                        .fill(Palette.amber)
-                        .frame(width: 150, height: 150)
-                    Text("ქ")
-                        .font(Typo.georgian(96))
-                        .foregroundStyle(Palette.night)
-                }
-                .frame(maxWidth: .infinity)
-                .accessibilityHidden(true)
+                // Kvi, the qvevri, wakes up to meet the learner.
+                Kvi(mood: .wake)
+                    .frame(width: 220, height: 220)
+                    .frame(maxWidth: .infinity)
                 Spacer()
                 Text("ქართული")
                     .font(Typo.georgian(54))

@@ -91,11 +91,14 @@ struct JarCard: View {
         let isReady = status == .ready
         let isServed = status == .served
         VStack(spacing: 6) {
-            Qvevri(
+            // Resting jars sleep in the floor, ready ones wake up (the only ones that move), served ones are content.
+            Kvi(
+                mood: isServed ? .calm : (isReady ? .wake : .sleep),
                 level: isServed ? 0.25 : 0.9,
                 clay: isServed ? Palette.vineEdge : (isReady ? Palette.amberEdge : Palette.edge),
                 liquid: isServed ? Palette.vine : (isReady ? Palette.amber : Palette.violetEdge),
-                lid: isServed ? nil : (isReady ? Palette.text : Palette.violet)
+                lid: isServed ? nil : (isReady ? Palette.text : Palette.violet),
+                animated: isReady
             )
             .frame(width: 72, height: 72)
             Text(jar.label)
@@ -165,7 +168,7 @@ struct OpenJarView: View {
         VStack(spacing: 20) {
             CloseBar(total: jar.words.count, done: index + 1) { dismiss() }
             VStack(spacing: 12) {
-                Qvevri(level: 0.9, lid: lifted ? nil : Palette.text)
+                Kvi(mood: lifted ? .wake : .calm, level: 0.9, lid: lifted ? nil : Palette.text)
                     .frame(width: Fit.height(170), height: Fit.height(170))
                 Text(lifted ? "WERE YOU RIGHT?" : (reading ? "NO HINTS · WHAT DOES IT MEAN?" : "NO HINTS · SAY IT IN GEORGIAN"))
                     .font(Typo.label(12))
@@ -287,7 +290,9 @@ struct OpenJarView: View {
         let served = model.saved.jars.first { $0.id == jar.id }?.served ?? false
         return VStack(spacing: 18) {
             Spacer()
-            Qvevri(
+            // A slip is no failure: the jar just goes back to sleep for a day.
+            Kvi(
+                mood: clean ? (served ? .table : .happy) : .sleep,
                 level: clean ? 0.25 : 0.9,
                 clay: clean ? Palette.vineEdge : Palette.edge,
                 liquid: clean ? Palette.vine : Palette.violetEdge,
