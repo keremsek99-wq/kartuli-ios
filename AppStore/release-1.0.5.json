@@ -2,7 +2,7 @@
  "version": "1.0.5",
  "copyFrom": "1.0.4",
  "build": "4901",
- "screenshotDisplayType": "APP_IPHONE_67",
+ "screenshotDisplayType": "APP_IPHONE_61",
  "localizations": {
   "en-US": {
    "whatsNew": "The app now speaks Italian, Spanish, German and Ukrainian too: menus, lessons and meanings follow your iPhone's language.\nYour progress is kept in your own iCloud: reinstall the app or move to a new iPhone and carry on where you stopped.\nLeave a lesson halfway and pick it up later from the same step.\nRestore your purchase from Profile, with a clear message when it is done.\nA simpler home screen, and locked lessons now say when they open.\nItalian, Spanish, German and Ukrainian names are now written correctly in Georgian letters.",
