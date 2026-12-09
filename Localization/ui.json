@@ -871,13 +871,13 @@
   "Dich aufnehmen (optional)",
   "Записати себе (за бажанням)"
  ],
- "Record yourself saying a word so you can hear it next to the Georgian recording. The take stays on this device and is erased when you close the qvevri.": [
-  "Bir kelimeyi söylerken kendini kaydet, Gürcüce kaydın yanında dinle. Kayıt bu cihazda kalır ve küpü kapattığında silinir.",
-  "Запиши, как ты произносишь слово, и сравни с грузинской записью. Запись остаётся на этом устройстве и удаляется, когда ты закрываешь кувшин.",
-  "Registrati mentre dici una parola, così puoi ascoltarla accanto alla registrazione georgiana. La registrazione resta su questo dispositivo e viene cancellata quando chiudi l'anfora.",
-  "Grábate diciendo una palabra para escucharla junto a la grabación en georgiano. La grabación se queda en este dispositivo y se borra al cerrar la tinaja.",
-  "Nimm dich auf, wie du ein Wort sagst, und hör es neben der georgischen Aufnahme. Die Aufnahme bleibt auf diesem Gerät und wird gelöscht, wenn du den Krug schließt.",
-  "Запиши, як ти вимовляєш слово, і порівняй із грузинським записом. Запис лишається на цьому пристрої та видаляється, коли ти закриваєш глечик."
+ "Record yourself saying a word so you can hear it next to the Georgian voice. The take stays on this device and is erased when you close the qvevri.": [
+  "Bir kelimeyi söylerken kendini kaydet, Gürcüce sesin yanında dinle. Kayıt bu cihazda kalır ve küpü kapattığında silinir.",
+  "Запиши, как ты произносишь слово, и сравни с грузинским голосом. Запись остаётся на этом устройстве и удаляется, когда ты закрываешь кувшин.",
+  "Registrati mentre dici una parola, così puoi ascoltarla accanto alla voce georgiana. La registrazione resta su questo dispositivo e viene cancellata quando chiudi l'anfora.",
+  "Grábate diciendo una palabra para escucharla junto a la voz en georgiano. La grabación se queda en este dispositivo y se borra al cerrar la tinaja.",
+  "Nimm dich auf, wie du ein Wort sagst, und hör es neben der georgischen Stimme. Die Aufnahme bleibt auf diesem Gerät und wird gelöscht, wenn du den Krug schließt.",
+  "Запиши, як ти вимовляєш слово, і порівняй із грузинським голосом. Запис лишається на цьому пристрої та видаляється, коли ти закриваєш глечик."
  ],
  "Record yourself saying it": [
   "Söylerken kendini kaydet",

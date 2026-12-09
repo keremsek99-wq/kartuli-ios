@@ -17,7 +17,7 @@ import xml.etree.ElementTree as ET
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGS = ["tr", "ru", "it", "es", "de", "uk"]
 INFO = {
-    "NSMicrophoneUsageDescription": "Record yourself saying a word so you can hear it next to the Georgian recording. The take stays on this device and is erased when you close the qvevri.",
+    "NSMicrophoneUsageDescription": "Record yourself saying a word so you can hear it next to the Georgian voice. The take stays on this device and is erased when you close the qvevri.",
 }
 # English strings that are the same in every language (Georgian script, numbers, punctuation).
 SAME = re.compile(r"^[\s\d%@ld/·,:.…\u10d0-\u10ff'\"]*$")

@@ -1,6 +1,6 @@
 import AVFoundation
 
-/// Plays the bundled clip for a letter, word or sentence. Words alternate between the two recorded
+/// Plays the bundled clip for a letter, word or sentence. Words alternate between the two generated
 /// voices; letters keep to one.
 /// When no clip is bundled it falls back to the system speech synthesizer, which only speaks
 /// Georgian if the device has a Georgian voice.
