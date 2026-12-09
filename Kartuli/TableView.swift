@@ -16,6 +16,8 @@ struct TableView: View {
             Palette.night.ignoresSafeArea()
             VStack(alignment: .leading, spacing: 18) {
                 HStack {
+                    Kvi(mood: .happy, level: 0.25, clay: Palette.vineEdge, liquid: Palette.vine, lid: nil, animated: false)
+                        .frame(width: 52, height: 52)
                     VStack(alignment: .leading, spacing: 0) {
                         Text("Your table")
                             .font(Typo.display(26))

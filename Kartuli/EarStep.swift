@@ -95,10 +95,17 @@ struct EarStep: View {
             }
             Spacer(minLength: 0)
             VStack(alignment: .leading, spacing: 12) {
-                Text(done ? (correct ? "Good ear." : "It was \(question?.target ?? ""). Listen once more.") : "Tap the letter you hear")
-                    .font(Typo.display(19))
-                    .foregroundStyle(done ? (correct ? Palette.vine : Palette.amber) : Palette.muted)
-                    .fixedSize(horizontal: false, vertical: true)
+                HStack(spacing: 10) {
+                    // A miss gets a thinking jar, never a frown.
+                    if done && !correct {
+                        Kvi(mood: .think)
+                            .frame(width: 44, height: 44)
+                    }
+                    Text(done ? (correct ? "Good ear." : "It was \(question?.target ?? ""). Listen once more.") : "Tap the letter you hear")
+                        .font(Typo.display(19))
+                        .foregroundStyle(done ? (correct ? Palette.vine : Palette.amber) : Palette.muted)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
                 PrimaryButton(title: index + 1 < questions.count ? "Next" : "Keep going", enabled: done, action: next)
             }
         }

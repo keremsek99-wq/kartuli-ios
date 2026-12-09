@@ -416,7 +416,8 @@ struct SealStep: View {
         let asking = model.remindersAllowed == nil
         VStack(spacing: 18) {
             Spacer()
-            Qvevri(level: 0.9, clay: Palette.edge, liquid: Palette.violetEdge, lid: Palette.violet)
+            // Sealed: the jar goes to sleep in the cellar floor until its words are ready.
+            Kvi(mood: .sleep, level: 0.9, clay: Palette.edge, liquid: Palette.violetEdge, lid: Palette.violet)
                 .frame(width: Fit.height(190), height: Fit.height(190))
                 .scaleEffect(settled ? 1 : 0.82)
                 .opacity(settled ? 1 : 0)
@@ -470,9 +471,13 @@ struct WinStep: View {
         let lit = nameGlyphs.filter { ownedAfter.contains($0) }.count
         VStack(spacing: 18) {
             VStack(spacing: 4) {
-                Text("ყოჩაღ")
-                    .font(Typo.georgian(40))
-                    .foregroundStyle(Palette.amber)
+                HStack(spacing: 10) {
+                    Kvi(mood: .happy)
+                        .frame(width: 56, height: 56)
+                    Text("ყოჩაღ")
+                        .font(Typo.georgian(40))
+                        .foregroundStyle(Palette.amber)
+                }
                 (lesson.id == 1 ? Text("You just read Georgian") : (lesson.title.map { Text("\(loc($0)): done") } ?? Text("Lesson \(lesson.id) done")))
                     .font(Typo.display(26))
                 if lesson.id == model.saved.completedLessons + 1 {
