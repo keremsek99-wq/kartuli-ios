@@ -13,8 +13,8 @@
      "Menus and explanations follow your iPhone's language: English, Turkish, Russian, German, Italian, Spanish or Ukrainian."
     ],
     [
-     "Record yourself and hear your voice next to the Georgian recording.",
-     "Record yourself and compare your voice with the Georgian one."
+     "Record yourself and hear your voice next to the Georgian recording",
+     "Record yourself and compare your voice with the Georgian one"
     ],
     [
      "No account, no ads, no tracking. Your progress stays on your device. Voice takes never leave it.",
@@ -34,8 +34,8 @@
      "Menus and explanations follow your iPhone's language: English, Turkish, Russian, German, Italian, Spanish or Ukrainian."
     ],
     [
-     "Record yourself and hear your voice next to the Georgian recording.",
-     "Record yourself and compare your voice with the Georgian one."
+     "Record yourself and hear your voice next to the Georgian recording",
+     "Record yourself and compare your voice with the Georgian one"
     ],
     [
      "No account, no ads, no tracking. Your progress stays on your device. Voice takes never leave it.",
@@ -55,8 +55,8 @@
      "Menüler ve açıklamalar iPhone'unun dilinde: Türkçe, İngilizce, Rusça, Almanca, İtalyanca, İspanyolca veya Ukraynaca."
     ],
     [
-     "Kendi sesini kaydet ve Gürcüce kaydın yanında dinle.",
-     "Kendi sesini kaydet ve Gürcüce sesle karşılaştır."
+     "Kendi sesini kaydet ve Gürcüce kaydın yanında dinle",
+     "Kendi sesini kaydet ve Gürcüce sesle karşılaştır"
     ],
     [
      "Hesap yok, reklam yok, takip yok. İlerlemen cihazında kalır. Ses kayıtların cihazdan çıkmaz.",
@@ -76,8 +76,8 @@
      "Kartuli учит читать и говорить по-грузински с нуля, уроками по три-четыре минуты. Меню и пояснения — на языке вашего iPhone: русском, украинском, английском, немецком, итальянском, испанском или турецком."
     ],
     [
-     "Запишите себя и сравните свой голос с грузинской записью.",
-     "Запишите себя и сравните свой голос с грузинским."
+     "Запишите себя и сравните свой голос с грузинской записью",
+     "Запишите себя и сравните свой голос с грузинским"
     ],
     [
      "Без аккаунта, без рекламы, без отслеживания. Прогресс хранится на устройстве. Записи голоса его не покидают.",
@@ -97,8 +97,8 @@
      "Kartuli bringt dir bei, Georgisch von null an zu lesen und auszusprechen, in Lektionen von drei bis vier Minuten. Menüs und Erklärungen folgen der Sprache deines iPhones: Deutsch, Englisch, Italienisch, Spanisch, Ukrainisch, Türkisch oder Russisch."
     ],
     [
-     "Nimm dich auf und höre deine Stimme neben der georgischen Aufnahme.",
-     "Nimm dich auf und vergleiche deine Stimme mit der georgischen."
+     "Nimm dich auf und höre deine Stimme neben der georgischen Aufnahme",
+     "Nimm dich auf und vergleiche deine Stimme mit der georgischen"
     ],
     [
      "Kein Konto, keine Werbung, kein Tracking. Dein Fortschritt bleibt auf deinem Gerät. Sprachaufnahmen verlassen es nie.",
@@ -118,8 +118,8 @@
      "Kartuli вчить читати й вимовляти грузинською з нуля, уроками по три-чотири хвилини. Меню й пояснення — мовою вашого iPhone: українською, англійською, німецькою, італійською, іспанською, турецькою або російською."
     ],
     [
-     "Запишіть себе й порівняйте свій голос із грузинським записом.",
-     "Запишіть себе й порівняйте свій голос із грузинським."
+     "Запишіть себе й порівняйте свій голос із грузинським записом",
+     "Запишіть себе й порівняйте свій голос із грузинським"
     ],
     [
      "Без облікового запису, без реклами, без стеження. Прогрес зберігається на пристрої. Записи голосу його не залишають.",
@@ -139,8 +139,8 @@
      "Kartuli te enseña a leer y pronunciar georgiano desde cero, con lecciones de tres a cuatro minutos. Los menús y las explicaciones siguen el idioma de tu iPhone: español, inglés, italiano, alemán, ucraniano, turco o ruso."
     ],
     [
-     "Grábate y escucha tu voz junto a la grabación en georgiano.",
-     "Grábate y compara tu voz con la georgiana."
+     "Grábate y escucha tu voz junto a la grabación en georgiano",
+     "Grábate y compara tu voz con la georgiana"
     ],
     [
      "Sin cuenta, sin anuncios, sin seguimiento. Tu progreso se queda en tu dispositivo. Las grabaciones de voz nunca salen de él.",
@@ -156,29 +156,42 @@
    "screenshots": "es",
    "replace": [
     [
-     "Kartuli te enseña a leer y pronunciar georgiano desde cero, con lecciones de tres a cuatro minutos. La app está en inglés (también en turco y ruso).",
-     "Kartuli te enseña a leer y pronunciar georgiano desde cero, con lecciones de tres a cuatro minutos. Los menús y las explicaciones siguen el idioma de tu iPhone: español, inglés, italiano, alemán, ucraniano, turco o ruso."
+     "Los menús y las explicaciones siguen el idioma de tu iPhone: inglés, turco o ruso.",
+     "Los menús y las explicaciones siguen el idioma de tu iPhone: español, inglés, italiano, alemán, ucraniano, turco o ruso."
     ],
     [
-     "Grábate y escucha tu voz junto a la grabación en georgiano.",
-     "Grábate y compara tu voz con la georgiana."
+     "Grábate y escucha tu voz junto a la grabación en georgiano",
+     "Grábate y compara tu voz con la georgiana"
     ],
     [
-     "Sin cuenta, sin anuncios, sin seguimiento. Tu progreso se queda en tu dispositivo. Las grabaciones de voz nunca salen de él.",
-     "Sin cuenta, sin anuncios, sin seguimiento. Tu progreso se queda en tu dispositivo y en tu propio iCloud. Las grabaciones de voz nunca salen del dispositivo."
+     "Tu progreso se queda en tu dispositivo. Las grabaciones de voz nunca salen de él.",
+     "Tu progreso se queda en tu dispositivo y en tu propio iCloud. Las grabaciones de voz nunca salen del dispositivo."
     ]
    ],
    "delete": [
     "Dos voces grabadas, femenina y masculina."
-   ],
-   "show": true
+   ]
   },
   "it": {
    "whatsNew": "L'app ora è in italiano: menu, lezioni e significati seguono la lingua del tuo iPhone. Anche in spagnolo, tedesco e ucraino.\nI tuoi progressi sono salvati anche nel tuo iCloud: se reinstalli l'app o cambi iPhone, riprendi da dove avevi lasciato.\nSe esci da una lezione a metà, poi riprendi dallo stesso passaggio.\nRipristina l'acquisto dal Profilo, con un messaggio chiaro quando è fatto.\nUna schermata principale più semplice, e le lezioni bloccate dicono quando si aprono.\nI nomi italiani ora si scrivono correttamente in lettere georgiane.",
    "screenshots": "it",
-   "show": true,
-   "replace": [],
-   "delete": []
+   "replace": [
+    [
+     "Menu e spiegazioni seguono la lingua del tuo iPhone: inglese, turco o russo.",
+     "Menu e spiegazioni seguono la lingua del tuo iPhone: italiano, inglese, spagnolo, tedesco, ucraino, turco o russo."
+    ],
+    [
+     "Registrati e ascolta la tua voce accanto alla registrazione in georgiano",
+     "Registrati e confronta la tua voce con quella georgiana"
+    ],
+    [
+     "I tuoi progressi restano sul dispositivo. Le registrazioni vocali non lo lasciano mai.",
+     "I tuoi progressi restano sul dispositivo e nel tuo iCloud. Le registrazioni vocali non lasciano mai il dispositivo."
+    ]
+   ],
+   "delete": [
+    "Due voci registrate, femminile e maschile."
+   ]
   }
  },
  "reviewNotes": "Kartuli teaches the Georgian alphabet, 108 words and 36 sentences. No account or sign-in is needed.\n\n- Microphone: used only in the \"cellar\" when the user taps \"Record yourself (optional)\". The take is a temporary local file, never uploaded, erased on the next word and when the screen closes.\n- Notifications: local only, to say that a jar is ready to open. The request appears after the first lesson is finished.\n- iCloud: progress is mirrored to the user's own iCloud key-value storage so it survives a reinstall or a new iPhone. Nothing is sent to us.\n- In-app purchase: one non-consumable, \"Kartuli Full\". The paywall appears when a locked lesson is tapped (lesson 4 on Home after finishing lesson 3) and from Profile. \"Restore purchase\" is on the paywall and in Profile.\n- All audio was generated with Azure AI Speech and is bundled in the app. Apart from StoreKit and iCloud key-value storage, the app makes no network requests."
