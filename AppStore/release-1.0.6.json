@@ -1,0 +1,47 @@
+{
+  "version": "1.0.6",
+  "copyFrom": "1.0.5",
+  "afterVersionLive": "1.0.5",
+  "build": "5401",
+  "screenshotDisplayType": "APP_IPHONE_61",
+  "submit": true,
+  "localizations": {
+    "en-US": {
+      "whatsNew": "Meet Kvi, a small qvevri who looks after your words: it sleeps while a lesson rests, wakes up when it is time to recall it, and cheers when you finish.\nA new app icon, with Kvi.\nReminders now show Kvi waking up.\nWith Reduce Motion on, Kvi keeps still.",
+      "screenshots": "en"
+    },
+    "en-GB": {
+      "whatsNew": "Meet Kvi, a small qvevri who looks after your words: it sleeps while a lesson rests, wakes up when it is time to recall it, and cheers when you finish.\nA new app icon, with Kvi.\nReminders now show Kvi waking up.\nWith Reduce Motion on, Kvi keeps still.",
+      "screenshots": "en"
+    },
+    "tr": {
+      "whatsNew": "Kvi ile tanış: kelimelerine göz kulak olan küçük bir küp. Ders dinlenirken uyur, hatırlama zamanı gelince uyanır, dersi bitirince sevinir.\nKvi'li yeni uygulama simgesi.\nHatırlatmalarda artık uyanan Kvi görünüyor.\nHareketi Azalt açıkken Kvi kıpırdamaz.",
+      "screenshots": "tr"
+    },
+    "ru": {
+      "whatsNew": "Знакомьтесь: Kvi — маленький кувшин, который бережёт ваши слова. Он спит, пока урок настаивается, просыпается, когда пора вспомнить, и радуется, когда вы заканчиваете урок.\nНовая иконка приложения с Kvi.\nВ напоминаниях теперь видно, как просыпается Kvi.\nЕсли включено «Уменьшение движения», Kvi не двигается.",
+      "screenshots": "ru"
+    },
+    "de-DE": {
+      "whatsNew": "Das ist Kvi, ein kleiner Qvevri, der auf deine Wörter aufpasst: Er schläft, während eine Lektion ruht, wacht auf, wenn es Zeit zum Erinnern ist, und freut sich, wenn du fertig bist.\nEin neues App-Symbol mit Kvi.\nErinnerungen zeigen jetzt, wie Kvi aufwacht.\nMit „Bewegung reduzieren“ bleibt Kvi ruhig.",
+      "screenshots": "de"
+    },
+    "uk": {
+      "whatsNew": "Знайомтеся: Kvi — маленький глечик, який береже ваші слова. Він спить, поки урок настоюється, прокидається, коли час пригадати, і радіє, коли ви закінчуєте урок.\nНова іконка застосунку з Kvi.\nУ нагадуваннях тепер видно, як прокидається Kvi.\nЯкщо ввімкнено «Зменшення руху», Kvi не рухається.",
+      "screenshots": "uk"
+    },
+    "es-MX": {
+      "whatsNew": "Te presentamos a Kvi, una pequeña tinaja que cuida tus palabras: duerme mientras una lección reposa, despierta cuando toca recordarla y se alegra cuando terminas.\nUn nuevo icono de la app, con Kvi.\nLos recordatorios ahora muestran a Kvi despertando.\nCon Reducir movimiento activado, Kvi no se mueve.",
+      "screenshots": "es"
+    },
+    "es-ES": {
+      "whatsNew": "Te presentamos a Kvi, una pequeña tinaja que cuida tus palabras: duerme mientras una lección reposa, despierta cuando toca recordarla y se alegra cuando terminas.\nUn nuevo icono de la app, con Kvi.\nLos recordatorios ahora muestran a Kvi despertando.\nCon Reducir movimiento activado, Kvi no se mueve.",
+      "screenshots": "es"
+    },
+    "it": {
+      "whatsNew": "Ecco Kvi, un piccolo qvevri che custodisce le tue parole: dorme mentre una lezione riposa, si sveglia quando è ora di ricordarla e festeggia quando finisci.\nUna nuova icona dell'app, con Kvi.\nI promemoria ora mostrano Kvi che si sveglia.\nCon Riduci movimento attivo, Kvi resta fermo.",
+      "screenshots": "it"
+    }
+  },
+  "reviewNotes": "Kartuli teaches the Georgian alphabet, 108 words and 36 sentences. No account or sign-in is needed.\n\n- Microphone: used only in the \"cellar\" when the user taps \"Record yourself (optional)\". The take is a temporary local file, never uploaded, erased on the next word and when the screen closes.\n- Notifications: local only, to say that a jar is ready to open. Each one carries a small picture drawn on the device. The request appears after the first lesson is finished.\n- iCloud: progress is mirrored to the user's own iCloud key-value storage so it survives a reinstall or a new iPhone. Nothing is sent to us.\n- In-app purchase: one non-consumable, \"Kartuli Full\". The paywall appears when a locked lesson is tapped (lesson 4 on Home after finishing lesson 3) and from Profile. \"Restore purchase\" is on the paywall and in Profile.\n- All audio was generated with Azure AI Speech and is bundled in the app. Apart from StoreKit and iCloud key-value storage, the app makes no network requests."
+}
