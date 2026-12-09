@@ -25,7 +25,7 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>Record yourself saying a word so you can hear it next to the Georgian recording. The take stays on this device and is erased when you close the qvevri.</string>
+	<string>Record yourself saying a word so you can hear it next to the Georgian voice. The take stays on this device and is erased when you close the qvevri.</string>
 	<key>UIAppFonts</key>
 	<array>
 		<string>NotoSerifGeorgian.ttf</string>
