@@ -1,7 +1,8 @@
 name: App Store page
 
 # Prepares the App Store version page described in AppStore/release-<version>.json (text, screenshots,
-# review notes, build). It never submits for review. A branch whose name contains "dry" only reads.
+# review notes, build), or, on asc/prices-* branches, the in-app purchase prices in AppStore/prices-<version>.json.
+# It never submits for review. A branch whose name contains "dry" only reads.
 on:
   push:
     branches:
@@ -21,7 +22,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - name: Apply AppStore/release-1.0.5.json
+      - name: Apply the spec for this branch
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
@@ -29,6 +30,8 @@ jobs:
           ASC_APP_ID: ${{ secrets.ASC_APP_ID }}
         run: |
           case "${GITHUB_REF_NAME}" in
+            *prices*dry*) python3 scripts/asc_prices.py AppStore/prices-1.0.5.json --dry-run ;;
+            *prices*) python3 scripts/asc_prices.py AppStore/prices-1.0.5.json ;;
             *dry*) python3 scripts/asc_release.py AppStore/release-1.0.5.json --dry-run ;;
             *) python3 scripts/asc_release.py AppStore/release-1.0.5.json ;;
           esac

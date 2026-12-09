@@ -1,0 +1,13 @@
+{
+ "iap": "6842483247",
+ "afterVersionLive": "1.0.5",
+ "base": {"territory": "USA", "price": "6.99"},
+ "manual": {
+  "TUR": "199.99",
+  "UKR": "3.99",
+  "GEO": "5.99",
+  "ARM": "4.99",
+  "AZE": "4.99",
+  "KAZ": "2490"
+ }
+}
