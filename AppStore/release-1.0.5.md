@@ -1,6 +1,8 @@
-# Kartuli 1.0.5 — App Store Connect text (DRAFT, not applied)
+# Kartuli 1.0.5 — App Store Connect text
 
-Nothing in this file has been entered in App Store Connect. Kerem approves each part before it goes in. 1.0.4 (in review) is not affected: these are texts for the 1.0.5 version page only.
+**Status (09.12.2026):** entered in App Store Connect with Kerem's approval. Version 1.0.5 is "Prepare for Submission" with build 4901, the What's New texts, the description edits, the review notes and the screenshots below. It is **not** submitted for review. The machine-readable copy is `AppStore/release-1.0.5.json`, applied by `scripts/asc_release.py` (workflow "App Store page", branches `asc/**`).
+
+The live 1.0.4 descriptions differ from `release-1.0.3.md` (bulleted lists without full stops, a widget line), so the JSON matches the live text; where this file and the JSON differ, the JSON is what was entered.
 
 1.0.5 changes three things the current store text describes, so these lines become wrong once 1.0.5 is live:
 
@@ -196,16 +198,41 @@ Dos voces grabadas, femenina y masculina.
 ```
 Delete this line (and the empty line before it).
 
-### Spanish (Spain)
-Same as Mexico. If the live text has a voices line, delete it.
+### Spanish (Spain) (from the live text)
+```
+Los menús y las explicaciones siguen el idioma de tu iPhone: inglés, turco o ruso.
+Los menús y las explicaciones siguen el idioma de tu iPhone: español, inglés, italiano, alemán, ucraniano, turco o ruso.
+```
+```
+Grábate y escucha tu voz junto a la grabación en georgiano
+Grábate y compara tu voz con la georgiana
+```
+```
+Tu progreso se queda en tu dispositivo. Las grabaciones de voz nunca salen de él.
+Tu progreso se queda en tu dispositivo y en tu propio iCloud. Las grabaciones de voz nunca salen del dispositivo.
+```
+```
+Dos voces grabadas, femenina y masculina.
+```
+Delete this line (and the empty line before it).
 
-### Italian (current lines not in the repo: find their counterparts in the live text)
+### Italian (from the live text)
 ```
+Menu e spiegazioni seguono la lingua del tuo iPhone: inglese, turco o russo.
 Menu e spiegazioni seguono la lingua del tuo iPhone: italiano, inglese, spagnolo, tedesco, ucraino, turco o russo.
-Registrati e confronta la tua voce con quella georgiana.
-Nessun account, nessuna pubblicità, nessun tracciamento. I tuoi progressi restano sul dispositivo e nel tuo iCloud. Le registrazioni della tua voce non lasciano mai il dispositivo.
 ```
-If the live text has a voices line, delete it.
+```
+Registrati e ascolta la tua voce accanto alla registrazione in georgiano
+Registrati e confronta la tua voce con quella georgiana
+```
+```
+I tuoi progressi restano sul dispositivo. Le registrazioni vocali non lo lasciano mai.
+I tuoi progressi restano sul dispositivo e nel tuo iCloud. Le registrazioni vocali non lasciano mai il dispositivo.
+```
+```
+Due voci registrate, femminile e maschile.
+```
+Delete this line (and the empty line before it).
 
 ## Notes for App Review (replace the current notes)
 ```
@@ -222,7 +249,7 @@ Kartuli teaches the Georgian alphabet, 108 words and 36 sentences. No account or
 
 Stays "Data Not Collected". Varsayım: progress in the user's own iCloud is not data collected by the developer (we cannot read it).
 
-## Screenshots (ready, not uploaded)
+## Screenshots (uploaded to the 1.0.5 page, APP_IPHONE_61 set as in 1.0.4)
 
 `AppStore/screenshots/<lang>/`, 1206x2622, for the 6.9-inch slot. Regenerate with `python3 AppStore/screenshots/generate.py`.
 
@@ -245,5 +272,5 @@ Changes from the 1.0.3 set:
 
 ## Before submitting
 
-- Build 4801 or later (1.0.5).
-- Submit only after Kerem's approval. 1.0.4 must be out of review first.
+- Build 4901 is selected.
+- Submit only after Kerem's approval.
