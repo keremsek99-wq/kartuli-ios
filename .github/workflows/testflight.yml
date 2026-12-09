@@ -7,6 +7,11 @@ on:
       - main
       # Signed archive and Apple validation without an upload (scripts/testflight.sh).
       - "signing/**"
+    # A push that only touches documents or store text does not need a new build.
+    paths-ignore:
+      - "**/*.md"
+      - "AppStore/**"
+      - "docs/**"
 
 permissions:
   contents: read
