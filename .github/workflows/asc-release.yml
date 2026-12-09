@@ -1,7 +1,8 @@
 name: App Store page
 
-# Prepares the App Store version page described in AppStore/release-<version>.json (text, screenshots,
-# review notes, build). It never submits for review. A branch whose name contains "dry" only reads.
+# Applies the App Store spec named by the branch: asc/release-<version> runs scripts/asc_release.py on
+# AppStore/release-<version>.json, asc/prices-<version> runs scripts/asc_prices.py on AppStore/prices-<version>.json.
+# A branch name ending in "-dry" only reads. A release spec submits for review only if it says "submit": true.
 on:
   push:
     branches:
@@ -21,14 +22,20 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - name: Apply AppStore/release-1.0.5.json
+      - name: Apply the spec named by the branch
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
           ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
           ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
           ASC_APP_ID: ${{ secrets.ASC_APP_ID }}
         run: |
-          case "${GITHUB_REF_NAME}" in
-            *dry*) python3 scripts/asc_release.py AppStore/release-1.0.5.json --dry-run ;;
-            *) python3 scripts/asc_release.py AppStore/release-1.0.5.json ;;
-          esac
+          name="${GITHUB_REF_NAME#asc/}"
+          dry=""
+          case "$name" in *-dry) dry="--dry-run"; name="${name%-dry}" ;; esac
+          kind="${name%%-*}"
+          version="${name#*-}"
+          if ! [[ "$kind" =~ ^(release|prices)$ && "$version" =~ ^[0-9]+(\.[0-9]+)*$ ]]; then
+            echo "Branch $GITHUB_REF_NAME does not name a spec (asc/release-1.2.3 or asc/prices-1.2.3, optional -dry)."
+            exit 1
+          fi
+          python3 "scripts/asc_${kind}.py" "AppStore/${kind}-${version}.json" $dry

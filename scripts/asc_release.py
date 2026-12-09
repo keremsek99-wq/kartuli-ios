@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
-"""Prepares an App Store version page from a JSON spec, without submitting it for review.
+"""Prepares an App Store version page from a JSON spec and, only if the spec says "submit": true,
+submits it for review.
 
     asc_release.py <spec.json> [--dry-run]
 
 For the version in the spec it:
-  1. creates the version if it does not exist yet (App Store Connect copies the previous version's text),
-  2. per localization: sets What's New, applies line replacements and deletions to the description,
+  1. waits, if "afterVersionLive" is set, until that version is on sale (otherwise it changes nothing),
+  2. creates the version if it does not exist yet (App Store Connect copies the previous version's text),
+  3. per localization: sets What's New, applies line replacements and deletions to the description,
      and replaces the screenshots of the existing screenshot sets with the files of one folder,
-  3. sets the review notes and picks the build.
-It never submits anything. --dry-run only reads and prints what it would change.
+  4. sets the review notes and picks the build,
+  5. submits it for review when the spec has "submit": true.
+A version that is already submitted or on sale is left alone. --dry-run only reads and prints.
 
 Every replacement is checked before anything is written: if a line to replace or delete is not in a
 description, it stops without changing anything.
@@ -29,6 +32,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from asc_signing import Client, token  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# Version states whose page can still be changed.
+EDITABLE = {"PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED", "METADATA_REJECTED", "INVALID_BINARY"}
 
 
 def edit_description(text, replace, delete):
@@ -119,8 +124,19 @@ def run(spec, dry, app_id, client):
     by_string = {v["attributes"]["versionString"]: v for v in versions}
     for v in versions[:6]:
         print(f"version {v['attributes']['versionString']}: {v['attributes']['appStoreState']}")
+    live = spec.get("afterVersionLive")
+    if live:
+        state = by_string[live]["attributes"]["appStoreState"] if live in by_string else "missing"
+        if state != "READY_FOR_SALE":
+            if not dry:
+                print(f"\nNothing changed: {spec['version']} waits until {live} is on sale (now {state}).")
+                return
+            print(f"(dry run goes on although {live} is {state}; a real run would wait)")
     source = by_string[spec["copyFrom"]]
     target = by_string.get(spec["version"])
+    if target and target["attributes"]["appStoreState"] not in EDITABLE:
+        print(f"\nNothing changed: {spec['version']} is already {target['attributes']['appStoreState']}.")
+        return
 
     source_locs = {l["attributes"]["locale"]: l for l in client.all(f"/appStoreVersions/{source['id']}/appStoreVersionLocalizations")}
     print("localizations:", ", ".join(sorted(source_locs)))
@@ -156,6 +172,12 @@ def run(spec, dry, app_id, client):
         for s in sets:
             shots = client.all(f"/appScreenshotSets/{s['id']}/appScreenshots")
             print(f"en-US {spec['copyFrom']} set {s['attributes']['screenshotDisplayType']}: {len(shots)} screenshots")
+        builds = client.all(f"/builds?filter[app]={app_id}&filter[version]={spec['build']}"
+                            f"&filter[preReleaseVersion.version]={spec['version']}")
+        print(f"build {spec['build']} for {spec['version']}: "
+              + (builds[0]["attributes"].get("processingState") if len(builds) == 1 else f"found {len(builds)}"))
+        if spec.get("submit"):
+            print("would submit for review after preparing the page")
         print("\nDry run: all edits apply. Nothing was changed.")
         return
 
@@ -220,10 +242,43 @@ def run(spec, dry, app_id, client):
                         f"&filter[preReleaseVersion.version]={spec['version']}")
     if len(builds) != 1:
         raise SystemExit(f"build {spec['build']}: found {len(builds)}")
+    if builds[0]["attributes"].get("processingState") != "VALID":
+        raise SystemExit(f"build {spec['build']}: {builds[0]['attributes'].get('processingState')}")
     client.call("PATCH", f"/appStoreVersions/{target['id']}/relationships/build",
                 {"data": {"type": "builds", "id": builds[0]["id"]}})
     print(f"build {spec['build']} selected")
-    print(f"\nVersion {spec['version']} is prepared and NOT submitted for review.")
+    if not spec.get("submit"):
+        print(f"\nVersion {spec['version']} is prepared and NOT submitted for review.")
+        return
+    submit(client, app_id, target["id"])
+    state = client.call("GET", f"/appStoreVersions/{target['id']}")["data"]["attributes"]["appStoreState"]
+    print(f"\nVersion {spec['version']} submitted for review: {state}")
+
+
+def submit(client, app_id, version_id):
+    """Adds the version to the app's draft review submission (made if there is none) and submits it."""
+    open_ones = client.all(f"/reviewSubmissions?filter[app]={app_id}&filter[platform]=IOS"
+                           "&filter[state]=READY_FOR_REVIEW,WAITING_FOR_REVIEW,IN_REVIEW,UNRESOLVED_ISSUES")
+    busy = [r for r in open_ones if r["attributes"]["state"] != "READY_FOR_REVIEW"]
+    if busy:
+        raise SystemExit(f"Not submitted: another submission is {busy[0]['attributes']['state']}.")
+    if open_ones:
+        submission = open_ones[0]
+    else:
+        submission = client.call("POST", "/reviewSubmissions", {"data": {
+            "type": "reviewSubmissions", "attributes": {"platform": "IOS"},
+            "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}})["data"]
+    items = client.call("GET", f"/reviewSubmissions/{submission['id']}/items?include=appStoreVersion")
+    listed = {((i.get("relationships", {}).get("appStoreVersion") or {}).get("data") or {}).get("id")
+              for i in items.get("data", [])}
+    if version_id not in listed:
+        client.call("POST", "/reviewSubmissionItems", {"data": {
+            "type": "reviewSubmissionItems",
+            "relationships": {
+                "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": submission["id"]}},
+                "appStoreVersion": {"data": {"type": "appStoreVersions", "id": version_id}}}}})
+    client.call("PATCH", f"/reviewSubmissions/{submission['id']}", {"data": {
+        "type": "reviewSubmissions", "id": submission["id"], "attributes": {"submitted": True}}})
 
 
 if __name__ == "__main__":

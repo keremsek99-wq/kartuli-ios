@@ -12,6 +12,8 @@ on:
       - "**/*.md"
       - "AppStore/**"
       - "docs/**"
+      - "scripts/asc_*.py"
+      - ".github/workflows/asc-release.yml"
 
 permissions:
   contents: read
