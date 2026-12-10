@@ -24,7 +24,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
-API = "https://api.appstoreconnect.apple.com/v1"
+HOST = "https://api.appstoreconnect.apple.com"
+API = HOST + "/v1"
 
 
 def b64url(data):
@@ -64,7 +65,12 @@ class Client:
         self.jwt = jwt
 
     def call(self, method, path, body=None):
-        url = path if path.startswith("http") else API + path
+        if path.startswith("http"):
+            url = path
+        elif path[:3] in ("/v1", "/v2", "/v3") and path[3:4] == "/":
+            url = HOST + path  # a path that names its API version, e.g. /v2/inAppPurchases/...
+        else:
+            url = API + path
         data = json.dumps(body).encode() if body is not None else None
         request = urllib.request.Request(url, data=data, method=method)
         request.add_header("Authorization", f"Bearer {self.jwt}")
