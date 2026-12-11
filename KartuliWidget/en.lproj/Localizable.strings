@@ -20,9 +20,11 @@
 "%lld street-sign rounds" = "%lld street-sign rounds";
 "%lld words to review in a minute" = "%lld words to review in a minute";
 "%lld words to review tomorrow" = "%lld words to review tomorrow";
+"33 letters in January" = "33 letters in January";
 "A new Georgian word every day, letter by letter." = "A new Georgian word every day, letter by letter.";
 "A qvevri rests one minute per day instead of a real day." = "A qvevri rests one minute per day instead of a real day.";
 "A sign in Georgian" = "A sign in Georgian";
+"All 33 letters read before February." = "All 33 letters read before February.";
 "All paired." = "All paired.";
 "Around town" = "Around town";
 "At the table" = "At the table";
@@ -97,6 +99,8 @@
 "It meant: %@" = "It meant: %@";
 "It says: %@" = "It says: %@";
 "It was %@. Listen once more." = "It was %@. Listen once more.";
+"JANUARY CHALLENGE" = "JANUARY CHALLENGE";
+"January challenge: %lld of 33 letters" = "January challenge: %lld of 33 letters";
 "Kartuli Full · opens after lesson %lld" = "Kartuli Full · opens after lesson %lld";
 "Keep going" = "Keep going";
 "Keep my progress" = "Keep my progress";
@@ -114,6 +118,7 @@
 "Letter %lld, tap to switch its form" = "Letter %lld, tap to switch its form";
 "Letter tile %lld" = "Letter tile %lld";
 "Letters" = "Letters";
+"Letters 11 to 33 come with Kartuli Full." = "Letters 11 to 33 come with Kartuli Full.";
 "Listen, then pick the meaning" = "Listen, then pick the meaning";
 "Marani" = "Marani";
 "Market street" = "Market street";
@@ -166,6 +171,7 @@
 "REMINDERS" = "REMINDERS";
 "Read 10 signs" = "Read 10 signs";
 "Read all of Georgian" = "Read all of Georgian";
+"Read every letter before February. The ones you already know count too." = "Read every letter before February. The ones you already know count too.";
 "Read it out loud" = "Read it out loud";
 "Read it." = "Read it.";
 "Read the sign, pick the meaning" = "Read the sign, pick the meaning";
@@ -197,6 +203,7 @@
 "Start" = "Start";
 "Start lesson %lld" = "Start lesson %lld";
 "Start lesson 1" = "Start lesson 1";
+"Starts 1 January" = "Starts 1 January";
 "Station" = "Station";
 "Step %lld of %lld" = "Step %lld of %lld";
 "Stop" = "Stop";

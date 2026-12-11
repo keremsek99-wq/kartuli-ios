@@ -20,9 +20,11 @@
 "%lld street-sign rounds" = "Раунды с вывесками: %lld";
 "%lld words to review in a minute" = "Слов к повторению через минуту: %lld";
 "%lld words to review tomorrow" = "Слов к повторению завтра: %lld";
+"33 letters in January" = "33 буквы за январь";
 "A new Georgian word every day, letter by letter." = "Каждый день новое грузинское слово, буква за буквой.";
 "A qvevri rests one minute per day instead of a real day." = "Кувшин настаивается минуту вместо целого дня.";
 "A sign in Georgian" = "Вывеска на грузинском";
+"All 33 letters read before February." = "Все 33 буквы прочитаны до февраля.";
 "All paired." = "Все пары собраны.";
 "Around town" = "По городу";
 "At the table" = "За столом";
@@ -97,6 +99,8 @@
 "It meant: %@" = "Значение: %@";
 "It says: %@" = "Здесь написано: %@";
 "It was %@. Listen once more." = "Это была %@. Послушай ещё раз.";
+"JANUARY CHALLENGE" = "ЯНВАРСКОЕ ИСПЫТАНИЕ";
+"January challenge: %lld of 33 letters" = "Январское испытание: %lld из 33 букв";
 "Kartuli Full · opens after lesson %lld" = "Kartuli Full · откроется после урока %lld";
 "Keep going" = "Продолжить";
 "Keep my progress" = "Сохранить прогресс";
@@ -114,6 +118,7 @@
 "Letter %lld, tap to switch its form" = "Буква %lld, нажми, чтобы сменить";
 "Letter tile %lld" = "Плитка %lld";
 "Letters" = "Буквы";
+"Letters 11 to 33 come with Kartuli Full." = "Буквы с 11-й по 33-ю открываются в Kartuli Full.";
 "Listen, then pick the meaning" = "Послушай и выбери значение";
 "Marani" = "Марани";
 "Market street" = "Рыночная улица";
@@ -166,6 +171,7 @@
 "REMINDERS" = "НАПОМИНАНИЯ";
 "Read 10 signs" = "Прочитай 10 вывесок";
 "Read all of Georgian" = "Читай всё по-грузински";
+"Read every letter before February. The ones you already know count too." = "Прочитай все буквы до февраля. Те, что ты уже знаешь, тоже считаются.";
 "Read it out loud" = "Прочитай вслух";
 "Read it." = "Прочитано.";
 "Read the sign, pick the meaning" = "Прочитай вывеску, выбери значение";
@@ -197,6 +203,7 @@
 "Start" = "Начать";
 "Start lesson %lld" = "Начать урок %lld";
 "Start lesson 1" = "Начать урок 1";
+"Starts 1 January" = "Начнётся 1 января";
 "Station" = "Станция";
 "Step %lld of %lld" = "Шаг %lld из %lld";
 "Stop" = "Стоп";

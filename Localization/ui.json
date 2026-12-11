@@ -1846,5 +1846,61 @@
   "Aquí todavía no hay nada. Una palabra llega tras tres repasos seguidos sin pistas.",
   "Hier ist noch nichts. Ein Wort kommt nach drei Wiederholungen in Folge ohne Hilfen hierher.",
   "Поки порожньо. Слово потрапляє сюди після трьох повторень поспіль без підказок."
+ ],
+ "33 letters in January": [
+  "Ocak'ta 33 harf",
+  "33 буквы за январь",
+  "33 lettere a gennaio",
+  "33 letras en enero",
+  "33 Buchstaben im Januar",
+  "33 літери за січень"
+ ],
+ "All 33 letters read before February.": [
+  "33 harfin hepsi Şubat'tan önce okundu.",
+  "Все 33 буквы прочитаны до февраля.",
+  "Tutte le 33 lettere lette prima di febbraio.",
+  "Las 33 letras, leídas antes de febrero.",
+  "Alle 33 Buchstaben vor Februar gelesen.",
+  "Усі 33 літери прочитано до лютого."
+ ],
+ "JANUARY CHALLENGE": [
+  "OCAK MEYDAN OKUMASI",
+  "ЯНВАРСКОЕ ИСПЫТАНИЕ",
+  "SFIDA DI GENNAIO",
+  "RETO DE ENERO",
+  "JANUAR-CHALLENGE",
+  "СІЧНЕВИЙ ВИКЛИК"
+ ],
+ "January challenge: %lld of 33 letters": [
+  "Ocak meydan okuması: 33 harften %lld",
+  "Январское испытание: %lld из 33 букв",
+  "Sfida di gennaio: %lld lettere su 33",
+  "Reto de enero: %lld de 33 letras",
+  "Januar-Challenge: %lld von 33 Buchstaben",
+  "Січневий виклик: %lld з 33 літер"
+ ],
+ "Letters 11 to 33 come with Kartuli Full.": [
+  "11. ile 33. harfler Kartuli Full ile açılır.",
+  "Буквы с 11-й по 33-ю открываются в Kartuli Full.",
+  "Le lettere dalla 11 alla 33 sono incluse in Kartuli Full.",
+  "Las letras de la 11 a la 33 vienen con Kartuli Full.",
+  "Die Buchstaben 11 bis 33 gibt es mit Kartuli Full.",
+  "Літери з 11-ї по 33-тю відкриваються в Kartuli Full."
+ ],
+ "Read every letter before February. The ones you already know count too.": [
+  "Şubat'tan önce bütün harfleri oku. Zaten bildiklerin de sayılır.",
+  "Прочитай все буквы до февраля. Те, что ты уже знаешь, тоже считаются.",
+  "Leggi tutte le lettere prima di febbraio. Contano anche quelle che sai già.",
+  "Lee todas las letras antes de febrero. Las que ya sabes también cuentan.",
+  "Lies alle Buchstaben vor Februar. Die du schon kennst, zählen mit.",
+  "Прочитай усі літери до лютого. Ті, що ти вже знаєш, теж рахуються."
+ ],
+ "Starts 1 January": [
+  "1 Ocak'ta başlıyor",
+  "Начнётся 1 января",
+  "Inizia il 1° gennaio",
+  "Empieza el 1 de enero",
+  "Beginnt am 1. Januar",
+  "Почнеться 1 січня"
  ]
 }
