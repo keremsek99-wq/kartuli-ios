@@ -365,7 +365,7 @@ def ensure_app_info(client, app_id, new_locales):
     """Name and subtitle live on the app info, not the version: copy them for each new localization."""
     infos = client.all(f"/apps/{app_id}/appInfos")
     editable = [i for i in infos if (i["attributes"].get("state") or i["attributes"].get("appStoreState"))
-                in ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED")]
+                in ("PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW", "DEVELOPER_REJECTED", "REJECTED")]
     if not editable:
         raise SystemExit("no editable app info for the new localizations")
     info = editable[0]
