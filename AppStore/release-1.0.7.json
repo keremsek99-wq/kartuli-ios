@@ -2,7 +2,7 @@
   "version": "1.0.7",
   "copyFrom": "1.0.6",
   "afterVersionLive": "1.0.6",
-  "build": "TBD",
+  "build": "5601",
   "screenshotDisplayType": "APP_IPHONE_61",
   "submit": true,
   "keywordGuard": [
