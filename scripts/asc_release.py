@@ -183,6 +183,23 @@ def run(spec, dry, app_id, client):
         if spec.get("event"):
             events = client.all(f"/apps/{app_id}/appEvents?limit=50")
             print("events:", ", ".join(f"{e['attributes']['referenceName']} ({e['attributes']['eventState']})" for e in events) or "none")
+            for e in events:
+                if e["attributes"]["referenceName"] != spec["event"]["referenceName"]:
+                    continue
+                for l in client.all(f"/appEvents/{e['id']}/localizations"):
+                    shots_ = client.all(f"/appEventLocalizations/{l['id']}/appEventScreenshots")
+                    print(f"  event {l['attributes']['locale']}: " + ", ".join(
+                        f"{x['attributes'].get('appEventAssetType')} {(x['attributes'].get('assetDeliveryState') or {}).get('state')}"
+                        f" {(x['attributes'].get('assetDeliveryState') or {}).get('errors') or ''}" for x in shots_))
+        for info in client.all(f"/apps/{app_id}/appInfos"):
+            state = info["attributes"].get("state") or info["attributes"].get("appStoreState")
+            for l in client.all(f"/appInfos/{info['id']}/appInfoLocalizations"):
+                if l["attributes"]["locale"] in ("en-US", "fr-FR", "pt-BR"):
+                    print(f"app info {state} {l['attributes']['locale']}: {l['attributes'].get('name')!r} / {l['attributes'].get('subtitle')!r}")
+        if target:
+            subs = client.all(f"/reviewSubmissions?filter[app]={app_id}&filter[platform]=IOS"
+                              "&filter[state]=READY_FOR_REVIEW,WAITING_FOR_REVIEW,IN_REVIEW,UNRESOLVED_ISSUES")
+            print("open review submissions:", ", ".join(r["attributes"]["state"] for r in subs) or "none")
             print(f"event territories: {len(available_territories(client, app_id))}")
         sets = client.all(f"/appStoreVersionLocalizations/{source_locs['en-US']['id']}/appScreenshotSets")
         for s in sets:
@@ -236,7 +253,12 @@ def run(spec, dry, app_id, client):
                 "type": "appScreenshotSets", "attributes": {"screenshotDisplayType": display},
                 "relationships": {"appStoreVersionLocalization": {"data": {"type": "appStoreVersionLocalizations", "id": loc["id"]}}},
             }})["data"]
-        for old in client.all(f"/appScreenshotSets/{shot_set['id']}/appScreenshots"):
+        existing = client.all(f"/appScreenshotSets/{shot_set['id']}/appScreenshots")
+        if ([e["attributes"].get("fileName") for e in existing] == [os.path.basename(f) for f in files]
+                and all((e["attributes"].get("assetDeliveryState") or {}).get("state") == "COMPLETE" for e in existing)):
+            print(f"{locale}: screenshots already in place")
+            continue
+        for old in existing:
             client.call("DELETE", f"/appScreenshots/{old['id']}")
         ids = [upload_screenshot(client, shot_set["id"], path) for path in files]
         failed = wait_processed(client, ids)
@@ -349,11 +371,16 @@ def ensure_app_info(client, app_id, new_locales):
     info = editable[0]
     locs = {l["attributes"]["locale"]: l for l in client.all(f"/appInfos/{info['id']}/appInfoLocalizations")}
     for locale, new_from in new_locales.items():
-        if locale in locs:
-            print(f"{locale}: app info already there")
-            continue
         src = locs[new_from]["attributes"]
         attrs = {k: src[k] for k in ("name", "subtitle", "privacyPolicyUrl", "privacyChoicesUrl", "privacyPolicyText") if src.get(k)}
+        if locale in locs:
+            have = locs[locale]["attributes"]
+            missing = {k: v for k, v in attrs.items() if not have.get(k)}
+            if missing:
+                client.call("PATCH", f"/appInfoLocalizations/{locs[locale]['id']}", {"data": {
+                    "type": "appInfoLocalizations", "id": locs[locale]["id"], "attributes": missing}})
+            print(f"{locale}: app info there; filled {', '.join(missing) or 'nothing'} from {new_from}")
+            continue
         client.call("POST", "/appInfoLocalizations", {"data": {
             "type": "appInfoLocalizations", "attributes": {"locale": locale, **attrs},
             "relationships": {"appInfo": {"data": {"type": "appInfos", "id": info["id"]}}}}})
@@ -446,6 +473,7 @@ def prepare_event(client, app_id, ev):
         client.call("PATCH", f"/appEvents/{event['id']}", {"data": {"type": "appEvents", "id": event["id"], "attributes": attrs}})
         print(f"event updated for {len(territories)} territories")
     locs = {l["attributes"]["locale"]: l for l in client.all(f"/appEvents/{event['id']}/localizations")}
+    waiting, states = [], {}
     for locale, texts in ev["localizations"].items():
         texts = {k: texts[k] for k in EVENT_LIMITS}
         loc = locs.get(locale)
@@ -456,10 +484,27 @@ def prepare_event(client, app_id, ev):
         else:
             client.call("PATCH", f"/appEventLocalizations/{loc['id']}", {"data": {
                 "type": "appEventLocalizations", "id": loc["id"], "attributes": texts}})
-        for old in client.all(f"/appEventLocalizations/{loc['id']}/appEventScreenshots"):
+        have = client.all(f"/appEventLocalizations/{loc['id']}/appEventScreenshots")
+        done = {h["attributes"].get("appEventAssetType") for h in have
+                if (h["attributes"].get("assetDeliveryState") or {}).get("state") == "COMPLETE"}
+        if done >= set(ev["images"]) and len(have) == len(ev["images"]):
+            print(f"event {locale}: text set, images already in place")
+            continue
+        for old in have:
             client.call("DELETE", f"/appEventScreenshots/{old['id']}")
         ids = [upload_event_image(client, loc["id"], kind, os.path.join(ROOT, path)) for kind, path in ev["images"].items()]
+        waiting.extend(ids)
         print(f"event {locale}: text set, {len(ids)} images uploaded")
+    for _ in range(60):
+        states = {i: (client.call("GET", f"/appEventScreenshots/{i}")["data"]["attributes"].get("assetDeliveryState") or {}).get("state")
+                  for i in waiting}
+        if all(state in ("COMPLETE", "FAILED") for state in states.values()):
+            break
+        time.sleep(10)
+    if any(state != "COMPLETE" for state in states.values()):
+        raise SystemExit(f"event images not processed: {sorted(set(states.values()))}")
+    state = client.call("GET", f"/appEvents/{event['id']}")["data"]["attributes"]["eventState"]
+    print(f"event images processed; event is {state}")
     return event["id"]
 
 
