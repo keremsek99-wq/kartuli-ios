@@ -27,7 +27,12 @@ struct HomeView: View {
                 ScrollView(showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 20) {
                         header
-                        harvest(owned: owned.count)
+                        // In January the letter count becomes the month's challenge: same number, same sheet.
+                        if let phase = januaryPhase(context.date) {
+                            january(owned: owned.count, coming: phase == .coming)
+                        } else {
+                            harvest(owned: owned.count)
+                        }
                         path
                         // A jar that is ready comes before a new lesson: recalling on time is what makes it stick.
                         if ready > 0 {
@@ -184,6 +189,101 @@ struct HomeView: View {
         .accessibilityElement()
         .accessibilityLabel("\(owned) of 33 letters")
         .accessibilityAddTraits(.isButton)
+    }
+
+    private enum JanuaryPhase { case coming, on }
+
+    /// December: the card is there and says it starts on 1 January. January: the challenge runs. Otherwise: nil.
+    private func januaryPhase(_ date: Date) -> JanuaryPhase? {
+        #if DEBUG
+        switch AppModel.demoScreen {
+        case "january", "januarydone": return .on
+        case "januarysoon": return .coming
+        default: break
+        }
+        #endif
+        if JanuaryChallenge.isOn(date) { return .on }
+        if JanuaryChallenge.isComing(date) { return .coming }
+        return nil
+    }
+
+    /// "33 letters in January" (the App Store event of the same name). Letters read before January count, so
+    /// nobody starts behind; past the free lessons it says plainly that the rest comes with Kartuli Full.
+    private func january(owned: Int, coming: Bool) -> some View {
+        let done = owned >= JanuaryChallenge.goal && !coming
+        let paidAhead = !done && !model.isPremium
+        return Button {
+            Haptic.tap()
+            showLetters = true
+        } label: {
+            HStack(spacing: 14) {
+                Kvi(
+                    mood: done ? .happy : (coming ? .calm : .wake),
+                    level: max(0.12, Double(owned) / Double(JanuaryChallenge.goal)),
+                    clay: done ? Palette.vineEdge : Palette.amberEdge,
+                    liquid: done ? Palette.vine : Palette.amber,
+                    lid: done ? nil : Palette.text,
+                    animated: true
+                )
+                .frame(width: 84, height: 84)
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("JANUARY CHALLENGE")
+                        .font(Typo.label(12))
+                        .tracking(1)
+                        .foregroundStyle(done ? Palette.vine : Palette.amber)
+                    Text("33 letters in January")
+                        .font(Typo.display(18))
+                        .foregroundStyle(Palette.text)
+                    if coming {
+                        Text("Starts 1 January")
+                            .font(Typo.label(13))
+                            .foregroundStyle(Palette.amber)
+                    }
+                    HStack(alignment: .firstTextBaseline, spacing: 4) {
+                        Text(verbatim: "\(owned)")
+                            .font(Typo.display(28))
+                            .foregroundStyle(done ? Palette.vine : Palette.amber)
+                        Text(verbatim: "/ \(JanuaryChallenge.goal)")
+                            .font(Typo.display(17))
+                            .foregroundStyle(Palette.muted)
+                    }
+                    progressBar(owned: owned, done: done)
+                    Group {
+                        if done {
+                            Text("All 33 letters read before February.")
+                        } else if paidAhead && owned >= JanuaryChallenge.freeLetters {
+                            Text("Letters 11 to 33 come with Kartuli Full.")
+                        } else {
+                            Text("Read every letter before February. The ones you already know count too.")
+                        }
+                    }
+                    .font(Typo.label(12))
+                    .foregroundStyle(Palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Palette.cellar))
+            .overlay(RoundedRectangle(cornerRadius: 22, style: .continuous).strokeBorder(done ? Palette.vine : Palette.amber, lineWidth: 2))
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement()
+        .accessibilityLabel("January challenge: \(owned) of 33 letters")
+        .accessibilityAddTraits(.isButton)
+    }
+
+    /// Thirty-three short marks, one per letter: the free ten are no different from the rest.
+    private func progressBar(owned: Int, done: Bool) -> some View {
+        HStack(spacing: 2) {
+            ForEach(0..<JanuaryChallenge.goal, id: \.self) { index in
+                Capsule()
+                    .fill(index < owned ? (done ? Palette.vine : Palette.amber) : Palette.line)
+                    .frame(height: 6)
+            }
+        }
+        .frame(maxWidth: 220)
     }
 
     /// Every lesson as a stop on a line: finished ones can be played again, the next one glows, the rest wait.

@@ -20,9 +20,11 @@
 "%lld street-sign rounds" = "Runden mit Straßenschildern: %lld";
 "%lld words to review in a minute" = "Wörter zum Wiederholen in einer Minute: %lld";
 "%lld words to review tomorrow" = "Wörter zum Wiederholen morgen: %lld";
+"33 letters in January" = "33 Buchstaben im Januar";
 "A new Georgian word every day, letter by letter." = "Jeden Tag ein neues georgisches Wort, Buchstabe für Buchstabe.";
 "A qvevri rests one minute per day instead of a real day." = "Ein Krug ruht eine Minute statt eines ganzen Tages.";
 "A sign in Georgian" = "Ein Schild auf Georgisch";
+"All 33 letters read before February." = "Alle 33 Buchstaben vor Februar gelesen.";
 "All paired." = "Alle Paare gefunden.";
 "Around town" = "In der Stadt";
 "At the table" = "Bei Tisch";
@@ -97,6 +99,8 @@
 "It meant: %@" = "Es bedeutete: %@";
 "It says: %@" = "Da steht: %@";
 "It was %@. Listen once more." = "Es war %@. Hör noch einmal hin.";
+"JANUARY CHALLENGE" = "JANUAR-CHALLENGE";
+"January challenge: %lld of 33 letters" = "Januar-Challenge: %lld von 33 Buchstaben";
 "Kartuli Full · opens after lesson %lld" = "Kartuli Full · öffnet nach Lektion %lld";
 "Keep going" = "Weitermachen";
 "Keep my progress" = "Fortschritt behalten";
@@ -114,6 +118,7 @@
 "Letter %lld, tap to switch its form" = "Buchstabe %lld, tippen zum Wechseln";
 "Letter tile %lld" = "Feld %lld";
 "Letters" = "Buchstaben";
+"Letters 11 to 33 come with Kartuli Full." = "Die Buchstaben 11 bis 33 gibt es mit Kartuli Full.";
 "Listen, then pick the meaning" = "Hör zu und wähle die Bedeutung";
 "Marani" = "Marani";
 "Market street" = "Marktstraße";
@@ -166,6 +171,7 @@
 "REMINDERS" = "ERINNERUNGEN";
 "Read 10 signs" = "Lies 10 Schilder";
 "Read all of Georgian" = "Lies alles auf Georgisch";
+"Read every letter before February. The ones you already know count too." = "Lies alle Buchstaben vor Februar. Die du schon kennst, zählen mit.";
 "Read it out loud" = "Lies es laut vor";
 "Read it." = "Gelesen.";
 "Read the sign, pick the meaning" = "Lies das Schild, wähle die Bedeutung";
@@ -197,6 +203,7 @@
 "Start" = "Los";
 "Start lesson %lld" = "Lektion %lld starten";
 "Start lesson 1" = "Lektion 1 starten";
+"Starts 1 January" = "Beginnt am 1. Januar";
 "Station" = "Bahnhof";
 "Step %lld of %lld" = "Schritt %lld von %lld";
 "Stop" = "Stopp";

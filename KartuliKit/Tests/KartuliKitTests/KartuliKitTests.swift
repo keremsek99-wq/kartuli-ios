@@ -397,4 +397,28 @@ final class KartuliKitTests: XCTestCase {
             XCTAssertEqual(DailyWord.letters(of: word).count, word.glyph.count, word.glyph)
         }
     }
+
+    func testJanuaryChallengeCountsEveryLetterAlreadyRead() {
+        XCTAssertEqual(JanuaryChallenge.letters(afterLessons: 0), 0)
+        XCTAssertEqual(JanuaryChallenge.letters(afterLessons: 3), 10)
+        XCTAssertEqual(JanuaryChallenge.freeLetters, 10)
+        XCTAssertFalse(JanuaryChallenge.isDone(afterLessons: 10))
+        XCTAssertTrue(JanuaryChallenge.isDone(afterLessons: 11))
+        XCTAssertEqual(JanuaryChallenge.letters(afterLessons: Curriculum.lessons.count), 33)
+    }
+
+    func testJanuaryChallengeRunsOnlyInJanuary() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Europe/Istanbul")!
+        func day(_ y: Int, _ m: Int, _ d: Int, _ h: Int = 12) -> Date {
+            calendar.date(from: DateComponents(year: y, month: m, day: d, hour: h))!
+        }
+        XCTAssertFalse(JanuaryChallenge.isOn(day(2026, 12, 31, 23), calendar: calendar))
+        XCTAssertTrue(JanuaryChallenge.isOn(day(2027, 1, 1, 0), calendar: calendar))
+        XCTAssertTrue(JanuaryChallenge.isOn(day(2027, 1, 31, 23), calendar: calendar))
+        XCTAssertFalse(JanuaryChallenge.isOn(day(2027, 2, 1, 0), calendar: calendar))
+        XCTAssertTrue(JanuaryChallenge.isComing(day(2026, 12, 15), calendar: calendar))
+        XCTAssertFalse(JanuaryChallenge.isComing(day(2027, 1, 1, 0), calendar: calendar))
+        XCTAssertFalse(JanuaryChallenge.isComing(day(2026, 11, 30, 23), calendar: calendar))
+    }
 }

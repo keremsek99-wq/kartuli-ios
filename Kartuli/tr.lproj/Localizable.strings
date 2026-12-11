@@ -20,9 +20,11 @@
 "%lld street-sign rounds" = "%lld sokak tabelası turu";
 "%lld words to review in a minute" = "Bir dakika sonra tekrar edilecek kelime: %lld";
 "%lld words to review tomorrow" = "Yarın tekrar edilecek kelime: %lld";
+"33 letters in January" = "Ocak'ta 33 harf";
 "A new Georgian word every day, letter by letter." = "Her gün yeni bir Gürcüce kelime, harf harf.";
 "A qvevri rests one minute per day instead of a real day." = "Küp gerçek bir gün yerine her gün için bir dakika dinlenir.";
 "A sign in Georgian" = "Gürcüce bir tabela";
+"All 33 letters read before February." = "33 harfin hepsi Şubat'tan önce okundu.";
 "All paired." = "Hepsi eşleşti.";
 "Around town" = "Şehirde";
 "At the table" = "Sofrada";
@@ -97,6 +99,8 @@
 "It meant: %@" = "Anlamı: %@";
 "It says: %@" = "Yazan: %@";
 "It was %@. Listen once more." = "Doğrusu %@. Bir kez daha dinle.";
+"JANUARY CHALLENGE" = "OCAK MEYDAN OKUMASI";
+"January challenge: %lld of 33 letters" = "Ocak meydan okuması: 33 harften %lld";
 "Kartuli Full · opens after lesson %lld" = "Kartuli Full · %lld. dersten sonra açılır";
 "Keep going" = "Devam et";
 "Keep my progress" = "İlerlememi koru";
@@ -114,6 +118,7 @@
 "Letter %lld, tap to switch its form" = "%lld. harf, değiştirmek için dokun";
 "Letter tile %lld" = "%lld. harf kutusu";
 "Letters" = "Harfler";
+"Letters 11 to 33 come with Kartuli Full." = "11. ile 33. harfler Kartuli Full ile açılır.";
 "Listen, then pick the meaning" = "Dinle, sonra anlamını seç";
 "Marani" = "Marani";
 "Market street" = "Çarşı sokağı";
@@ -166,6 +171,7 @@
 "REMINDERS" = "HATIRLATMALAR";
 "Read 10 signs" = "10 tabela oku";
 "Read all of Georgian" = "Gürcücenin tamamını oku";
+"Read every letter before February. The ones you already know count too." = "Şubat'tan önce bütün harfleri oku. Zaten bildiklerin de sayılır.";
 "Read it out loud" = "Sesli oku";
 "Read it." = "Okudun.";
 "Read the sign, pick the meaning" = "Tabelayı oku, anlamını seç";
@@ -197,6 +203,7 @@
 "Start" = "Başla";
 "Start lesson %lld" = "%lld. derse başla";
 "Start lesson 1" = "1. derse başla";
+"Starts 1 January" = "1 Ocak'ta başlıyor";
 "Station" = "İstasyon";
 "Step %lld of %lld" = "Adım %lld / %lld";
 "Stop" = "Durdur";

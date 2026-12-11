@@ -10,7 +10,11 @@ For the version in the spec it:
   3. per localization: sets What's New, applies line replacements and deletions to the description,
      and replaces the screenshots of the existing screenshot sets with the files of one folder,
   4. sets the review notes and picks the build,
-  5. submits it for review when the spec has "submit": true.
+  5. for a localization the app does not have yet ("newFrom": "en-US"), copies that locale's text, name and
+     subtitle; "keywords" in a localization sets them instead of copying (checked against the name, subtitle
+     and the keywords of the other localizations the same storefronts index),
+  6. creates or updates the In-App Event in "event" (texts, images, schedule for every territory the app is in),
+  7. submits the version, and the event with it, when the spec has "submit": true.
 A version that is already submitted or on sale is left alone. --dry-run only reads and prints.
 
 Every replacement is checked before anything is written: if a line to replace or delete is not in a
@@ -20,9 +24,11 @@ Reads ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8_BASE64 and ASC_APP_ID from the envir
 Prints store text (public anyway) and identifiers, never a key, a token or review contact details.
 """
 import base64
+import datetime
 import hashlib
 import json
 import os
+import re
 import sys
 import tempfile
 import time
@@ -147,10 +153,13 @@ def run(spec, dry, app_id, client):
         target_locs = {l["attributes"]["locale"]: l for l in client.all(f"/appStoreVersions/{target['id']}/appStoreVersionLocalizations")}
     problems, plans = [], {}
     for locale, loc_spec in spec["localizations"].items():
-        base = (target_locs.get(locale) or source_locs.get(locale))
+        new_from = loc_spec.get("newFrom")
+        base = target_locs.get(locale) or source_locs.get(locale) or (source_locs.get(new_from) if new_from else None)
         if base is None:
             problems.append(f"{locale}: no such localization")
             continue
+        if "keywords" in loc_spec and len(loc_spec["keywords"]) > 100:
+            problems.append(f"{locale}: keywords longer than 100")
         current = base["attributes"].get("description") or ""
         new_text, found = edit_description(current, loc_spec.get("replace", []), loc_spec.get("delete", []))
         problems += [f"{locale}: {p}" for p in found]
@@ -164,10 +173,17 @@ def run(spec, dry, app_id, client):
               f"{len(files)} screenshots from {loc_spec['screenshots']}/")
         if loc_spec.get("show"):
             print(current)
+    problems += keyword_overlap(client, app_id, spec, source_locs)
+    if spec.get("event"):
+        problems += event_problems(spec["event"])
     if problems:
         print("\nNot changed, because:\n  " + "\n  ".join(problems))
         sys.exit(1)
     if dry:
+        if spec.get("event"):
+            events = client.all(f"/apps/{app_id}/appEvents?limit=50")
+            print("events:", ", ".join(f"{e['attributes']['referenceName']} ({e['attributes']['eventState']})" for e in events) or "none")
+            print(f"event territories: {len(available_territories(client, app_id))}")
         sets = client.all(f"/appStoreVersionLocalizations/{source_locs['en-US']['id']}/appScreenshotSets")
         for s in sets:
             shots = client.all(f"/appScreenshotSets/{s['id']}/appScreenshots")
@@ -196,11 +212,13 @@ def run(spec, dry, app_id, client):
     for locale, loc_spec in spec["localizations"].items():
         new_text, files = plans[locale]
         loc = target_locs.get(locale)
-        src = source_locs[locale]["attributes"]
+        src = (source_locs.get(locale) or source_locs[loc_spec["newFrom"]])["attributes"]
         attrs = {"description": new_text, "whatsNew": loc_spec["whatsNew"]}
         for field in ("keywords", "promotionalText", "marketingUrl", "supportUrl"):
             if src.get(field) and not (loc and loc["attributes"].get(field)):
                 attrs[field] = src[field]
+        if "keywords" in loc_spec:
+            attrs["keywords"] = loc_spec["keywords"]
         if loc is None:
             loc = client.call("POST", "/appStoreVersionLocalizations", {"data": {
                 "type": "appStoreVersionLocalizations", "attributes": {"locale": locale, **attrs},
@@ -247,16 +265,20 @@ def run(spec, dry, app_id, client):
     client.call("PATCH", f"/appStoreVersions/{target['id']}/relationships/build",
                 {"data": {"type": "builds", "id": builds[0]["id"]}})
     print(f"build {spec['build']} selected")
+    new_locales = {l: s["newFrom"] for l, s in spec["localizations"].items() if s.get("newFrom")}
+    if new_locales:
+        ensure_app_info(client, app_id, new_locales)
+    event_id = prepare_event(client, app_id, spec["event"]) if spec.get("event") else None
     if not spec.get("submit"):
         print(f"\nVersion {spec['version']} is prepared and NOT submitted for review.")
         return
-    submit(client, app_id, target["id"])
+    submit(client, app_id, target["id"], event_id)
     state = client.call("GET", f"/appStoreVersions/{target['id']}")["data"]["attributes"]["appStoreState"]
     print(f"\nVersion {spec['version']} submitted for review: {state}")
 
 
-def submit(client, app_id, version_id):
-    """Adds the version to the app's draft review submission (made if there is none) and submits it."""
+def submit(client, app_id, version_id, event_id=None):
+    """Adds the version (and the event) to the app's draft review submission (made if there is none) and submits it."""
     open_ones = client.all(f"/reviewSubmissions?filter[app]={app_id}&filter[platform]=IOS"
                            "&filter[state]=READY_FOR_REVIEW,WAITING_FOR_REVIEW,IN_REVIEW,UNRESOLVED_ISSUES")
     busy = [r for r in open_ones if r["attributes"]["state"] != "READY_FOR_REVIEW"]
@@ -268,17 +290,177 @@ def submit(client, app_id, version_id):
         submission = client.call("POST", "/reviewSubmissions", {"data": {
             "type": "reviewSubmissions", "attributes": {"platform": "IOS"},
             "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}})["data"]
-    items = client.call("GET", f"/reviewSubmissions/{submission['id']}/items?include=appStoreVersion")
-    listed = {((i.get("relationships", {}).get("appStoreVersion") or {}).get("data") or {}).get("id")
-              for i in items.get("data", [])}
-    if version_id not in listed:
-        client.call("POST", "/reviewSubmissionItems", {"data": {
-            "type": "reviewSubmissionItems",
-            "relationships": {
-                "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": submission["id"]}},
-                "appStoreVersion": {"data": {"type": "appStoreVersions", "id": version_id}}}}})
+    items = client.call("GET", f"/reviewSubmissions/{submission['id']}/items?include=appStoreVersion,appEvent")
+    listed = set()
+    for item in items.get("data", []):
+        for kind in ("appStoreVersion", "appEvent"):
+            listed.add(((item.get("relationships", {}).get(kind) or {}).get("data") or {}).get("id"))
+    for kind, plural, item_id in (("appStoreVersion", "appStoreVersions", version_id), ("appEvent", "appEvents", event_id)):
+        if item_id and item_id not in listed:
+            client.call("POST", "/reviewSubmissionItems", {"data": {
+                "type": "reviewSubmissionItems",
+                "relationships": {
+                    "reviewSubmission": {"data": {"type": "reviewSubmissions", "id": submission["id"]}},
+                    kind: {"data": {"type": plural, "id": item_id}}}}})
     client.call("PATCH", f"/reviewSubmissions/{submission['id']}", {"data": {
         "type": "reviewSubmissions", "id": submission["id"], "attributes": {"submitted": True}}})
+
+
+# ---------- keywords and new localizations ----------
+
+def words(text):
+    return {w for w in re.split(r"[^\w]+", (text or "").lower()) if w}
+
+
+def keyword_overlap(client, app_id, spec, source_locs):
+    """New keywords must not repeat the name, the subtitle or another indexed localization's keywords."""
+    new = {l: s["keywords"] for l, s in spec["localizations"].items() if "keywords" in s}
+    if not new:
+        return []
+    infos = client.all(f"/apps/{app_id}/appInfos")
+    live = next((i for i in infos if (i["attributes"].get("state") or i["attributes"].get("appStoreState"))
+                 in ("READY_FOR_DISTRIBUTION", "READY_FOR_SALE")), infos[0])
+    info_locs = {l["attributes"]["locale"]: l["attributes"] for l in client.all(f"/appInfos/{live['id']}/appInfoLocalizations")}
+    en = info_locs.get("en-US", {})
+    print(f"en-US name: {en.get('name')!r}, subtitle: {en.get('subtitle')!r}")
+    guarded = {"name/subtitle": words(en.get("name")) | words(en.get("subtitle"))}
+    for locale in spec.get("keywordGuard", ["en-US"]):
+        kw = (source_locs.get(locale) or {"attributes": {}})["attributes"].get("keywords") or ""
+        print(f"{locale} keywords ({len(kw)}): {kw}")
+        guarded[f"{locale} keywords"] = words(kw)
+    problems = []
+    for locale, kw in new.items():
+        mine = words(kw)
+        print(f"{locale} keywords ({len(kw)}): {kw}")
+        others = dict(guarded, **{f"{l} keywords": words(k) for l, k in new.items() if l != locale})
+        for where, taken in others.items():
+            if mine & taken:
+                problems.append(f"{locale}: keywords repeat {where}: {', '.join(sorted(mine & taken))}")
+    return problems
+
+
+def ensure_app_info(client, app_id, new_locales):
+    """Name and subtitle live on the app info, not the version: copy them for each new localization."""
+    infos = client.all(f"/apps/{app_id}/appInfos")
+    editable = [i for i in infos if (i["attributes"].get("state") or i["attributes"].get("appStoreState"))
+                in ("PREPARE_FOR_SUBMISSION", "DEVELOPER_REJECTED", "REJECTED")]
+    if not editable:
+        raise SystemExit("no editable app info for the new localizations")
+    info = editable[0]
+    locs = {l["attributes"]["locale"]: l for l in client.all(f"/appInfos/{info['id']}/appInfoLocalizations")}
+    for locale, new_from in new_locales.items():
+        if locale in locs:
+            print(f"{locale}: app info already there")
+            continue
+        src = locs[new_from]["attributes"]
+        attrs = {k: src[k] for k in ("name", "subtitle", "privacyPolicyUrl", "privacyChoicesUrl", "privacyPolicyText") if src.get(k)}
+        client.call("POST", "/appInfoLocalizations", {"data": {
+            "type": "appInfoLocalizations", "attributes": {"locale": locale, **attrs},
+            "relationships": {"appInfo": {"data": {"type": "appInfos", "id": info["id"]}}}}})
+        print(f"{locale}: name and subtitle copied from {new_from}")
+
+
+# ---------- In-App Event ----------
+
+EVENT_LIMITS = {"name": 30, "shortDescription": 50, "longDescription": 120}
+EVENT_IMAGES = {"EVENT_CARD": (1920, 1080), "EVENT_DETAILS_PAGE": (1080, 1920)}
+
+
+def png_size(path):
+    with open(path, "rb") as handle:
+        head = handle.read(24)
+    return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+
+
+def stamp(text):
+    return datetime.datetime.fromisoformat(text.replace("Z", "+00:00"))
+
+
+def event_problems(ev):
+    problems = []
+    for locale, texts in ev["localizations"].items():
+        for field, limit in EVENT_LIMITS.items():
+            if not texts.get(field) or len(texts[field]) > limit:
+                problems.append(f"event {locale}: {field} missing or longer than {limit}")
+    for kind, size in EVENT_IMAGES.items():
+        path = os.path.join(ROOT, ev["images"][kind])
+        if png_size(path) != size:
+            problems.append(f"event image {kind}: {png_size(path)}, needs {size}")
+    publish, start, end = stamp(ev["publishStart"]), stamp(ev["eventStart"]), stamp(ev["eventEnd"])
+    if not publish <= start < end:
+        problems.append("event: dates out of order")
+    if start - publish > datetime.timedelta(days=14):
+        problems.append("event: published more than 14 days before it starts")
+    if end - start > datetime.timedelta(days=31):
+        problems.append("event: longer than 31 days")
+    print(f"event: {len(ev['localizations'])} localizations, publish {ev['publishStart']}, "
+          f"runs {ev['eventStart']} to {ev['eventEnd']}, {ev['purchaseRequirement']}")
+    return problems
+
+
+def available_territories(client, app_id):
+    availability = client.call("GET", f"/apps/{app_id}/appAvailabilityV2")["data"]["id"]
+    rows = client.all(f"/v2/appAvailabilities/{availability}/territoryAvailabilities?include=territory&limit=200")
+    return sorted(r["relationships"]["territory"]["data"]["id"] for r in rows if r["attributes"].get("available"))
+
+
+def upload_event_image(client, loc_id, kind, path):
+    data = open(path, "rb").read()
+    created = client.call("POST", "/appEventScreenshots", {"data": {
+        "type": "appEventScreenshots",
+        "attributes": {"fileName": os.path.basename(path), "fileSize": len(data), "appEventAssetType": kind},
+        "relationships": {"appEventLocalization": {"data": {"type": "appEventLocalizations", "id": loc_id}}},
+    }})["data"]
+    for op in created["attributes"]["uploadOperations"]:
+        part = data[op["offset"]:op["offset"] + op["length"]]
+        request = urllib.request.Request(op["url"], data=part, method=op["method"])
+        for header in op.get("requestHeaders") or []:
+            request.add_header(header["name"], header["value"])
+        with urllib.request.urlopen(request, timeout=120) as response:
+            response.read()
+    client.call("PATCH", f"/appEventScreenshots/{created['id']}", {"data": {
+        "type": "appEventScreenshots", "id": created["id"], "attributes": {"uploaded": True}}})
+    return created["id"]
+
+
+def prepare_event(client, app_id, ev):
+    """Creates the event (or updates it while still a draft); returns its id if it still needs review."""
+    events = client.all(f"/apps/{app_id}/appEvents?limit=50")
+    event = next((e for e in events if e["attributes"]["referenceName"] == ev["referenceName"]), None)
+    if event and event["attributes"]["eventState"] not in ("DRAFT", "READY_FOR_REVIEW", "REJECTED"):
+        print(f"event already {event['attributes']['eventState']}: left as it is")
+        return None
+    territories = available_territories(client, app_id)
+    attrs = {"badge": ev["badge"], "purchaseRequirement": ev["purchaseRequirement"],
+             "primaryLocale": ev["primaryLocale"], "priority": ev["priority"], "purpose": ev["purpose"],
+             "territorySchedules": [{"territories": territories, "publishStart": ev["publishStart"],
+                                     "eventStart": ev["eventStart"], "eventEnd": ev["eventEnd"]}]}
+    if ev.get("deepLink"):
+        attrs["deepLink"] = ev["deepLink"]
+    if event is None:
+        event = client.call("POST", "/appEvents", {"data": {
+            "type": "appEvents", "attributes": {"referenceName": ev["referenceName"], **attrs},
+            "relationships": {"app": {"data": {"type": "apps", "id": app_id}}}}})["data"]
+        print(f"event created for {len(territories)} territories")
+    else:
+        client.call("PATCH", f"/appEvents/{event['id']}", {"data": {"type": "appEvents", "id": event["id"], "attributes": attrs}})
+        print(f"event updated for {len(territories)} territories")
+    locs = {l["attributes"]["locale"]: l for l in client.all(f"/appEvents/{event['id']}/localizations")}
+    for locale, texts in ev["localizations"].items():
+        texts = {k: texts[k] for k in EVENT_LIMITS}
+        loc = locs.get(locale)
+        if loc is None:
+            loc = client.call("POST", "/appEventLocalizations", {"data": {
+                "type": "appEventLocalizations", "attributes": {"locale": locale, **texts},
+                "relationships": {"appEvent": {"data": {"type": "appEvents", "id": event["id"]}}}}})["data"]
+        else:
+            client.call("PATCH", f"/appEventLocalizations/{loc['id']}", {"data": {
+                "type": "appEventLocalizations", "id": loc["id"], "attributes": texts}})
+        for old in client.all(f"/appEventLocalizations/{loc['id']}/appEventScreenshots"):
+            client.call("DELETE", f"/appEventScreenshots/{old['id']}")
+        ids = [upload_event_image(client, loc["id"], kind, os.path.join(ROOT, path)) for kind, path in ev["images"].items()]
+        print(f"event {locale}: text set, {len(ids)} images uploaded")
+    return event["id"]
 
 
 if __name__ == "__main__":

@@ -1,0 +1,126 @@
+{
+  "version": "1.0.7",
+  "copyFrom": "1.0.6",
+  "afterVersionLive": "1.0.6",
+  "build": "TBD",
+  "screenshotDisplayType": "APP_IPHONE_61",
+  "submit": true,
+  "keywordGuard": [
+    "en-US",
+    "es-MX",
+    "ru"
+  ],
+  "localizations": {
+    "en-US": {
+      "whatsNew": "New: 33 Letters in January. From 1 to 31 January, Home counts every Georgian letter you can read, including the ones you already know, and Kvi celebrates when you reach 33.\nThe card is already on Home in December, so you can get a head start.",
+      "screenshots": "en"
+    },
+    "en-GB": {
+      "whatsNew": "New: 33 Letters in January. From 1 to 31 January, Home counts every Georgian letter you can read, including the ones you already know, and Kvi celebrates when you reach 33.\nThe card is already on Home in December, so you can get a head start.",
+      "screenshots": "en"
+    },
+    "tr": {
+      "whatsNew": "Yeni: Ocak'ta 33 Harf. 1-31 Ocak arasında ana ekran okuyabildiğin her Gürcü harfini sayar; zaten bildiklerin de dahil. 33'e ulaşınca Kvi kutlar.\nKart Aralık'ta da ana ekranda, istersen şimdiden başla.",
+      "screenshots": "tr"
+    },
+    "ru": {
+      "whatsNew": "Новое: 33 буквы за январь. С 1 по 31 января главный экран считает все грузинские буквы, которые вы умеете читать, включая уже выученные. Когда наберётся 33, Kvi порадуется.\nКарточка появляется на главном экране уже в декабре, так что можно начать заранее.",
+      "screenshots": "ru"
+    },
+    "de-DE": {
+      "whatsNew": "Neu: 33 Buchstaben im Januar. Vom 1. bis 31. Januar zählt der Startbildschirm jeden georgischen Buchstaben, den du lesen kannst, auch die schon gelernten. Bei 33 feiert Kvi.\nDie Karte ist schon im Dezember da, du kannst also früher anfangen.",
+      "screenshots": "de"
+    },
+    "uk": {
+      "whatsNew": "Нове: 33 літери за січень. З 1 по 31 січня головний екран рахує всі грузинські літери, які ви вмієте читати, зокрема вже вивчені. Коли буде 33, Kvi порадіє.\nКартка з'являється на головному екрані вже в грудні, тож можна почати заздалегідь.",
+      "screenshots": "uk"
+    },
+    "es-MX": {
+      "whatsNew": "Novedad: 33 letras en enero. Del 1 al 31 de enero, la pantalla de inicio cuenta cada letra georgiana que sabes leer, también las que ya conoces. Al llegar a 33, Kvi lo celebra.\nLa tarjeta ya aparece en diciembre, así que puedes empezar antes.",
+      "screenshots": "es"
+    },
+    "es-ES": {
+      "whatsNew": "Novedad: 33 letras en enero. Del 1 al 31 de enero, la pantalla de inicio cuenta cada letra georgiana que sabes leer, también las que ya conoces. Al llegar a 33, Kvi lo celebra.\nLa tarjeta ya aparece en diciembre, así que puedes empezar antes.",
+      "screenshots": "es"
+    },
+    "it": {
+      "whatsNew": "Novità: 33 lettere a gennaio. Dal 1° al 31 gennaio la schermata principale conta ogni lettera georgiana che sai leggere, anche quelle che conosci già. A 33 Kvi festeggia.\nLa scheda c'è già a dicembre, così puoi iniziare in anticipo.",
+      "screenshots": "it"
+    },
+    "fr-FR": {
+      "whatsNew": "New: 33 Letters in January. From 1 to 31 January, Home counts every Georgian letter you can read, including the ones you already know, and Kvi celebrates when you reach 33.\nThe card is already on Home in December, so you can get a head start.",
+      "screenshots": "en",
+      "newFrom": "en-US",
+      "keywords": "phrasebook,pronunciation,beginner,basics,script,spelling,practice,daily,study,learning,easy,abc"
+    },
+    "pt-BR": {
+      "whatsNew": "New: 33 Letters in January. From 1 to 31 January, Home counts every Georgian letter you can read, including the ones you already know, and Kvi celebrates when you reach 33.\nThe card is already on Home in December, so you can get a head start.",
+      "screenshots": "en",
+      "newFrom": "en-US",
+      "keywords": "batumi,kutaisi,caucasus,trip,tourist,greetings,heritage,culture,family,diaspora,writing,reading"
+    }
+  },
+  "event": {
+    "referenceName": "33 Letters in January 2027",
+    "badge": "CHALLENGE",
+    "purpose": "APPROPRIATE_FOR_ALL_USERS",
+    "priority": "HIGH",
+    "purchaseRequirement": "IN_APP_PURCHASE",
+    "primaryLocale": "en-US",
+    "publishStart": "2026-12-18T00:00:00Z",
+    "eventStart": "2027-01-01T00:00:00Z",
+    "eventEnd": "2027-01-31T23:59:00Z",
+    "images": {
+      "EVENT_CARD": "AppStore/event/card.png",
+      "EVENT_DETAILS_PAGE": "AppStore/event/details.png"
+    },
+    "localizations": {
+      "en-US": {
+        "name": "33 Letters in January",
+        "shortDescription": "Learn the Georgian alphabet before February",
+        "longDescription": "Read all 33 Georgian letters in January, one short lesson at a time. The first 10 are free; the rest need Kartuli Full."
+      },
+      "en-GB": {
+        "name": "33 Letters in January",
+        "shortDescription": "Learn the Georgian alphabet before February",
+        "longDescription": "Read all 33 Georgian letters in January, one short lesson at a time. The first 10 are free; the rest need Kartuli Full."
+      },
+      "tr": {
+        "name": "Ocak'ta 33 Harf",
+        "shortDescription": "Gürcü alfabesini Şubat'tan önce öğren",
+        "longDescription": "Ocak'ta 33 Gürcü harfinin hepsini kısa derslerle oku. İlk 10 harf ücretsiz; gerisi için Kartuli Full gerekir."
+      },
+      "ru": {
+        "name": "33 буквы за январь",
+        "shortDescription": "Выучите грузинский алфавит до февраля",
+        "longDescription": "Прочитайте все 33 грузинские буквы за январь, урок за уроком. Первые 10 бесплатно, остальные — в Kartuli Full."
+      },
+      "de-DE": {
+        "name": "33 Buchstaben im Januar",
+        "shortDescription": "Lerne das georgische Alphabet bis Februar",
+        "longDescription": "Lies im Januar alle 33 georgischen Buchstaben in kurzen Lektionen. Die ersten 10 sind gratis, der Rest mit Kartuli Full."
+      },
+      "it": {
+        "name": "33 lettere a gennaio",
+        "shortDescription": "Impara l'alfabeto georgiano entro febbraio",
+        "longDescription": "Leggi le 33 lettere georgiane a gennaio, una lezione alla volta. Le prime 10 sono gratis, le altre con Kartuli Full."
+      },
+      "es-MX": {
+        "name": "33 letras en enero",
+        "shortDescription": "Aprende el alfabeto georgiano antes de febrero",
+        "longDescription": "Lee las 33 letras georgianas en enero, lección a lección. Las 10 primeras son gratis; el resto, con Kartuli Full."
+      },
+      "es-ES": {
+        "name": "33 letras en enero",
+        "shortDescription": "Aprende el alfabeto georgiano antes de febrero",
+        "longDescription": "Lee las 33 letras georgianas en enero, lección a lección. Las 10 primeras son gratis; el resto, con Kartuli Full."
+      },
+      "uk": {
+        "name": "33 літери за січень",
+        "shortDescription": "Вивчіть грузинську абетку до лютого",
+        "longDescription": "Прочитайте всі 33 грузинські літери за січень, урок за уроком. Перші 10 безплатні, решта — у Kartuli Full."
+      }
+    }
+  },
+  "reviewNotes": "Kartuli teaches the Georgian alphabet, 108 words and 36 sentences. No account or sign-in is needed.\n\n- Microphone: used only in the \"cellar\" when the user taps \"Record yourself (optional)\". The take is a temporary local file, never uploaded, erased on the next word and when the screen closes.\n- Notifications: local only, to say that a jar is ready to open. Each one carries a small picture drawn on the device. The request appears after the first lesson is finished.\n- iCloud: progress is mirrored to the user's own iCloud key-value storage so it survives a reinstall or a new iPhone. Nothing is sent to us.\n- In-app purchase: one non-consumable, \"Kartuli Full\". The paywall appears when a locked lesson is tapped (lesson 4 on Home after finishing lesson 3) and from Profile. \"Restore purchase\" is on the paywall and in Profile.\n- All audio was generated with Azure AI Speech and is bundled in the app. Apart from StoreKit and iCloud key-value storage, the app makes no network requests.\n\n- In-App Event \"33 Letters in January\" (1 to 31 January 2027): Home shows a \"January challenge\" card that counts the Georgian letters the learner can read (x/33), including letters learned before January. In December the same card is shown with \"Starts 1 January\"; from 1 to 31 January it is the month's challenge, and at 33 letters Kvi, the jar mascot, celebrates. The card follows the device date. Letters 1 to 10 (lessons 1 to 3) are free; letters 11 to 33 need the \"Kartuli Full\" in-app purchase, so the event is marked as requiring an in-app purchase and its description says so."
+}

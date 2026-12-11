@@ -20,9 +20,11 @@
 "%lld street-sign rounds" = "Rondas de letreros: %lld";
 "%lld words to review in a minute" = "Palabras para repasar en un minuto: %lld";
 "%lld words to review tomorrow" = "Palabras para repasar mañana: %lld";
+"33 letters in January" = "33 letras en enero";
 "A new Georgian word every day, letter by letter." = "Cada día una palabra georgiana nueva, letra por letra.";
 "A qvevri rests one minute per day instead of a real day." = "Una tinaja reposa un minuto en lugar de un día entero.";
 "A sign in Georgian" = "Un letrero en georgiano";
+"All 33 letters read before February." = "Las 33 letras, leídas antes de febrero.";
 "All paired." = "Todas emparejadas.";
 "Around town" = "Por la ciudad";
 "At the table" = "En la mesa";
@@ -97,6 +99,8 @@
 "It meant: %@" = "Significaba: %@";
 "It says: %@" = "Dice: %@";
 "It was %@. Listen once more." = "Era %@. Escucha otra vez.";
+"JANUARY CHALLENGE" = "RETO DE ENERO";
+"January challenge: %lld of 33 letters" = "Reto de enero: %lld de 33 letras";
 "Kartuli Full · opens after lesson %lld" = "Kartuli Full · se abre después de la lección %lld";
 "Keep going" = "Seguir";
 "Keep my progress" = "Conservar mi progreso";
@@ -114,6 +118,7 @@
 "Letter %lld, tap to switch its form" = "Letra %lld, toca para cambiarla";
 "Letter tile %lld" = "Ficha %lld";
 "Letters" = "Letras";
+"Letters 11 to 33 come with Kartuli Full." = "Las letras de la 11 a la 33 vienen con Kartuli Full.";
 "Listen, then pick the meaning" = "Escucha y elige el significado";
 "Marani" = "Marani";
 "Market street" = "Calle del mercado";
@@ -166,6 +171,7 @@
 "REMINDERS" = "RECORDATORIOS";
 "Read 10 signs" = "Lee 10 letreros";
 "Read all of Georgian" = "Lee todo el georgiano";
+"Read every letter before February. The ones you already know count too." = "Lee todas las letras antes de febrero. Las que ya sabes también cuentan.";
 "Read it out loud" = "Léela en voz alta";
 "Read it." = "Bien leído.";
 "Read the sign, pick the meaning" = "Lee el letrero y elige el significado";
@@ -197,6 +203,7 @@
 "Start" = "Empezar";
 "Start lesson %lld" = "Empezar la lección %lld";
 "Start lesson 1" = "Empezar la lección 1";
+"Starts 1 January" = "Empieza el 1 de enero";
 "Station" = "Estación";
 "Step %lld of %lld" = "Paso %lld de %lld";
 "Stop" = "Parar";
