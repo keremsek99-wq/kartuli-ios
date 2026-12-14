@@ -5,6 +5,7 @@ import KartuliKit
 struct ProfileView: View {
     @EnvironmentObject private var model: AppModel
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
     @State private var confirmErase = false
     @State private var titleTaps = 0
     @State private var showPaywall = false
@@ -221,6 +222,31 @@ struct ProfileView: View {
                     }
                     .padding(16)
                     .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Palette.cellar))
+                    }
+
+                    // A link the learner opens on purpose. Not the system prompt, and not a star picker.
+                    if let writeReview = URL(string: "https://apps.apple.com/app/id6841826845?action=write-review") {
+                        Button {
+                            Haptic.tap()
+                            openURL(writeReview)
+                        } label: {
+                            HStack(spacing: 12) {
+                                Image(systemName: "star.fill")
+                                    .font(.system(size: 18, weight: .bold))
+                                    .foregroundStyle(Palette.amber)
+                                    .accessibilityHidden(true)
+                                Text("Rate Kartuli")
+                                    .font(Typo.display(15))
+                                Spacer(minLength: 0)
+                                Image(systemName: "arrow.up.right")
+                                    .font(.system(size: 14, weight: .bold))
+                                    .foregroundStyle(Palette.muted)
+                                    .accessibilityHidden(true)
+                            }
+                            .padding(16)
+                            .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Palette.cellar))
+                        }
+                        .buttonStyle(.plain)
                     }
 
                     Button {

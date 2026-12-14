@@ -170,7 +170,12 @@ struct SignRoundView: View {
             if stars < 3 {
                 PrimaryButton(title: "Walk it again", fill: Palette.violet, edge: Palette.violetEdge, action: start)
             }
-            PrimaryButton(title: "Done") { model.route = .home }
+            PrimaryButton(title: "Done") {
+                if stars >= ReviewPrompt.minimumSignStars {
+                    model.armReview(.signs(stars: stars))
+                }
+                model.route = .home
+            }
         }
     }
 
