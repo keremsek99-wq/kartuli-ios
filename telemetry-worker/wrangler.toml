@@ -10,11 +10,10 @@ enabled = true
 [observability.traces]
 enabled = true
 
-# Replace database_id after `npx wrangler d1 create kartuli-funnel`.
-# The placeholder is not a real database. SUMMARY_TOKEN is a secret:
+# Deployed D1 database. SUMMARY_TOKEN is a secret:
 # `npx wrangler secret put SUMMARY_TOKEN`. Do not put it in this file.
 [[d1_databases]]
 binding = "DB"
 database_name = "kartuli-funnel"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "61f7e53e-2134-41a5-b3f0-74ae9772ff58"
 migrations_dir = "migrations"

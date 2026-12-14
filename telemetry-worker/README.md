@@ -82,7 +82,7 @@ On the phone, `first_launch`, `onboarding_done`, `free_limit_reached`, and each 
 1. `cd telemetry-worker && npm ci`
 2. `npx wrangler login`
 3. `npx wrangler d1 create kartuli-funnel`
-4. Replace `database_id` in `wrangler.toml` with the id that command prints. The committed value is a placeholder, not a database.
+4. `database_id` in `wrangler.toml` is the deployed database `kartuli-funnel` (`61f7e53e-2134-41a5-b3f0-74ae9772ff58`). Replace it only if you create a new database.
 5. `npx wrangler d1 migrations apply kartuli-funnel --remote`
 6. Choose a long random token and set it without writing it into the repo:
 
@@ -91,12 +91,12 @@ On the phone, `first_launch`, `onboarding_done`, `free_limit_reached`, and each 
    ```
 
 7. `npx wrangler deploy`
-8. In `Kartuli/Info.plist`, set `KartuliFunnelEndpoint` to the ingest URL, for example `https://kartuli-funnel.<subdomain>.workers.dev/e`. It must be `https`. Leave it empty to keep the app from sending anything.
+8. `KartuliFunnelEndpoint` in `Kartuli/Info.plist` is `https://kartuli-funnel.ilmek-oyun.workers.dev/e`. It must stay `https`. Clear the key to turn sending off.
 9. Read the App Store funnel:
 
    ```bash
    curl -sS -H "Authorization: Bearer $SUMMARY_TOKEN" \
-     "https://kartuli-funnel.<subdomain>.workers.dev/summary?env=appstore"
+     "https://kartuli-funnel.ilmek-oyun.workers.dev/summary?env=appstore"
    ```
 
 Do not commit `.dev.vars` or the token. For a local worker:

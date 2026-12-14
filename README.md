@@ -2,7 +2,7 @@
 
 An iPhone app that teaches you to read Georgian, script first. The first real word is read about a minute in.
 
-Bundle `com.keremsekerci.kartuli`, team `Y2QMC43SDB`, minimum iOS 17. There is no account. Progress stays on the phone, with a copy in the learner's own iCloud. Anonymous usage counts can be sent to a small Cloudflare Worker when `KartuliFunnelEndpoint` is set; left empty, the app sends nothing. See `PRIVACY.md` and `telemetry-worker/README.md`.
+Bundle `com.keremsekerci.kartuli`, team `Y2QMC43SDB`, minimum iOS 17. There is no account. Progress stays on the phone, with a copy in the learner's own iCloud. Anonymous usage counts are sent to `https://kartuli-funnel.ilmek-oyun.workers.dev/e`. Clearing `KartuliFunnelEndpoint` turns that off. See `PRIVACY.md` and `telemetry-worker/README.md`.
 
 ## What this build does
 
@@ -50,7 +50,7 @@ xcodegen generate
 
 Logic that needs no Apple frameworks lives in `KartuliKit` (lesson data, name spelling, cellar scheduling, trace judging, and the anonymous count queue) and is covered by `swift test --package-path KartuliKit`.
 
-Anonymous counts: `Kartuli/Info.plist` key `KartuliFunnelEndpoint` is the full `https://…/e` URL. Empty means off. A DEBUG build does not send unless `KartuliFunnelDebug` is true (or the `kartuli.funnel.debug` default is set), and those events are marked `env=debug`. TestFlight is marked `env=testflight`. The worker, the D1 table and the deploy steps are in `telemetry-worker/`.
+Anonymous counts: `KartuliFunnelEndpoint` is `https://kartuli-funnel.ilmek-oyun.workers.dev/e`. Clearing that key turns sending off. A DEBUG build does not send unless `KartuliFunnelDebug` is true (or the `kartuli.funnel.debug` default is set), and those events are marked `env=debug`. TestFlight is marked `env=testflight`. The worker, the D1 table and the deploy steps are in `telemetry-worker/`.
 
 Fonts: Noto Serif Georgian and Space Grotesk, both under the SIL Open Font License (texts in `Kartuli/Fonts`).
 
