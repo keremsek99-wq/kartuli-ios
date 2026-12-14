@@ -64,7 +64,14 @@ Primary: Education. Secondary: Reference.
 Answer the questionnaire truthfully; the rating follows from it. One answer needs thought: the word list teaches "wine" and "beer" as vocabulary and the app's theme is a wine cellar, so "Alcohol, tobacco or drug use or references" should be "Infrequent/Mild", not "None". Everything else is "None" / "No".
 
 ## App privacy ("nutrition label")
-Data collection: **No, we do not collect data from this app.**
+For the 1.0.8 submission, answer **Yes, we collect data from this app.**
+
+- **Usage Data → Product Interaction.** Anonymous counts of what people do in the app (a lesson finished, the purchase screen opened, a purchase or restore). Not linked to the user's identity. Not used for tracking.
+- **Location → Coarse Location.** The region code from the device's language and region settings (such as US). Not GPS and not looked up from an IP address. Not linked to the user's identity. Not used for tracking.
+- Do not declare Device ID, User ID, or Advertising Data.
+- Tracking: **No.**
+
+The counts are posted to `https://kartuli-funnel.ilmek-oyun.workers.dev/e`. A report is the event name, the app version, that region code, the language the app is shown in, the UTC day, and whether the install is the App Store or TestFlight. A lesson event also has the lesson number. The purchase-screen event also has which part of the app opened it (a lesson, sentences, a sign round, or Profile). There is no device identifier and no user identifier. The policy text is `PRIVACY.md`.
 
 ## Price
 The app is free to download.
@@ -92,7 +99,7 @@ Kartuli teaches the Georgian alphabet, 78 words and 19 sentences. No account or 
 - Notifications: local only, to say that a jar is ready to open. The request appears after the first lesson is finished.
 - To reach the cellar quickly: finish lesson 1 (about three minutes). The jar opens the next day.
 - In-app purchase: one non-consumable, "Kartuli Full". The paywall appears when a locked lesson is tapped (lesson 4 on Home after finishing lesson 3) and from Profile. "Restore a purchase" is on the paywall.
-- All audio was generated with Azure AI Speech and is bundled in the app. Apart from StoreKit, the app makes no network requests.
+- All audio was generated with Azure AI Speech and is bundled in the app. StoreKit talks to the App Store for the purchase and restore. From version 1.0.8 the app also sends anonymous usage counts to our own server at `https://kartuli-funnel.ilmek-oyun.workers.dev/e`. A count is the event name, the app version, the region code from Settings, the app's language, the UTC day, and App Store or TestFlight. Lesson counts include the lesson number. The purchase screen count includes which part of the app opened it. There is no account, no device identifier, and no advertising identifier. Progress, the typed name, and voice recordings stay on the device (progress may also sit in the user's own iCloud, which we cannot read). Debug builds do not send these counts.
 
 ## Screenshots needed (not in this repository)
 iPhone 6.9-inch, 1320 × 2868 or 1290 × 2796, at least three. Suggested: the name screen, a lesson (read a word), the cellar, a sentence unit, Home with the lesson path.

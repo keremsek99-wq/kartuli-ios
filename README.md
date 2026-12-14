@@ -2,7 +2,7 @@
 
 An iPhone app that teaches you to read Georgian, script first. The first real word is read about a minute in.
 
-Bundle `com.keremsekerci.kartuli`, team `Y2QMC43SDB`, minimum iOS 17. There is no account and no backend; progress is kept on the phone.
+Bundle `com.keremsekerci.kartuli`, team `Y2QMC43SDB`, minimum iOS 17. There is no account. Progress stays on the phone, with a copy in the learner's own iCloud. Anonymous usage counts are sent to `https://kartuli-funnel.ilmek-oyun.workers.dev/e`. Clearing `KartuliFunnelEndpoint` turns that off. See `PRIVACY.md` and `telemetry-worker/README.md`.
 
 ## What this build does
 
@@ -48,7 +48,9 @@ brew install xcodegen
 xcodegen generate
 ```
 
-Logic that needs no Apple frameworks lives in `KartuliKit` (lesson data, name spelling, cellar scheduling, trace judging) and is covered by `swift test --package-path KartuliKit`.
+Logic that needs no Apple frameworks lives in `KartuliKit` (lesson data, name spelling, cellar scheduling, trace judging, and the anonymous count queue) and is covered by `swift test --package-path KartuliKit`.
+
+Anonymous counts: `KartuliFunnelEndpoint` is `https://kartuli-funnel.ilmek-oyun.workers.dev/e`. Clearing that key turns sending off. A DEBUG build does not send unless `KartuliFunnelDebug` is true (or the `kartuli.funnel.debug` default is set), and those events are marked `env=debug`. TestFlight is marked `env=testflight`. The worker, the D1 table and the deploy steps are in `telemetry-worker/`.
 
 Fonts: Noto Serif Georgian and Space Grotesk, both under the SIL Open Font License (texts in `Kartuli/Fonts`).
 
@@ -56,7 +58,7 @@ Fonts: Noto Serif Georgian and Space Grotesk, both under the SIL Open Font Licen
 
 Both workflows run on `macos-26` with Xcode 26.5.
 
-**CI** (`.github/workflows/ci.yml`) runs on pull requests and on pushes to `main`. It reads no secrets, runs the unit tests and compiles a Release build with signing off.
+**CI** (`.github/workflows/ci.yml`) runs on pull requests and on pushes to `main`. It reads no secrets, runs the unit tests and compiles a Release build with signing off. A second job, on Ubuntu, tests and type-checks the funnel worker.
 
 **TestFlight** (`.github/workflows/testflight.yml`) runs on pushes to `main` and on manual dispatch. If a secret is missing it still compiles an unsigned archive, lists what is missing and stops before upload.
 

@@ -22,6 +22,12 @@
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<!-- Anonymous counts. Empty disables sending. Set to the worker's https://…/e URL. -->
+	<key>KartuliFunnelEndpoint</key>
+	<string>https://kartuli-funnel.ilmek-oyun.workers.dev/e</string>
+	<!-- DEBUG builds send nothing unless this is true. -->
+	<key>KartuliFunnelDebug</key>
+	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>

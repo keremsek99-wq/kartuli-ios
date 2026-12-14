@@ -1,0 +1,112 @@
+/** Keep in step with FunnelEvent.allowedNames in KartuliKit/Sources/KartuliKit/Funnel.swift. */
+export const EVENT_NAMES = [
+  "first_launch",
+  "app_open",
+  "onboarding_done",
+  "lesson_completed",
+  "free_limit_reached",
+  "paywall_shown",
+  "buy_tapped",
+  "purchase_success",
+  "purchase_failed",
+  "purchase_cancelled",
+  "restore_tapped",
+  "restore_success",
+] as const;
+
+export const SOURCES = ["lesson", "phrase", "sign", "profile"] as const;
+export const ENVS = ["appstore", "testflight", "debug"] as const;
+
+export const MAX_EVENTS = 20;
+export const MAX_BODY_BYTES = 8192;
+export const LESSON_MIN = 1;
+export const LESSON_MAX = 64;
+
+const NAMES = new Set<string>(EVENT_NAMES);
+const SOURCE_SET = new Set<string>(SOURCES);
+const ENV_SET = new Set<string>(ENVS);
+const VERSION = /^[0-9A-Za-z._-]{1,20}$/;
+const REGION = /^[A-Z]{2}$/;
+const LANG = /^[a-z]{2,3}$/;
+
+export type IngestEvent = {
+  name: string;
+  version: string;
+  region: string;
+  lang: string;
+  env: string;
+  day: string;
+  /** 0 when this event has no lesson. */
+  lesson: number;
+  /** Empty when this event has no paywall source. */
+  source: string;
+};
+
+export type ParseResult = { ok: true; events: IngestEvent[] } | { ok: false };
+
+export function parseBatch(value: unknown): ParseResult {
+  if (!isRecord(value) || !Array.isArray(value.events) || value.events.length > MAX_EVENTS) {
+    return { ok: false };
+  }
+  const events: IngestEvent[] = [];
+  for (const item of value.events) {
+    const parsed = parseEvent(item);
+    if (parsed) events.push(parsed);
+  }
+  return { ok: true, events };
+}
+
+export function validEnv(value: string): boolean {
+  return ENV_SET.has(value);
+}
+
+export function validVersion(value: string): boolean {
+  return VERSION.test(value);
+}
+
+function parseEvent(value: unknown): IngestEvent | null {
+  if (!isRecord(value)) return null;
+  const name = value.name;
+  const version = value.version;
+  const region = value.region;
+  const lang = value.lang;
+  const env = value.env;
+  const day = value.day;
+  if (typeof name !== "string" || !NAMES.has(name)) return null;
+  if (typeof version !== "string" || !VERSION.test(version)) return null;
+  if (typeof region !== "string" || !REGION.test(region)) return null;
+  if (typeof lang !== "string" || !LANG.test(lang)) return null;
+  if (typeof env !== "string" || !ENV_SET.has(env)) return null;
+  if (typeof day !== "string" || !isDay(day)) return null;
+
+  const lessonPresent = "lesson" in value;
+  const sourcePresent = "source" in value;
+  if (name === "lesson_completed") {
+    if (!lessonPresent || sourcePresent) return null;
+    const lesson = value.lesson;
+    if (typeof lesson !== "number" || !Number.isInteger(lesson) || lesson < LESSON_MIN || lesson > LESSON_MAX) {
+      return null;
+    }
+    return { name, version, region, lang, env, day, lesson, source: "" };
+  }
+  if (name === "paywall_shown") {
+    if (lessonPresent || !sourcePresent) return null;
+    const source = value.source;
+    if (typeof source !== "string" || !SOURCE_SET.has(source)) return null;
+    return { name, version, region, lang, env, day, lesson: 0, source };
+  }
+  if (lessonPresent || sourcePresent) return null;
+  return { name, version, region, lang, env, day, lesson: 0, source: "" };
+}
+
+export function isDay(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const [year, month, day] = value.split("-").map(Number);
+  if (year < 2024 || year > 2100) return false;
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}

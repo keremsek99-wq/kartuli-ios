@@ -62,6 +62,7 @@ final class Store: ObservableObject {
 
     func buy() async {
         guard let product, phase != .purchasing else { return }
+        Telemetry.record(.buyTapped)
         phase = .purchasing
         do {
             switch try await product.purchase() {
@@ -70,18 +71,22 @@ final class Store: ObservableObject {
                     await transaction.finish()
                     await refreshOwned()
                     phase = .ready
+                    Telemetry.record(.purchaseSuccess)
                 } else {
                     phase = .failed(String(localized: "The purchase could not be verified."))
+                    Telemetry.record(.purchaseFailed)
                 }
             case .pending:
                 phase = .pending
             case .userCancelled:
                 phase = .ready
+                Telemetry.record(.purchaseCancelled)
             @unknown default:
                 phase = .ready
             }
         } catch {
             phase = .failed(String(localized: "The purchase did not go through. You have not been charged."))
+            Telemetry.record(.purchaseFailed)
         }
     }
 
