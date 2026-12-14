@@ -1,0 +1,116 @@
+# Kartuli funnel counts
+
+Anonymous aggregate counters for the Kartuli iPhone app. The worker adds up reports. It does not store a person, a device, or an IP address.
+
+This folder is not deployed by CI. Deploy it yourself when you want the counts.
+
+## What gets stored
+
+One D1 row per combination of:
+
+| Column | Meaning |
+|---|---|
+| `name` | Event name, from the allow-list below |
+| `version` | App marketing version, such as `1.0.8` |
+| `region` | Two-letter region code from the language settings, or `ZZ` |
+| `lang` | UI language subtag, such as `en`. The app ships `en`, `de`, `es`, `it`, `ru`, `tr`, and `uk` |
+| `env` | `appstore`, `testflight`, or `debug` |
+| `day` | UTC calendar day, `yyyy-MM-dd` |
+| `lesson` | Lesson number for `lesson_completed`, otherwise `0` |
+| `source` | `lesson`, `phrase`, `sign`, or `profile` for `paywall_shown`, otherwise empty |
+| `n` | How many reports fell in that bucket |
+
+A report that does not match the allow-list is ignored. Fields other than the ones above are ignored, so a client bug cannot start storing an identifier.
+
+The connecting IP is hashed and used only as an in-memory rate-limit key (120 requests a minute per address, per isolate). It is not written to D1 and not written to the worker log. The log line for a successful post is `{"msg":"ingest","accepted":N}`.
+
+## Endpoints
+
+`POST /e`
+
+```json
+{
+  "events": [
+    {
+      "name": "lesson_completed",
+      "version": "1.0.8",
+      "region": "US",
+      "lang": "en",
+      "env": "appstore",
+      "day": "2026-12-14",
+      "lesson": 3
+    }
+  ]
+}
+```
+
+At most 20 events, and at most 8 KB. `Content-Type` must be `application/json`. A well-formed batch returns `200` and `{"accepted": N}` where N is how many events were counted. Invalid events inside an otherwise well-formed batch are skipped. Malformed JSON returns `400`. A flood returns `429`.
+
+`GET /summary`
+
+Requires `Authorization: Bearer <SUMMARY_TOKEN>`. The token is a Worker secret. It is not in this repo.
+
+```json
+{ "funnel": [ { "name": "lesson_completed", "lesson": 1, "env": "appstore", "n": 40 } ] }
+```
+
+Query `env=appstore` to drop TestFlight and debug. Query `version=1.0.8` to one version. `detail=1` returns the separate region, language, version and day buckets (up to 2000 rows) instead of the rolled-up funnel.
+
+`GET /health` returns `{"ok":true}` and no counts.
+
+## Events
+
+Same list as `FunnelEvent.allowedNames` in `KartuliKit/Sources/KartuliKit/Funnel.swift`:
+
+- `first_launch`
+- `app_open`
+- `onboarding_done`
+- `lesson_completed` (requires `lesson`, 1 through 64)
+- `free_limit_reached`
+- `paywall_shown` (requires `source`: `lesson`, `phrase`, `sign`, or `profile`)
+- `buy_tapped`
+- `purchase_success`
+- `purchase_failed`
+- `purchase_cancelled`
+- `restore_tapped`
+- `restore_success`
+
+On the phone, `first_launch`, `onboarding_done`, `free_limit_reached`, and each lesson number are queued once per install. `app_open` is queued once per UTC day. The others are queued every time. Erasing progress does not reset those once-per-install flags.
+
+## Deploy
+
+1. `cd telemetry-worker && npm ci`
+2. `npx wrangler login`
+3. `npx wrangler d1 create kartuli-funnel`
+4. Replace `database_id` in `wrangler.toml` with the id that command prints. The committed value is a placeholder, not a database.
+5. `npx wrangler d1 migrations apply kartuli-funnel --remote`
+6. Choose a long random token and set it without writing it into the repo:
+
+   ```bash
+   npx wrangler secret put SUMMARY_TOKEN
+   ```
+
+7. `npx wrangler deploy`
+8. In `Kartuli/Info.plist`, set `KartuliFunnelEndpoint` to the ingest URL, for example `https://kartuli-funnel.<subdomain>.workers.dev/e`. It must be `https`. Leave it empty to keep the app from sending anything.
+9. Read the App Store funnel:
+
+   ```bash
+   curl -sS -H "Authorization: Bearer $SUMMARY_TOKEN" \
+     "https://kartuli-funnel.<subdomain>.workers.dev/summary?env=appstore"
+   ```
+
+Do not commit `.dev.vars` or the token. For a local worker:
+
+```bash
+echo 'SUMMARY_TOKEN=local-dev-only' > .dev.vars
+npx wrangler d1 migrations apply kartuli-funnel --local
+npx wrangler dev
+```
+
+`npm test` checks validation, the rate limit, and the token compare. `npm run check` regenerates `worker-configuration.d.ts` (gitignored) and type-checks the worker.
+
+D1's free allocation covers this. Rows are counters, not one row per report.
+
+## Limits
+
+Anyone who can see the ingest URL can post counts. The app has to contain that URL, so the totals can be inflated. The rate limit only slows that down. There is no client secret: a secret shipped in the app is not a secret, and a per-install id is what this design does not collect. Read the numbers as a rough funnel, and keep `env=testflight` and `env=debug` out of the App Store total (`?env=appstore`).

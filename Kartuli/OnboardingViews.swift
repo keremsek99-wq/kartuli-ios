@@ -149,6 +149,7 @@ struct NameView: View {
                 PrimaryButton(title: "Start lesson 1") {
                     focused = false
                     model.saved.name = name.trimmingCharacters(in: .whitespaces)
+                    Telemetry.record(.onboardingDone)
                     model.route = .lesson(1)
                 }
             }

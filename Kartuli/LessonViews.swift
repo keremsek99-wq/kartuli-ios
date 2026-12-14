@@ -144,7 +144,12 @@ struct LessonView: View {
                             WinStep(lesson: lesson) {
                                 // Only a first pass seals a jar; playing a lesson again goes straight home.
                                 let fresh = lesson.id == model.saved.completedLessons + 1
+                                let reachedFreeLimit = fresh && lesson.id == Access.freeLessons && !model.isPremium
                                 model.finish(lesson)
+                                if fresh {
+                                    Telemetry.record(.lessonCompleted(lesson.id))
+                                    if reachedFreeLimit { Telemetry.record(.freeLimitReached) }
+                                }
                                 // The sealed screen exists to ask about reminders once, right after a win.
                                 // When that is settled, the win screen already says the words are sealed.
                                 if fresh && model.remindersAllowed == nil {

@@ -10,13 +10,19 @@ struct HomeView: View {
     @State private var showTable = false
     @State private var showLetters = false
     @State private var showPaywall = false
+    @State private var paywallSource = FunnelSource.lesson
     @State private var lockedTap: Int?
     @State private var showFinishedSigns = false
     @State private var showFinishedPhrases = false
 
     /// Open a paid part of the app, or the paywall when it is not owned yet.
-    private func go(_ route: AppModel.Route, free: Bool) {
-        if free || model.isPremium { model.route = route } else { showPaywall = true }
+    private func go(_ route: AppModel.Route, free: Bool, source: String) {
+        if free || model.isPremium {
+            model.route = route
+        } else {
+            paywallSource = source
+            showPaywall = true
+        }
     }
 
     var body: some View {
@@ -86,7 +92,7 @@ struct HomeView: View {
                 .environmentObject(model)
         }
         .sheet(isPresented: $showPaywall) {
-            PaywallView()
+            PaywallView(source: paywallSource)
                 .environmentObject(model)
         }
         .sheet(isPresented: $showLetters) {
@@ -305,7 +311,7 @@ struct HomeView: View {
                             Button {
                                 Haptic.tap()
                                 if finished || next {
-                                    go(.lesson(lesson.id), free: model.canOpen(lessonID: lesson.id))
+                                    go(.lesson(lesson.id), free: model.canOpen(lessonID: lesson.id), source: FunnelSource.lesson)
                                 } else {
                                     withAnimation(.easeInOut(duration: 0.2)) { lockedTap = lesson.id }
                                 }
@@ -383,7 +389,7 @@ struct HomeView: View {
         if let next = model.nextLesson {
             Button {
                 Haptic.tap()
-                go(.lesson(next.id), free: model.canOpen(lessonID: next.id))
+                go(.lesson(next.id), free: model.canOpen(lessonID: next.id), source: FunnelSource.lesson)
             } label: {
                 HStack(spacing: 12) {
                     if !model.canOpen(lessonID: next.id) {
@@ -467,7 +473,7 @@ struct HomeView: View {
                 Button {
                     guard open else { return }
                     Haptic.tap()
-                    go(.signs(round.id), free: Access.isFree(signRoundID: round.id))
+                    go(.signs(round.id), free: Access.isFree(signRoundID: round.id), source: FunnelSource.sign)
                 } label: {
                     HStack(spacing: 12) {
                         Image(systemName: open && !paid ? "signpost.right.fill" : "lock.fill")
@@ -528,7 +534,7 @@ struct HomeView: View {
                 Button {
                     guard open else { return }
                     Haptic.tap()
-                    go(.phrases(unit.id), free: Access.isFree(phraseUnitID: unit.id))
+                    go(.phrases(unit.id), free: Access.isFree(phraseUnitID: unit.id), source: FunnelSource.phrase)
                 } label: {
                     HStack(spacing: 12) {
                         Image(systemName: finished ? "checkmark" : (open && !paid ? "text.bubble.fill" : "lock.fill"))

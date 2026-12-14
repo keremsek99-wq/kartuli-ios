@@ -3,9 +3,12 @@ import KartuliKit
 
 /// One price, one payment, said plainly. No timer, no fake discount, and the way out is always visible.
 struct PaywallView: View {
+    /// lesson, phrase, sign, or profile: which part of the app opened this sheet.
+    var source: String = FunnelSource.lesson
     @EnvironmentObject private var model: AppModel
     @Environment(\.dismiss) private var dismiss
     @State private var restoring = false
+    @State private var counted = false
 
     var body: some View {
         let store = model.store
@@ -76,6 +79,11 @@ struct PaywallView: View {
         }
         .task {
             if store.product == nil { await store.loadProduct() }
+        }
+        .onAppear {
+            guard !counted else { return }
+            counted = true
+            Telemetry.record(.paywallShown(source))
         }
     }
 

@@ -1,12 +1,27 @@
 # Kartuli: privacy policy
 
-Last updated: 9 December 2026
+Last updated: 14 December 2026
 
 Kartuli is an app for learning to read and speak Georgian. It is built so that it has no need of your personal data.
 
 ## What the app collects
 
-Nothing. Kartuli has no accounts, no analytics, no advertising and no third-party tracking code. It does not send your progress, your name or anything else about you to us or to anyone else. From version 1.0.5 a copy of your progress is kept in your own iCloud account (see below); we cannot read it.
+Kartuli has no accounts, no advertising and no third-party tracking code. It does not send your progress, your name, a device identifier, or anything else that could identify you.
+
+From version 1.0.8 the app can send anonymous usage counts, so it is possible to see, in total, how many people finish the free lessons and how many reach the purchase screen. A count is not tied to a person. Each report contains only:
+
+- what happened, from a fixed list (for example a lesson was finished, or the purchase screen was opened)
+- the app version
+- the region code from the device's language and region settings, such as "US" — not a precise location, and not from GPS
+- the language the app is shown in
+- for a lesson, its number
+- for the purchase screen, which part of the app opened it (a lesson, sentences, a sign round, or Profile)
+- the calendar day, in UTC
+- whether the install is from the App Store or TestFlight (a debug build is marked as such, and debug builds do not send unless that is turned on)
+
+There is no user or device identifier and no advertising identifier. The reports are not linked to a person. They go to our own server, not to an analytics company. If that server's address is not set in the app, nothing is sent. A report that could not be sent stays on the phone until it can, and it is only another copy of the same coarse count.
+
+From version 1.0.5 a copy of your progress is kept in your own iCloud account (see below); we cannot read it.
 
 ## What stays on your device, and in your iCloud
 
@@ -14,10 +29,13 @@ Nothing. Kartuli has no accounts, no analytics, no advertising and no third-part
 - **A copy in your iCloud (version 1.0.5 and later).** If you are signed in to iCloud, the app also keeps a copy of the same progress and name in your own iCloud key-value storage, so a reinstall or a new iPhone can carry on where you stopped. Apple stores it in your iCloud account; we have no access to it. Deleting the app does not delete this copy; "Erase progress and start over" replaces it with an empty one. You can also turn iCloud off for Kartuli in your iPhone's iCloud settings.
 - **Voice takes.** In the cellar you can choose to record yourself saying a word so you can hear it next to the Georgian voice. The take is a temporary file on your device. It is never uploaded, and it is erased when you move to the next word and when you close the jar. The microphone is used only while you are recording, and only if you tap the record button and allow it.
 - **Reminders.** If you allow notifications, the app schedules them on your device to tell you when a jar is ready to open. No server is involved.
+- **Anonymous counts not yet sent.** A short queue of the usage counts described above, and a note of which ones this install has already recorded, so the same install is not counted twice. This stays in the app's own storage on the device. It is not copied to iCloud. "Erase progress and start over" does not delete it; deleting the app does.
 
 ## Purchases
 
 The one-time purchase is handled by Apple. Kartuli learns only whether the purchase is owned on your Apple account; it never sees your payment details and stores nothing about the purchase outside your device.
+
+The anonymous counts above can include that the purchase screen was opened, that its button was tapped, and that a purchase succeeded, failed, was cancelled, or that a previous purchase was restored. They do not include the price, the receipt, or the Apple account.
 
 ## Audio
 
@@ -25,7 +43,7 @@ The Georgian audio in the app was generated ahead of time with a speech synthesi
 
 ## Children
 
-Kartuli does not knowingly collect data from anyone, including children.
+Kartuli does not collect information that identifies anyone, including children.
 
 ## Changes
 
