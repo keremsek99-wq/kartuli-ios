@@ -214,6 +214,16 @@ final class AppModel: ObservableObject {
 
     var ownedLetters: [String] { Curriculum.lettersOwned(afterLessons: saved.completedLessons) }
 
+    /// kartuli://january, the App Store event's link: Home, where the January card is. A lesson left this way keeps
+    /// its step (it is kept whenever the app leaves the screen); someone still in the first screens stays there.
+    func open(_ url: URL) {
+        guard url.scheme == "kartuli" else { return }
+        switch route {
+        case .welcome, .why, .name: return
+        default: route = .home
+        }
+    }
+
     var nextLesson: Lesson? { Curriculum.lesson(saved.completedLessons + 1) }
 
     var nameGlyphs: [String] {

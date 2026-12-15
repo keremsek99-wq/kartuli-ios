@@ -84,6 +84,9 @@ class Client:
             try:
                 errors = json.loads(detail).get("errors", [])
                 detail = "; ".join(f"{e.get('title')}: {e.get('detail')}" for e in errors)
+                related = [a for e in errors for v in ((e.get("meta") or {}).get("associatedErrors") or {}).values() for a in v]
+                if related:
+                    detail += " | " + "; ".join(f"{a.get('code')}: {a.get('detail')}" for a in related)
             except ValueError:
                 pass
             raise SystemExit(f"App Store Connect API {method} {urllib.parse.urlparse(url).path} failed ({error.code}): {detail}")

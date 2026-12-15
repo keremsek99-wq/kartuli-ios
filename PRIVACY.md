@@ -1,6 +1,6 @@
 # Kartuli: privacy policy
 
-Last updated: 14 December 2026
+Last updated: 15 December 2026
 
 Kartuli is an app for learning to read and speak Georgian. It is built so that it has no need of your personal data.
 
@@ -8,7 +8,7 @@ Kartuli is an app for learning to read and speak Georgian. It is built so that i
 
 Kartuli has no accounts, no advertising and no third-party tracking code. It does not send your progress, your name, a device identifier, or anything else that could identify you.
 
-From version 1.0.8 the app can send anonymous usage counts, so it is possible to see, in total, how many people finish the free lessons and how many reach the purchase screen. A count is not tied to a person. Each report contains only:
+From version 1.0.7 the app can send anonymous usage counts, so it is possible to see, in total, how many people finish the free lessons and how many reach the purchase screen. A count is not tied to a person. Each report contains only:
 
 - what happened, from a fixed list (for example a lesson was finished, or the purchase screen was opened)
 - the app version

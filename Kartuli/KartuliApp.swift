@@ -10,6 +10,7 @@ struct KartuliApp: App {
             RootView()
                 .environmentObject(model)
                 .preferredColorScheme(.dark)
+                .onOpenURL { model.open($0) }
         }
     }
 }
