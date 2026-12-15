@@ -6,6 +6,17 @@
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
 	<string>Kartuli</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.keremsekerci.kartuli</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>kartuli</string>
+			</array>
+		</dict>
+	</array>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -21,6 +32,12 @@
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<!-- Anonymous counts. Empty disables sending. Set to the worker's https://…/e URL. -->
+	<key>KartuliFunnelEndpoint</key>
+	<string>https://kartuli-funnel.ilmek-oyun.workers.dev/e</string>
+	<!-- DEBUG builds send nothing unless this is true. -->
+	<key>KartuliFunnelDebug</key>
 	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>

@@ -10,14 +10,24 @@ struct KartuliApp: App {
             RootView()
                 .environmentObject(model)
                 .preferredColorScheme(.dark)
+                .onOpenURL { model.open($0) }
         }
     }
 }
 
 struct RootView: View {
     @EnvironmentObject private var model: AppModel
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
+        content
+            .task { Telemetry.noteActive() }
+            .onChange(of: scenePhase) { _, phase in
+                if phase == .active { Telemetry.noteActive() }
+            }
+    }
+
+    @ViewBuilder private var content: some View {
         #if DEBUG
         if UserDefaults.standard.string(forKey: "demoScreen") == "widget" {
             WidgetGalleryView()

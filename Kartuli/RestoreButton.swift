@@ -20,10 +20,12 @@ struct RestorePurchaseButton: View {
 
     var body: some View {
         Button {
+            Telemetry.record(.restoreTapped)
             busy = true
             working = true
             Task {
                 let result = await model.store.restore()
+                if result == .restored { Telemetry.record(.restoreSuccess) }
                 working = false
                 if result == .cancelled {
                     busy = false

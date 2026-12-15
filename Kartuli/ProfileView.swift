@@ -240,7 +240,7 @@ struct ProfileView: View {
         }
         .task { await model.refreshReminderState() }
         .sheet(isPresented: $showPaywall) {
-            PaywallView()
+            PaywallView(source: FunnelSource.profile)
                 .environmentObject(model)
         }
         .confirmationDialog("Erase every letter, word and qvevri?", isPresented: $confirmErase, titleVisibility: .visible) {
