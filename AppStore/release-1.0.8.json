@@ -2,7 +2,7 @@
   "version": "1.0.8",
   "copyFrom": "1.0.7",
   "afterVersionLive": "1.0.7",
-  "build": "TBD",
+  "build": "6001",
   "screenshotDisplayType": "APP_IPHONE_61",
   "submit": true,
   "localizations": {
