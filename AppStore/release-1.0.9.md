@@ -1,6 +1,6 @@
 # 1.0.9 store page: the app becomes Kvi
 
-Spec: `release-1.0.9.json`. It is a draft: `"submit": false`, and the screenshots are still the 1.0.8 folders until the new set is generated.
+Spec: `release-1.0.9.json`. It is a draft: `"submit": false`. Screenshots come from `AppStore/screenshots/v4/<lang>` (7 frames, made by `v4.py` from the CI simulator screenshots).
 
 ## Why the name changes
 
@@ -35,5 +35,5 @@ New keyword fields are set for en-US, tr, ru, de-DE and uk. Words that moved int
 ## Before submitting
 
 1. Build: 6201 (TestFlight, 1.0.9 from `feature/learning-plan`) or a later one from main after the merge.
-2. Replace the screenshot folders with the new Çurçhela set once it is approved.
+2. Screenshots: `v4/` (done). If the app screens change before release, run `v4.py` again on the new shots.
 3. Run the dry run (`asc/release-1.0.9-dry`), then set `"submit": true` with Kerem's approval.
