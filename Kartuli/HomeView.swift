@@ -10,6 +10,7 @@ struct HomeView: View {
     @State private var showTable = false
     @State private var showLetters = false
     @State private var showPaywall = false
+    @State private var showSayIt = false
     @State private var paywallSource = FunnelSource.lesson
     @State private var lockedTap: Int?
     @State private var showFinishedSigns = false
@@ -48,6 +49,9 @@ struct HomeView: View {
                             playButton
                             cellarRow(ready: ready)
                         }
+                        if SayItToday.words.contains(where: { (SayItToday.readable(after: $0) ?? 0) > model.saved.completedLessons }) {
+                            sayItRow
+                        }
                         if model.remindersAllowed == nil && !model.saved.jars.isEmpty {
                             reminderCard
                         }
@@ -75,6 +79,7 @@ struct HomeView: View {
             case "profile": showOptions = true
             case "table": showTable = true
             case "letters": showLetters = true
+            case "sayit": showSayIt = true
             default: break
             }
             model.demoSheet = nil
@@ -97,6 +102,10 @@ struct HomeView: View {
         }
         .sheet(isPresented: $showLetters) {
             LettersView()
+                .environmentObject(model)
+        }
+        .sheet(isPresented: $showSayIt) {
+            SayItView()
                 .environmentObject(model)
         }
     }
@@ -450,6 +459,41 @@ struct HomeView: View {
             .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(ready > 0 ? Palette.amber : Color.clear, lineWidth: 2.5))
         }
         .buttonStyle(.plain)
+    }
+
+    /// Words to say on the first day, heard before they can be read. Free, and gone once every one is readable.
+    private var sayItRow: some View {
+        Button {
+            Haptic.tap()
+            showSayIt = true
+        } label: {
+            HStack(spacing: 12) {
+                Image(systemName: "speaker.wave.2.fill")
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(Palette.night)
+                    .frame(width: 38, height: 38)
+                    .background(Circle().fill(Palette.sky))
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("Say it today")
+                        .font(Typo.display(16))
+                        .foregroundStyle(Palette.text)
+                    Text(verbatim: "გამარჯობა · მადლობა · გაუმარჯოს")
+                        .font(Typo.georgian(13, weight: 600))
+                        .foregroundStyle(Palette.muted)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
+                }
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(Palette.sky)
+            }
+            .padding(.horizontal, 12)
+            .frame(height: 58)
+            .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Palette.cellar))
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel("Say it today: ten words to use before you can read them")
     }
 
     /// Open sign rounds and the next one to come.

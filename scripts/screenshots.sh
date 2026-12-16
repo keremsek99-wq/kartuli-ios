@@ -16,7 +16,7 @@ xcrun simctl bootstatus "$UDID" -b
 xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
 xcrun simctl install "$UDID" "$APP"
 
-SCREENS="welcome name home lesson phrases signs paywall cellar profile table letters widget lessonwin continue locked januarysoon january januarydone"
+SCREENS="welcome name home lesson phrases signs paywall cellar profile table letters widget lessonwin continue locked januarysoon january januarydone plan sayit"
 for LANG in en tr ru it es de uk; do
   case "$LANG" in
     en) LOCALE=en_US; NAME=Nino ;;
@@ -36,6 +36,9 @@ for LANG in en tr ru it es de uk; do
     [ "$SCREEN" = januarysoon ] && LESSONS=5
     [ "$SCREEN" = january ] && LESSONS=3
     [ "$SCREEN" = januarydone ] && LESSONS=11
+    # The plan comes right after lesson 1; Say it today shows one word already readable after lesson 3.
+    [ "$SCREEN" = plan ] && LESSONS=1
+    [ "$SCREEN" = sayit ] && LESSONS=3
     xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
     xcrun simctl launch "$UDID" "$BUNDLE" \
       -AppleLanguages "($LANG)" -AppleLocale "$LOCALE" \

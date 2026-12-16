@@ -14,7 +14,7 @@ export const EVENT_NAMES = [
   "restore_success",
 ] as const;
 
-export const SOURCES = ["lesson", "phrase", "sign", "profile"] as const;
+export const SOURCES = ["lesson", "phrase", "sign", "profile", "plan", "say"] as const;
 export const ENVS = ["appstore", "testflight", "debug"] as const;
 
 export const MAX_EVENTS = 20;

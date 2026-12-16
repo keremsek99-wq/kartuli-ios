@@ -49,6 +49,18 @@ test("a lesson and a paywall keep only their own dimensions", () => {
   assert.equal(JSON.stringify(parsed.events).includes("idfa"), false);
 });
 
+test("the plan after lesson 1 and Say it today are paywall sources (1.0.9)", () => {
+  const parsed = parseBatch({
+    events: [
+      { ...base, version: "1.0.9", name: "paywall_shown", source: "plan" },
+      { ...base, version: "1.0.9", name: "paywall_shown", source: "say" },
+    ],
+  });
+  assert.equal(parsed.ok, true);
+  if (!parsed.ok) return;
+  assert.deepEqual(parsed.events.map((event) => event.source), ["plan", "say"]);
+});
+
 test("invalid events are skipped and a broken batch is refused", () => {
   const parsed = parseBatch({
     events: [

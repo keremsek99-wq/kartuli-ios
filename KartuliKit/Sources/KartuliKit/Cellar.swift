@@ -8,14 +8,18 @@ public struct Jar: Codable, Identifiable, Hashable, Sendable {
     public var sealedAt: Date
     public var restDays: Int
     public var served: Bool
+    /// Served jars only: how many tastings after the table are done. nil on jars served before tastings
+    /// existed, which still owe the first one.
+    public var tasted: Int?
 
-    public init(id: String, label: String, words: [Word], sealedAt: Date, restDays: Int = 1, served: Bool = false) {
+    public init(id: String, label: String, words: [Word], sealedAt: Date, restDays: Int = 1, served: Bool = false, tasted: Int? = nil) {
         self.id = id
         self.label = label
         self.words = words
         self.sealedAt = sealedAt
         self.restDays = restDays
         self.served = served
+        self.tasted = tasted
     }
 }
 
@@ -29,19 +33,48 @@ public enum Cellar {
     /// Rest intervals in days. A jar opened correctly at the last interval goes to the table.
     public static let ladder: [Int] = [1, 2, 4]
 
+    /// After the table, days until each tasting. A week of reviews makes words stick for a week; to last a month
+    /// they have to come back later too. Words stay on the table (and counted) whatever a tasting shows.
+    public static let tastings: [Int] = [10, 30]
+
+    /// Days a served jar rests before its next tasting, or nil when it owes none.
+    public static func tastingRest(of jar: Jar) -> Int? {
+        guard jar.served else { return nil }
+        guard let done = jar.tasted else { return tastings.first }
+        return done < tastings.count ? jar.restDays : nil
+    }
+
+    /// When the jar is next opened, or nil for a jar with nothing left to open.
+    public static func due(of jar: Jar, unit: TimeInterval = 86_400) -> Date? {
+        let rest = jar.served ? tastingRest(of: jar) : jar.restDays
+        return rest.map { jar.sealedAt.addingTimeInterval(Double($0) * unit) }
+    }
+
     /// `unit` is the length of one "day" in seconds, so testers can shorten it.
+    /// A served jar reads as served until a tasting is due.
     public static func status(of jar: Jar, now: Date, unit: TimeInterval = 86_400) -> JarStatus {
-        if jar.served { return .served }
-        let due = jar.sealedAt.addingTimeInterval(Double(jar.restDays) * unit)
+        guard let due = due(of: jar, unit: unit) else { return .served }
         if now >= due { return .ready }
+        if jar.served { return .served }
         let left = Int((due.timeIntervalSince(now) / unit).rounded(.up))
         return .resting(unitsLeft: max(1, left))
     }
 
     /// Opening with no help: success climbs the ladder or serves the jar, a miss reseals it for one day.
+    /// A served jar is tasted: success moves it to the next tasting, a miss brings it back tomorrow.
     public static func opened(_ jar: Jar, success: Bool, now: Date) -> Jar {
         var next = jar
         next.sealedAt = now
+        if jar.served {
+            let done = jar.tasted ?? 0
+            next.tasted = success ? done + 1 : done
+            if !success {
+                next.restDays = ladder[0]
+            } else if done + 1 < tastings.count {
+                next.restDays = tastings[done + 1]
+            }
+            return next
+        }
         guard success else {
             next.restDays = ladder[0]
             return next
@@ -50,6 +83,8 @@ public enum Cellar {
             next.restDays = ladder[index + 1]
         } else {
             next.served = true
+            next.tasted = 0
+            next.restDays = tastings[0]
         }
         return next
     }

@@ -1823,13 +1823,13 @@
   "Diese %lld Wörter kommen morgen zur Wiederholung ohne Hilfen zurück. So bleiben sie hängen.",
   "Ці слова (%lld) повернуться завтра на повторення без підказок. Так вони й запам'ятовуються."
  ],
- "Each lesson's words rest here, then come back for a review: after a day, then two, then four. Words you remember three times go to your table.": [
-  "Her dersin kelimeleri burada dinlenir, sonra tekrar için geri gelir: bir gün, sonra iki, sonra dört gün sonra. Üç kez hatırladığın kelimeler sofrana geçer.",
-  "Слова каждого урока настаиваются здесь и возвращаются на повторение: через день, потом через два, потом через четыре. Слова, которые ты вспомнишь трижды, переходят на твой стол.",
-  "Le parole di ogni lezione riposano qui e tornano per un ripasso: dopo un giorno, poi due, poi quattro. Quelle che ricordi tre volte passano sulla tua tavola.",
-  "Las palabras de cada lección reposan aquí y vuelven para un repaso: al cabo de un día, luego dos, luego cuatro. Las que recuerdas tres veces pasan a tu mesa.",
-  "Die Wörter jeder Lektion ruhen hier und kommen zur Wiederholung zurück: nach einem Tag, dann nach zwei, dann nach vier. Wörter, die du dreimal weißt, kommen auf deine Tafel.",
-  "Слова кожного уроку настоюються тут і повертаються на повторення: через день, потім через два, потім через чотири. Слова, які ти пригадаєш тричі, переходять на твій стіл."
+ "Each lesson's words rest here, then come back for a review: after a day, then two, then four. Words you remember three times go to your table, and are tasted once more after 10 days and after a month.": [
+  "Her dersin kelimeleri burada dinlenir, sonra tekrar için geri gelir: bir gün, sonra iki, sonra dört gün sonra. Üç kez hatırladığın kelimeler sofrana geçer; 10 gün ve bir ay sonra birer kez daha tadılır.",
+  "Слова каждого урока настаиваются здесь и возвращаются на повторение: через день, потом через два, потом через четыре. Слова, которые ты вспомнишь трижды, переходят на твой стол, а через 10 дней и через месяц их пробуют ещё раз.",
+  "Le parole di ogni lezione riposano qui e tornano per un ripasso: dopo un giorno, poi due, poi quattro. Quelle che ricordi tre volte passano sulla tua tavola e vengono assaggiate ancora una volta dopo 10 giorni e dopo un mese.",
+  "Las palabras de cada lección reposan aquí y vuelven para un repaso: al cabo de un día, luego dos, luego cuatro. Las que recuerdas tres veces pasan a tu mesa y se vuelven a probar a los 10 días y al cabo de un mes.",
+  "Die Wörter jeder Lektion ruhen hier und kommen zur Wiederholung zurück: nach einem Tag, dann nach zwei, dann nach vier. Wörter, die du dreimal weißt, kommen auf deine Tafel und werden nach 10 Tagen und nach einem Monat noch einmal gekostet.",
+  "Слова кожного уроку настоюються тут і повертаються на повторення: через день, потім через два, потім через чотири. Слова, які ти пригадаєш тричі, переходять на твій стіл, а через 10 днів і через місяць їх куштують ще раз."
  ],
  "Words you have learned: each one recalled with no hints in three reviews in a row. The more you learn, the better your seat.": [
   "Öğrendiğin kelimeler: her biri art arda üç tekrarda ipucusuz hatırlandı. Ne kadar çok öğrenirsen yerin o kadar iyi olur.",
@@ -1902,5 +1902,285 @@
   "Empieza el 1 de enero",
   "Beginnt am 1. Januar",
   "Почнеться 1 січня"
+ ],
+ "Your plan": [
+  "Planın",
+  "Твой план",
+  "Il tuo piano",
+  "Tu plan",
+  "Dein Plan",
+  "Твій план"
+ ],
+ "What brings you to Georgian?": [
+  "Seni Gürcüceye ne getirdi?",
+  "Что привело тебя к грузинскому?",
+  "Cosa ti porta al georgiano?",
+  "¿Qué te trae al georgiano?",
+  "Was bringt dich zum Georgischen?",
+  "Що привело тебе до грузинської?"
+ ],
+ "Start my plan": [
+  "Planıma başla",
+  "Начать мой план",
+  "Inizia il mio piano",
+  "Empezar mi plan",
+  "Meinen Plan starten",
+  "Почати мій план"
+ ],
+ "1 lesson a day": [
+  "Günde 1 ders",
+  "1 урок в день",
+  "1 lezione al giorno",
+  "1 lección al día",
+  "1 Lektion am Tag",
+  "1 урок на день"
+ ],
+ "%lld lessons a day": [
+  "Günde %lld ders",
+  "%lld урока в день",
+  "%lld lezioni al giorno",
+  "%lld lecciones al día",
+  "%lld Lektionen am Tag",
+  "%lld уроки на день"
+ ],
+ "about %lld minutes": [
+  "yaklaşık %lld dakika",
+  "около %lld минут",
+  "circa %lld minuti",
+  "unos %lld minutos",
+  "etwa %lld Minuten",
+  "близько %lld хвилин"
+ ],
+ "Today": [
+  "Bugün",
+  "Сегодня",
+  "Oggi",
+  "Hoy",
+  "Heute",
+  "Сьогодні"
+ ],
+ "Your first Georgian word": [
+  "İlk Gürcüce kelimen",
+  "Твоё первое грузинское слово",
+  "La tua prima parola georgiana",
+  "Tu primera palabra en georgiano",
+  "Dein erstes georgisches Wort",
+  "Твоє перше грузинське слово"
+ ],
+ "All %lld letters": [
+  "%lld harfin hepsi",
+  "Все %lld буквы",
+  "Tutte le %lld lettere",
+  "Las %lld letras",
+  "Alle %lld Buchstaben",
+  "Усі %lld літери"
+ ],
+ "All %lld words": [
+  "%lld kelimenin hepsi",
+  "Все %lld слов",
+  "Tutte le %lld parole",
+  "Las %lld palabras",
+  "Alle %lld Wörter",
+  "Усі %lld слів"
+ ],
+ "Read the names of everyone in your family": [
+  "Ailendeki herkesin adını oku",
+  "Читать имена всех в твоей семье",
+  "Leggi i nomi di tutta la tua famiglia",
+  "Lee los nombres de toda tu familia",
+  "Lies die Namen deiner ganzen Familie",
+  "Читати імена всіх у твоїй родині"
+ ],
+ "Read street signs and menus": [
+  "Sokak tabelalarını ve menüleri oku",
+  "Читать уличные вывески и меню",
+  "Leggi insegne e menù",
+  "Lee carteles y menús",
+  "Lies Straßenschilder und Speisekarten",
+  "Читати вуличні вивіски й меню"
+ ],
+ "Read your surname and Georgian names": [
+  "Soyadını ve Gürcü adlarını oku",
+  "Читать свою фамилию и грузинские имена",
+  "Leggi il tuo cognome e i nomi georgiani",
+  "Lee tu apellido y los nombres georgianos",
+  "Lies deinen Nachnamen und georgische Namen",
+  "Читати своє прізвище й грузинські імена"
+ ],
+ "Read and trace every letter": [
+  "Her harfi oku ve çiz",
+  "Читать и обводить каждую букву",
+  "Leggi e traccia ogni lettera",
+  "Lee y traza cada letra",
+  "Lies jeden Buchstaben und schreib ihn nach",
+  "Читати й обводити кожну літеру"
+ ],
+ "Hello, thank you and cheers at the family table": [
+  "Aile sofrasında merhaba, teşekkürler ve şerefe",
+  "«Здравствуйте», «спасибо» и тост за семейным столом",
+  "Ciao, grazie e brindisi alla tavola di famiglia",
+  "Hola, gracias y brindis en la mesa familiar",
+  "Hallo, danke und Prost am Familientisch",
+  "«Добрий день», «дякую» і тост за родинним столом"
+ ],
+ "Order, ask the way, ask the price": [
+  "Sipariş ver, yol sor, fiyat sor",
+  "Заказать, спросить дорогу, узнать цену",
+  "Ordina, chiedi la strada, chiedi il prezzo",
+  "Pide, pregunta el camino, pregunta el precio",
+  "Bestellen, nach dem Weg und nach dem Preis fragen",
+  "Замовити, запитати дорогу, дізнатися ціну"
+ ],
+ "Family, food, town and numbers, in Georgian": [
+  "Aile, yemek, şehir ve sayılar, Gürcüce",
+  "Семья, еда, город и числа по-грузински",
+  "Famiglia, cibo, città e numeri, in georgiano",
+  "Familia, comida, ciudad y números, en georgiano",
+  "Familie, Essen, Stadt und Zahlen auf Georgisch",
+  "Родина, їжа, місто й числа грузинською"
+ ],
+ "Read %lld words with no help": [
+  "%lld kelimeyi yardımsız oku",
+  "Читать %lld слов без подсказок",
+  "Leggi %lld parole senza aiuto",
+  "Lee %lld palabras sin ayuda",
+  "Lies %lld Wörter ohne Hilfe",
+  "Читати %lld слів без підказок"
+ ],
+ "Lessons 1 to %lld are free. The rest of the plan comes with Kartuli Full: one payment, no subscription.": [
+  "1. ile %lld. dersler ücretsiz. Planın geri kalanı Kartuli Full ile gelir: tek ödeme, abonelik yok.",
+  "Уроки с 1-го по %lld-й бесплатны. Остальная часть плана — в Kartuli Full: один платёж, без подписки.",
+  "Le lezioni da 1 a %lld sono gratis. Il resto del piano è incluso in Kartuli Full: un solo pagamento, nessun abbonamento.",
+  "Las lecciones 1 a %lld son gratis. El resto del plan viene con Kartuli Full: un solo pago, sin suscripción.",
+  "Die Lektionen 1 bis %lld sind kostenlos. Der Rest des Plans kommt mit Kartuli Full: eine Zahlung, kein Abo.",
+  "Уроки з 1-го по %lld-й безкоштовні. Решта плану — у Kartuli Full: один платіж, без підписки."
+ ],
+ "Start with the free lessons": [
+  "Ücretsiz derslerle başla",
+  "Начать с бесплатных уроков",
+  "Inizia con le lezioni gratuite",
+  "Empezar con las lecciones gratis",
+  "Mit den kostenlosen Lektionen starten",
+  "Почати з безкоштовних уроків"
+ ],
+ "Unlock my plan · %@": [
+  "Planımı aç · %@",
+  "Открыть мой план · %@",
+  "Sblocca il mio piano · %@",
+  "Desbloquear mi plan · %@",
+  "Meinen Plan freischalten · %@",
+  "Відкрити мій план · %@"
+ ],
+ "Say it today": [
+  "Bugün söyle",
+  "Скажи уже сегодня",
+  "Dillo oggi",
+  "Dilo hoy",
+  "Heute schon sagen",
+  "Скажи вже сьогодні"
+ ],
+ "Ten words for your first day in Georgia. Tap one to hear it.": [
+  "Gürcistan'daki ilk günün için on kelime. Dinlemek için birine dokun.",
+  "Десять слов для первого дня в Грузии. Нажми на слово, чтобы услышать его.",
+  "Dieci parole per il tuo primo giorno in Georgia. Toccane una per ascoltarla.",
+  "Diez palabras para tu primer día en Georgia. Toca una para oírla.",
+  "Zehn Wörter für deinen ersten Tag in Georgien. Tippe eins an, um es zu hören.",
+  "Десять слів для першого дня в Грузії. Торкнися слова, щоб почути його."
+ ],
+ "You can say them today. To read most of them you need letters 11 to 33, which come with Kartuli Full.": [
+  "Bunları bugün söyleyebilirsin. Çoğunu okumak için 11. ile 33. harfler gerekir; bunlar Kartuli Full ile açılır.",
+  "Сказать их можно уже сегодня. Чтобы читать большинство из них, нужны буквы с 11-й по 33-ю, а они открываются в Kartuli Full.",
+  "Puoi dirle già oggi. Per leggerne la maggior parte servono le lettere dalla 11 alla 33, incluse in Kartuli Full.",
+  "Puedes decirlas hoy. Para leer la mayoría necesitas las letras de la 11 a la 33, que vienen con Kartuli Full.",
+  "Sagen kannst du sie schon heute. Zum Lesen der meisten brauchst du die Buchstaben 11 bis 33, und die gibt es mit Kartuli Full.",
+  "Сказати їх можна вже сьогодні. Щоб читати більшість із них, потрібні літери з 11-ї по 33-тю, а вони відкриваються в Kartuli Full."
+ ],
+ "See Kartuli Full": [
+  "Kartuli Full'a bak",
+  "Посмотреть Kartuli Full",
+  "Scopri Kartuli Full",
+  "Ver Kartuli Full",
+  "Kartuli Full ansehen",
+  "Переглянути Kartuli Full"
+ ],
+ "You can read it": [
+  "Okuyabiliyorsun",
+  "Ты уже можешь это прочитать",
+  "Sai già leggerla",
+  "Ya puedes leerla",
+  "Kannst du schon lesen",
+  "Ти вже можеш це прочитати"
+ ],
+ "Readable after lesson %lld": [
+  "%lld. dersten sonra okunur",
+  "Прочитаешь после урока %lld",
+  "Leggibile dopo la lezione %lld",
+  "Podrás leerla tras la lección %lld",
+  "Lesbar nach Lektion %lld",
+  "Прочитаєш після уроку %lld"
+ ],
+ "Plays the Georgian word": [
+  "Gürcüce kelimeyi çalar",
+  "Воспроизводит грузинское слово",
+  "Riproduce la parola georgiana",
+  "Reproduce la palabra en georgiano",
+  "Spielt das georgische Wort ab",
+  "Відтворює грузинське слово"
+ ],
+ "Say it today: ten words to use before you can read them": [
+  "Bugün söyle: okuyabilmeden önce kullanabileceğin on kelime",
+  "Скажи уже сегодня: десять слов, которыми можно пользоваться ещё до того, как научишься их читать",
+  "Dillo oggi: dieci parole da usare prima di saperle leggere",
+  "Dilo hoy: diez palabras para usar antes de saber leerlas",
+  "Heute schon sagen: zehn Wörter, die du nutzen kannst, bevor du sie lesen kannst",
+  "Скажи вже сьогодні: десять слів, якими можна користуватися ще до того, як навчишся їх читати"
+ ],
+ "Aged": [
+  "Olgunlaştı",
+  "Выдержано",
+  "Invecchiate",
+  "Añejadas",
+  "Gereift",
+  "Витримано"
+ ],
+ "Still yours": [
+  "Hâlâ senin",
+  "Всё ещё твои",
+  "Ancora tue",
+  "Siguen siendo tuyas",
+  "Immer noch deine",
+  "Досі твої"
+ ],
+ "Back tomorrow": [
+  "Yarın yeniden",
+  "Вернутся завтра",
+  "Di nuovo domani",
+  "Vuelven mañana",
+  "Morgen wieder",
+  "Повернуться завтра"
+ ],
+ "%lld of %lld slipped. They stay on your table and come back tomorrow.": [
+  "%2$lld kelimeden %1$lld tanesi kaçtı. Sofranda kalıyorlar, yarın yeniden gelecekler.",
+  "Ускользнуло: %lld из %lld. Слова остаются на твоём столе и вернутся завтра.",
+  "Sfuggite: %lld su %lld. Restano sulla tua tavola e tornano domani.",
+  "Se escaparon: %lld de %lld. Siguen en tu mesa y vuelven mañana.",
+  "Entwischt: %lld von %lld. Sie bleiben auf deiner Tafel und kommen morgen wieder.",
+  "Вислизнуло: %lld з %lld. Слова лишаються на твоєму столі й повернуться завтра."
+ ],
+ "A month on, every word was still there. They stay on your table for good.": [
+  "Bir ay sonra bile her kelime yerindeydi. Artık sofranda kalıcılar.",
+  "Спустя месяц все слова на месте. Теперь они на твоём столе навсегда.",
+  "Dopo un mese c'erano ancora tutte. Restano sulla tua tavola per sempre.",
+  "Un mes después, seguían todas ahí. Se quedan en tu mesa para siempre.",
+  "Nach einem Monat war jedes Wort noch da. Sie bleiben für immer auf deiner Tafel.",
+  "Через місяць усі слова на місці. Тепер вони на твоєму столі назавжди."
+ ],
+ "Every word was still there. One more tasting in %lld days.": [
+  "Her kelime hâlâ yerindeydi. %lld gün sonra bir tadım daha var.",
+  "Все слова на месте. Ещё одна дегустация через %lld дней.",
+  "C'erano ancora tutte. Ancora un assaggio tra %lld giorni.",
+  "Seguían todas ahí. Otra cata dentro de %lld días.",
+  "Jedes Wort war noch da. Noch eine Verkostung in %lld Tagen.",
+  "Усі слова на місці. Ще одна дегустація через %lld днів."
  ]
 }

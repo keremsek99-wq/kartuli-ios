@@ -23,6 +23,8 @@ struct LessonView: View {
     private let steps: [Step]
     @State private var position = 0
     @State private var sealing = false
+    /// The plan comes once, after the first pass of lesson 1, before the reminder question.
+    @State private var planning = false
     @State private var missed: [Round] = []
     @State private var resumed = false
 
@@ -87,6 +89,7 @@ struct LessonView: View {
         resumed = true
         #if DEBUG
         if AppModel.demoScreen == "lessonwin" { position = steps.count - 1; return }
+        if AppModel.demoScreen == "plan" { position = steps.count - 1; planning = true; return }
         #endif
         guard let place = model.place(inLesson: lesson.id), place.steps == steps.count,
               place.position > 0, place.position < steps.count - 1 else { return }
@@ -140,6 +143,17 @@ struct LessonView: View {
                     case .win:
                         if sealing {
                             SealStep(lesson: lesson) { model.route = .home }
+                        } else if planning {
+                            PlanStep {
+                                if model.remindersAllowed == nil {
+                                    withAnimation(.easeInOut(duration: 0.25)) {
+                                        planning = false
+                                        sealing = true
+                                    }
+                                } else {
+                                    model.route = .home
+                                }
+                            }
                         } else {
                             WinStep(lesson: lesson) {
                                 // Only a first pass seals a jar; playing a lesson again goes straight home.
@@ -150,9 +164,12 @@ struct LessonView: View {
                                     Telemetry.record(.lessonCompleted(lesson.id))
                                     if reachedFreeLimit { Telemetry.record(.freeLimitReached) }
                                 }
+                                // The first word is read: now the plan, once. Then the reminder question.
+                                if fresh && lesson.id == 1 && model.saved.pace == nil {
+                                    withAnimation(.easeInOut(duration: 0.25)) { planning = true }
                                 // The sealed screen exists to ask about reminders once, right after a win.
                                 // When that is settled, the win screen already says the words are sealed.
-                                if fresh && model.remindersAllowed == nil {
+                                } else if fresh && model.remindersAllowed == nil {
                                     withAnimation(.easeInOut(duration: 0.25)) { sealing = true }
                                 } else {
                                     model.route = .home

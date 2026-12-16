@@ -36,6 +36,8 @@ final class AppModel: ObservableObject {
         /// Where the learner left lessons, so each starts there next time instead of from the beginning.
         /// The most recent few are kept.
         var lessonPlaces: [LessonPlace]?
+        /// Lessons a day the learner chose in the plan after lesson 1; nil until the plan has been shown.
+        var pace: Int?
     }
 
     func place(inLesson id: Int) -> LessonPlace? {
@@ -153,7 +155,7 @@ final class AppModel: ObservableObject {
 
     /// Debug builds only: launch arguments that put the app on a given screen with sample progress, so CI can
     /// take screenshots of every screen in every language. `-demoScreen home|welcome|name|lesson|phrases|signs|
-    /// paywall|cellar|profile|table|letters|widget|lessonwin|continue|locked|januarysoon|january|januarydone`, `-demoName Nino`, `-demoLessons 5`. Nothing here exists in a Release build.
+    /// paywall|cellar|profile|table|letters|widget|lessonwin|continue|locked|januarysoon|january|januarydone|plan|sayit`, `-demoName Nino`, `-demoLessons 5`. Nothing here exists in a Release build.
     private static func demoState() -> (saved: Saved, route: Route, sheet: String?)? {
         let defaults = UserDefaults.standard
         guard let screen = defaults.string(forKey: "demoScreen") else { return nil }
@@ -189,9 +191,11 @@ final class AppModel: ObservableObject {
         case "continue":
             route = .home
             demo.lessonPlaces = [LessonPlace(lessonID: min(lessons + 1, Curriculum.lessons.count), position: 2, steps: 0, missed: [])]
+        // The plan after lesson 1 (with -demoLessons 1, so its dates count from a finished first lesson).
+        case "plan": route = .lesson(1)
         case "phrases": route = .phrases(1)
         case "signs": route = .signs(1)
-        case "paywall", "cellar", "profile", "table", "letters": route = .home; sheet = screen
+        case "paywall", "cellar", "profile", "table", "letters", "sayit": route = .home; sheet = screen
         default: route = .home
         }
         return (demo, route, sheet)
