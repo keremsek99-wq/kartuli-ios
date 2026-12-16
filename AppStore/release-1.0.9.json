@@ -1,6 +1,6 @@
 {
   "version": "1.0.9",
-  "copyFrom": "1.0.8",
+  "copyFrom": "1.0.7",
   "afterVersionLive": "1.0.8",
   "build": "6201",
   "screenshotDisplayType": "APP_IPHONE_61",
