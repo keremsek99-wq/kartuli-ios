@@ -6,11 +6,13 @@
 "%lld lessons a day" = "%lld уроки на день";
 "%lld letters of your name are still dark" = "Літер твого імені в темряві: %lld";
 "%lld min" = "%lld хв";
+"%lld more lessons dip the rest." = "Залишилось уроків: %lld — вони занурять решту.";
 "%lld more letters" = "Літери: ще %lld";
 "%lld more on the table to sit as %@" = "До місця «%2$@» лишилося слів на столі: %1$lld";
 "%lld more sentences" = "Фрази: ще %lld";
 "%lld more words" = "Слова: ще %lld";
 "%lld more words to sit as %@" = "До місця «%2$@» лишилося слів: %1$lld";
+"%lld of %lld dipped" = "Занурено: %lld з %lld";
 "%lld of %lld letters are yours." = "Твої літери: %lld з %lld.";
 "%lld of %lld signs read" = "Прочитано вивісок: %lld з %lld";
 "%lld of %lld slipped. It rests one more day, then you try again." = "Вислизнуло: %lld з %lld. Глечик постоїть ще день, потім спробуй знову.";
@@ -46,6 +48,7 @@
 "Comes in lesson %lld" = "З'явиться в уроці %lld";
 "Continue" = "Продовжити";
 "Could not restore" = "Не вдалося відновити";
+"Dip the whole string" = "Занур усю нитку";
 "Do you want tea?" = "Хочеш чаю?";
 "Do you want…?" = "Хочеш…?";
 "Done" = "Готово";
@@ -115,6 +118,7 @@
 "Kartuli Full · opens after lesson %lld" = "Kartuli Full · відкриється після уроку %lld";
 "Keep going" = "Продовжити";
 "Keep my progress" = "Зберегти прогрес";
+"LESSON %lld · DONE" = "УРОК %lld · ГОТОВО";
 "LETTERS HARVESTED" = "ЗІБРАНІ ЛІТЕРИ";
 "Left or right?" = "Ліворуч чи праворуч?";
 "Lesson %lld" = "Урок %lld";
@@ -138,6 +142,7 @@
 "Match the sounds" = "Зістав звуки";
 "My name is" = "Мене звати";
 "My name is…" = "Мене звати…";
+"NEXT · LESSON %lld" = "ДАЛІ · УРОК %lld";
 "NO HINTS · SAY IT IN GEORGIAN" = "БЕЗ ПІДКАЗОК · СКАЖИ ГРУЗИНСЬКОЮ";
 "NO HINTS · WHAT DOES IT MEAN?" = "БЕЗ ПІДКАЗОК · ЩО ЦЕ ОЗНАЧАЄ?";
 "New town" = "Нове місто";
@@ -215,6 +220,7 @@
 "See" = "Дивитися";
 "See Kartuli Full" = "Переглянути Kartuli Full";
 "See the result" = "Подивитися результат";
+"See your plan" = "Переглянути план";
 "Sentences" = "Фрази";
 "Shopping" = "Покупки";
 "Show finished (%lld)" = "Показати пройдені (%lld)";
@@ -289,6 +295,7 @@
 "WERE YOU RIGHT?" = "ПРАВИЛЬНО?";
 "Waiting for approval. Everything opens by itself once the purchase is approved." = "Чекаємо на підтвердження. Усе відкриється само, щойно покупку схвалять.";
 "Walk it again" = "Пройти вулицю знову";
+"Walnuts on a string, dipped in grape juice and dried in the sun. Every lesson you finish dips one more." = "Волоські горіхи на нитці, занурені у виноградний сік і висушені на сонці. Кожен завершений урок занурює ще один.";
 "Warm up: letters you know" = "Розминка: знайомі літери";
 "What brings you to Georgian?" = "Що привело тебе до грузинської?";
 "What did you hear?" = "Що прозвучало?";
@@ -311,6 +318,7 @@
 "Words from %@ are ready. Can you still say them? It takes a minute." = "Слова з %@ готові. Ще пам'ятаєш їх? Це займе хвилину.";
 "Words learned: %lld" = "Вивчено слів: %lld";
 "Words you have learned: each one recalled with no hints in three reviews in a row. The more you learn, the better your seat." = "Вивчені слова: кожне пригадане без підказок у трьох повтореннях поспіль. Що більше вивчиш, то почесніше місце.";
+"Words you read" = "Прочитані слова";
 "YOUR NAME, %@" = "ТВОЄ ІМ'Я, %@";
 "Yes, I do" = "Так, хочу";
 "Yes. %@ is %@" = "Так. %@ — це «%@»";
@@ -324,12 +332,16 @@
 "You just read Georgian" = "Ось ти й читаєш грузинською";
 "You sit at the head of the table." = "Ти сидиш на чолі столу.";
 "You wrote %@." = "Твоя відповідь: %@.";
+"Your churchkhela: %lld of %lld lessons dipped" = "Твоя чурчхела: занурено уроків %lld з %lld";
 "Your first Georgian word" = "Твоє перше грузинське слово";
+"Your first walnut is on the string" = "Перший горіх уже на нитці";
 "Your letters make sentences now" = "З твоїх літер уже складаються фрази";
 "Your name in Georgian letters" = "Твоє ім'я грузинськими літерами";
 "Your plan" = "Твій план";
 "Your seat: %@" = "Твоє місце: %@";
+"Your string: %lld lessons" = "Твоя нитка, уроків: %lld";
 "Your table" = "Твій стіл";
+"You’ll read: %@" = "Ти прочитаєш: %@";
 "a gargled g, like a French r" = "гортанне г, як французьке r";
 "a glass" = "склянка";
 "a k from deep in the throat" = "к із глибини горла";
@@ -390,6 +402,7 @@
 "coffee" = "кава";
 "cupbearer" = "виночерпій";
 "days played" = "днів занять";
+"dipped" = "занурено";
 "doctor" = "лікар";
 "dog" = "собака";
 "door" = "двері";
@@ -403,6 +416,7 @@
 "five" = "п'ять";
 "food, numbers, greetings, town, directions, shopping, transport, people" = "їжа, числа, привітання, місто, напрямки, покупки, транспорт, люди";
 "four" = "чотири";
+"free" = "безкоштовно";
 "friend" = "друг";
 "fruit" = "фрукти";
 "girl" = "дівчинка";
@@ -505,6 +519,7 @@
 "wind" = "вітер";
 "wine" = "вино";
 "winter" = "зима";
+"with Kartuli Full" = "з Kartuli Full";
 "woman" = "жінка";
 "words learned" = "вивчено слів";
 "yeah" = "ага";

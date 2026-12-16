@@ -44,6 +44,7 @@ struct PlanStep: View {
                 .padding(.top, 8)
                 reasons
                 paces
+                stringCard(premium: premium)
                 milestones
                 if premium {
                     PrimaryButton(title: "Start my plan") { finish() }
@@ -136,6 +137,34 @@ struct PlanStep: View {
         }
     }
 
+    /// The whole course as one string, the pace beside it: dipped, free, and what Kartuli Full adds.
+    private func stringCard(premium: Bool) -> some View {
+        let total = Curriculum.lessons.count
+        return VStack(alignment: .leading, spacing: 12) {
+            HStack(alignment: .firstTextBaseline) {
+                Text("Your string: \(total) lessons")
+                    .font(Typo.display(15))
+                Spacer(minLength: 8)
+                Text(pace == 1 ? "1 lesson a day" : "\(pace) lessons a day")
+                    .font(Typo.label(12))
+                    .foregroundStyle(Palette.muted)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
+            GeometryReader { proxy in
+                let gap: CGFloat = 2
+                let width = max(6, (proxy.size.width - CGFloat(total - 1) * gap) / CGFloat(total))
+                ChurchkhelaString(done: done, showFree: !premium, bead: CGSize(width: width, height: min(13, width * 0.78)), spacing: gap)
+            }
+            .frame(height: 13)
+            if !premium {
+                WalnutLegend(showFree: done < Access.freeLessons)
+            }
+        }
+        .padding(16)
+        .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(Palette.cellar))
+    }
+
     private var milestones: some View {
         let letters = LearningPlan.date(until: LearningPlan.alphabetLesson, after: done, pace: pace, from: start)
         let words = LearningPlan.date(until: LearningPlan.lastLesson, after: done, pace: pace, from: start)
@@ -181,18 +210,10 @@ struct PlanStep: View {
 
     private func milestone(when: Text, title: Text, detail: Text?, ink: Color, done: Bool) -> some View {
         HStack(alignment: .top, spacing: 12) {
-            ZStack {
-                Circle().fill(done ? ink : Palette.raised)
-                if done {
-                    Image(systemName: "checkmark")
-                        .font(.system(size: 11, weight: .heavy))
-                        .foregroundStyle(Palette.night)
-                } else {
-                    Circle().fill(ink).frame(width: 8, height: 8)
-                }
-            }
-            .frame(width: 22, height: 22)
-            .padding(.top, 1)
+            // A dipped walnut for what is done, a plain one for what is ahead.
+            Walnut(kind: done ? .dipped : .raw)
+                .frame(width: 22, height: 17)
+                .padding(.top, 2)
             VStack(alignment: .leading, spacing: 2) {
                 when
                     .font(Typo.label(12))

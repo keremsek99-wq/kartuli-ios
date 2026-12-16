@@ -6,11 +6,13 @@
 "%lld lessons a day" = "%lld lezioni al giorno";
 "%lld letters of your name are still dark" = "Lettere del tuo nome ancora al buio: %lld";
 "%lld min" = "%lld min";
+"%lld more lessons dip the rest." = "Altre %lld lezioni intingono il resto.";
 "%lld more letters" = "Lettere: ancora %lld";
 "%lld more on the table to sit as %@" = "Parole a tavola che mancano per sederti come %2$@: %1$lld";
 "%lld more sentences" = "Frasi: ancora %lld";
 "%lld more words" = "Parole: ancora %lld";
 "%lld more words to sit as %@" = "Parole che mancano per sederti come %2$@: %1$lld";
+"%lld of %lld dipped" = "%lld su %lld intinte";
 "%lld of %lld letters are yours." = "Lettere tue: %lld su %lld.";
 "%lld of %lld signs read" = "Insegne lette: %lld su %lld";
 "%lld of %lld slipped. It rests one more day, then you try again." = "Sfuggite: %lld su %lld. L'anfora riposa un altro giorno, poi riprova.";
@@ -46,6 +48,7 @@
 "Comes in lesson %lld" = "Arriva nella lezione %lld";
 "Continue" = "Riprendi";
 "Could not restore" = "Ripristino non riuscito";
+"Dip the whole string" = "Intingi tutto lo spago";
 "Do you want tea?" = "Vuoi del tè?";
 "Do you want…?" = "Vuoi…?";
 "Done" = "Fatto";
@@ -115,6 +118,7 @@
 "Kartuli Full · opens after lesson %lld" = "Kartuli Full · si apre dopo la lezione %lld";
 "Keep going" = "Continua";
 "Keep my progress" = "Tieni i miei progressi";
+"LESSON %lld · DONE" = "LEZIONE %lld · FATTA";
 "LETTERS HARVESTED" = "LETTERE RACCOLTE";
 "Left or right?" = "Sinistra o destra?";
 "Lesson %lld" = "Lezione %lld";
@@ -138,6 +142,7 @@
 "Match the sounds" = "Abbina i suoni";
 "My name is" = "Mi chiamo";
 "My name is…" = "Mi chiamo…";
+"NEXT · LESSON %lld" = "PROSSIMA · LEZIONE %lld";
 "NO HINTS · SAY IT IN GEORGIAN" = "NIENTE AIUTI · DILLO IN GEORGIANO";
 "NO HINTS · WHAT DOES IT MEAN?" = "NIENTE AIUTI · CHE COSA SIGNIFICA?";
 "New town" = "Città nuova";
@@ -215,6 +220,7 @@
 "See" = "Vedi";
 "See Kartuli Full" = "Scopri Kartuli Full";
 "See the result" = "Vedi il risultato";
+"See your plan" = "Vedi il tuo piano";
 "Sentences" = "Frasi";
 "Shopping" = "Acquisti";
 "Show finished (%lld)" = "Mostra completati (%lld)";
@@ -289,6 +295,7 @@
 "WERE YOU RIGHT?" = "AVEVI RAGIONE?";
 "Waiting for approval. Everything opens by itself once the purchase is approved." = "In attesa di approvazione. Tutto si apre da solo quando l'acquisto viene approvato.";
 "Walk it again" = "Rifai il giro";
+"Walnuts on a string, dipped in grape juice and dried in the sun. Every lesson you finish dips one more." = "Noci infilate su uno spago, immerse nel succo d'uva e seccate al sole. Ogni lezione che finisci ne intinge un'altra.";
 "Warm up: letters you know" = "Riscaldamento: lettere che conosci";
 "What brings you to Georgian?" = "Cosa ti porta al georgiano?";
 "What did you hear?" = "Che cosa hai sentito?";
@@ -311,6 +318,7 @@
 "Words from %@ are ready. Can you still say them? It takes a minute." = "Le parole di %@ sono pronte. Sai ancora dirle? Ci vuole un minuto.";
 "Words learned: %lld" = "Parole imparate: %lld";
 "Words you have learned: each one recalled with no hints in three reviews in a row. The more you learn, the better your seat." = "Le parole che hai imparato: ognuna ricordata senza aiuti in tre ripassi di fila. Più impari, migliore è il tuo posto.";
+"Words you read" = "Parole che hai letto";
 "YOUR NAME, %@" = "IL TUO NOME, %@";
 "Yes, I do" = "Sì, lo voglio";
 "Yes. %@ is %@" = "Sì. %@ significa “%@”";
@@ -324,12 +332,16 @@
 "You just read Georgian" = "Hai appena letto il georgiano";
 "You sit at the head of the table." = "Siedi a capotavola.";
 "You wrote %@." = "Hai scritto %@.";
+"Your churchkhela: %lld of %lld lessons dipped" = "La tua churchkhela: %lld lezioni su %lld intinte";
 "Your first Georgian word" = "La tua prima parola georgiana";
+"Your first walnut is on the string" = "La tua prima noce è sullo spago";
 "Your letters make sentences now" = "Le tue lettere ora formano frasi";
 "Your name in Georgian letters" = "Il tuo nome in lettere georgiane";
 "Your plan" = "Il tuo piano";
 "Your seat: %@" = "Il tuo posto: %@";
+"Your string: %lld lessons" = "Il tuo spago: %lld lezioni";
 "Your table" = "La tua tavola";
+"You’ll read: %@" = "Leggerai: %@";
 "a gargled g, like a French r" = "g gutturale, come la r francese";
 "a glass" = "un bicchiere";
 "a k from deep in the throat" = "una k dal fondo della gola";
@@ -390,6 +402,7 @@
 "coffee" = "caffè";
 "cupbearer" = "coppiere";
 "days played" = "giorni di studio";
+"dipped" = "intinte";
 "doctor" = "medico";
 "dog" = "cane";
 "door" = "porta";
@@ -403,6 +416,7 @@
 "five" = "cinque";
 "food, numbers, greetings, town, directions, shopping, transport, people" = "cibo, numeri, saluti, città, indicazioni, acquisti, trasporti, persone";
 "four" = "quattro";
+"free" = "gratis";
 "friend" = "amico";
 "fruit" = "frutta";
 "girl" = "ragazza";
@@ -505,6 +519,7 @@
 "wind" = "vento";
 "wine" = "vino";
 "winter" = "inverno";
+"with Kartuli Full" = "con Kartuli Full";
 "woman" = "donna";
 "words learned" = "parole imparate";
 "yeah" = "già";

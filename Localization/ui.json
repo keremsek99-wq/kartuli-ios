@@ -2182,5 +2182,125 @@
   "Seguían todas ahí. Otra cata dentro de %lld días.",
   "Jedes Wort war noch da. Noch eine Verkostung in %lld Tagen.",
   "Усі слова на місці. Ще одна дегустація через %lld днів."
+ ],
+ "%lld more lessons dip the rest.": [
+  "Kalanını %lld ders daha batıracak.",
+  "Осталось уроков: %lld — они окунут остальные.",
+  "Altre %lld lezioni intingono il resto.",
+  "%lld lecciones más bañan el resto.",
+  "%lld weitere Lektionen tauchen den Rest.",
+  "Залишилось уроків: %lld — вони занурять решту."
+ ],
+ "%lld of %lld dipped": [
+  "%lld / %lld batırıldı",
+  "Окунуто: %lld из %lld",
+  "%lld su %lld intinte",
+  "%lld de %lld bañadas",
+  "%lld von %lld getaucht",
+  "Занурено: %lld з %lld"
+ ],
+ "Dip the whole string": [
+  "Tüm ipi batır",
+  "Окуни всю нитку",
+  "Intingi tutto lo spago",
+  "Baña todo el hilo",
+  "Tauch die ganze Schnur",
+  "Занур усю нитку"
+ ],
+ "LESSON %lld · DONE": [
+  "DERS %lld · TAMAM",
+  "УРОК %lld · ГОТОВО",
+  "LEZIONE %lld · FATTA",
+  "LECCIÓN %lld · HECHA",
+  "LEKTION %lld · GESCHAFFT",
+  "УРОК %lld · ГОТОВО"
+ ],
+ "NEXT · LESSON %lld": [
+  "SIRADAKİ · DERS %lld",
+  "ДАЛЕЕ · УРОК %lld",
+  "PROSSIMA · LEZIONE %lld",
+  "SIGUIENTE · LECCIÓN %lld",
+  "ALS NÄCHSTES · LEKTION %lld",
+  "ДАЛІ · УРОК %lld"
+ ],
+ "See your plan": [
+  "Planını gör",
+  "Посмотреть план",
+  "Vedi il tuo piano",
+  "Ver tu plan",
+  "Deinen Plan ansehen",
+  "Переглянути план"
+ ],
+ "Walnuts on a string, dipped in grape juice and dried in the sun. Every lesson you finish dips one more.": [
+  "İpe dizilmiş cevizler, üzüm şırasına batırılıp güneşte kurutulur. Bitirdiğin her ders bir taneyi daha batırır.",
+  "Грецкие орехи на нитке, окунутые в виноградный сок и высушенные на солнце. Каждый пройденный урок окунает ещё один.",
+  "Noci infilate su uno spago, immerse nel succo d'uva e seccate al sole. Ogni lezione che finisci ne intinge un'altra.",
+  "Nueces en un hilo, bañadas en mosto de uva y secadas al sol. Cada lección que terminas baña una más.",
+  "Walnüsse an einer Schnur, in Traubensaft getaucht und in der Sonne getrocknet. Jede Lektion, die du abschließt, taucht eine weitere ein.",
+  "Волоські горіхи на нитці, занурені у виноградний сік і висушені на сонці. Кожен завершений урок занурює ще один."
+ ],
+ "Words you read": [
+  "Okuduğun kelimeler",
+  "Прочитанные слова",
+  "Parole che hai letto",
+  "Palabras que leíste",
+  "Gelesene Wörter",
+  "Прочитані слова"
+ ],
+ "Your churchkhela: %lld of %lld lessons dipped": [
+  "Çurçhelan: %lld / %lld ders batırıldı",
+  "Твоя чурчхела: окунуто уроков %lld из %lld",
+  "La tua churchkhela: %lld lezioni su %lld intinte",
+  "Tu churchkhela: %lld de %lld lecciones bañadas",
+  "Deine Tschurtschchela: %lld von %lld Lektionen getaucht",
+  "Твоя чурчхела: занурено уроків %lld з %lld"
+ ],
+ "Your first walnut is on the string": [
+  "İlk cevizin ipe dizildi",
+  "Первый орех уже на нитке",
+  "La tua prima noce è sullo spago",
+  "Tu primera nuez ya está en el hilo",
+  "Deine erste Walnuss hängt an der Schnur",
+  "Перший горіх уже на нитці"
+ ],
+ "Your string: %lld lessons": [
+  "Senin ipin: %lld ders",
+  "Твоя нить, уроков: %lld",
+  "Il tuo spago: %lld lezioni",
+  "Tu hilo: %lld lecciones",
+  "Deine Schnur: %lld Lektionen",
+  "Твоя нитка, уроків: %lld"
+ ],
+ "You’ll read: %@": [
+  "Okuyacakların: %@",
+  "Ты прочтёшь: %@",
+  "Leggerai: %@",
+  "Leerás: %@",
+  "Du liest: %@",
+  "Ти прочитаєш: %@"
+ ],
+ "dipped": [
+  "batırıldı",
+  "окунуто",
+  "intinte",
+  "bañadas",
+  "getaucht",
+  "занурено"
+ ],
+ "free": [
+  "ücretsiz",
+  "бесплатно",
+  "gratis",
+  "gratis",
+  "gratis",
+  "безкоштовно"
+ ],
+ "with Kartuli Full": [
+  "Kartuli Full ile",
+  "с Kartuli Full",
+  "con Kartuli Full",
+  "con Kartuli Full",
+  "mit Kartuli Full",
+  "з Kartuli Full"
  ]
 }

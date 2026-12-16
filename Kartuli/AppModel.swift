@@ -155,7 +155,7 @@ final class AppModel: ObservableObject {
 
     /// Debug builds only: launch arguments that put the app on a given screen with sample progress, so CI can
     /// take screenshots of every screen in every language. `-demoScreen home|welcome|name|lesson|phrases|signs|
-    /// paywall|cellar|profile|table|letters|widget|lessonwin|continue|locked|januarysoon|january|januarydone|plan|sayit`, `-demoName Nino`, `-demoLessons 5`. Nothing here exists in a Release build.
+    /// paywall|cellar|profile|table|letters|widget|lessonwin|firstwin|continue|locked|januarysoon|january|januarydone|plan|sayit`, `-demoName Nino`, `-demoLessons 5`. Nothing here exists in a Release build.
     private static func demoState() -> (saved: Saved, route: Route, sheet: String?)? {
         let defaults = UserDefaults.standard
         guard let screen = defaults.string(forKey: "demoScreen") else { return nil }
@@ -187,6 +187,8 @@ final class AppModel: ObservableObject {
         case "lesson": route = .lesson(min(lessons + 1, Curriculum.lessons.count))
         // The end of the next lesson (with -demoLessons 2: lesson 3, the last free one, and its note).
         case "lessonwin": route = .lesson(min(lessons + 1, Curriculum.lessons.count))
+        // The end of lesson 1 on the first pass (with -demoLessons 0): the first walnut is dipped.
+        case "firstwin": route = .lesson(1)
         // Home with the next lesson left halfway, so its button says Continue.
         case "continue":
             route = .home

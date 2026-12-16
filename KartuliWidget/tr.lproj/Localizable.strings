@@ -6,11 +6,13 @@
 "%lld lessons a day" = "Günde %lld ders";
 "%lld letters of your name are still dark" = "Adının %lld harfi hâlâ karanlık";
 "%lld min" = "%lld dk";
+"%lld more lessons dip the rest." = "Kalanını %lld ders daha batıracak.";
 "%lld more letters" = "%lld harf daha";
 "%lld more on the table to sit as %@" = "%2$@ olarak oturmak için sofraya %1$lld kelime daha";
 "%lld more sentences" = "%lld cümle daha";
 "%lld more words" = "%lld kelime daha";
 "%lld more words to sit as %@" = "%2$@ olmak için %1$lld kelime daha";
+"%lld of %lld dipped" = "%lld / %lld batırıldı";
 "%lld of %lld letters are yours." = "%2$lld harfin %1$lld tanesi artık senin.";
 "%lld of %lld signs read" = "%2$lld tabeladan %1$lld tanesi okundu";
 "%lld of %lld slipped. It rests one more day, then you try again." = "%2$lld kelimeden %1$lld tanesi kaçtı. Küp bir gün daha dinlenecek, sonra yeniden dene.";
@@ -46,6 +48,7 @@
 "Comes in lesson %lld" = "%lld. derste geliyor";
 "Continue" = "Devam et";
 "Could not restore" = "Geri yüklenemedi";
+"Dip the whole string" = "Tüm ipi batır";
 "Do you want tea?" = "Çay ister misin?";
 "Do you want…?" = "… ister misin?";
 "Done" = "Tamam";
@@ -115,6 +118,7 @@
 "Kartuli Full · opens after lesson %lld" = "Kartuli Full · %lld. dersten sonra açılır";
 "Keep going" = "Devam et";
 "Keep my progress" = "İlerlememi koru";
+"LESSON %lld · DONE" = "DERS %lld · TAMAM";
 "LETTERS HARVESTED" = "TOPLANAN HARFLER";
 "Left or right?" = "Sol mu, sağ mı?";
 "Lesson %lld" = "%lld. ders";
@@ -138,6 +142,7 @@
 "Match the sounds" = "Sesleri eşleştir";
 "My name is" = "Benim adım";
 "My name is…" = "Benim adım…";
+"NEXT · LESSON %lld" = "SIRADAKİ · DERS %lld";
 "NO HINTS · SAY IT IN GEORGIAN" = "İPUCU YOK · GÜRCÜCE SÖYLE";
 "NO HINTS · WHAT DOES IT MEAN?" = "İPUCU YOK · ANLAMI NE?";
 "New town" = "Yeni şehir";
@@ -215,6 +220,7 @@
 "See" = "Gör";
 "See Kartuli Full" = "Kartuli Full'a bak";
 "See the result" = "Sonucu gör";
+"See your plan" = "Planını gör";
 "Sentences" = "Cümleler";
 "Shopping" = "Alışveriş";
 "Show finished (%lld)" = "Bitenleri göster (%lld)";
@@ -289,6 +295,7 @@
 "WERE YOU RIGHT?" = "DOĞRU MUYDU?";
 "Waiting for approval. Everything opens by itself once the purchase is approved." = "Onay bekleniyor. Satın alma onaylanınca her şey kendiliğinden açılır.";
 "Walk it again" = "Yeniden yürü";
+"Walnuts on a string, dipped in grape juice and dried in the sun. Every lesson you finish dips one more." = "İpe dizilmiş cevizler, üzüm şırasına batırılıp güneşte kurutulur. Bitirdiğin her ders bir taneyi daha batırır.";
 "Warm up: letters you know" = "Isınma: bildiğin harfler";
 "What brings you to Georgian?" = "Seni Gürcüceye ne getirdi?";
 "What did you hear?" = "Ne duydun?";
@@ -311,6 +318,7 @@
 "Words from %@ are ready. Can you still say them? It takes a minute." = "%@ kelimeleri hazır. Hâlâ söyleyebiliyor musun? Bir dakika sürer.";
 "Words learned: %lld" = "Öğrenilen kelime: %lld";
 "Words you have learned: each one recalled with no hints in three reviews in a row. The more you learn, the better your seat." = "Öğrendiğin kelimeler: her biri art arda üç tekrarda ipucusuz hatırlandı. Ne kadar çok öğrenirsen yerin o kadar iyi olur.";
+"Words you read" = "Okuduğun kelimeler";
 "YOUR NAME, %@" = "ADIN, %@";
 "Yes, I do" = "Evet, istiyorum";
 "Yes. %@ is %@" = "Evet. %@, “%@” demek";
@@ -324,12 +332,16 @@
 "You just read Georgian" = "Az önce Gürcüce okudun";
 "You sit at the head of the table." = "Sofranın başında oturuyorsun.";
 "You wrote %@." = "Senin cevabın: %@.";
+"Your churchkhela: %lld of %lld lessons dipped" = "Çurçhelan: %lld / %lld ders batırıldı";
 "Your first Georgian word" = "İlk Gürcüce kelimen";
+"Your first walnut is on the string" = "İlk cevizin ipe dizildi";
 "Your letters make sentences now" = "Harflerin artık cümle kuruyor";
 "Your name in Georgian letters" = "Gürcü harfleriyle adın";
 "Your plan" = "Planın";
 "Your seat: %@" = "Yerin: %@";
+"Your string: %lld lessons" = "Senin ipin: %lld ders";
 "Your table" = "Sofran";
+"You’ll read: %@" = "Okuyacakların: %@";
 "a gargled g, like a French r" = "Fransızca r gibi gırtlaktan bir ğ";
 "a glass" = "bardak";
 "a k from deep in the throat" = "boğazın derininden bir k";
@@ -390,6 +402,7 @@
 "coffee" = "kahve";
 "cupbearer" = "sâki";
 "days played" = "oynanan gün";
+"dipped" = "batırıldı";
 "doctor" = "doktor";
 "dog" = "köpek";
 "door" = "kapı";
@@ -403,6 +416,7 @@
 "five" = "beş";
 "food, numbers, greetings, town, directions, shopping, transport, people" = "yemek, sayılar, selamlaşma, şehir, yön tarifi, alışveriş, ulaşım, insanlar";
 "four" = "dört";
+"free" = "ücretsiz";
 "friend" = "arkadaş";
 "fruit" = "meyve";
 "girl" = "kız";
@@ -505,6 +519,7 @@
 "wind" = "rüzgâr";
 "wine" = "şarap";
 "winter" = "kış";
+"with Kartuli Full" = "Kartuli Full ile";
 "woman" = "kadın";
 "words learned" = "öğrenilen kelime";
 "yeah" = "he";

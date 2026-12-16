@@ -6,11 +6,13 @@
 "%lld lessons a day" = "%lld Lektionen am Tag";
 "%lld letters of your name are still dark" = "Buchstaben deines Namens noch im Dunkeln: %lld";
 "%lld min" = "%lld Min.";
+"%lld more lessons dip the rest." = "%lld weitere Lektionen tauchen den Rest.";
 "%lld more letters" = "Buchstaben: noch %lld";
 "%lld more on the table to sit as %@" = "Wörter auf der Tafel bis zum Platz als %2$@: %1$lld";
 "%lld more sentences" = "Sätze: noch %lld";
 "%lld more words" = "Wörter: noch %lld";
 "%lld more words to sit as %@" = "Wörter bis zum Platz als %2$@: %1$lld";
+"%lld of %lld dipped" = "%lld von %lld getaucht";
 "%lld of %lld letters are yours." = "Deine Buchstaben: %lld von %lld.";
 "%lld of %lld signs read" = "Gelesene Schilder: %lld von %lld";
 "%lld of %lld slipped. It rests one more day, then you try again." = "Entwischt: %lld von %lld. Der Krug ruht noch einen Tag, dann versuchst du es wieder.";
@@ -46,6 +48,7 @@
 "Comes in lesson %lld" = "Kommt in Lektion %lld";
 "Continue" = "Weitermachen";
 "Could not restore" = "Wiederherstellen fehlgeschlagen";
+"Dip the whole string" = "Tauch die ganze Schnur";
 "Do you want tea?" = "Möchtest du Tee?";
 "Do you want…?" = "Möchtest du …?";
 "Done" = "Fertig";
@@ -115,6 +118,7 @@
 "Kartuli Full · opens after lesson %lld" = "Kartuli Full · öffnet nach Lektion %lld";
 "Keep going" = "Weitermachen";
 "Keep my progress" = "Fortschritt behalten";
+"LESSON %lld · DONE" = "LEKTION %lld · GESCHAFFT";
 "LETTERS HARVESTED" = "GEERNTETE BUCHSTABEN";
 "Left or right?" = "Links oder rechts?";
 "Lesson %lld" = "Lektion %lld";
@@ -138,6 +142,7 @@
 "Match the sounds" = "Ordne die Laute zu";
 "My name is" = "Ich heiße";
 "My name is…" = "Ich heiße …";
+"NEXT · LESSON %lld" = "ALS NÄCHSTES · LEKTION %lld";
 "NO HINTS · SAY IT IN GEORGIAN" = "KEINE HILFEN · SAG ES AUF GEORGISCH";
 "NO HINTS · WHAT DOES IT MEAN?" = "KEINE HILFEN · WAS BEDEUTET ES?";
 "New town" = "Neustadt";
@@ -215,6 +220,7 @@
 "See" = "Ansehen";
 "See Kartuli Full" = "Kartuli Full ansehen";
 "See the result" = "Ergebnis ansehen";
+"See your plan" = "Deinen Plan ansehen";
 "Sentences" = "Sätze";
 "Shopping" = "Einkaufen";
 "Show finished (%lld)" = "Fertige zeigen (%lld)";
@@ -289,6 +295,7 @@
 "WERE YOU RIGHT?" = "HATTEST DU RECHT?";
 "Waiting for approval. Everything opens by itself once the purchase is approved." = "Warte auf Bestätigung. Alles öffnet sich von selbst, sobald der Kauf bestätigt ist.";
 "Walk it again" = "Die Straße noch einmal";
+"Walnuts on a string, dipped in grape juice and dried in the sun. Every lesson you finish dips one more." = "Walnüsse an einer Schnur, in Traubensaft getaucht und in der Sonne getrocknet. Jede Lektion, die du abschließt, taucht eine weitere ein.";
 "Warm up: letters you know" = "Aufwärmen: Buchstaben, die du kennst";
 "What brings you to Georgian?" = "Was bringt dich zum Georgischen?";
 "What did you hear?" = "Was hast du gehört?";
@@ -311,6 +318,7 @@
 "Words from %@ are ready. Can you still say them? It takes a minute." = "Die Wörter von %@ sind bereit. Kannst du sie noch sagen? Es dauert eine Minute.";
 "Words learned: %lld" = "Gelernte Wörter: %lld";
 "Words you have learned: each one recalled with no hints in three reviews in a row. The more you learn, the better your seat." = "Wörter, die du gelernt hast: jedes dreimal in Folge ohne Hilfen gewusst. Je mehr du lernst, desto besser dein Platz.";
+"Words you read" = "Gelesene Wörter";
 "YOUR NAME, %@" = "DEIN NAME, %@";
 "Yes, I do" = "Ja, gern";
 "Yes. %@ is %@" = "Ja. %@ heißt „%@“";
@@ -324,12 +332,16 @@
 "You just read Georgian" = "Du hast gerade Georgisch gelesen";
 "You sit at the head of the table." = "Du sitzt am Kopf der Tafel.";
 "You wrote %@." = "Du hast %@ geschrieben.";
+"Your churchkhela: %lld of %lld lessons dipped" = "Deine Tschurtschchela: %lld von %lld Lektionen getaucht";
 "Your first Georgian word" = "Dein erstes georgisches Wort";
+"Your first walnut is on the string" = "Deine erste Walnuss hängt an der Schnur";
 "Your letters make sentences now" = "Deine Buchstaben bilden jetzt Sätze";
 "Your name in Georgian letters" = "Dein Name in georgischen Buchstaben";
 "Your plan" = "Dein Plan";
 "Your seat: %@" = "Dein Platz: %@";
+"Your string: %lld lessons" = "Deine Schnur: %lld Lektionen";
 "Your table" = "Deine Tafel";
+"You’ll read: %@" = "Du liest: %@";
 "a gargled g, like a French r" = "ein gegurgeltes g, wie das deutsche r in Rabe";
 "a glass" = "ein Glas";
 "a k from deep in the throat" = "ein k tief aus der Kehle";
@@ -390,6 +402,7 @@
 "coffee" = "Kaffee";
 "cupbearer" = "Mundschenk";
 "days played" = "Lerntage";
+"dipped" = "getaucht";
 "doctor" = "Arzt";
 "dog" = "Hund";
 "door" = "Tür";
@@ -403,6 +416,7 @@
 "five" = "fünf";
 "food, numbers, greetings, town, directions, shopping, transport, people" = "Essen, Zahlen, Begrüßungen, Stadt, Wegbeschreibung, Einkaufen, Verkehr, Menschen";
 "four" = "vier";
+"free" = "gratis";
 "friend" = "Freund";
 "fruit" = "Obst";
 "girl" = "Mädchen";
@@ -505,6 +519,7 @@
 "wind" = "Wind";
 "wine" = "Wein";
 "winter" = "Winter";
+"with Kartuli Full" = "mit Kartuli Full";
 "woman" = "Frau";
 "words learned" = "gelernte Wörter";
 "yeah" = "jo";

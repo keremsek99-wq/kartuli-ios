@@ -34,23 +34,31 @@ struct HomeView: View {
                 ScrollView(showsIndicators: false) {
                     VStack(alignment: .leading, spacing: 20) {
                         header
+                        // The course hangs on the left as one churchkhela; what to do today sits beside it.
+                        HStack(alignment: .top, spacing: 12) {
+                            string
+                            VStack(alignment: .leading, spacing: 14) {
+                                // A tap on a walnut that is not open yet answers here, beside the string.
+                                if let id = lockedTap {
+                                    lockedNote(id)
+                                        .transition(.opacity)
+                                }
+                                // A jar that is ready comes before a new lesson: recalling on time is what makes it stick.
+                                if ready > 0 { cellarRow(ready: ready) }
+                                nextCard
+                                stats(owned: owned.count)
+                                if ready == 0 { cellarRow(ready: ready) }
+                                if SayItToday.words.contains(where: { (SayItToday.readable(after: $0) ?? 0) > model.saved.completedLessons }) {
+                                    sayItRow
+                                }
+                                ChurchkhelaNote()
+                            }
+                        }
                         // In January the letter count becomes the month's challenge: same number, same sheet.
                         if let phase = januaryPhase(context.date) {
                             january(owned: owned.count, coming: phase == .coming)
                         } else {
                             harvest(owned: owned.count)
-                        }
-                        path
-                        // A jar that is ready comes before a new lesson: recalling on time is what makes it stick.
-                        if ready > 0 {
-                            cellarRow(ready: ready)
-                            playButton
-                        } else {
-                            playButton
-                            cellarRow(ready: ready)
-                        }
-                        if SayItToday.words.contains(where: { (SayItToday.readable(after: $0) ?? 0) > model.saved.completedLessons }) {
-                            sayItRow
                         }
                         if model.remindersAllowed == nil && !model.saved.jars.isEmpty {
                             reminderCard
@@ -110,33 +118,33 @@ struct HomeView: View {
         }
     }
 
-    /// The badge says it is the profile; the chip says what it counts (words recalled cleanly three times).
+    /// Hello in Georgian, then the learner's name; the profile sits in a round badge with the first letter of it.
     private var header: some View {
-        HStack(spacing: 10) {
+        let hello = SayItToday.words.first { $0.glyph == "გამარჯობა" }
+        let name = model.saved.name.trimmingCharacters(in: .whitespacesAndNewlines)
+        return HStack(alignment: .top, spacing: 10) {
+            VStack(alignment: .leading, spacing: 2) {
+                (Text(verbatim: "გამარჯობა").font(Typo.georgian(26)).foregroundStyle(Palette.amber)
+                    + Text(verbatim: name.isEmpty ? "" : ", \(name)").font(Typo.display(26)).foregroundStyle(Palette.text))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                Text(verbatim: "gamarjoba · \(loc(hello?.meaning ?? "hello"))")
+                    .font(Typo.label(13, weight: .medium))
+                    .foregroundStyle(Palette.muted)
+            }
+            .accessibilityElement(children: .combine)
+            Spacer(minLength: 8)
             Button {
                 showOptions = true
             } label: {
-                HStack(spacing: 10) {
-                    Text(model.nameGlyphs.first ?? "ქ")
-                        .font(Typo.georgian(24))
-                        .foregroundStyle(Palette.night)
-                        .frame(width: 44, height: 44)
-                        .background(RoundedRectangle(cornerRadius: 15, style: .continuous).fill(Palette.amber))
-                        .background(RoundedRectangle(cornerRadius: 15, style: .continuous).fill(Palette.amberEdge).offset(y: 4))
-                    Text("Profile")
-                        .font(Typo.display(16))
-                        .foregroundStyle(Palette.text)
-                }
-                .padding(.bottom, 4)
+                Text(model.nameGlyphs.first ?? "ქ")
+                    .font(Typo.georgian(20))
+                    .foregroundStyle(Palette.text)
+                    .frame(width: 44, height: 44)
+                    .background(Circle().fill(Palette.raised))
             }
             .buttonStyle(.plain)
-            Spacer()
-            Button {
-                showTable = true
-            } label: {
-                Chip(text: "Words learned: \(Cellar.servedWords(model.saved.jars))", ink: Palette.vine)
-            }
-            .buttonStyle(.plain)
+            .accessibilityLabel("Profile")
         }
     }
 
@@ -301,83 +309,79 @@ struct HomeView: View {
         .frame(maxWidth: 220)
     }
 
-    /// Every lesson as a stop on a line: finished ones can be played again, the next one glows, the rest wait.
-    private var path: some View {
+    /// Every lesson as a walnut on one string, hanging from a hook: finished ones are dipped and can be played again,
+    /// the next one has a ring, the rest wait.
+    private var string: some View {
         let done = model.saved.completedLessons
-        return ScrollViewReader { proxy in
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 0) {
-                    ForEach(Curriculum.lessons) { lesson in
-                        let finished = lesson.id <= done
-                        let next = lesson.id == done + 1
-                        HStack(spacing: 0) {
-                            if lesson.id > 1 {
-                                Rectangle()
-                                    .fill(finished || next ? Palette.vineEdge : Palette.line)
-                                    .frame(width: 18, height: 4)
-                                    .padding(.bottom, 22)
-                            }
-                            Button {
-                                Haptic.tap()
-                                if finished || next {
-                                    go(.lesson(lesson.id), free: model.canOpen(lessonID: lesson.id), source: FunnelSource.lesson)
-                                } else {
-                                    withAnimation(.easeInOut(duration: 0.2)) { lockedTap = lesson.id }
-                                }
-                            } label: {
-                                VStack(spacing: 6) {
-                                    Text(lesson.isWordPack ? String((lesson.rounds.first?.word.glyph ?? "").prefix(2)) : lesson.letters.prefix(2).map { $0.glyph }.joined())
-                                        .font(Typo.georgian(20))
-                                        .foregroundStyle(finished || next ? Palette.night : Palette.locked)
-                                        .frame(width: 56, height: 56)
-                                        .background(Circle().fill(finished ? Palette.vine : (next ? Palette.amber : Palette.raised)))
-                                        .background(Circle().fill(finished ? Palette.vineEdge : (next ? Palette.amberEdge : Palette.deep)).offset(y: 5))
-                                        .overlay(alignment: .topTrailing) {
-                                            if finished {
-                                                Image(systemName: "checkmark")
-                                                    .font(.system(size: 10, weight: .black))
-                                                    .foregroundStyle(Palette.vine)
-                                                    .frame(width: 20, height: 20)
-                                                    .background(Circle().fill(Palette.night))
-                                            }
-                                        }
-                                    Text("\(lesson.id)")
-                                        .font(Typo.label(12))
-                                        .foregroundStyle(next ? Palette.amber : (finished ? Palette.muted : Palette.locked))
-                                }
-                                .frame(height: 86)
-                            }
-                            .buttonStyle(.plain)
-                            .accessibilityLabel(finished ? "Play lesson \(lesson.id) again" : (next ? "Start lesson \(lesson.id)" : "Lesson \(lesson.id), locked"))
-                        }
-                        .id(lesson.id)
-                    }
-                }
-                .padding(.horizontal, 2)
+        return VStack(spacing: 4) {
+            // The hook the string hangs from.
+            Path { path in
+                path.move(to: CGPoint(x: 12, y: 24))
+                path.addLine(to: CGPoint(x: 12, y: 10))
+                path.addQuadCurve(to: CGPoint(x: 22, y: 9), control: CGPoint(x: 15, y: 0))
             }
-            .onAppear {
-                proxy.scrollTo(min(done + 1, Curriculum.lessons.count), anchor: .center)
-                #if DEBUG
-                if AppModel.demoScreen == "locked" { lockedTap = min(done + 2, Curriculum.lessons.count) }
-                #endif
-            }
-            .overlay(alignment: .bottom) {
-                if let id = lockedTap {
-                    lockedNote(id)
-                        .transition(.opacity)
-                        .offset(y: 30)
+            .stroke(Palette.thread, style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
+            .frame(width: 24, height: 24)
+            .offset(x: 1)
+            .accessibilityHidden(true)
+            ChurchkhelaString(
+                axis: .vertical,
+                done: done,
+                bead: CGSize(width: 28, height: Fit.height(21)),
+                spacing: 2
+            ) { id in
+                Haptic.tap()
+                let finished = id <= done
+                let next = id == done + 1
+                if finished || next {
+                    go(.lesson(id), free: model.canOpen(lessonID: id), source: FunnelSource.lesson)
+                } else {
+                    withAnimation(.easeInOut(duration: 0.2)) { lockedTap = id }
                 }
             }
-            .task(id: lockedTap) {
-                guard lockedTap != nil else { return }
-                #if DEBUG
-                if AppModel.demoScreen == "locked" { return }
-                #endif
-                try? await Task.sleep(for: .seconds(3))
-                withAnimation(.easeInOut(duration: 0.2)) { lockedTap = nil }
-            }
+            Text(verbatim: "\(Curriculum.lessons.count)")
+                .font(Typo.label(11, weight: .bold))
+                .foregroundStyle(Palette.muted)
+                .accessibilityHidden(true)
         }
-        .padding(.bottom, lockedTap == nil ? 0 : 30)
+        .frame(width: 44)
+        .onAppear {
+            #if DEBUG
+            if AppModel.demoScreen == "locked" { lockedTap = min(done + 2, Curriculum.lessons.count) }
+            #endif
+        }
+        .task(id: lockedTap) {
+            guard lockedTap != nil else { return }
+            #if DEBUG
+            if AppModel.demoScreen == "locked" { return }
+            #endif
+            try? await Task.sleep(for: .seconds(3))
+            withAnimation(.easeInOut(duration: 0.2)) { lockedTap = nil }
+        }
+    }
+
+    /// How far along the string is, and the words that made it to the table (that opens the table).
+    private func stats(owned: Int) -> some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Text("\(model.saved.completedLessons) of \(Curriculum.lessons.count) dipped")
+                .font(Typo.display(22))
+            Text("\(owned) of 33 letters")
+                .font(Typo.label(13, weight: .medium))
+                .foregroundStyle(Palette.muted)
+            Button {
+                showTable = true
+            } label: {
+                HStack(spacing: 4) {
+                    Text("Words learned: \(Cellar.servedWords(model.saved.jars))")
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 11, weight: .bold))
+                }
+                .font(Typo.label(13))
+                .foregroundStyle(Palette.vine)
+                .frame(minHeight: 32)
+            }
+            .buttonStyle(.plain)
+        }
     }
 
     /// Answer to a tap on a lesson that is not open yet.
@@ -392,35 +396,61 @@ struct HomeView: View {
         }
         .foregroundStyle(Palette.muted)
         .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(12)
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Palette.cellar))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(Palette.walnut, lineWidth: 1.5))
     }
 
-    @ViewBuilder private var playButton: some View {
+    /// The next lesson as a card: its new letters large, a few words it opens, one button.
+    @ViewBuilder private var nextCard: some View {
         if let next = model.nextLesson {
-            Button {
-                Haptic.tap()
-                go(.lesson(next.id), free: model.canOpen(lessonID: next.id), source: FunnelSource.lesson)
-            } label: {
-                HStack(spacing: 12) {
-                    if !model.canOpen(lessonID: next.id) {
-                        Image(systemName: "lock.fill")
-                            .font(.system(size: 15, weight: .bold))
-                    } else if model.place(inLesson: next.id) != nil {
-                        Text("Continue")
-                            .font(Typo.display(19))
-                        Text(verbatim: "·")
-                            .font(Typo.display(19))
-                    }
-                    (next.title.map { Text(loc: $0) } ?? Text("Lesson \(next.id)"))
-                        .font(Typo.display(19))
-                    if !next.isWordPack {
-                        Text(next.letters.map { $0.glyph }.joined(separator: " "))
-                            .font(Typo.georgian(24))
-                    }
+            let open = model.canOpen(lessonID: next.id)
+            VStack(alignment: .leading, spacing: 6) {
+                Text("NEXT · LESSON \(next.id)")
+                    .font(Typo.label(12))
+                    .tracking(1.2)
+                    .foregroundStyle(Palette.amber)
+                if next.isWordPack, let title = next.title {
+                    Text(loc: title)
+                        .font(Typo.display(24))
+                        .fixedSize(horizontal: false, vertical: true)
+                } else {
+                    Text(next.letters.map { $0.glyph }.joined(separator: " "))
+                        .font(Typo.georgian(44))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.5)
                 }
-                .foregroundStyle(Palette.night)
+                Text("You’ll read: \(next.words.prefix(3).map { $0.glyph }.joined(separator: ", "))")
+                    .font(Typo.label(13, weight: .medium))
+                    .foregroundStyle(Palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+                Button {
+                    Haptic.tap()
+                    go(.lesson(next.id), free: open, source: FunnelSource.lesson)
+                } label: {
+                    HStack(spacing: 8) {
+                        if !open {
+                            Image(systemName: "lock.fill")
+                                .font(.system(size: 14, weight: .bold))
+                        }
+                        if model.place(inLesson: next.id) != nil {
+                            Text("Continue")
+                        } else {
+                            Text("Start lesson \(next.id)")
+                        }
+                    }
+                    .font(Typo.display(17))
+                    .foregroundStyle(Palette.night)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                }
+                .buttonStyle(Press3D(radius: 18, depth: 5))
+                .frame(height: 58)
+                .padding(.top, 6)
             }
-            .buttonStyle(Press3D())
-            .frame(height: 66)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(16)
+            .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(Palette.cellar))
         } else {
             Text("Every lesson is done. Keep reviewing until every word is learned.")
                 .font(Typo.display(17))

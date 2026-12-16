@@ -6,11 +6,13 @@
 "%lld lessons a day" = "%lld lessons a day";
 "%lld letters of your name are still dark" = "%lld letters of your name are still dark";
 "%lld min" = "%lld min";
+"%lld more lessons dip the rest." = "%lld more lessons dip the rest.";
 "%lld more letters" = "%lld more letters";
 "%lld more on the table to sit as %@" = "%lld more on the table to sit as %@";
 "%lld more sentences" = "%lld more sentences";
 "%lld more words" = "%lld more words";
 "%lld more words to sit as %@" = "%lld more words to sit as %@";
+"%lld of %lld dipped" = "%lld of %lld dipped";
 "%lld of %lld letters are yours." = "%lld of %lld letters are yours.";
 "%lld of %lld signs read" = "%lld of %lld signs read";
 "%lld of %lld slipped. It rests one more day, then you try again." = "%lld of %lld slipped. It rests one more day, then you try again.";
@@ -46,6 +48,7 @@
 "Comes in lesson %lld" = "Comes in lesson %lld";
 "Continue" = "Continue";
 "Could not restore" = "Could not restore";
+"Dip the whole string" = "Dip the whole string";
 "Do you want tea?" = "Do you want tea?";
 "Do you want…?" = "Do you want…?";
 "Done" = "Done";
@@ -115,6 +118,7 @@
 "Kartuli Full · opens after lesson %lld" = "Kartuli Full · opens after lesson %lld";
 "Keep going" = "Keep going";
 "Keep my progress" = "Keep my progress";
+"LESSON %lld · DONE" = "LESSON %lld · DONE";
 "LETTERS HARVESTED" = "LETTERS HARVESTED";
 "Left or right?" = "Left or right?";
 "Lesson %lld" = "Lesson %lld";
@@ -138,6 +142,7 @@
 "Match the sounds" = "Match the sounds";
 "My name is" = "My name is";
 "My name is…" = "My name is…";
+"NEXT · LESSON %lld" = "NEXT · LESSON %lld";
 "NO HINTS · SAY IT IN GEORGIAN" = "NO HINTS · SAY IT IN GEORGIAN";
 "NO HINTS · WHAT DOES IT MEAN?" = "NO HINTS · WHAT DOES IT MEAN?";
 "New town" = "New town";
@@ -215,6 +220,7 @@
 "See" = "See";
 "See Kartuli Full" = "See Kartuli Full";
 "See the result" = "See the result";
+"See your plan" = "See your plan";
 "Sentences" = "Sentences";
 "Shopping" = "Shopping";
 "Show finished (%lld)" = "Show finished (%lld)";
@@ -289,6 +295,7 @@
 "WERE YOU RIGHT?" = "WERE YOU RIGHT?";
 "Waiting for approval. Everything opens by itself once the purchase is approved." = "Waiting for approval. Everything opens by itself once the purchase is approved.";
 "Walk it again" = "Walk it again";
+"Walnuts on a string, dipped in grape juice and dried in the sun. Every lesson you finish dips one more." = "Walnuts on a string, dipped in grape juice and dried in the sun. Every lesson you finish dips one more.";
 "Warm up: letters you know" = "Warm up: letters you know";
 "What brings you to Georgian?" = "What brings you to Georgian?";
 "What did you hear?" = "What did you hear?";
@@ -311,6 +318,7 @@
 "Words from %@ are ready. Can you still say them? It takes a minute." = "Words from %@ are ready. Can you still say them? It takes a minute.";
 "Words learned: %lld" = "Words learned: %lld";
 "Words you have learned: each one recalled with no hints in three reviews in a row. The more you learn, the better your seat." = "Words you have learned: each one recalled with no hints in three reviews in a row. The more you learn, the better your seat.";
+"Words you read" = "Words you read";
 "YOUR NAME, %@" = "YOUR NAME, %@";
 "Yes, I do" = "Yes, I do";
 "Yes. %@ is %@" = "Yes. %@ is %@";
@@ -324,12 +332,16 @@
 "You just read Georgian" = "You just read Georgian";
 "You sit at the head of the table." = "You sit at the head of the table.";
 "You wrote %@." = "You wrote %@.";
+"Your churchkhela: %lld of %lld lessons dipped" = "Your churchkhela: %lld of %lld lessons dipped";
 "Your first Georgian word" = "Your first Georgian word";
+"Your first walnut is on the string" = "Your first walnut is on the string";
 "Your letters make sentences now" = "Your letters make sentences now";
 "Your name in Georgian letters" = "Your name in Georgian letters";
 "Your plan" = "Your plan";
 "Your seat: %@" = "Your seat: %@";
+"Your string: %lld lessons" = "Your string: %lld lessons";
 "Your table" = "Your table";
+"You’ll read: %@" = "You’ll read: %@";
 "a gargled g, like a French r" = "a gargled g, like a French r";
 "a glass" = "a glass";
 "a k from deep in the throat" = "a k from deep in the throat";
@@ -390,6 +402,7 @@
 "coffee" = "coffee";
 "cupbearer" = "cupbearer";
 "days played" = "days played";
+"dipped" = "dipped";
 "doctor" = "doctor";
 "dog" = "dog";
 "door" = "door";
@@ -403,6 +416,7 @@
 "five" = "five";
 "food, numbers, greetings, town, directions, shopping, transport, people" = "food, numbers, greetings, town, directions, shopping, transport, people";
 "four" = "four";
+"free" = "free";
 "friend" = "friend";
 "fruit" = "fruit";
 "girl" = "girl";
@@ -505,6 +519,7 @@
 "wind" = "wind";
 "wine" = "wine";
 "winter" = "winter";
+"with Kartuli Full" = "with Kartuli Full";
 "woman" = "woman";
 "words learned" = "words learned";
 "yeah" = "yeah";

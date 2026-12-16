@@ -88,7 +88,7 @@ struct LessonView: View {
         guard !resumed else { return }
         resumed = true
         #if DEBUG
-        if AppModel.demoScreen == "lessonwin" { position = steps.count - 1; return }
+        if AppModel.demoScreen == "lessonwin" || AppModel.demoScreen == "firstwin" { position = steps.count - 1; return }
         if AppModel.demoScreen == "plan" { position = steps.count - 1; planning = true; return }
         #endif
         guard let place = model.place(inLesson: lesson.id), place.steps == steps.count,
@@ -491,36 +491,49 @@ struct WinStep: View {
     var body: some View {
         let nameGlyphs = model.nameGlyphs
         let lit = nameGlyphs.filter { ownedAfter.contains($0) }.count
-        VStack(spacing: 18) {
-            VStack(spacing: 4) {
-                HStack(spacing: 10) {
-                    Kvi(mood: .happy)
-                        .frame(width: 56, height: 56)
-                    Text("ყოჩაღ")
-                        .font(Typo.georgian(40))
-                        .foregroundStyle(Palette.amber)
+        let fresh = lesson.id == model.saved.completedLessons + 1
+        let first = fresh && lesson.id == 1
+        let left = Curriculum.lessons.count - lesson.id
+        VStack(alignment: .leading, spacing: 16) {
+            Text("LESSON \(lesson.id) · DONE")
+                .font(Typo.label(12))
+                .tracking(1.5)
+                .foregroundStyle(Palette.vine)
+                .padding(.top, 12)
+            DipRow(lessonID: lesson.id, done: model.saved.completedLessons, fresh: fresh)
+                .frame(maxWidth: .infinity)
+            VStack(alignment: .leading, spacing: 6) {
+                Group {
+                    if first {
+                        Text("Your first walnut is on the string")
+                    } else if let title = lesson.title {
+                        Text("\(loc(title)): done")
+                    } else {
+                        Text("Lesson \(lesson.id) done")
+                    }
                 }
-                (lesson.id == 1 ? Text("You just read Georgian") : (lesson.title.map { Text("\(loc($0)): done") } ?? Text("Lesson \(lesson.id) done")))
-                    .font(Typo.display(26))
-                if lesson.id == model.saved.completedLessons + 1 {
-                    Text(model.fastRest ? "\(lesson.words.count) words to review in a minute" : "\(lesson.words.count) words to review tomorrow")
-                        .font(Typo.label(13))
-                        .foregroundStyle(Palette.violet)
-                        .multilineTextAlignment(.center)
-                        .padding(.top, 4)
+                .font(Typo.display(28))
+                .fixedSize(horizontal: false, vertical: true)
+                Group {
+                    if first {
+                        Text("You just read Georgian") + Text(verbatim: ". ") + Text("\(left) more lessons dip the rest.")
+                    } else if fresh {
+                        Text(model.fastRest ? "\(lesson.words.count) words to review in a minute" : "\(lesson.words.count) words to review tomorrow")
+                    }
                 }
+                .font(Typo.label(15, weight: .medium))
+                .foregroundStyle(Palette.muted)
+                .fixedSize(horizontal: false, vertical: true)
             }
-            .padding(.top, 20)
-            HStack(spacing: 10) {
-                ForEach(lesson.letters, id: \.glyph) { letter in
-                    LetterTile(glyph: letter.glyph, size: 64)
-                }
-            }
+            Text("Words you read")
+                .font(Typo.label(13))
+                .foregroundStyle(Palette.muted)
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 8), count: lesson.words.count > 4 ? 3 : 2), spacing: 8) {
                 ForEach(lesson.words, id: \.glyph) { word in
-                    VStack(spacing: 2) {
+                    VStack(alignment: .leading, spacing: 2) {
                         Text(word.glyph)
                             .font(Typo.georgian(22, weight: 600))
+                            .foregroundStyle(Palette.amber)
                             .lineLimit(1)
                             .minimumScaleFactor(0.5)
                         Text(loc: word.meaning)
@@ -529,18 +542,19 @@ struct WinStep: View {
                             .lineLimit(1)
                             .minimumScaleFactor(0.7)
                     }
-                    .padding(.horizontal, 6)
-                    .frame(maxWidth: .infinity)
+                    .padding(.horizontal, 12)
+                    .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.vertical, 10)
-                    .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Palette.cellar))
+                    .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Palette.cellar))
                 }
             }
             if !nameGlyphs.isEmpty {
-                VStack(spacing: 14) {
+                VStack(spacing: 12) {
                     Text("YOUR NAME, \(model.saved.name.uppercased())")
                         .font(Typo.label(12))
                         .tracking(1)
-                    NameTiles(glyphs: nameGlyphs, owned: ownedAfter, dimFill: Color(hex: 0x8E76E6), dimInk: Palette.violetEdge)
+                        .foregroundStyle(Palette.muted)
+                    NameTiles(glyphs: nameGlyphs, owned: ownedAfter, litFill: Palette.amber, litInk: Palette.night, dimFill: Palette.raised, dimInk: Palette.locked)
                     Text(lit == nameGlyphs.count ? "You can read your whole name." : "\(lit) of \(nameGlyphs.count) letters are yours.")
                         .font(Typo.display(19))
                         .multilineTextAlignment(.center)
@@ -548,18 +562,17 @@ struct WinStep: View {
                         .lineLimit(1)
                         .minimumScaleFactor(0.75)
                 }
-                .foregroundStyle(Palette.night)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .padding(16)
-                .background(RoundedRectangle(cornerRadius: 32, style: .continuous).fill(Palette.violet))
+                .background(RoundedRectangle(cornerRadius: 26, style: .continuous).fill(Palette.cellar))
             } else {
                 Spacer(minLength: 0)
             }
             // The last free lesson, finished for the first time: say plainly what comes next, once, and let it be closed.
-            if lesson.id == Access.freeLessons, lesson.id == model.saved.completedLessons + 1, !model.isPremium, !freeNoteClosed {
+            if lesson.id == Access.freeLessons, fresh, !model.isPremium, !freeNoteClosed {
                 freeNote
             }
-            PrimaryButton(title: "Seal them in a qvevri", action: onDone)
+            PrimaryButton(title: first && model.saved.pace == nil ? "See your plan" : "Seal them in a qvevri", action: onDone)
         }
     }
 
@@ -594,5 +607,45 @@ struct WinStep: View {
         .padding(.trailing, 4)
         .foregroundStyle(Palette.text)
         .background(RoundedRectangle(cornerRadius: 20, style: .continuous).fill(Palette.cellar))
+    }
+}
+
+/// Five walnuts around the lesson just finished; its walnut takes the grape colour as the screen opens, and drips.
+private struct DipRow: View {
+    let lessonID: Int
+    /// Lessons finished before this screen; on a replay the walnuts after this one can be dipped already.
+    let done: Int
+    let fresh: Bool
+    @State private var dipped = false
+
+    var body: some View {
+        let total = Curriculum.lessons.count
+        let start = max(1, min(lessonID - 1, total - 4))
+        HStack(spacing: 6) {
+            ForEach(start...min(start + 4, total), id: \.self) { id in
+                let isThis = id == lessonID
+                Walnut(kind: isThis ? (dipped ? .dipped : .raw) : (id < lessonID || id <= done ? .dipped : .raw))
+                    .frame(width: 50, height: 37)
+                    .overlay(alignment: .bottom) {
+                        if isThis {
+                            Capsule()
+                                .fill(Palette.dipped)
+                                .frame(width: 6, height: 11)
+                                .offset(y: dipped ? 12 : 0)
+                                .opacity(dipped ? 1 : 0)
+                        }
+                    }
+            }
+        }
+        .padding(.bottom, 12)
+        .background(alignment: .center) {
+            Rectangle().fill(Palette.thread).frame(height: 2).padding(.bottom, 12)
+        }
+        .accessibilityElement()
+        .accessibilityLabel(Text("Your churchkhela: \(max(lessonID, 1)) of \(total) lessons dipped"))
+        .onAppear {
+            guard fresh else { dipped = true; return }
+            withAnimation(.easeOut(duration: 0.7).delay(0.25)) { dipped = true }
+        }
     }
 }
