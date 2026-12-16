@@ -1,0 +1,95 @@
+{
+  "version": "1.0.9",
+  "copyFrom": "1.0.8",
+  "afterVersionLive": "1.0.8",
+  "build": "6201",
+  "screenshotDisplayType": "APP_IPHONE_61",
+  "submit": false,
+  "keywordGuard": [
+    "en-US",
+    "es-MX",
+    "ru"
+  ],
+  "rename": {
+    "from": "Kartuli",
+    "to": "Kvi",
+    "keep": [
+      "Kartuli Full"
+    ]
+  },
+  "localizations": {
+    "en-US": {
+      "whatsNew": "Kartuli is now Kvi, named after the qvevri jar that keeps your words.\nA new look: every lesson is a walnut on one churchkhela string, and each lesson you finish dips one more.\nAfter lesson 1, a plan with dates shows when you will read all 33 letters.\nSay it today: ten words for your first day in Georgia, with sound.\nWords on your table come back for a quick tasting after 10 days and after a month.",
+      "screenshots": "en",
+      "name": "Kvi: Learn Georgian Alphabet",
+      "subtitle": "Read & speak in 4-min lessons",
+      "keywords": "language,letters,mkhedruli,write,vocabulary,travel,tbilisi,qartuli,georgia,kartuli,words,phrases",
+      "show": true
+    },
+    "en-GB": {
+      "whatsNew": "Kartuli is now Kvi, named after the qvevri jar that keeps your words.\nA new look: every lesson is a walnut on one churchkhela string, and each lesson you finish dips one more.\nAfter lesson 1, a plan with dates shows when you will read all 33 letters.\nSay it today: ten words for your first day in Georgia, with sound.\nWords on your table come back for a quick tasting after 10 days and after a month.",
+      "screenshots": "en",
+      "name": "Kvi: Learn Georgian Alphabet",
+      "subtitle": "Read & speak in 4-min lessons"
+    },
+    "tr": {
+      "whatsNew": "Kartuli artık Kvi: adını kelimelerini saklayan küp kvevriden alıyor.\nYeni görünüm: her ders tek bir çurçhela ipindeki bir ceviz; bitirdiğin her ders bir cevizi daha batırır.\n1. dersten sonra tarihli bir plan, 33 harfin hepsini ne zaman okuyacağını gösterir.\nBugün söyle: Gürcistan'daki ilk günün için sesli on kelime.\nSofrandaki kelimeler 10 gün ve bir ay sonra kısa bir tadıma geri gelir.",
+      "screenshots": "tr",
+      "name": "Kvi: Gürcüce ve Gürcü Alfabesi",
+      "subtitle": "4 dakikalık derslerle öğren",
+      "keywords": "dil,dili,harfler,tiflis,batum,gürcistan,seyahat,okuma,yazma,konuşma,ders,kelime,cümle,alfabe"
+    },
+    "ru": {
+      "whatsNew": "Kartuli теперь называется Kvi — в честь квеври, кувшина, в котором хранятся твои слова.\nНовый вид: каждый урок — грецкий орех на одной нитке чурчхелы, и каждый пройденный урок окунает ещё один.\nПосле 1-го урока план с датами покажет, когда ты прочтёшь все 33 буквы.\nСкажи уже сегодня: десять слов для первого дня в Грузии, со звуком.\nСлова со стола возвращаются на короткую дегустацию через 10 дней и через месяц.",
+      "screenshots": "ru",
+      "name": "Kvi: Грузинский язык и алфавит",
+      "subtitle": "Учим читать за 4 минуты",
+      "keywords": "буквы,учить,изучение,грузия,тбилиси,батуми,чтение,письмо,разговорник,уроки,картули,слова,фразы"
+    },
+    "de-DE": {
+      "whatsNew": "Kartuli heißt jetzt Kvi, nach dem Qvevri, dem Tonkrug, der deine Wörter aufbewahrt.\nNeuer Look: Jede Lektion ist eine Walnuss an einer Tschurtschchela-Schnur, und jede abgeschlossene Lektion taucht eine weitere ein.\nNach Lektion 1 zeigt ein Plan mit Daten, wann du alle 33 Buchstaben liest.\nHeute schon sagen: zehn Wörter für deinen ersten Tag in Georgien, mit Ton.\nWörter auf deinem Tisch kommen nach 10 Tagen und nach einem Monat zu einer kurzen Verkostung zurück.",
+      "screenshots": "de",
+      "name": "Kvi: Georgisch & Alphabet",
+      "subtitle": "In 4 Minuten lesen lernen",
+      "keywords": "georgische,sprache,schrift,buchstaben,vokabeln,tbilissi,georgien,reise,sprachkurs,wörter,sätze"
+    },
+    "uk": {
+      "whatsNew": "Kartuli тепер називається Kvi — на честь квеврі, глека, у якому зберігаються твої слова.\nНовий вигляд: кожен урок — волоський горіх на одній нитці чурчхели, і кожен завершений урок занурює ще один.\nПісля 1-го уроку план із датами покаже, коли ти прочитаєш усі 33 літери.\nСкажи вже сьогодні: десять слів для першого дня в Грузії, зі звуком.\nСлова зі столу повертаються на коротку дегустацію через 10 днів і через місяць.",
+      "screenshots": "uk",
+      "name": "Kvi: Грузинська мова, алфавіт",
+      "subtitle": "Уроки по 4 хвилини на день",
+      "keywords": "абетка,літери,вчити,розмовник,грузія,тбілісі,батумі,картулі,вимова,лексика,фрази,читати"
+    },
+    "es-MX": {
+      "whatsNew": "Kartuli ahora se llama Kvi, por el qvevri, la tinaja que guarda tus palabras.\nNuevo aspecto: cada lección es una nuez en un hilo de churchkhela, y cada lección que terminas baña una más.\nDespués de la lección 1, un plan con fechas muestra cuándo leerás las 33 letras.\nDilo hoy: diez palabras para tu primer día en Georgia, con sonido.\nLas palabras de tu mesa vuelven para una cata rápida a los 10 días y al mes.",
+      "screenshots": "es",
+      "name": "Kvi: Georgiano y su alfabeto",
+      "subtitle": "Aprende a leer en 4 minutos"
+    },
+    "es-ES": {
+      "whatsNew": "Kartuli ahora se llama Kvi, por el qvevri, la tinaja que guarda tus palabras.\nNuevo aspecto: cada lección es una nuez en un hilo de churchkhela, y cada lección que terminas baña una más.\nDespués de la lección 1, un plan con fechas muestra cuándo leerás las 33 letras.\nDilo hoy: diez palabras para tu primer día en Georgia, con sonido.\nLas palabras de tu mesa vuelven para una cata rápida a los 10 días y al mes.",
+      "screenshots": "es",
+      "name": "Kvi: Georgiano y su alfabeto",
+      "subtitle": "Aprende a leer en 4 minutos"
+    },
+    "it": {
+      "whatsNew": "Kartuli ora si chiama Kvi, dal qvevri, l'anfora che custodisce le tue parole.\nNuovo aspetto: ogni lezione è una noce su uno spago di churchkhela, e ogni lezione che finisci ne intinge un'altra.\nDopo la lezione 1, un piano con le date mostra quando leggerai tutte le 33 lettere.\nDillo oggi: dieci parole per il tuo primo giorno in Georgia, con l'audio.\nLe parole sulla tua tavola tornano per un breve assaggio dopo 10 giorni e dopo un mese.",
+      "screenshots": "it",
+      "name": "Kvi: Georgiano e alfabeto",
+      "subtitle": "Impara a leggere in 4 minuti"
+    },
+    "fr-FR": {
+      "whatsNew": "Kartuli is now Kvi, named after the qvevri jar that keeps your words.\nA new look: every lesson is a walnut on one churchkhela string, and each lesson you finish dips one more.\nAfter lesson 1, a plan with dates shows when you will read all 33 letters.\nSay it today: ten words for your first day in Georgia, with sound.\nWords on your table come back for a quick tasting after 10 days and after a month.",
+      "screenshots": "en",
+      "name": "Kvi: Learn Georgian Alphabet",
+      "subtitle": "Read & speak in 4-min lessons"
+    },
+    "pt-BR": {
+      "whatsNew": "Kartuli is now Kvi, named after the qvevri jar that keeps your words.\nA new look: every lesson is a walnut on one churchkhela string, and each lesson you finish dips one more.\nAfter lesson 1, a plan with dates shows when you will read all 33 letters.\nSay it today: ten words for your first day in Georgia, with sound.\nWords on your table come back for a quick tasting after 10 days and after a month.",
+      "screenshots": "en",
+      "name": "Kvi: Learn Georgian Alphabet",
+      "subtitle": "Read & speak in 4-min lessons"
+    }
+  },
+  "reviewNotes": "1.0.9 renames the app from \"Kartuli: Learn Georgian\" to \"Kvi: Learn Georgian Alphabet\". Kvi is the app's mascot, a qvevri wine jar. The bundle ID and the in-app purchase (\"Kartuli Full\") stay the same.\n\nKvi teaches the Georgian alphabet, 108 words and 36 sentences. No account or sign-in is needed.\n\n- Microphone: used only in the \"cellar\" when the user taps \"Record yourself (optional)\". The take is a temporary local file, never uploaded, erased on the next word and when the screen closes.\n- Notifications: local only, to say that a jar is ready to open. Each one carries a small picture drawn on the device. The request appears after the first lesson is finished.\n- iCloud: progress is mirrored to the user's own iCloud key-value storage so it survives a reinstall or a new iPhone. Nothing is sent to us.\n- In-app purchase: one non-consumable, \"Kartuli Full\". The paywall appears when a locked lesson is tapped (lesson 4 on Home after finishing lesson 3) and from Profile. \"Restore purchase\" is on the paywall and in Profile.\n- All audio was generated with Azure AI Speech and is bundled in the app. StoreKit talks to the App Store for the purchase and restore; progress is mirrored to the user's iCloud key-value storage. Since 1.0.7 the app also sends anonymous usage counts to our own server at https://kartuli-funnel.ilmek-oyun.workers.dev/e: the event name (a lesson finished, the purchase screen opened, a purchase or restore), the app version, the region code from Settings, the app's language, the UTC day, and App Store or TestFlight; lesson counts include the lesson number, and the purchase-screen count includes which part of the app opened it. There is no account, no device identifier and no advertising identifier, and nothing is used for tracking. The App Privacy answers declare Usage Data (Product Interaction) and Coarse Location, not linked to the user.\n\n- In-App Event \"33 Letters in January\" (1 to 31 January 2027): Home shows a \"January challenge\" card that counts the Georgian letters the learner can read (x/33), including letters learned before January. In December the same card is shown with \"Starts 1 January\"; from 1 to 31 January it is the month's challenge, and at 33 letters Kvi, the jar mascot, celebrates. The card follows the device date. The event's link, kartuli://january, opens the app on Home, where the card is. Letters 1 to 10 (lessons 1 to 3) are free; letters 11 to 33 need the \"Kartuli Full\" in-app purchase, so the event is marked as requiring an in-app purchase and its description says so."
+}

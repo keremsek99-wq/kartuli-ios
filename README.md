@@ -1,4 +1,6 @@
-# Kartuli
+# Kvi (formerly Kartuli)
+
+The App Store name is "Kvi: Learn Georgian Alphabet" from 1.0.9. The repository, the bundle ID and the in-app purchase "Kartuli Full" keep the old name.
 
 An iPhone app that teaches you to read Georgian, script first. The first real word is read about a minute in.
 

@@ -14,7 +14,10 @@ For the version in the spec it:
      subtitle; "keywords" in a localization sets them instead of copying (checked against the name, subtitle
      and the keywords of the other localizations the same storefronts index),
   6. creates or updates the In-App Event in "event" (texts, images, schedule for every territory the app is in),
-  7. submits the version, and the event with it, when the spec has "submit": true.
+  7. sets "name" and "subtitle" of a localization on the app info that goes with the new version,
+     and with "rename" ({"from": "Kartuli", "to": "Kvi", "keep": ["Kartuli Full"]}) changes that word
+     in every description and promotional text, leaving the "keep" phrases alone,
+  8. submits the version, and the event with it, when the spec has "submit": true.
 A version that is already submitted or on sale is left alone. --dry-run only reads and prints.
 
 Every replacement is checked before anything is written: if a line to replace or delete is not in a
@@ -63,6 +66,21 @@ def edit_description(text, replace, delete):
         if index > 0 and lines[index - 1] == "" and (index == len(lines) or lines[index] == ""):
             del lines[index - 1]
     return "\n".join(lines).strip(), problems
+
+
+def rename_text(text, rule):
+    """Returns (text, count): the brand word replaced as a whole word, the phrases in "keep" untouched."""
+    if not rule or not text:
+        return text, 0
+    kept = {}
+    for i, phrase in enumerate(rule.get("keep", [])):
+        mark = f"\u0000{i}\u0000"
+        kept[mark] = phrase
+        text = text.replace(phrase, mark)
+    text, count = re.subn(rf"\b{re.escape(rule['from'])}\b", rule["to"], text)
+    for mark, phrase in kept.items():
+        text = text.replace(mark, phrase)
+    return text, count
 
 
 def upload_screenshot(client, set_id, path):
@@ -163,6 +181,10 @@ def run(spec, dry, app_id, client):
         current = base["attributes"].get("description") or ""
         new_text, found = edit_description(current, loc_spec.get("replace", []), loc_spec.get("delete", []))
         problems += [f"{locale}: {p}" for p in found]
+        new_text, renamed = rename_text(new_text, spec.get("rename"))
+        for field, limit in (("name", 30), ("subtitle", 30)):
+            if len(loc_spec.get(field, "")) > limit:
+                problems.append(f"{locale}: {field} longer than {limit}")
         if len(new_text) > 4000 or len(loc_spec["whatsNew"]) > 4000:
             problems.append(f"{locale}: text longer than 4000")
         folder = os.path.join(ROOT, "AppStore", "screenshots", loc_spec["screenshots"])
@@ -170,7 +192,9 @@ def run(spec, dry, app_id, client):
         plans[locale] = (new_text, files)
         print(f"\n== {locale}: description {len(current)} -> {len(new_text)} chars, "
               f"{len(loc_spec.get('replace', []))} replaced, {len(loc_spec.get('delete', []))} deleted, "
-              f"{len(files)} screenshots from {loc_spec['screenshots']}/")
+              f"{renamed} renamed, {len(files)} screenshots from {loc_spec['screenshots']}/")
+        if "name" in loc_spec or "subtitle" in loc_spec:
+            print(f"   name {loc_spec.get('name')!r} / subtitle {loc_spec.get('subtitle')!r}")
         if loc_spec.get("show"):
             print(current)
     problems += keyword_overlap(client, app_id, spec, source_locs)
@@ -236,6 +260,10 @@ def run(spec, dry, app_id, client):
                 attrs[field] = src[field]
         if "keywords" in loc_spec:
             attrs["keywords"] = loc_spec["keywords"]
+        if spec.get("rename"):
+            promo = attrs.get("promotionalText") or (loc["attributes"].get("promotionalText") if loc else None)
+            if promo:
+                attrs["promotionalText"] = rename_text(promo, spec["rename"])[0]
         if loc is None:
             loc = client.call("POST", "/appStoreVersionLocalizations", {"data": {
                 "type": "appStoreVersionLocalizations", "attributes": {"locale": locale, **attrs},
@@ -290,6 +318,10 @@ def run(spec, dry, app_id, client):
     new_locales = {l: s["newFrom"] for l, s in spec["localizations"].items() if s.get("newFrom")}
     if new_locales:
         ensure_app_info(client, app_id, new_locales)
+    names = {l: {k: s[k] for k in ("name", "subtitle") if k in s} for l, s in spec["localizations"].items()
+             if "name" in s or "subtitle" in s}
+    if names:
+        set_names(client, app_id, names)
     event_id = prepare_event(client, app_id, spec["event"]) if spec.get("event") else None
     if not spec.get("submit"):
         print(f"\nVersion {spec['version']} is prepared and NOT submitted for review.")
@@ -343,10 +375,14 @@ def keyword_overlap(client, app_id, spec, source_locs):
     live = next((i for i in infos if (i["attributes"].get("state") or i["attributes"].get("appStoreState"))
                  in ("READY_FOR_DISTRIBUTION", "READY_FOR_SALE")), infos[0])
     info_locs = {l["attributes"]["locale"]: l["attributes"] for l in client.all(f"/appInfos/{live['id']}/appInfoLocalizations")}
-    en = info_locs.get("en-US", {})
+    en = dict(info_locs.get("en-US", {}))
+    # A spec that renames the app is checked against the new name and subtitle, not the live ones.
+    en.update({k: v for k, v in spec["localizations"].get("en-US", {}).items() if k in ("name", "subtitle")})
     print(f"en-US name: {en.get('name')!r}, subtitle: {en.get('subtitle')!r}")
     guarded = {"name/subtitle": words(en.get("name")) | words(en.get("subtitle"))}
     for locale in spec.get("keywordGuard", ["en-US"]):
+        if locale in new:
+            continue  # its keywords are being replaced; the new ones are checked below
         kw = (source_locs.get(locale) or {"attributes": {}})["attributes"].get("keywords") or ""
         print(f"{locale} keywords ({len(kw)}): {kw}")
         guarded[f"{locale} keywords"] = words(kw)
@@ -359,6 +395,23 @@ def keyword_overlap(client, app_id, spec, source_locs):
             if mine & taken:
                 problems.append(f"{locale}: keywords repeat {where}: {', '.join(sorted(mine & taken))}")
     return problems
+
+
+def set_names(client, app_id, names):
+    """Name and subtitle live on the app info; only the one in preparation with the new version can change."""
+    infos = client.all(f"/apps/{app_id}/appInfos")
+    editable = [i for i in infos if (i["attributes"].get("state") or i["attributes"].get("appStoreState"))
+                in ("PREPARE_FOR_SUBMISSION", "READY_FOR_REVIEW", "DEVELOPER_REJECTED", "REJECTED")]
+    if not editable:
+        raise SystemExit("no editable app info for the new names")
+    info = editable[0]
+    locs = {l["attributes"]["locale"]: l for l in client.all(f"/appInfos/{info['id']}/appInfoLocalizations")}
+    for locale, attrs in names.items():
+        if locale not in locs:
+            raise SystemExit(f"{locale}: no app info localization to rename")
+        client.call("PATCH", f"/appInfoLocalizations/{locs[locale]['id']}", {"data": {
+            "type": "appInfoLocalizations", "id": locs[locale]["id"], "attributes": attrs}})
+        print(f"{locale}: name {attrs.get('name')!r}, subtitle {attrs.get('subtitle')!r}")
 
 
 def ensure_app_info(client, app_id, new_locales):

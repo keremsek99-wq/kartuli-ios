@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Kartuli</string>
+	<string>Kvi</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
