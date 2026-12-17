@@ -65,12 +65,19 @@ struct PaywallView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(18)
                     .background(RoundedRectangle(cornerRadius: 26, style: .continuous).fill(Palette.cellar))
-
-                    action(store)
-
-                    RestorePurchaseButton(busy: $restoring) { dismiss() }
                 }
                 .padding(24)
+            }
+            // The price, the button and Restore stay in view on every screen, a 667-point one included;
+            // only the list above them scrolls.
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                VStack(spacing: 8) {
+                    action(store)
+                    RestorePurchaseButton(busy: $restoring) { dismiss() }
+                }
+                .padding(.horizontal, 24)
+                .padding(.top, 12)
+                .background(Palette.night)
             }
             .foregroundStyle(Palette.text)
         }

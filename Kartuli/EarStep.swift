@@ -34,7 +34,7 @@ struct EarStep: View {
     var body: some View {
         let done = picked != nil
         let correct = picked == question?.target
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: Fit.height(18)) {
             HStack(spacing: 14) {
                 Text("Which one did you hear?")
                     .font(Typo.display(Fit.height(30)))
@@ -58,7 +58,7 @@ struct EarStep: View {
             .frame(height: Fit.height(150))
             .accessibilityLabel("Play the sound again")
 
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14), count: 2), spacing: 21) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14), count: 2), spacing: Fit.height(21)) {
                 ForEach(question?.options ?? [], id: \.self) { option in
                     let isRight = option == question?.target
                     let show = done && (isRight || option == picked)

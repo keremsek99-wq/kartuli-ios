@@ -284,7 +284,8 @@ struct ReadStep: View {
     var body: some View {
         let done = picked != nil
         let right = picked == round.word.meaning
-        VStack(alignment: .leading, spacing: 18) {
+        // Spacings shrink on short screens (667-point iPhones and the iPhone window on iPad) so Next stays clear.
+        VStack(alignment: .leading, spacing: Fit.height(18)) {
             Text(title)
                 .font(Typo.display(30))
             VStack(spacing: 16) {
@@ -310,12 +311,12 @@ struct ReadStep: View {
                 }
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 22)
+            .padding(.vertical, Fit.height(22))
             .background(RoundedRectangle(cornerRadius: 32, style: .continuous).fill(Palette.cellar))
 
             Text("It means…")
                 .font(Typo.display(22))
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14), count: 2), spacing: 21) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14), count: 2), spacing: Fit.height(21)) {
                 ForEach(options, id: \.self) { option in
                     let isRight = option == round.word.meaning
                     let show = done && (isRight || option == picked)
@@ -546,7 +547,7 @@ struct WinStep: View {
                         Text(loc: word.meaning)
                             .font(Typo.label(12))
                             .foregroundStyle(Palette.muted)
-                            .lineLimit(1)
+                            .lineLimit(2)
                             .minimumScaleFactor(0.7)
                     }
                     .padding(.horizontal, 12)
