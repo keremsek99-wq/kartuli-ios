@@ -31,7 +31,8 @@ final class AppModel: ObservableObject {
         var nameSpelling: [String]?
         /// Tester switch: behave as if the purchase were owned.
         var testerPremium: Bool?
-        /// Lessons after which the system rating prompt has already been asked for.
+        /// Lessons after which an older build already requested a rating. Kept so those saves still
+        /// decode, and so this version does not ask again when one of them is present.
         var reviewAsks: [Int]?
         /// Where the learner left lessons, so each starts there next time instead of from the beginning.
         /// The most recent few are kept.
@@ -74,11 +75,16 @@ final class AppModel: ObservableObject {
     /// nil until the system has been asked what the learner chose.
     @Published var remindersAllowed: Bool?
     @Published var route: Route
-    /// Set when a lesson worth asking about has just been finished; Home asks once it is on screen.
+    /// A win that might be worth a rating, remembered until the learner is back on Home.
+    /// Not published: Home reads it once, when it is actually on screen.
+    var armedReview: ReviewPrompt.Moment?
+    /// Set when Home should call the system review prompt. The system may still show nothing.
     @Published var reviewDue = false
 
-    /// First finishes after which a rating is asked for. The system shows the prompt at most three times a year.
-    static let reviewLessons: Set<Int> = [2, 6, 12]
+    static var marketingVersion: String {
+        let raw = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+        return raw.trimmingCharacters(in: .whitespacesAndNewlines)
+    }
 
     let store = Store()
     private var storeWatch: AnyCancellable?
@@ -111,6 +117,9 @@ final class AppModel: ObservableObject {
         let before = try? JSONEncoder().encode(loaded)
         Self.sealMissingPhraseJars(in: &loaded)
         Self.markToday(in: &loaded)
+        // Captured before a debug demo replaces the save, so screenshot launches don't stamp the demo's days.
+        let reviewPlayedDays = loaded.playedDays
+        let reviewLegacyAsk = !(loaded.reviewAsks ?? []).isEmpty
         var startRoute: Route = loaded.completedLessons > 0 ? .home : .welcome
         #if DEBUG
         if let demo = Self.demoState() {
@@ -135,6 +144,7 @@ final class AppModel: ObservableObject {
             Task { @MainActor in self?.adoptCloudIfAhead() }
         }
         NSUbiquitousKeyValueStore.default.synchronize()
+        Self.syncReviewLedger(playedDays: reviewPlayedDays, legacyAsk: reviewLegacyAsk)
     }
 
     /// Take the iCloud copy when it holds more progress than this device, and leave the first screens if it does.
@@ -142,6 +152,7 @@ final class AppModel: ObservableObject {
         guard !cloudOff, let cloud = CloudProgress.load(), CloudProgress.score(cloud) > CloudProgress.score(saved) else { return }
         saved = cloud
         if cloud.completedLessons > 0, [.welcome, .why, .name].contains(route) { route = .home }
+        Self.syncReviewLedger(playedDays: cloud.playedDays, legacyAsk: !(cloud.reviewAsks ?? []).isEmpty)
     }
 
     #if DEBUG
@@ -176,7 +187,6 @@ final class AppModel: ObservableObject {
             ))
         }
         demo.playedDays = (0..<max(lessons, 1)).map { "2026-11-\(String(format: "%02d", $0 + 1))" }
-        demo.reviewAsks = Array(reviewLessons)
         let route: Route
         var sheet: String?
         switch screen {
@@ -244,13 +254,9 @@ final class AppModel: ObservableObject {
         saved.jars.filter { Cellar.status(of: $0, now: now, unit: restUnit) == .ready }
     }
 
-    func finish(_ lesson: Lesson) {
+    func finish(_ lesson: Lesson, offerReview: Bool = true) {
         guard lesson.id == saved.completedLessons + 1 else { return }
         var next = saved
-        if Self.reviewLessons.contains(lesson.id), !(next.reviewAsks ?? []).contains(lesson.id) {
-            next.reviewAsks = (next.reviewAsks ?? []) + [lesson.id]
-            reviewDue = true
-        }
         next.completedLessons = lesson.id
         Self.markToday(in: &next)
         next.jars.append(
@@ -262,24 +268,30 @@ final class AppModel: ObservableObject {
             )
         )
         saved = next
+        // The sealed screen may still be up. Home asks only after the learner leaves it.
+        if offerReview { armReview(.lesson(lesson.id)) }
     }
 
     /// Tester shortcut: finish every remaining lesson at once, sealing a jar for each as play would.
     func finishAllLessons() {
+        armedReview = nil
+        reviewDue = false
         saved.testerPremium = true
         for lesson in Curriculum.lessons.sorted(by: { $0.id < $1.id }) where lesson.id > saved.completedLessons {
-            finish(lesson)
+            finish(lesson, offerReview: false)
         }
     }
 
     func finishPhrases(_ id: Int) {
         var next = saved
         var done = next.donePhrases ?? []
-        if !done.contains(id) { done.append(id) }
+        let fresh = !done.contains(id)
+        if fresh { done.append(id) }
         next.donePhrases = done
         Self.markToday(in: &next)
         Self.sealMissingPhraseJars(in: &next)
         saved = next
+        if fresh { armReview(.phrases) }
     }
 
     private static func markToday(in saved: inout Saved) {
@@ -320,6 +332,56 @@ final class AppModel: ObservableObject {
         var next = saved
         next.jars[index] = Cellar.opened(jar, success: success, now: Date())
         saved = next
+        // A miss in the same visit cancels a clean opening: the last recall is the one that counts.
+        if success {
+            armReview(.jar)
+        } else if armedReview == .jar {
+            armedReview = nil
+        }
+    }
+
+    /// Remember a positive moment. Home turns it into the system prompt once it is on screen.
+    func armReview(_ moment: ReviewPrompt.Moment) {
+        armedReview = moment
+    }
+
+    /// Ask only from Home, after a win, and only when the gates in `ReviewPrompt` all pass.
+    /// Leaving the moment armed when this isn't Home (the sealed screen, a lesson) waits for the next call.
+    func deliverReview(now: Date = Date()) {
+        guard route == .home, let moment = armedReview else { return }
+        armedReview = nil
+        let ledger = ReviewPrompt.Ledger.load(from: .standard)
+        guard ReviewPrompt.shouldAsk(
+            moment: moment,
+            lessonsCompleted: saved.completedLessons,
+            ledger: ledger,
+            version: Self.marketingVersion,
+            now: now
+        ) else { return }
+        reviewDue = true
+    }
+
+    /// Record that the system was asked. Called only once Home has actually requested the prompt,
+    /// so a force-quit on the win screen does not use up this version's one ask.
+    func markReviewAsked(now: Date = Date()) {
+        let version = Self.marketingVersion
+        guard !version.isEmpty else {
+            reviewDue = false
+            return
+        }
+        var ledger = ReviewPrompt.Ledger.load(from: .standard)
+        ledger.markAsked(version: version, at: now)
+        ledger.save(to: .standard)
+        reviewDue = false
+    }
+
+    /// First launch, and any ask an older build already made, live beside progress rather than inside it.
+    private static func syncReviewLedger(playedDays: [String]?, legacyAsk: Bool, now: Date = Date()) {
+        var ledger = ReviewPrompt.Ledger.load(from: .standard)
+        let before = ledger
+        ledger.ensureFirstLaunch(now: now, earliestPlayedDay: ReviewPrompt.earliestPlayedDay(playedDays))
+        ledger.noteLegacyAsk(hadAsked: legacyAsk, version: marketingVersion, now: now)
+        if ledger != before { ledger.save(to: .standard) }
     }
 
     func refreshReminderState() async {
@@ -337,7 +399,10 @@ final class AppModel: ObservableObject {
 
     func reset() {
         // Erasing on purpose also erases the iCloud copy; otherwise it would come back on the next launch.
+        // The review ledger stays: erasing lessons is not a new install, and must not ask during onboarding.
         allowEmptyCloud = true
+        armedReview = nil
+        reviewDue = false
         saved = Saved()
         route = .welcome
     }

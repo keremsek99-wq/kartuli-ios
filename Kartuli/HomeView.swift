@@ -15,6 +15,11 @@ struct HomeView: View {
     @State private var showFinishedSigns = false
     @State private var showFinishedPhrases = false
 
+    /// A sheet or the locked-lesson note is up, so the rating prompt waits until Home is clear.
+    private var homeIsBusy: Bool {
+        showCellar || showOptions || showTable || showLetters || showPaywall || lockedTap != nil
+    }
+
     /// Open a paid part of the app, or the paywall when it is not owned yet.
     private func go(_ route: AppModel.Route, free: Bool, source: String) {
         if free || model.isPremium {
@@ -58,7 +63,7 @@ struct HomeView: View {
                 }
             }
         }
-        .sheet(isPresented: $showCellar) {
+        .sheet(isPresented: $showCellar, onDismiss: { model.deliverReview() }) {
             CellarView()
                 .environmentObject(model)
         }
@@ -80,11 +85,19 @@ struct HomeView: View {
             model.demoSheet = nil
         }
         #endif
-        .task(id: model.reviewDue) {
-            // Ask after Home has settled, right after a lesson the learner just finished.
-            guard model.reviewDue else { return }
-            try? await Task.sleep(for: .seconds(1))
-            model.reviewDue = false
+        .onAppear { model.deliverReview() }
+        .task(id: "\(model.reviewDue)-\(homeIsBusy)") {
+            // Home has to be the screen they are looking at, with no sheet up. The pause lets the
+            // transition finish, and keeps this off the sealed screen where notifications are asked.
+            // Opening a lesson or a sheet cancels the pause and does not count as having asked.
+            guard model.reviewDue, !homeIsBusy, model.route == .home else { return }
+            do {
+                try await Task.sleep(for: .seconds(1))
+            } catch {
+                return
+            }
+            guard !Task.isCancelled, model.reviewDue, !homeIsBusy, model.route == .home else { return }
+            model.markReviewAsked()
             requestReview()
         }
         .sheet(isPresented: $showOptions) {
