@@ -497,12 +497,21 @@ struct WinStep: View {
     private var ownedAfter: [String] { Curriculum.lettersOwned(afterLessons: lesson.id) }
 
     var body: some View {
+        // On a 667-point screen (and the iPhone window on iPad) the page can be taller than the screen,
+        // most of all after lesson 3 with the free-lesson note: then it scrolls instead of cutting off the button.
+        ViewThatFits(in: .vertical) {
+            page
+            ScrollView(showsIndicators: false) { page }
+        }
+    }
+
+    private var page: some View {
         let nameGlyphs = model.nameGlyphs
         let lit = nameGlyphs.filter { ownedAfter.contains($0) }.count
         let fresh = lesson.id == model.saved.completedLessons + 1
         let first = fresh && lesson.id == 1
         let left = Curriculum.lessons.count - lesson.id
-        VStack(alignment: .leading, spacing: 16) {
+        return VStack(alignment: .leading, spacing: Fit.height(16)) {
             Text("LESSON \(lesson.id) · DONE")
                 .font(Typo.label(12))
                 .tracking(1.5)
@@ -520,7 +529,7 @@ struct WinStep: View {
                         Text("Lesson \(lesson.id) done")
                     }
                 }
-                .font(Typo.display(28))
+                .font(Typo.display(Fit.height(28)))
                 .fixedSize(horizontal: false, vertical: true)
                 Group {
                     if first {

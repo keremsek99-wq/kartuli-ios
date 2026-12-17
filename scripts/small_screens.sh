@@ -33,8 +33,10 @@ for LANG in en de; do
     en) LOCALE=en_US ;;
     de) LOCALE=de_DE ;;
   esac
-  for SCREEN in welcome name home plan firstwin paywall sayit cellar signs phrases profile letters table; do
+  for SCREEN in welcome name home plan firstwin lessonwin paywall sayit cellar signs phrases profile letters table; do
     LESSONS=5
+    # lessonwin with 2 lessons done: the end of lesson 3, the last free one, with its note (the tallest win).
+    [ "$SCREEN" = lessonwin ] && LESSONS=2
     [ "$SCREEN" = paywall ] && LESSONS=3
     [ "$SCREEN" = firstwin ] && LESSONS=0
     [ "$SCREEN" = plan ] && LESSONS=1
