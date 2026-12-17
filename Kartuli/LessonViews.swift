@@ -500,12 +500,21 @@ struct WinStep: View {
         // On a 667-point screen (and the iPhone window on iPad) the page can be taller than the screen,
         // most of all after lesson 3 with the free-lesson note: then it scrolls instead of cutting off the button.
         ViewThatFits(in: .vertical) {
-            page
-            ScrollView(showsIndicators: false) { page }
+            page(button: true)
+            // Too tall: the page scrolls and the button stays in view below it.
+            VStack(spacing: Fit.height(16)) {
+                ScrollView(showsIndicators: false) { page(button: false) }
+                doneButton
+            }
         }
     }
 
-    private var page: some View {
+    private var doneButton: some View {
+        let first = lesson.id == model.saved.completedLessons + 1 && lesson.id == 1
+        return PrimaryButton(title: first && model.saved.pace == nil ? "See your plan" : "Seal them in a qvevri", action: onDone)
+    }
+
+    private func page(button: Bool) -> some View {
         let nameGlyphs = model.nameGlyphs
         let lit = nameGlyphs.filter { ownedAfter.contains($0) }.count
         let fresh = lesson.id == model.saved.completedLessons + 1
@@ -589,7 +598,7 @@ struct WinStep: View {
             if lesson.id == Access.freeLessons, fresh, !model.isPremium, !freeNoteClosed {
                 freeNote
             }
-            PrimaryButton(title: first && model.saved.pace == nil ? "See your plan" : "Seal them in a qvevri", action: onDone)
+            if button { doneButton }
         }
     }
 
