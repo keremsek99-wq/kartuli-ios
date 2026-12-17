@@ -37,7 +37,7 @@ struct CellarView: View {
                     }
                     if !model.saved.jars.isEmpty {
                         // The cellar in plain words, for anyone who has not met the idea before.
-                        Text("Each lesson's words rest here, then come back for a review: after a day, then two, then four. Words you remember three times go to your table.")
+                        Text("Each lesson's words rest here, then come back for a review: after a day, then two, then four. Words you remember three times go to your table, and are tasted once more after 10 days and after a month.")
                             .font(Typo.label(14))
                             .foregroundStyle(Palette.muted)
                             .fixedSize(horizontal: false, vertical: true)
@@ -287,7 +287,11 @@ struct OpenJarView: View {
 
     private var result: some View {
         let clean = missed == 0
-        let served = model.saved.jars.first { $0.id == jar.id }?.served ?? false
+        let after = model.saved.jars.first { $0.id == jar.id }
+        let served = after?.served ?? false
+        // `jar` is the jar as it was opened: already on the table means this was a tasting.
+        let tasting = jar.served
+        let aged = tasting && clean && after.map { Cellar.due(of: $0) == nil } == true
         return VStack(spacing: 18) {
             Spacer()
             // A slip is no failure: the jar just goes back to sleep for a day.
@@ -299,14 +303,32 @@ struct OpenJarView: View {
                 lid: clean ? nil : Palette.violet
             )
             .frame(width: 180, height: 180)
-            Text(clean ? (served ? "To the table" : "Sealed for longer") : "Sealed again")
-                .font(Typo.display(32))
-            Text(clean
-                 ? (served ? "These words are yours now." : "Every word was there. This jar rests longer before the next opening.")
-                 : "\(missed) of \(jar.words.count) slipped. It rests one more day, then you try again.")
-                .font(Typo.label(16, weight: .medium))
-                .foregroundStyle(Palette.muted)
-                .multilineTextAlignment(.center)
+            Group {
+                if tasting {
+                    Text(clean ? (aged ? "Aged" : "Still yours") : "Back tomorrow")
+                } else {
+                    Text(clean ? (served ? "To the table" : "Sealed for longer") : "Sealed again")
+                }
+            }
+            .font(Typo.display(32))
+            Group {
+                if tasting {
+                    if !clean {
+                        Text("\(missed) of \(jar.words.count) slipped. They stay on your table and come back tomorrow.")
+                    } else if aged {
+                        Text("A month on, every word was still there. They stay on your table for good.")
+                    } else {
+                        Text("Every word was still there. One more tasting in \(after?.restDays ?? Cellar.tastings[Cellar.tastings.count - 1]) days.")
+                    }
+                } else {
+                    Text(clean
+                         ? (served ? "These words are yours now." : "Every word was there. This jar rests longer before the next opening.")
+                         : "\(missed) of \(jar.words.count) slipped. It rests one more day, then you try again.")
+                }
+            }
+            .font(Typo.label(16, weight: .medium))
+            .foregroundStyle(Palette.muted)
+            .multilineTextAlignment(.center)
             Spacer()
             PrimaryButton(title: "Back to the cellar") { dismiss() }
         }

@@ -257,7 +257,7 @@ struct ProfileView: View {
     private var reminderText: LocalizedStringKey {
         switch model.remindersAllowed {
         case .some(true): return "You get one message when a review is due."
-        case .some(false): return "Off. Turn notifications on for Kartuli in the Settings app."
+        case .some(false): return "Off. Turn notifications on for Kvi in the Settings app."
         case .none: return "Get one reminder when a review is due."
         }
     }
