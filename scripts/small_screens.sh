@@ -1,0 +1,51 @@
+#!/bin/bash
+# Screenshots on the smallest screen the app runs on: iPhone SE (375 x 667 points). An iPad runs an
+# iPhone-only app in a window of the same shape, and that is where App Review tests it. Every step of
+# lessons 1 and 6 in English and German (the longest texts), and the screens that do not scroll.
+# Usage: scripts/small_screens.sh <path to Kartuli.app> <output folder>
+set -euo pipefail
+APP="$1"
+OUT="$2"
+BUNDLE=com.keremsekerci.kartuli
+mkdir -p "$OUT"
+
+DEVICE_TYPE=$(xcrun simctl list devicetypes | grep -E "iPhone SE \(3rd generation\)" | head -1 | sed -E 's/.*\((com\.apple[^)]*)\).*/\1/')
+RUNTIME=$(xcrun simctl list runtimes | grep -E "^iOS" | tail -1 | sed -E 's/.* - (com\.apple[^ ]*).*/\1/')
+echo "device type $DEVICE_TYPE, runtime $RUNTIME"
+UDID=$(xcrun simctl create small "$DEVICE_TYPE" "$RUNTIME")
+xcrun simctl boot "$UDID"
+xcrun simctl bootstatus "$UDID" -b
+xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
+xcrun simctl install "$UDID" "$APP"
+
+shoot() {
+  local name="$1" lang="$2" locale="$3"
+  shift 3
+  xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
+  xcrun simctl launch "$UDID" "$BUNDLE" -AppleLanguages "($lang)" -AppleLocale "$locale" -demoName Nino "$@" >/dev/null
+  sleep 4
+  xcrun simctl io "$UDID" screenshot "$OUT/${lang}-${name}.png" >/dev/null
+  echo "$lang $name"
+}
+
+for LANG in en de; do
+  case "$LANG" in
+    en) LOCALE=en_US ;;
+    de) LOCALE=de_DE ;;
+  esac
+  for SCREEN in welcome name home plan firstwin paywall sayit cellar signs phrases profile letters table; do
+    LESSONS=5
+    [ "$SCREEN" = paywall ] && LESSONS=3
+    [ "$SCREEN" = firstwin ] && LESSONS=0
+    [ "$SCREEN" = plan ] && LESSONS=1
+    [ "$SCREEN" = sayit ] && LESSONS=3
+    shoot "$SCREEN" "$LANG" "$LOCALE" -demoScreen "$SCREEN" -demoLessons "$LESSONS"
+  done
+  for LESSONS in 0 5; do
+    for STEP in $(seq 0 15); do
+      shoot "lesson$((LESSONS + 1))-step$(printf %02d "$STEP")" "$LANG" "$LOCALE" \
+        -demoScreen lesson -demoLessons "$LESSONS" -demoStep "$STEP"
+    done
+  done
+done
+xcrun simctl shutdown "$UDID" || true

@@ -88,6 +88,11 @@ struct LessonView: View {
         guard !resumed else { return }
         resumed = true
         #if DEBUG
+        // Any step of the lesson (scripts/small_screens.sh walks them all on the smallest screen).
+        if UserDefaults.standard.object(forKey: "demoStep") != nil {
+            position = min(max(0, UserDefaults.standard.integer(forKey: "demoStep")), steps.count - 1)
+            return
+        }
         if AppModel.demoScreen == "lessonwin" || AppModel.demoScreen == "firstwin" { position = steps.count - 1; return }
         if AppModel.demoScreen == "plan" { position = steps.count - 1; planning = true; return }
         #endif
@@ -390,11 +395,13 @@ struct FindStep: View {
             HStack(spacing: 14) {
                 Text("Tap every")
                     .font(Typo.display(30))
-                LetterTile(glyph: target, size: 64)
+                LetterTile(glyph: target, size: Fit.height(64))
                 Spacer()
                 Chip(text: "\(hits) / \(total)", ink: Palette.vine)
             }
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3), spacing: 19) {
+            // Four rows of tiles sized by the screen's height: on a 667-point screen (iPhone SE, and the
+            // window iPad gives an iPhone app) fixed 104-point tiles pushed the button off the screen.
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3), spacing: Fit.height(19)) {
                 ForEach(Array(round.findRow.enumerated()), id: \.offset) { index, glyph in
                     let on = picked.contains(index)
                     let isRight = glyph == target
@@ -404,7 +411,7 @@ struct FindStep: View {
                         if isRight { Haptic.good() } else { Haptic.bad() }
                     } label: {
                         Text(glyph)
-                            .font(Typo.georgian(46))
+                            .font(Typo.georgian(Fit.height(46)))
                             .foregroundStyle(on ? Palette.night : Palette.text)
                     }
                     .buttonStyle(
@@ -415,7 +422,7 @@ struct FindStep: View {
                             depth: 7
                         )
                     )
-                    .frame(height: 104)
+                    .frame(height: Fit.height(104))
                     .accessibilityLabel("Letter tile \(index + 1)")
                 }
             }
