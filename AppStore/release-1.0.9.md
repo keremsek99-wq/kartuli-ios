@@ -34,6 +34,6 @@ New keyword fields are set for en-US, tr, ru, de-DE and uk. Words that moved int
 
 ## Before submitting
 
-1. Build: 6201 (TestFlight, 1.0.9 from `feature/learning-plan`) or a later one from main after the merge.
+1. Build: 6301 (TestFlight, 1.0.9 from `feature/learning-plan`, with the new name) or a later one from main after the merge.
 2. Screenshots: `v4/` (done). If the app screens change before release, run `v4.py` again on the new shots.
 3. Run the dry run (`asc/release-1.0.9-dry`), then set `"submit": true` with Kerem's approval.

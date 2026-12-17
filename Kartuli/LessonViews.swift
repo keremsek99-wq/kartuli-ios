@@ -88,6 +88,11 @@ struct LessonView: View {
         guard !resumed else { return }
         resumed = true
         #if DEBUG
+        // Any step of the lesson (scripts/small_screens.sh walks them all on the smallest screen).
+        if UserDefaults.standard.object(forKey: "demoStep") != nil {
+            position = min(max(0, UserDefaults.standard.integer(forKey: "demoStep")), steps.count - 1)
+            return
+        }
         if AppModel.demoScreen == "lessonwin" || AppModel.demoScreen == "firstwin" { position = steps.count - 1; return }
         if AppModel.demoScreen == "plan" { position = steps.count - 1; planning = true; return }
         #endif
@@ -279,7 +284,8 @@ struct ReadStep: View {
     var body: some View {
         let done = picked != nil
         let right = picked == round.word.meaning
-        VStack(alignment: .leading, spacing: 18) {
+        // Spacings shrink on short screens (667-point iPhones and the iPhone window on iPad) so Next stays clear.
+        VStack(alignment: .leading, spacing: Fit.height(18)) {
             Text(title)
                 .font(Typo.display(30))
             VStack(spacing: 16) {
@@ -305,12 +311,12 @@ struct ReadStep: View {
                 }
             }
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 22)
+            .padding(.vertical, Fit.height(22))
             .background(RoundedRectangle(cornerRadius: 32, style: .continuous).fill(Palette.cellar))
 
             Text("It means…")
                 .font(Typo.display(22))
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14), count: 2), spacing: 21) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14), count: 2), spacing: Fit.height(21)) {
                 ForEach(options, id: \.self) { option in
                     let isRight = option == round.word.meaning
                     let show = done && (isRight || option == picked)
@@ -390,11 +396,13 @@ struct FindStep: View {
             HStack(spacing: 14) {
                 Text("Tap every")
                     .font(Typo.display(30))
-                LetterTile(glyph: target, size: 64)
+                LetterTile(glyph: target, size: Fit.height(64))
                 Spacer()
                 Chip(text: "\(hits) / \(total)", ink: Palette.vine)
             }
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3), spacing: 19) {
+            // Four rows of tiles sized by the screen's height: on a 667-point screen (iPhone SE, and the
+            // window iPad gives an iPhone app) fixed 104-point tiles pushed the button off the screen.
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: 3), spacing: Fit.height(19)) {
                 ForEach(Array(round.findRow.enumerated()), id: \.offset) { index, glyph in
                     let on = picked.contains(index)
                     let isRight = glyph == target
@@ -404,7 +412,7 @@ struct FindStep: View {
                         if isRight { Haptic.good() } else { Haptic.bad() }
                     } label: {
                         Text(glyph)
-                            .font(Typo.georgian(46))
+                            .font(Typo.georgian(Fit.height(46)))
                             .foregroundStyle(on ? Palette.night : Palette.text)
                     }
                     .buttonStyle(
@@ -415,7 +423,7 @@ struct FindStep: View {
                             depth: 7
                         )
                     )
-                    .frame(height: 104)
+                    .frame(height: Fit.height(104))
                     .accessibilityLabel("Letter tile \(index + 1)")
                 }
             }
@@ -489,12 +497,21 @@ struct WinStep: View {
     private var ownedAfter: [String] { Curriculum.lettersOwned(afterLessons: lesson.id) }
 
     var body: some View {
+        // On a 667-point screen (and the iPhone window on iPad) the page can be taller than the screen,
+        // most of all after lesson 3 with the free-lesson note: then it scrolls instead of cutting off the button.
+        ViewThatFits(in: .vertical) {
+            page
+            ScrollView(showsIndicators: false) { page }
+        }
+    }
+
+    private var page: some View {
         let nameGlyphs = model.nameGlyphs
         let lit = nameGlyphs.filter { ownedAfter.contains($0) }.count
         let fresh = lesson.id == model.saved.completedLessons + 1
         let first = fresh && lesson.id == 1
         let left = Curriculum.lessons.count - lesson.id
-        VStack(alignment: .leading, spacing: 16) {
+        return VStack(alignment: .leading, spacing: Fit.height(16)) {
             Text("LESSON \(lesson.id) · DONE")
                 .font(Typo.label(12))
                 .tracking(1.5)
@@ -512,7 +529,7 @@ struct WinStep: View {
                         Text("Lesson \(lesson.id) done")
                     }
                 }
-                .font(Typo.display(28))
+                .font(Typo.display(Fit.height(28)))
                 .fixedSize(horizontal: false, vertical: true)
                 Group {
                     if first {
@@ -539,7 +556,7 @@ struct WinStep: View {
                         Text(loc: word.meaning)
                             .font(Typo.label(12))
                             .foregroundStyle(Palette.muted)
-                            .lineLimit(1)
+                            .lineLimit(2)
                             .minimumScaleFactor(0.7)
                     }
                     .padding(.horizontal, 12)

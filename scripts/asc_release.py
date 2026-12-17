@@ -6,7 +6,9 @@ submits it for review.
 
 For the version in the spec it:
   1. waits, if "afterVersionLive" is set, until that version is on sale (otherwise it changes nothing),
-  2. creates the version if it does not exist yet (App Store Connect copies the previous version's text),
+  2. creates the version if it does not exist yet (App Store Connect copies the previous version's text);
+     with "takeOver": "1.0.7" an unreleased version (say, a rejected one) is renamed to this version instead,
+     keeping its page,
   3. per localization: sets What's New, applies line replacements and deletions to the description,
      and replaces the screenshots of the existing screenshot sets with the files of one folder,
   4. sets the review notes and picks the build,
@@ -158,6 +160,20 @@ def run(spec, dry, app_id, client):
             print(f"(dry run goes on although {live} is {state}; a real run would wait)")
     source = by_string[spec["copyFrom"]]
     target = by_string.get(spec["version"])
+    take_over = by_string.get(spec.get("takeOver")) if spec.get("takeOver") else None
+    if target is None and take_over is not None:
+        # An unreleased version (e.g. a rejected one) becomes this version: same page, new number.
+        old, state = take_over["attributes"]["versionString"], take_over["attributes"]["appStoreState"]
+        if state not in EDITABLE:
+            print(f"\nNothing changed: {old} is {state} and cannot become {spec['version']}.")
+            return
+        if dry:
+            print(f"(would rename version {old} ({state}) to {spec['version']} and prepare it)")
+        else:
+            client.call("PATCH", f"/appStoreVersions/{take_over['id']}", {"data": {
+                "type": "appStoreVersions", "id": take_over["id"], "attributes": {"versionString": spec["version"]}}})
+            print(f"\nRenamed version {old} to {spec['version']}.")
+        target = take_over
     if target and target["attributes"]["appStoreState"] not in EDITABLE:
         print(f"\nNothing changed: {spec['version']} is already {target['attributes']['appStoreState']}.")
         return
