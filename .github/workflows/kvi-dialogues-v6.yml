@@ -1,0 +1,167 @@
+name: Kvi conversation recordings
+on:
+  push:
+    branches: ['audio/kvi-dialogues-v6-20261221']
+    paths: ['.github/workflows/kvi-dialogues-v6.yml']
+permissions: {}
+jobs:
+  voices:
+    if: github.run_attempt == 1 && github.repository == 'keremsek99-wq/kartuli-ios'
+    runs-on: ubuntu-latest
+    timeout-minutes: 16
+    steps:
+      - name: Record 48 pairs with no retries
+        shell: python
+        env:
+          SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: |
+          import os, re, time, urllib.request
+          from pathlib import Path
+          from xml.sax.saxutils import escape
+          lines = """მაგიდა გაქვთ დაჯავშნილი?
+          არა, თავისუფალი მაგიდა გაქვთ?
+          რამდენი ხართ?
+          ორნი ვართ.
+          სად გირჩევნიათ დაჯდომა?
+          ფანჯარასთან, თუ შეიძლება.
+          ეს მაგიდა მოგწონთ?
+          დიახ, მენიუ მოგვიტანეთ, თუ შეიძლება.
+          რას ინებებთ?
+          ხუთი ხინკალი გვინდა.
+          ხორცით თუ სოკოთი?
+          სოკოთი, თუ შეიძლება.
+          კიდევ რამეს ინებებთ?
+          ერთი ხაჭაპურიც გვინდა.
+          რას დალევთ?
+          ორი ჭიქა წყალი, თუ შეიძლება.
+          დესერტს ინებებთ?
+          არა, გმადლობთ. ანგარიში, თუ შეიძლება.
+          ერთად გადაიხდით თუ ცალ-ცალკე?
+          ერთად გადავიხდით.
+          ნაღდით გადაიხდით თუ ბარათით?
+          ნაღდით გადავიხდით.
+          ქვითარი გნებავთ?
+          დიახ, ქვითარი დამიტოვეთ, თუ შეიძლება.
+          სად ხართ ახლა?
+          სასტუმროს წინ ვარ.
+          რომელ შესასვლელთან ხართ?
+          მთავარ შესასვლელთან გელოდებით.
+          ბარგი გაქვთ?
+          დიახ, ერთი ჩემოდანი მაქვს.
+          სად მიდიხართ?
+          აეროპორტში მივდივარ.
+          გეჩქარებათ?
+          დიახ, ფრენა ორ საათშია.
+          ცენტრში საცობია.
+          მაშინ სხვა გზით წავიდეთ.
+          რადიო ხომ არ გაწუხებთ?
+          ცოტა დაუწიეთ, გთხოვთ.
+          ფანჯარა გავაღო?
+          არა, კონდიციონერი ჩართეთ, გთხოვთ.
+          სად გაგიჩეროთ?
+          შესასვლელთან გააჩერეთ, გთხოვთ.
+          ოცდაათი ლარია.
+          ბარათით გადახდა შეიძლება?
+          დიახ, აი, ტერმინალი.
+          ქვითარიც მჭირდება.
+          აი, თქვენი ქვითარი.
+          გმადლობთ, საბარგული გამიღეთ, გთხოვთ.
+          რომელი ხილი გნებავთ?
+          ეს ვაშლი რა ღირს?
+          კილო ოთხი ლარი ღირს.
+          ტკბილია თუ მჟავე?
+          ტკბილია. რამდენი აგიწონოთ?
+          ორი კილო, გთხოვთ.
+          პარკში ჩაგიწყოთ?
+          არა, ჩემი ჩანთა მაქვს.
+          რას ეძებთ?
+          ლურჯი პერანგი მინდა.
+          რა ზომას ატარებთ?
+          საშუალო ზომას ვატარებ.
+          ეს მოგწონთ?
+          შეიძლება მოვიზომო?
+          ზომა კარგია?
+          დიდია. უფრო პატარა გაქვთ?
+          რით დაგეხმაროთ?
+          ამ პერანგის გადაცვლა მინდა.
+          რა პრობლემა აქვს?
+          სახელოები ძალიან მოკლეა.
+          ქვითარი გაქვთ?
+          კი, აი, ქვითარი.
+          რა ზომა გნებავთ?
+          ერთი ზომით დიდი მინდა.
+          გამარჯობა, მე ნინო ვარ.
+          სასიამოვნოა, მე ალექსი ვარ.
+          საიდან ხარ?
+          სტამბოლიდან ვარ.
+          აქ ცხოვრობ?
+          კი, აქ ვცხოვრობ.
+          ქართულად ლაპარაკობ?
+          ცოტა. ნელა ილაპარაკე, გთხოვ.
+          ხვალ გცალია?
+          კი, საღამოს მცალია.
+          სად შევხვდეთ?
+          პარკის შესასვლელთან შევხვდეთ.
+          რომელ საათზე?
+          ექვსზე გაწყობს?
+          კი, კიდევ ვინ მოდის?
+          ჩემი დაც მოდის.
+          უკვე გზაში ხარ?
+          კი, ავტობუსში ვარ.
+          მალე მოხვალ?
+          საცობია. ათი წუთით დავაგვიანებ.
+          პარკთან დაგელოდო?
+          არა, კაფეში დამელოდე.
+          რომელ კაფეში?
+          ბანკის გვერდით რომ არის.""".splitlines()
+          if len(set(lines)) != 96 or len(lines) != 96 or sum(map(len, lines)) != 1903:
+              raise SystemExit("Unexpected batch")
+          key = os.environ["SPEECH_KEY"]
+          region = os.environ["SPEECH_REGION"].strip()
+          if not key or not re.fullmatch("[a-z0-9-]+",region):
+              raise SystemExit("Speech configuration unavailable")
+          output = Path("clips")
+          output.mkdir()
+          endpoint = f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1"
+          class NoRedirect(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          client = urllib.request.build_opener(NoRedirect())
+          failures = []
+          for index, text in enumerate(lines):
+              speaker = ("Eka", "Giorgi")[index % 2]
+              filename = speaker.lower() + "_" + "-".join(format(ord(c),"x") for c in text) + ".mp3"
+              ssml = ("<speak version='1.0' xml:lang='ka-GE'>"
+                      f"<voice name='ka-GE-{speaker}Neural'><prosody rate='-18%'>{escape(text)}</prosody></voice></speak>")
+              request = urllib.request.Request(endpoint, data=ssml.encode("utf8"), method="POST", headers={
+                  "Ocp-Apim-Subscription-Key":key,"X-Microsoft-OutputFormat":"audio-24khz-48kbitrate-mono-mp3",
+                  "Content-Type":"application/ssml+xml", "User-Agent":"kartuli-ios-audio"})
+              # Leave room for a twenty-per-minute speech quota. Never retry a submitted line.
+              if index:
+                  time.sleep(3.2)
+              try:
+                  with client.open(request, timeout=35) as response:
+                      body = response.read()
+                  if len(body) < 1000 or not (body.startswith(b"ID3") or body[0] == 255):
+                      raise ValueError("invalid clip")
+                  (output / filename).write_bytes(body)
+              except Exception as exc:
+                  status = getattr(exc,"code",0)
+                  print("Failed line",index+1,"status",status,flush=True)
+                  failures.append(index+1)
+                  if status in (401,403) or len(failures) >= 3:
+                      break
+              if (index+1) % 8 == 0:
+                  print("Processed",index+1,"of",len(lines),flush=True)
+          print("Received",len(list(output.glob("*.mp3"))),"clips",flush=True)
+          if failures:
+              raise SystemExit(1)
+      - name: Collect only audio
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: kvi-96-lines
+          path: clips/*.mp3
+          retention-days: 1
+          if-no-files-found: error
