@@ -15,6 +15,7 @@ struct HomeView: View {
     @State private var lockedTap: Int?
     @State private var showFinishedSigns = false
     @State private var showFinishedPhrases = false
+    @State private var showFinishedConversations = false
 
     /// Open a paid part of the app, or the paywall when it is not owned yet.
     private func go(_ route: AppModel.Route, free: Bool, source: String) {
@@ -31,42 +32,55 @@ struct HomeView: View {
             let ready = model.readyJars(now: context.date).count
             let owned = model.ownedLetters
             Screen {
-                ScrollView(showsIndicators: false) {
-                    VStack(alignment: .leading, spacing: 20) {
-                        header
-                        // The course hangs on the left as one churchkhela; what to do today sits beside it.
-                        HStack(alignment: .top, spacing: 12) {
-                            string
-                            VStack(alignment: .leading, spacing: 14) {
-                                // A tap on a walnut that is not open yet answers here, beside the string.
-                                if let id = lockedTap {
-                                    lockedNote(id)
-                                        .transition(.opacity)
+                ScrollViewReader { proxy in
+                    ScrollView(showsIndicators: false) {
+                        VStack(alignment: .leading, spacing: 20) {
+                            header
+                            // The course hangs on the left as one churchkhela; what to do today sits beside it.
+                            HStack(alignment: .top, spacing: 12) {
+                                string
+                                VStack(alignment: .leading, spacing: 14) {
+                                    // A tap on a walnut that is not open yet answers here, beside the string.
+                                    if let id = lockedTap {
+                                        lockedNote(id)
+                                            .transition(.opacity)
+                                    }
+                                    // A jar that is ready comes before a new lesson: recalling on time is what makes it stick.
+                                    if ready > 0 { cellarRow(ready: ready) }
+                                    nextCard
+                                    stats(owned: owned.count)
+                                    if ready == 0 { cellarRow(ready: ready) }
+                                    if SayItToday.words.contains(where: { (SayItToday.readable(after: $0) ?? 0) > model.saved.completedLessons }) {
+                                        sayItRow
+                                    }
+                                    ChurchkhelaNote()
                                 }
-                                // A jar that is ready comes before a new lesson: recalling on time is what makes it stick.
-                                if ready > 0 { cellarRow(ready: ready) }
-                                nextCard
-                                stats(owned: owned.count)
-                                if ready == 0 { cellarRow(ready: ready) }
-                                if SayItToday.words.contains(where: { (SayItToday.readable(after: $0) ?? 0) > model.saved.completedLessons }) {
-                                    sayItRow
-                                }
-                                ChurchkhelaNote()
                             }
+                            // In January the letter count becomes the month's challenge: same number, same sheet.
+                            if let phase = januaryPhase(context.date) {
+                                january(owned: owned.count, coming: phase == .coming)
+                            } else {
+                                harvest(owned: owned.count)
+                            }
+                            if model.remindersAllowed == nil && !model.saved.jars.isEmpty {
+                                reminderCard
+                            }
+                            signSection
+                            phraseSection
+                            conversationSection
+                                .id("conversations")
                         }
-                        // In January the letter count becomes the month's challenge: same number, same sheet.
-                        if let phase = januaryPhase(context.date) {
-                            january(owned: owned.count, coming: phase == .coming)
-                        } else {
-                            harvest(owned: owned.count)
-                        }
-                        if model.remindersAllowed == nil && !model.saved.jars.isEmpty {
-                            reminderCard
-                        }
-                        signSection
-                        phraseSection
+                        .padding(.bottom, 12)
                     }
-                    .padding(.bottom, 12)
+                    #if DEBUG
+                    .onAppear {
+                        guard AppModel.demoScreen == "conversations" else { return }
+                        Task {
+                            try? await Task.sleep(for: .milliseconds(300))
+                            proxy.scrollTo("conversations", anchor: .bottom)
+                        }
+                    }
+                    #endif
                 }
             }
         }
@@ -639,6 +653,73 @@ struct HomeView: View {
                     .frame(height: 58)
                     .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Palette.cellar))
                     .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(open && !finished ? Palette.violet : Color.clear, lineWidth: 2))
+                }
+                .buttonStyle(.plain)
+                .disabled(!open)
+            }
+        }
+    }
+
+    /// Conversations open one after another once the whole alphabet is owned; the next locked one shows what is coming.
+    private var conversationSection: some View {
+        let done = model.saved.doneConversations ?? []
+        let lessons = model.saved.completedLessons
+        let firstLocked = Conversations.all.first { !Conversations.isOpen($0, completedLessons: lessons, done: done) }?.id
+        let reachable = Conversations.all.filter { Conversations.isOpen($0, completedLessons: lessons, done: done) || $0.id == firstLocked }
+        let finishedCount = reachable.filter { done.contains($0.id) }.count
+        return VStack(alignment: .leading, spacing: 10) {
+            HStack {
+                Text("Conversations")
+                    .font(Typo.display(16))
+                Spacer()
+                foldButton(count: finishedCount, open: $showFinishedConversations, ink: Palette.amber)
+                Text("\(done.count) / \(Conversations.all.count)")
+                    .font(Typo.display(15))
+                    .foregroundStyle(Palette.amber)
+            }
+            ForEach(reachable.filter { showFinishedConversations || !done.contains($0.id) }) { conversation in
+                let open = Conversations.isOpen(conversation, completedLessons: lessons, done: done)
+                let paid = !model.isPremium && !Access.isFree(conversationID: conversation.id)
+                let finished = done.contains(conversation.id)
+                Button {
+                    guard open else { return }
+                    Haptic.tap()
+                    // Conversations open after lesson 11, which only a buyer reaches, so a paywall from here counts as a lesson's.
+                    go(.conversation(conversation.id), free: Access.isFree(conversationID: conversation.id), source: FunnelSource.lesson)
+                } label: {
+                    HStack(spacing: 12) {
+                        Image(systemName: finished ? "checkmark" : (open && !paid ? conversation.symbol : "lock.fill"))
+                            .font(.system(size: 15, weight: .bold))
+                            .foregroundStyle(open ? Palette.night : Palette.locked)
+                            .frame(width: 36, height: 36)
+                            .background(Circle().fill(finished ? Palette.vine : (open ? Palette.amber : Palette.raised)))
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(loc: conversation.title)
+                                .font(Typo.display(16))
+                                .foregroundStyle(open ? Palette.text : Palette.locked)
+                            if open && !paid {
+                                Text("Lines: \(conversation.lines.count)")
+                                    .font(Typo.label(12))
+                                    .foregroundStyle(Palette.muted)
+                            } else if !open && lessons >= conversation.unlockAfterLesson {
+                                Text("Opens when the one before is done")
+                                    .font(Typo.label(12))
+                                    .foregroundStyle(Palette.locked)
+                            } else {
+                                lockNote(open: open, paid: paid, afterLesson: conversation.unlockAfterLesson, openText: "Conversations")
+                            }
+                        }
+                        Spacer()
+                        if open {
+                            Image(systemName: "chevron.right")
+                                .font(.system(size: 14, weight: .bold))
+                                .foregroundStyle(Palette.amber)
+                        }
+                    }
+                    .padding(.horizontal, 12)
+                    .frame(height: 58)
+                    .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Palette.cellar))
+                    .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(open && !finished ? Palette.amber : Color.clear, lineWidth: 2))
                 }
                 .buttonStyle(.plain)
                 .disabled(!open)

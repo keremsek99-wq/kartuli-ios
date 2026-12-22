@@ -55,17 +55,27 @@ final class Speaker {
         return nil
     }
 
+    /// A reading lesson should be audible even with the ringer switched off. Called before every clip,
+    /// because recording a take switches the session to another category.
+    func preparePlayback() {
+        let session = AVAudioSession.sharedInstance()
+        if !sessionReady || session.category != .playback {
+            try? session.setCategory(.playback, options: [.mixWithOthers])
+            try? session.setActive(true)
+            sessionReady = true
+        }
+    }
+
+    /// Silences a word that is still playing, so a conversation line does not talk over it.
+    func stop() {
+        player?.stop()
+        synthesizer.stopSpeaking(at: .immediate)
+    }
+
     func say(_ text: String) {
         turn += 1
         if let url = clip(for: text), let next = try? AVAudioPlayer(contentsOf: url) {
-            // A reading lesson should be audible even with the ringer switched off. Set every time,
-            // because recording a take switches the session to another category.
-            let session = AVAudioSession.sharedInstance()
-            if !sessionReady || session.category != .playback {
-                try? session.setCategory(.playback, options: [.mixWithOthers])
-                try? session.setActive(true)
-                sessionReady = true
-            }
+            preparePlayback()
             player?.stop()
             player = next
             next.play()

@@ -1942,5 +1942,861 @@
   "Estación",
   "Bahnhof",
   "Станція"
+ ],
+ "At the restaurant": [
+  "Restoranda",
+  "В ресторане",
+  "Al ristorante",
+  "En el restaurante",
+  "Im Restaurant",
+  "У ресторані"
+ ],
+ "In a taxi": [
+  "Takside",
+  "В такси",
+  "In taxi",
+  "En el taxi",
+  "Im Taxi",
+  "У таксі"
+ ],
+ "At the fruit stall": [
+  "Meyve tezgâhında",
+  "У фруктового прилавка",
+  "Alla bancarella della frutta",
+  "En el puesto de fruta",
+  "Am Obststand",
+  "Біля фруктового прилавка"
+ ],
+ "In a clothes shop": [
+  "Giyim mağazasında",
+  "В магазине одежды",
+  "In un negozio di abbigliamento",
+  "En una tienda de ropa",
+  "Im Bekleidungsgeschäft",
+  "У магазині одягу"
+ ],
+ "Meeting someone": [
+  "Tanışma",
+  "Знакомство",
+  "Fare conoscenza",
+  "Conocer a alguien",
+  "Jemanden kennenlernen",
+  "Знайомство"
+ ],
+ "Waitress": [
+  "Garson",
+  "Официантка",
+  "Cameriera",
+  "Camarera",
+  "Kellnerin",
+  "Офіціантка"
+ ],
+ "Driver": [
+  "Şoför",
+  "Водитель",
+  "Autista",
+  "Conductora",
+  "Fahrerin",
+  "Водійка"
+ ],
+ "Seller": [
+  "Satıcı",
+  "Продавщица",
+  "Venditrice",
+  "Vendedora",
+  "Verkäuferin",
+  "Продавчиня"
+ ],
+ "Shop assistant": [
+  "Satış görevlisi",
+  "Консультант",
+  "Commessa",
+  "Dependienta",
+  "Verkäuferin",
+  "Консультантка"
+ ],
+ "Do you have a table booked?": [
+  "Masa ayırtmış mıydınız?",
+  "У вас забронирован столик?",
+  "Avete prenotato un tavolo?",
+  "¿Tienen mesa reservada?",
+  "Haben Sie einen Tisch reserviert?",
+  "У вас заброньований столик?"
+ ],
+ "No, do you have a free table?": [
+  "Hayır, boş masanız var mı?",
+  "Нет, у вас есть свободный столик?",
+  "No, avete un tavolo libero?",
+  "No, ¿tienen una mesa libre?",
+  "Nein, haben Sie einen freien Tisch?",
+  "Ні, у вас є вільний столик?"
+ ],
+ "How many of you are there?": [
+  "Kaç kişisiniz?",
+  "Сколько вас?",
+  "Quanti siete?",
+  "¿Cuántos son?",
+  "Wie viele Personen sind Sie?",
+  "Скільки вас?"
+ ],
+ "There are two of us.": [
+  "İki kişiyiz.",
+  "Нас двое.",
+  "Siamo in due.",
+  "Somos dos.",
+  "Wir sind zu zweit.",
+  "Нас двоє."
+ ],
+ "Where would you prefer to sit?": [
+  "Nerede oturmayı tercih edersiniz?",
+  "Где вы предпочитаете сесть?",
+  "Dove preferite sedervi?",
+  "¿Dónde prefieren sentarse?",
+  "Wo möchten Sie lieber sitzen?",
+  "Де ви хочете сісти?"
+ ],
+ "By the window, if possible.": [
+  "Mümkünse pencere kenarı.",
+  "У окна, если можно.",
+  "Vicino alla finestra, se possibile.",
+  "Junto a la ventana, si es posible.",
+  "Am Fenster, wenn möglich.",
+  "Біля вікна, якщо можна."
+ ],
+ "Is this table all right?": [
+  "Bu masa olur mu?",
+  "Этот столик подойдёт?",
+  "Va bene questo tavolo?",
+  "¿Les parece bien esta mesa?",
+  "Ist dieser Tisch in Ordnung?",
+  "Цей столик підійде?"
+ ],
+ "Yes, please bring us the menu.": [
+  "Evet, menüyü getirir misiniz lütfen.",
+  "Да, принесите нам меню, пожалуйста.",
+  "Sì, ci porti il menù, per favore.",
+  "Sí, tráiganos la carta, por favor.",
+  "Ja, bringen Sie uns bitte die Speisekarte.",
+  "Так, принесіть нам меню, будь ласка."
+ ],
+ "What would you like?": [
+  "Ne arzu edersiniz?",
+  "Что желаете?",
+  "Che cosa desiderate?",
+  "¿Qué desean?",
+  "Was darf es sein?",
+  "Що бажаєте?"
+ ],
+ "We'd like five khinkali.": [
+  "Beş hinkali istiyoruz.",
+  "Нам пять хинкали.",
+  "Vorremmo cinque khinkali.",
+  "Queremos cinco khinkali.",
+  "Wir hätten gern fünf Chinkali.",
+  "Нам п'ять хінкалі."
+ ],
+ "With meat or with mushrooms?": [
+  "Etli mi, mantarlı mı?",
+  "С мясом или с грибами?",
+  "Con la carne o con i funghi?",
+  "¿De carne o de champiñones?",
+  "Mit Fleisch oder mit Pilzen?",
+  "З м'ясом чи з грибами?"
+ ],
+ "With mushrooms, please.": [
+  "Mantarlı, lütfen.",
+  "С грибами, пожалуйста.",
+  "Con i funghi, per favore.",
+  "De champiñones, por favor.",
+  "Mit Pilzen, bitte.",
+  "З грибами, будь ласка."
+ ],
+ "Would you like anything else?": [
+  "Başka bir şey arzu eder misiniz?",
+  "Желаете что-нибудь ещё?",
+  "Desiderate altro?",
+  "¿Desean algo más?",
+  "Möchten Sie noch etwas?",
+  "Бажаєте ще щось?"
+ ],
+ "We'd also like a khachapuri.": [
+  "Bir de haçapuri istiyoruz.",
+  "И ещё одно хачапури.",
+  "Vorremmo anche un khachapuri.",
+  "También queremos un khachapuri.",
+  "Wir hätten gern auch ein Chatschapuri.",
+  "І ще одне хачапурі."
+ ],
+ "What will you drink?": [
+  "Ne içersiniz?",
+  "Что будете пить?",
+  "Che cosa bevete?",
+  "¿Qué van a beber?",
+  "Was möchten Sie trinken?",
+  "Що питимете?"
+ ],
+ "Two glasses of water, please.": [
+  "İki bardak su, lütfen.",
+  "Два стакана воды, пожалуйста.",
+  "Due bicchieri d'acqua, per favore.",
+  "Dos vasos de agua, por favor.",
+  "Zwei Gläser Wasser, bitte.",
+  "Дві склянки води, будь ласка."
+ ],
+ "Would you like dessert?": [
+  "Tatlı ister misiniz?",
+  "Желаете десерт?",
+  "Desiderate un dolce?",
+  "¿Desean postre?",
+  "Möchten Sie ein Dessert?",
+  "Бажаєте десерт?"
+ ],
+ "No, thank you. The bill, please.": [
+  "Hayır, teşekkürler. Hesap lütfen.",
+  "Нет, спасибо. Счёт, пожалуйста.",
+  "No, grazie. Il conto, per favore.",
+  "No, gracias. La cuenta, por favor.",
+  "Nein, danke. Die Rechnung, bitte.",
+  "Ні, дякую. Рахунок, будь ласка."
+ ],
+ "Will you pay together or separately?": [
+  "Birlikte mi ödersiniz, ayrı ayrı mı?",
+  "Будете платить вместе или раздельно?",
+  "Pagate insieme o separatamente?",
+  "¿Pagan juntos o por separado?",
+  "Zahlen Sie zusammen oder getrennt?",
+  "Платитимете разом чи окремо?"
+ ],
+ "We'll pay together.": [
+  "Birlikte ödeyeceğiz.",
+  "Заплатим вместе.",
+  "Paghiamo insieme.",
+  "Pagamos juntos.",
+  "Wir zahlen zusammen.",
+  "Заплатимо разом."
+ ],
+ "Will you pay cash or by card?": [
+  "Nakit mi, kartla mı ödersiniz?",
+  "Будете платить наличными или картой?",
+  "Pagate in contanti o con la carta?",
+  "¿Pagan en efectivo o con tarjeta?",
+  "Zahlen Sie bar oder mit Karte?",
+  "Платитимете готівкою чи карткою?"
+ ],
+ "We'll pay cash.": [
+  "Nakit ödeyeceğiz.",
+  "Заплатим наличными.",
+  "Paghiamo in contanti.",
+  "Pagamos en efectivo.",
+  "Wir zahlen bar.",
+  "Заплатимо готівкою."
+ ],
+ "Would you like a receipt?": [
+  "Fiş ister misiniz?",
+  "Чек нужен?",
+  "Desiderate lo scontrino?",
+  "¿Quieren el recibo?",
+  "Möchten Sie eine Quittung?",
+  "Чек потрібен?"
+ ],
+ "Yes, please leave me the receipt.": [
+  "Evet, fişi bırakın lütfen.",
+  "Да, оставьте мне чек, пожалуйста.",
+  "Sì, mi lasci lo scontrino, per favore.",
+  "Sí, déjeme el recibo, por favor.",
+  "Ja, lassen Sie mir bitte die Quittung da.",
+  "Так, залиште мені чек, будь ласка."
+ ],
+ "Where are you now?": [
+  "Şu an neredesiniz?",
+  "Где вы сейчас?",
+  "Dove si trova adesso?",
+  "¿Dónde está ahora?",
+  "Wo sind Sie gerade?",
+  "Де ви зараз?"
+ ],
+ "I'm in front of the hotel.": [
+  "Otelin önündeyim.",
+  "Я перед гостиницей.",
+  "Sono davanti all'albergo.",
+  "Estoy delante del hotel.",
+  "Ich bin vor dem Hotel.",
+  "Я перед готелем."
+ ],
+ "Which entrance are you at?": [
+  "Hangi girişin önündesiniz?",
+  "У какого вы входа?",
+  "A quale ingresso si trova?",
+  "¿En qué entrada está?",
+  "An welchem Eingang sind Sie?",
+  "Біля якого ви входу?"
+ ],
+ "I'm waiting at the main entrance.": [
+  "Ana girişte sizi bekliyorum.",
+  "Жду вас у главного входа.",
+  "La aspetto all'ingresso principale.",
+  "Le espero en la entrada principal.",
+  "Ich warte am Haupteingang auf Sie.",
+  "Чекаю на вас біля головного входу."
+ ],
+ "Do you have luggage?": [
+  "Bagajınız var mı?",
+  "У вас есть багаж?",
+  "Ha dei bagagli?",
+  "¿Lleva equipaje?",
+  "Haben Sie Gepäck?",
+  "У вас є багаж?"
+ ],
+ "Yes, I have one suitcase.": [
+  "Evet, bir bavulum var.",
+  "Да, у меня один чемодан.",
+  "Sì, ho una valigia.",
+  "Sí, tengo una maleta.",
+  "Ja, ich habe einen Koffer.",
+  "Так, у мене одна валіза."
+ ],
+ "Where are you going?": [
+  "Nereye gidiyorsunuz?",
+  "Куда едете?",
+  "Dove va?",
+  "¿Adónde va?",
+  "Wohin fahren Sie?",
+  "Куди їдете?"
+ ],
+ "I'm going to the airport.": [
+  "Havalimanına gidiyorum.",
+  "Я еду в аэропорт.",
+  "Vado all'aeroporto.",
+  "Voy al aeropuerto.",
+  "Ich fahre zum Flughafen.",
+  "Я їду в аеропорт."
+ ],
+ "Are you in a hurry?": [
+  "Aceleniz var mı?",
+  "Вы торопитесь?",
+  "Ha fretta?",
+  "¿Tiene prisa?",
+  "Haben Sie es eilig?",
+  "Ви поспішаєте?"
+ ],
+ "Yes, my flight is in two hours.": [
+  "Evet, uçuşum iki saat sonra.",
+  "Да, рейс через два часа.",
+  "Sì, il volo è tra due ore.",
+  "Sí, el vuelo sale en dos horas.",
+  "Ja, mein Flug geht in zwei Stunden.",
+  "Так, рейс за дві години."
+ ],
+ "There's traffic in the centre.": [
+  "Merkezde trafik var.",
+  "В центре пробка.",
+  "In centro c'è traffico.",
+  "Hay atasco en el centro.",
+  "Im Zentrum ist Stau.",
+  "У центрі затор."
+ ],
+ "Then let's take another road.": [
+  "O zaman başka yoldan gidelim.",
+  "Тогда поедем другой дорогой.",
+  "Allora prendiamo un'altra strada.",
+  "Entonces vamos por otro camino.",
+  "Dann nehmen wir eine andere Strecke.",
+  "Тоді поїдьмо іншою дорогою."
+ ],
+ "Does the radio bother you?": [
+  "Radyo sizi rahatsız ediyor mu?",
+  "Радио вам не мешает?",
+  "La radio le dà fastidio?",
+  "¿Le molesta la radio?",
+  "Stört Sie das Radio?",
+  "Радіо вам не заважає?"
+ ],
+ "Turn it down a little, please.": [
+  "Biraz kısın lütfen.",
+  "Сделайте потише, пожалуйста.",
+  "Abbassi un po', per favore.",
+  "Bájela un poco, por favor.",
+  "Machen Sie es bitte etwas leiser.",
+  "Зробіть трохи тихіше, будь ласка."
+ ],
+ "Shall I open the window?": [
+  "Pencereyi açayım mı?",
+  "Открыть окно?",
+  "Apro il finestrino?",
+  "¿Abro la ventanilla?",
+  "Soll ich das Fenster öffnen?",
+  "Відчинити вікно?"
+ ],
+ "No, turn on the air conditioning, please.": [
+  "Hayır, klimayı açın lütfen.",
+  "Нет, включите кондиционер, пожалуйста.",
+  "No, accenda l'aria condizionata, per favore.",
+  "No, encienda el aire acondicionado, por favor.",
+  "Nein, schalten Sie bitte die Klimaanlage ein.",
+  "Ні, увімкніть кондиціонер, будь ласка."
+ ],
+ "Where shall I stop?": [
+  "Nerede durayım?",
+  "Где остановить?",
+  "Dove mi fermo?",
+  "¿Dónde paro?",
+  "Wo soll ich anhalten?",
+  "Де зупинитися?"
+ ],
+ "Stop at the entrance, please.": [
+  "Girişte durun lütfen.",
+  "Остановите у входа, пожалуйста.",
+  "Si fermi all'ingresso, per favore.",
+  "Pare en la entrada, por favor.",
+  "Halten Sie bitte am Eingang.",
+  "Зупиніть біля входу, будь ласка."
+ ],
+ "That's thirty lari.": [
+  "Otuz lari.",
+  "С вас тридцать лари.",
+  "Sono trenta lari.",
+  "Son treinta laris.",
+  "Das macht dreißig Lari.",
+  "З вас тридцять ларі."
+ ],
+ "Can I pay by card?": [
+  "Kartla ödeyebilir miyim?",
+  "Можно оплатить картой?",
+  "Posso pagare con la carta?",
+  "¿Puedo pagar con tarjeta?",
+  "Kann ich mit Karte zahlen?",
+  "Можна оплатити карткою?"
+ ],
+ "Yes, here's the terminal.": [
+  "Evet, buyurun POS cihazı.",
+  "Да, вот терминал.",
+  "Sì, ecco il POS.",
+  "Sí, aquí tiene el datáfono.",
+  "Ja, hier ist das Kartenterminal.",
+  "Так, ось термінал."
+ ],
+ "I need a receipt too.": [
+  "Fiş de lazım.",
+  "Мне нужен и чек.",
+  "Mi serve anche la ricevuta.",
+  "También necesito el recibo.",
+  "Ich brauche auch eine Quittung.",
+  "Мені потрібен і чек."
+ ],
+ "Here's your receipt.": [
+  "Buyurun fişiniz.",
+  "Вот ваш чек.",
+  "Ecco la sua ricevuta.",
+  "Aquí tiene su recibo.",
+  "Hier ist Ihre Quittung.",
+  "Ось ваш чек."
+ ],
+ "Thank you, please open the boot.": [
+  "Teşekkürler, bagajı açar mısınız lütfen.",
+  "Спасибо, откройте, пожалуйста, багажник.",
+  "Grazie, mi apra il bagagliaio, per favore.",
+  "Gracias, ábrame el maletero, por favor.",
+  "Danke, öffnen Sie bitte den Kofferraum.",
+  "Дякую, відчиніть, будь ласка, багажник."
+ ],
+ "Which fruit would you like?": [
+  "Hangi meyveyi istersiniz?",
+  "Какие фрукты хотите?",
+  "Che frutta desidera?",
+  "¿Qué fruta quiere?",
+  "Welches Obst möchten Sie?",
+  "Які фрукти бажаєте?"
+ ],
+ "How much are these apples?": [
+  "Bu elma ne kadar?",
+  "Сколько стоят эти яблоки?",
+  "Quanto costano queste mele?",
+  "¿Cuánto cuestan estas manzanas?",
+  "Was kosten diese Äpfel?",
+  "Скільки коштують ці яблука?"
+ ],
+ "Four lari a kilo.": [
+  "Kilosu dört lari.",
+  "Четыре лари за кило.",
+  "Quattro lari al chilo.",
+  "Cuatro laris el kilo.",
+  "Vier Lari das Kilo.",
+  "Чотири ларі за кіло."
+ ],
+ "Are they sweet or sour?": [
+  "Tatlı mı, ekşi mi?",
+  "Сладкие или кислые?",
+  "Sono dolci o aspre?",
+  "¿Son dulces o ácidas?",
+  "Sind sie süß oder sauer?",
+  "Солодкі чи кислі?"
+ ],
+ "Sweet. How much shall I weigh for you?": [
+  "Tatlı. Ne kadar tartayım?",
+  "Сладкие. Сколько вам взвесить?",
+  "Dolci. Quante gliene peso?",
+  "Dulces. ¿Cuánto le peso?",
+  "Süß. Wie viel darf ich Ihnen abwiegen?",
+  "Солодкі. Скільки вам зважити?"
+ ],
+ "Two kilos, please.": [
+  "İki kilo lütfen.",
+  "Два кило, пожалуйста.",
+  "Due chili, per favore.",
+  "Dos kilos, por favor.",
+  "Zwei Kilo, bitte.",
+  "Два кіло, будь ласка."
+ ],
+ "Shall I put it in a bag for you?": [
+  "Poşete koyayım mı?",
+  "Положить вам в пакет?",
+  "Gliele metto in un sacchetto?",
+  "¿Se las pongo en una bolsa?",
+  "Soll ich sie Ihnen in eine Tüte tun?",
+  "Покласти вам у пакет?"
+ ],
+ "No, I have my own bag.": [
+  "Hayır, çantam var.",
+  "Нет, у меня своя сумка.",
+  "No, ho la mia borsa.",
+  "No, tengo mi propia bolsa.",
+  "Nein, ich habe meine eigene Tasche.",
+  "Ні, у мене своя сумка."
+ ],
+ "What are you looking for?": [
+  "Ne arıyorsunuz?",
+  "Что вы ищете?",
+  "Che cosa cerca?",
+  "¿Qué busca?",
+  "Was suchen Sie?",
+  "Що ви шукаєте?"
+ ],
+ "I'd like a blue shirt.": [
+  "Mavi bir gömlek istiyorum.",
+  "Мне нужна синяя рубашка.",
+  "Vorrei una camicia blu.",
+  "Quiero una camisa azul.",
+  "Ich hätte gern ein blaues Hemd.",
+  "Мені потрібна синя сорочка."
+ ],
+ "What size do you wear?": [
+  "Hangi bedeni giyiyorsunuz?",
+  "Какой у вас размер?",
+  "Che taglia porta?",
+  "¿Qué talla usa?",
+  "Welche Größe tragen Sie?",
+  "Який у вас розмір?"
+ ],
+ "I wear a medium.": [
+  "Orta beden giyiyorum.",
+  "Я ношу средний размер.",
+  "Porto la media.",
+  "Uso la talla mediana.",
+  "Ich trage Größe M.",
+  "Я ношу середній розмір."
+ ],
+ "Do you like this one?": [
+  "Bunu beğendiniz mi?",
+  "Вам нравится эта?",
+  "Le piace questa?",
+  "¿Le gusta esta?",
+  "Gefällt Ihnen dieses?",
+  "Вам подобається ця?"
+ ],
+ "Can I try it on?": [
+  "Deneyebilir miyim?",
+  "Можно примерить?",
+  "Posso provarla?",
+  "¿Me la puedo probar?",
+  "Kann ich es anprobieren?",
+  "Можна приміряти?"
+ ],
+ "Is the size right?": [
+  "Beden iyi mi?",
+  "Размер подходит?",
+  "La taglia va bene?",
+  "¿Le queda bien la talla?",
+  "Passt die Größe?",
+  "Розмір підходить?"
+ ],
+ "It's big. Do you have a smaller one?": [
+  "Büyük. Daha küçüğü var mı?",
+  "Великовата. Есть поменьше?",
+  "È grande. Ne avete una più piccola?",
+  "Es grande. ¿Tienen una más pequeña?",
+  "Es ist zu groß. Haben Sie ein kleineres?",
+  "Завелика. Є менша?"
+ ],
+ "How can I help you?": [
+  "Nasıl yardımcı olabilirim?",
+  "Чем могу помочь?",
+  "Come posso aiutarla?",
+  "¿En qué puedo ayudarle?",
+  "Wie kann ich Ihnen helfen?",
+  "Чим можу допомогти?"
+ ],
+ "I'd like to exchange this shirt.": [
+  "Bu gömleği değiştirmek istiyorum.",
+  "Я хочу обменять эту рубашку.",
+  "Vorrei cambiare questa camicia.",
+  "Quiero cambiar esta camisa.",
+  "Ich möchte dieses Hemd umtauschen.",
+  "Я хочу обміняти цю сорочку."
+ ],
+ "What's wrong with it?": [
+  "Ne sorunu var?",
+  "Что с ней не так?",
+  "Che problema ha?",
+  "¿Qué problema tiene?",
+  "Was stimmt damit nicht?",
+  "Що з нею не так?"
+ ],
+ "The sleeves are too short.": [
+  "Kolları çok kısa.",
+  "Рукава слишком короткие.",
+  "Le maniche sono troppo corte.",
+  "Las mangas son demasiado cortas.",
+  "Die Ärmel sind zu kurz.",
+  "Рукава надто короткі."
+ ],
+ "Do you have the receipt?": [
+  "Fişiniz var mı?",
+  "У вас есть чек?",
+  "Ha lo scontrino?",
+  "¿Tiene el recibo?",
+  "Haben Sie den Kassenbon?",
+  "У вас є чек?"
+ ],
+ "Yes, here's the receipt.": [
+  "Evet, işte fiş.",
+  "Да, вот чек.",
+  "Sì, ecco lo scontrino.",
+  "Sí, aquí está el recibo.",
+  "Ja, hier ist der Kassenbon.",
+  "Так, ось чек."
+ ],
+ "Which size would you like?": [
+  "Hangi bedeni istersiniz?",
+  "Какой размер вам нужен?",
+  "Che taglia desidera?",
+  "¿Qué talla quiere?",
+  "Welche Größe möchten Sie?",
+  "Який розмір вам потрібен?"
+ ],
+ "I'd like one size bigger.": [
+  "Bir beden büyüğünü istiyorum.",
+  "Мне на размер больше.",
+  "Vorrei una taglia in più.",
+  "Quiero una talla más.",
+  "Ich hätte gern eine Nummer größer.",
+  "Мені на розмір більше."
+ ],
+ "Hello, I'm Nino.": [
+  "Merhaba, ben Nino.",
+  "Привет, я Нино.",
+  "Ciao, sono Nino.",
+  "Hola, soy Nino.",
+  "Hallo, ich bin Nino.",
+  "Привіт, я Ніно."
+ ],
+ "Nice to meet you, I'm Aleksi.": [
+  "Memnun oldum, ben Aleksi.",
+  "Приятно познакомиться, я Алекси.",
+  "Piacere, sono Aleksi.",
+  "Encantado, soy Aleksi.",
+  "Freut mich, ich bin Aleksi.",
+  "Приємно познайомитися, я Алексі."
+ ],
+ "Where are you from?": [
+  "Nerelisin?",
+  "Откуда ты?",
+  "Di dove sei?",
+  "¿De dónde eres?",
+  "Woher kommst du?",
+  "Звідки ти?"
+ ],
+ "I'm from Istanbul.": [
+  "İstanbulluyum.",
+  "Я из Стамбула.",
+  "Sono di Istanbul.",
+  "Soy de Estambul.",
+  "Ich komme aus Istanbul.",
+  "Я зі Стамбула."
+ ],
+ "Do you live here?": [
+  "Burada mı yaşıyorsun?",
+  "Ты здесь живёшь?",
+  "Vivi qui?",
+  "¿Vives aquí?",
+  "Wohnst du hier?",
+  "Ти тут живеш?"
+ ],
+ "Yes, I live here.": [
+  "Evet, burada yaşıyorum.",
+  "Да, я здесь живу.",
+  "Sì, vivo qui.",
+  "Sí, vivo aquí.",
+  "Ja, ich wohne hier.",
+  "Так, я тут живу."
+ ],
+ "Do you speak Georgian?": [
+  "Gürcüce konuşuyor musun?",
+  "Ты говоришь по-грузински?",
+  "Parli georgiano?",
+  "¿Hablas georgiano?",
+  "Sprichst du Georgisch?",
+  "Ти говориш грузинською?"
+ ],
+ "A little. Speak slowly, please.": [
+  "Biraz. Yavaş konuş lütfen.",
+  "Немного. Говори медленно, пожалуйста.",
+  "Un po'. Parla piano, per favore.",
+  "Un poco. Habla despacio, por favor.",
+  "Ein bisschen. Sprich bitte langsam.",
+  "Трохи. Говори повільно, будь ласка."
+ ],
+ "Are you free tomorrow?": [
+  "Yarın müsait misin?",
+  "Ты завтра свободен?",
+  "Sei libero domani?",
+  "¿Estás libre mañana?",
+  "Hast du morgen Zeit?",
+  "Ти завтра вільний?"
+ ],
+ "Yes, I'm free in the evening.": [
+  "Evet, akşam müsaitim.",
+  "Да, вечером свободен.",
+  "Sì, la sera sono libero.",
+  "Sí, por la tarde estoy libre.",
+  "Ja, abends habe ich Zeit.",
+  "Так, увечері я вільний."
+ ],
+ "Where shall we meet?": [
+  "Nerede buluşalım?",
+  "Где встретимся?",
+  "Dove ci vediamo?",
+  "¿Dónde quedamos?",
+  "Wo treffen wir uns?",
+  "Де зустрінемося?"
+ ],
+ "Let's meet at the park entrance.": [
+  "Parkın girişinde buluşalım.",
+  "Давай встретимся у входа в парк.",
+  "Vediamoci all'ingresso del parco.",
+  "Quedamos en la entrada del parque.",
+  "Treffen wir uns am Parkeingang.",
+  "Зустріньмося біля входу в парк."
+ ],
+ "At what time?": [
+  "Saat kaçta?",
+  "Во сколько?",
+  "A che ora?",
+  "¿A qué hora?",
+  "Um wie viel Uhr?",
+  "О котрій?"
+ ],
+ "Does six suit you?": [
+  "Altı sana uyar mı?",
+  "В шесть тебе удобно?",
+  "Alle sei ti va bene?",
+  "¿Te va bien a las seis?",
+  "Passt dir sechs Uhr?",
+  "О шостій тобі зручно?"
+ ],
+ "Yes. Who else is coming?": [
+  "Evet, başka kim geliyor?",
+  "Да. Кто ещё придёт?",
+  "Sì. Chi altro viene?",
+  "Sí. ¿Quién más viene?",
+  "Ja. Wer kommt noch?",
+  "Так. Хто ще прийде?"
+ ],
+ "My sister is coming too.": [
+  "Kız kardeşim de geliyor.",
+  "Моя сестра тоже придёт.",
+  "Viene anche mia sorella.",
+  "También viene mi hermana.",
+  "Meine Schwester kommt auch.",
+  "Моя сестра теж прийде."
+ ],
+ "Are you on your way already?": [
+  "Yolda mısın?",
+  "Ты уже в пути?",
+  "Sei già per strada?",
+  "¿Ya estás de camino?",
+  "Bist du schon unterwegs?",
+  "Ти вже в дорозі?"
+ ],
+ "Yes, I'm on the bus.": [
+  "Evet, otobüsteyim.",
+  "Да, я в автобусе.",
+  "Sì, sono sull'autobus.",
+  "Sí, estoy en el autobús.",
+  "Ja, ich sitze im Bus.",
+  "Так, я в автобусі."
+ ],
+ "Will you be here soon?": [
+  "Yakında gelir misin?",
+  "Скоро будешь?",
+  "Arrivi presto?",
+  "¿Llegas pronto?",
+  "Bist du bald da?",
+  "Скоро будеш?"
+ ],
+ "There's traffic. I'll be ten minutes late.": [
+  "Trafik var. On dakika gecikeceğim.",
+  "Пробка. Опоздаю на десять минут.",
+  "C'è traffico. Arrivo con dieci minuti di ritardo.",
+  "Hay atasco. Llegaré diez minutos tarde.",
+  "Es ist Stau. Ich komme zehn Minuten später.",
+  "Затор. Запізнюся на десять хвилин."
+ ],
+ "Shall I wait by the park?": [
+  "Parkın yanında bekleyeyim mi?",
+  "Подождать тебя у парка?",
+  "Ti aspetto vicino al parco?",
+  "¿Te espero junto al parque?",
+  "Soll ich am Park warten?",
+  "Почекати тебе біля парку?"
+ ],
+ "No, wait for me at the café.": [
+  "Hayır, kafede bekle.",
+  "Нет, жди меня в кафе.",
+  "No, aspettami al bar.",
+  "No, espérame en la cafetería.",
+  "Nein, warte im Café auf mich.",
+  "Ні, чекай мене в кафе."
+ ],
+ "Which café?": [
+  "Hangi kafede?",
+  "В каком кафе?",
+  "Quale bar?",
+  "¿En qué cafetería?",
+  "In welchem Café?",
+  "У якому кафе?"
+ ],
+ "The one next to the bank.": [
+  "Bankanın yanındaki.",
+  "В том, что рядом с банком.",
+  "Quello vicino alla banca.",
+  "En la que está al lado del banco.",
+  "In dem neben der Bank.",
+  "У тому, що біля банку."
+ ],
+ "Nino": [
+  "Nino",
+  "Нино",
+  "Nino",
+  "Nino",
+  "Nino",
+  "Ніно"
+ ],
+ "Aleksi": [
+  "Aleksi",
+  "Алекси",
+  "Aleksi",
+  "Aleksi",
+  "Aleksi",
+  "Алексі"
  ]
 }

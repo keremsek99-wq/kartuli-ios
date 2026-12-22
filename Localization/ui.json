@@ -2302,5 +2302,77 @@
   "con Kartuli Full",
   "mit Kartuli Full",
   "з Kartuli Full"
+ ],
+ "Conversations": [
+  "Konuşmalar",
+  "Диалоги",
+  "Conversazioni",
+  "Conversaciones",
+  "Gespräche",
+  "Діалоги"
+ ],
+ "Lines: %lld": [
+  "Satır: %lld",
+  "Реплик: %lld",
+  "Battute: %lld",
+  "Frases: %lld",
+  "Sätze: %lld",
+  "Реплік: %lld"
+ ],
+ "Opens when the one before is done": [
+  "Öncekini bitirince açılır",
+  "Откроется после предыдущего",
+  "Si apre dopo la precedente",
+  "Se abre al terminar la anterior",
+  "Öffnet nach dem vorigen",
+  "Відкриється після попереднього"
+ ],
+ "Tap a line to hear it and see what it means": [
+  "Bir satıra dokun: dinle ve anlamını gör",
+  "Нажми на реплику, чтобы услышать её и увидеть перевод",
+  "Tocca una battuta per ascoltarla e vederne il significato",
+  "Toca una frase para oírla y ver qué significa",
+  "Tippe auf einen Satz, um ihn zu hören und die Bedeutung zu sehen",
+  "Торкнись репліки, щоб почути її й побачити переклад"
+ ],
+ "Play all": [
+  "Hepsini çal",
+  "Слушать всё",
+  "Ascolta tutto",
+  "Escuchar todo",
+  "Alles abspielen",
+  "Слухати все"
+ ],
+ "Show meanings": [
+  "Anlamları göster",
+  "Показать перевод",
+  "Mostra i significati",
+  "Mostrar significados",
+  "Bedeutungen zeigen",
+  "Показати переклад"
+ ],
+ "Hide meanings": [
+  "Anlamları gizle",
+  "Скрыть перевод",
+  "Nascondi i significati",
+  "Ocultar significados",
+  "Bedeutungen ausblenden",
+  "Сховати переклад"
+ ],
+ "You followed a whole conversation": [
+  "Bütün bir konuşmayı takip ettin",
+  "Целый диалог — и всё понятно",
+  "Hai seguito un'intera conversazione",
+  "Has seguido una conversación entera",
+  "Du hast ein ganzes Gespräch verstanden",
+  "Цілий діалог — і все зрозуміло"
+ ],
+ "Play it again any time from Home.": [
+  "İstediğin zaman ana ekrandan tekrar dinleyebilirsin.",
+  "Переслушать можно в любой момент на главном экране.",
+  "Puoi riascoltarla quando vuoi dalla schermata iniziale.",
+  "Puedes volver a escucharla cuando quieras desde el inicio.",
+  "Du kannst es jederzeit auf dem Startbildschirm wieder anhören.",
+  "Переслухати можна будь-коли на головному екрані."
  ]
 }

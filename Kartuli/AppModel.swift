@@ -12,6 +12,7 @@ final class AppModel: ObservableObject {
         case lesson(Int)
         case phrases(Int)
         case signs(Int)
+        case conversation(Int)
         case home
     }
 
@@ -38,6 +39,8 @@ final class AppModel: ObservableObject {
         var lessonPlaces: [LessonPlace]?
         /// Lessons a day the learner chose in the plan after lesson 1; nil until the plan has been shown.
         var pace: Int?
+        /// Conversations listened to the end, by id.
+        var doneConversations: [Int]?
     }
 
     func place(inLesson id: Int) -> LessonPlace? {
@@ -155,7 +158,8 @@ final class AppModel: ObservableObject {
 
     /// Debug builds only: launch arguments that put the app on a given screen with sample progress, so CI can
     /// take screenshots of every screen in every language. `-demoScreen home|welcome|name|lesson|phrases|signs|
-    /// paywall|cellar|profile|table|letters|widget|lessonwin|firstwin|continue|locked|januarysoon|january|januarydone|plan|sayit`, `-demoName Nino`, `-demoLessons 5`. Nothing here exists in a Release build.
+    /// paywall|cellar|profile|table|letters|widget|lessonwin|firstwin|continue|locked|januarysoon|january|januarydone|plan|sayit|
+    /// conversation|conversationquiz|conversationwin|conversations`, `-demoName Nino`, `-demoLessons 5`. Nothing here exists in a Release build.
     private static func demoState() -> (saved: Saved, route: Route, sheet: String?)? {
         let defaults = UserDefaults.standard
         guard let screen = defaults.string(forKey: "demoScreen") else { return nil }
@@ -197,6 +201,13 @@ final class AppModel: ObservableObject {
         case "plan": route = .lesson(1)
         case "phrases": route = .phrases(1)
         case "signs": route = .signs(1)
+        // A conversation and its steps (ConversationView reads the screen name), and Home scrolled to the
+        // conversations with the first one finished (with -demoLessons 12 or more).
+        case "conversation", "conversationquiz", "conversationwin": route = .conversation(1)
+        case "conversations":
+            route = .home
+            demo.testerPremium = true
+            demo.doneConversations = [1]
         case "paywall", "cellar", "profile", "table", "letters", "sayit": route = .home; sheet = screen
         default: route = .home
         }
@@ -308,6 +319,15 @@ final class AppModel: ObservableObject {
                 saved.jars.append(Phrasebook.jar(for: unit, sealedAt: Date()))
             }
         }
+    }
+
+    func finishConversation(_ id: Int) {
+        var next = saved
+        var done = next.doneConversations ?? []
+        if !done.contains(id) { done.append(id) }
+        next.doneConversations = done
+        Self.markToday(in: &next)
+        saved = next
     }
 
     func signStars(_ id: Int) -> Int { saved.signStars?[String(id)] ?? 0 }
