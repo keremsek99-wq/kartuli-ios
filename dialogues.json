@@ -1,0 +1,1358 @@
+{
+ "title": "Kvi conversation scenes",
+ "status": "Final text. Native review taken as OK by Kerem on 2026-12-22. Not in the app yet.",
+ "voices": {
+  "Eka": "ka-GE-EkaNeural, rate -18%",
+  "Giorgi": "ka-GE-GiorgiNeural, rate -25%"
+ },
+ "format": "MP3, 24 kHz, 48 kbit/s, mono (Azure audio-24khz-48kbitrate-mono-mp3)",
+ "roles": {
+  "meeting": "Eka plays Nino, Giorgi plays Aleksi"
+ },
+ "lines": [
+  {
+   "n": 1,
+   "scene": "restaurant",
+   "speaker": "Eka",
+   "ka": "მაგიდა გაქვთ დაჯავშნილი?",
+   "en": "Do you have a table booked?",
+   "tr": "Masa ayırtmış mıydınız?",
+   "clip": "clips/01.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.85
+   }
+  },
+  {
+   "n": 2,
+   "scene": "restaurant",
+   "speaker": "Giorgi",
+   "ka": "არა, თავისუფალი მაგიდა გაქვთ?",
+   "en": "No, do you have a free table?",
+   "tr": "Hayır, boş masanız var mı?",
+   "clip": "clips/02.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.9
+   }
+  },
+  {
+   "n": 3,
+   "scene": "restaurant",
+   "speaker": "Eka",
+   "ka": "რამდენი ხართ?",
+   "en": "How many of you are there?",
+   "tr": "Kaç kişisiniz?",
+   "clip": "clips/03.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.93
+   }
+  },
+  {
+   "n": 4,
+   "scene": "restaurant",
+   "speaker": "Giorgi",
+   "ka": "ორნი ვართ.",
+   "en": "There are two of us.",
+   "tr": "İki kişiyiz.",
+   "clip": "clips/04.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.78
+   }
+  },
+  {
+   "n": 5,
+   "scene": "restaurant",
+   "speaker": "Eka",
+   "ka": "სად გირჩევნიათ დაჯდომა?",
+   "en": "Where would you prefer to sit?",
+   "tr": "Nerede oturmayı tercih edersiniz?",
+   "clip": "clips/05.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.89
+   }
+  },
+  {
+   "n": 6,
+   "scene": "restaurant",
+   "speaker": "Giorgi",
+   "ka": "ფანჯარასთან, თუ შეიძლება.",
+   "en": "By the window, if possible.",
+   "tr": "Mümkünse pencere kenarı.",
+   "clip": "clips/06.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.87
+   }
+  },
+  {
+   "n": 7,
+   "scene": "restaurant",
+   "speaker": "Eka",
+   "ka": "ეს მაგიდა მოგწონთ?",
+   "en": "Is this table all right?",
+   "tr": "Bu masa olur mu?",
+   "clip": "clips/07.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.88
+   }
+  },
+  {
+   "n": 8,
+   "scene": "restaurant",
+   "speaker": "Giorgi",
+   "ka": "დიახ, მენიუ მოგვიტანეთ, თუ შეიძლება.",
+   "en": "Yes, please bring us the menu.",
+   "tr": "Evet, menüyü getirir misiniz lütfen.",
+   "clip": "clips/08.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.86
+   }
+  },
+  {
+   "n": 9,
+   "scene": "restaurant",
+   "speaker": "Eka",
+   "ka": "რას ინებებთ?",
+   "en": "What would you like?",
+   "tr": "Ne arzu edersiniz?",
+   "clip": "clips/09.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.93
+   }
+  },
+  {
+   "n": 10,
+   "scene": "restaurant",
+   "speaker": "Giorgi",
+   "ka": "ხუთი ხინკალი გვინდა.",
+   "en": "We'd like five khinkali.",
+   "tr": "Beş hinkali istiyoruz.",
+   "clip": "clips/10.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.9
+   }
+  },
+  {
+   "n": 11,
+   "scene": "restaurant",
+   "speaker": "Eka",
+   "ka": "ხორცით თუ სოკოთი?",
+   "en": "With meat or with mushrooms?",
+   "tr": "Etli mi, mantarlı mı?",
+   "clip": "clips/11.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.82
+   }
+  },
+  {
+   "n": 12,
+   "scene": "restaurant",
+   "speaker": "Giorgi",
+   "ka": "სოკოთი, თუ შეიძლება.",
+   "en": "With mushrooms, please.",
+   "tr": "Mantarlı, lütfen.",
+   "clip": "clips/12.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.88
+   }
+  },
+  {
+   "n": 13,
+   "scene": "restaurant",
+   "speaker": "Eka",
+   "ka": "კიდევ რამეს ინებებთ?",
+   "en": "Would you like anything else?",
+   "tr": "Başka bir şey arzu eder misiniz?",
+   "clip": "clips/13.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.93
+   }
+  },
+  {
+   "n": 14,
+   "scene": "restaurant",
+   "speaker": "Giorgi",
+   "ka": "ერთი ხაჭაპურიც გვინდა.",
+   "en": "We'd also like a khachapuri.",
+   "tr": "Bir de haçapuri istiyoruz.",
+   "clip": "clips/14.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.82
+   }
+  },
+  {
+   "n": 15,
+   "scene": "restaurant",
+   "speaker": "Eka",
+   "ka": "რას დალევთ?",
+   "en": "What will you drink?",
+   "tr": "Ne içersiniz?",
+   "clip": "clips/15.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.92
+   }
+  },
+  {
+   "n": 16,
+   "scene": "restaurant",
+   "speaker": "Giorgi",
+   "ka": "ორი ჭიქა წყალი, თუ შეიძლება.",
+   "en": "Two glasses of water, please.",
+   "tr": "İki bardak su, lütfen.",
+   "clip": "clips/16.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.89
+   }
+  },
+  {
+   "n": 17,
+   "scene": "restaurant",
+   "speaker": "Eka",
+   "ka": "დესერტს ინებებთ?",
+   "en": "Would you like dessert?",
+   "tr": "Tatlı ister misiniz?",
+   "clip": "clips/17.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.71
+   }
+  },
+  {
+   "n": 18,
+   "scene": "restaurant",
+   "speaker": "Giorgi",
+   "ka": "არა, გმადლობთ. ანგარიში, თუ შეიძლება.",
+   "en": "No, thank you. The bill, please.",
+   "tr": "Hayır, teşekkürler. Hesap lütfen.",
+   "clip": "clips/18.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.93
+   }
+  },
+  {
+   "n": 19,
+   "scene": "restaurant",
+   "speaker": "Eka",
+   "ka": "ერთად გადაიხდით თუ ცალ-ცალკე?",
+   "en": "Will you pay together or separately?",
+   "tr": "Birlikte mi ödersiniz, ayrı ayrı mı?",
+   "clip": "clips/19.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.83
+   }
+  },
+  {
+   "n": 20,
+   "scene": "restaurant",
+   "speaker": "Giorgi",
+   "ka": "ერთად გადავიხდით.",
+   "en": "We'll pay together.",
+   "tr": "Birlikte ödeyeceğiz.",
+   "clip": "clips/20.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.87
+   }
+  },
+  {
+   "n": 21,
+   "scene": "restaurant",
+   "speaker": "Eka",
+   "ka": "ნაღდი ფულით გადაიხდით თუ ბარათით?",
+   "en": "Will you pay cash or by card?",
+   "tr": "Nakit mi, kartla mı ödersiniz?",
+   "clip": "clips/21.mp3",
+   "take": "v8",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.89
+   }
+  },
+  {
+   "n": 22,
+   "scene": "restaurant",
+   "speaker": "Giorgi",
+   "ka": "ნაღდი ფულით გადავიხდით.",
+   "en": "We'll pay cash.",
+   "tr": "Nakit ödeyeceğiz.",
+   "clip": "clips/22.mp3",
+   "take": "v8",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.86
+   }
+  },
+  {
+   "n": 23,
+   "scene": "restaurant",
+   "speaker": "Eka",
+   "ka": "ქვითარი გნებავთ?",
+   "en": "Would you like a receipt?",
+   "tr": "Fiş ister misiniz?",
+   "clip": "clips/23.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.8
+   }
+  },
+  {
+   "n": 24,
+   "scene": "restaurant",
+   "speaker": "Giorgi",
+   "ka": "დიახ, ქვითარი დამიტოვეთ, თუ შეიძლება.",
+   "en": "Yes, please leave me the receipt.",
+   "tr": "Evet, fişi bırakın lütfen.",
+   "clip": "clips/24.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.85
+   }
+  },
+  {
+   "n": 25,
+   "scene": "taxi",
+   "speaker": "Eka",
+   "ka": "სად ხართ ახლა?",
+   "en": "Where are you now?",
+   "tr": "Şu an neredesiniz?",
+   "clip": "clips/25.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.91
+   }
+  },
+  {
+   "n": 26,
+   "scene": "taxi",
+   "speaker": "Giorgi",
+   "ka": "სასტუმროს წინ ვარ.",
+   "en": "I'm in front of the hotel.",
+   "tr": "Otelin önündeyim.",
+   "clip": "clips/26.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.93
+   }
+  },
+  {
+   "n": 27,
+   "scene": "taxi",
+   "speaker": "Eka",
+   "ka": "რომელ შესასვლელთან ხართ?",
+   "en": "Which entrance are you at?",
+   "tr": "Hangi girişin önündesiniz?",
+   "clip": "clips/27.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.78
+   }
+  },
+  {
+   "n": 28,
+   "scene": "taxi",
+   "speaker": "Giorgi",
+   "ka": "მთავარ შესასვლელთან გელოდებით.",
+   "en": "I'm waiting at the main entrance.",
+   "tr": "Ana girişte sizi bekliyorum.",
+   "clip": "clips/28.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.88
+   }
+  },
+  {
+   "n": 29,
+   "scene": "taxi",
+   "speaker": "Eka",
+   "ka": "ბარგი გაქვთ?",
+   "en": "Do you have luggage?",
+   "tr": "Bagajınız var mı?",
+   "clip": "clips/29.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.79
+   }
+  },
+  {
+   "n": 30,
+   "scene": "taxi",
+   "speaker": "Giorgi",
+   "ka": "დიახ, ერთი ჩემოდანი მაქვს.",
+   "en": "Yes, I have one suitcase.",
+   "tr": "Evet, bir bavulum var.",
+   "clip": "clips/30.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.9
+   }
+  },
+  {
+   "n": 31,
+   "scene": "taxi",
+   "speaker": "Eka",
+   "ka": "სად მიდიხართ?",
+   "en": "Where are you going?",
+   "tr": "Nereye gidiyorsunuz?",
+   "clip": "clips/31.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.9
+   }
+  },
+  {
+   "n": 32,
+   "scene": "taxi",
+   "speaker": "Giorgi",
+   "ka": "აეროპორტში მივდივარ.",
+   "en": "I'm going to the airport.",
+   "tr": "Havalimanına gidiyorum.",
+   "clip": "clips/32.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.92
+   }
+  },
+  {
+   "n": 33,
+   "scene": "taxi",
+   "speaker": "Eka",
+   "ka": "გეჩქარებათ?",
+   "en": "Are you in a hurry?",
+   "tr": "Aceleniz var mı?",
+   "clip": "clips/33.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.88
+   }
+  },
+  {
+   "n": 34,
+   "scene": "taxi",
+   "speaker": "Giorgi",
+   "ka": "დიახ, ფრენა ორ საათშია.",
+   "en": "Yes, my flight is in two hours.",
+   "tr": "Evet, uçuşum iki saat sonra.",
+   "clip": "clips/34.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.86
+   }
+  },
+  {
+   "n": 35,
+   "scene": "taxi",
+   "speaker": "Eka",
+   "ka": "ცენტრში საცობია.",
+   "en": "There's traffic in the centre.",
+   "tr": "Merkezde trafik var.",
+   "clip": "clips/35.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.85
+   }
+  },
+  {
+   "n": 36,
+   "scene": "taxi",
+   "speaker": "Giorgi",
+   "ka": "მაშინ სხვა გზით წავიდეთ.",
+   "en": "Then let's take another road.",
+   "tr": "O zaman başka yoldan gidelim.",
+   "clip": "clips/36.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.94
+   }
+  },
+  {
+   "n": 37,
+   "scene": "taxi",
+   "speaker": "Eka",
+   "ka": "რადიო ხომ არ გაწუხებთ?",
+   "en": "Does the radio bother you?",
+   "tr": "Radyo sizi rahatsız ediyor mu?",
+   "clip": "clips/37.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.87
+   }
+  },
+  {
+   "n": 38,
+   "scene": "taxi",
+   "speaker": "Giorgi",
+   "ka": "ცოტა დაუწიეთ, გთხოვთ.",
+   "en": "Turn it down a little, please.",
+   "tr": "Biraz kısın lütfen.",
+   "clip": "clips/38.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.89
+   }
+  },
+  {
+   "n": 39,
+   "scene": "taxi",
+   "speaker": "Eka",
+   "ka": "ფანჯარა გავაღო?",
+   "en": "Shall I open the window?",
+   "tr": "Pencereyi açayım mı?",
+   "clip": "clips/39.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.92
+   }
+  },
+  {
+   "n": 40,
+   "scene": "taxi",
+   "speaker": "Giorgi",
+   "ka": "არა, კონდიციონერი ჩართეთ, გთხოვთ.",
+   "en": "No, turn on the air conditioning, please.",
+   "tr": "Hayır, klimayı açın lütfen.",
+   "clip": "clips/40.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.84
+   }
+  },
+  {
+   "n": 41,
+   "scene": "taxi",
+   "speaker": "Eka",
+   "ka": "სად გავჩერდე?",
+   "en": "Where shall I stop?",
+   "tr": "Nerede durayım?",
+   "clip": "clips/41.mp3",
+   "take": "v8",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.91
+   }
+  },
+  {
+   "n": 42,
+   "scene": "taxi",
+   "speaker": "Giorgi",
+   "ka": "შესასვლელთან გააჩერეთ, გთხოვთ.",
+   "en": "Stop at the entrance, please.",
+   "tr": "Girişte durun lütfen.",
+   "clip": "clips/42.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.79
+   }
+  },
+  {
+   "n": 43,
+   "scene": "taxi",
+   "speaker": "Eka",
+   "ka": "ოცდაათი ლარია.",
+   "en": "That's thirty lari.",
+   "tr": "Otuz lari.",
+   "clip": "clips/43.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.9
+   }
+  },
+  {
+   "n": 44,
+   "scene": "taxi",
+   "speaker": "Giorgi",
+   "ka": "ბარათით გადახდა შეიძლება?",
+   "en": "Can I pay by card?",
+   "tr": "Kartla ödeyebilir miyim?",
+   "clip": "clips/44.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.88
+   }
+  },
+  {
+   "n": 45,
+   "scene": "taxi",
+   "speaker": "Eka",
+   "ka": "დიახ, აი, ტერმინალი.",
+   "en": "Yes, here's the terminal.",
+   "tr": "Evet, buyurun POS cihazı.",
+   "clip": "clips/45.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.9
+   }
+  },
+  {
+   "n": 46,
+   "scene": "taxi",
+   "speaker": "Giorgi",
+   "ka": "ქვითარიც მჭირდება.",
+   "en": "I need a receipt too.",
+   "tr": "Fiş de lazım.",
+   "clip": "clips/46.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.75
+   }
+  },
+  {
+   "n": 47,
+   "scene": "taxi",
+   "speaker": "Eka",
+   "ka": "აი, თქვენი ქვითარი.",
+   "en": "Here's your receipt.",
+   "tr": "Buyurun fişiniz.",
+   "clip": "clips/47.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.89
+   }
+  },
+  {
+   "n": 48,
+   "scene": "taxi",
+   "speaker": "Giorgi",
+   "ka": "გმადლობთ. საბარგული გამიღეთ, გთხოვთ.",
+   "en": "Thank you, please open the boot.",
+   "tr": "Teşekkürler, bagajı açar mısınız lütfen.",
+   "clip": "clips/48.mp3",
+   "take": "v8",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.98
+   }
+  },
+  {
+   "n": 49,
+   "scene": "market",
+   "speaker": "Eka",
+   "ka": "რომელი ხილი გნებავთ?",
+   "en": "Which fruit would you like?",
+   "tr": "Hangi meyveyi istersiniz?",
+   "clip": "clips/49.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.88
+   }
+  },
+  {
+   "n": 50,
+   "scene": "market",
+   "speaker": "Giorgi",
+   "ka": "ეს ვაშლი რა ღირს?",
+   "en": "How much are these apples?",
+   "tr": "Bu elma ne kadar?",
+   "clip": "clips/50.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.89
+   }
+  },
+  {
+   "n": 51,
+   "scene": "market",
+   "speaker": "Eka",
+   "ka": "კილო ოთხი ლარი ღირს.",
+   "en": "Four lari a kilo.",
+   "tr": "Kilosu dört lari.",
+   "clip": "clips/51.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.79
+   }
+  },
+  {
+   "n": 52,
+   "scene": "market",
+   "speaker": "Giorgi",
+   "ka": "ტკბილია თუ მჟავე?",
+   "en": "Are they sweet or sour?",
+   "tr": "Tatlı mı, ekşi mi?",
+   "clip": "clips/52.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.88
+   }
+  },
+  {
+   "n": 53,
+   "scene": "market",
+   "speaker": "Eka",
+   "ka": "ტკბილია. რამდენი აგიწონოთ?",
+   "en": "Sweet. How much shall I weigh for you?",
+   "tr": "Tatlı. Ne kadar tartayım?",
+   "clip": "clips/53.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.83
+   }
+  },
+  {
+   "n": 54,
+   "scene": "market",
+   "speaker": "Giorgi",
+   "ka": "ორი კილო, გთხოვთ.",
+   "en": "Two kilos, please.",
+   "tr": "İki kilo lütfen.",
+   "clip": "clips/54.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.92
+   }
+  },
+  {
+   "n": 55,
+   "scene": "market",
+   "speaker": "Eka",
+   "ka": "პარკში ჩაგიწყოთ?",
+   "en": "Shall I put it in a bag for you?",
+   "tr": "Poşete koyayım mı?",
+   "clip": "clips/55.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": false,
+    "confidence": 0.61
+   }
+  },
+  {
+   "n": 56,
+   "scene": "market",
+   "speaker": "Giorgi",
+   "ka": "არა, ჩემი ჩანთა მაქვს.",
+   "en": "No, I have my own bag.",
+   "tr": "Hayır, çantam var.",
+   "clip": "clips/56.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.91
+   }
+  },
+  {
+   "n": 57,
+   "scene": "clothes",
+   "speaker": "Eka",
+   "ka": "რას ეძებთ?",
+   "en": "What are you looking for?",
+   "tr": "Ne arıyorsunuz?",
+   "clip": "clips/57.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.91
+   }
+  },
+  {
+   "n": 58,
+   "scene": "clothes",
+   "speaker": "Giorgi",
+   "ka": "ლურჯი პერანგი მინდა.",
+   "en": "I'd like a blue shirt.",
+   "tr": "Mavi bir gömlek istiyorum.",
+   "clip": "clips/58.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.88
+   }
+  },
+  {
+   "n": 59,
+   "scene": "clothes",
+   "speaker": "Eka",
+   "ka": "რა ზომას ატარებთ?",
+   "en": "What size do you wear?",
+   "tr": "Hangi bedeni giyiyorsunuz?",
+   "clip": "clips/59.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.82
+   }
+  },
+  {
+   "n": 60,
+   "scene": "clothes",
+   "speaker": "Giorgi",
+   "ka": "საშუალო ზომას ვატარებ.",
+   "en": "I wear a medium.",
+   "tr": "Orta beden giyiyorum.",
+   "clip": "clips/60.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.88
+   }
+  },
+  {
+   "n": 61,
+   "scene": "clothes",
+   "speaker": "Eka",
+   "ka": "ეს მოგწონთ?",
+   "en": "Do you like this one?",
+   "tr": "Bunu beğendiniz mi?",
+   "clip": "clips/61.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.91
+   }
+  },
+  {
+   "n": 62,
+   "scene": "clothes",
+   "speaker": "Giorgi",
+   "ka": "შეიძლება მოვიზომო?",
+   "en": "Can I try it on?",
+   "tr": "Deneyebilir miyim?",
+   "clip": "clips/62.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": false,
+    "confidence": 0.76
+   }
+  },
+  {
+   "n": 63,
+   "scene": "clothes",
+   "speaker": "Eka",
+   "ka": "ზომა კარგია?",
+   "en": "Is the size right?",
+   "tr": "Beden iyi mi?",
+   "clip": "clips/63.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.83
+   }
+  },
+  {
+   "n": 64,
+   "scene": "clothes",
+   "speaker": "Giorgi",
+   "ka": "დიდია. უფრო პატარა გაქვთ?",
+   "en": "It's big. Do you have a smaller one?",
+   "tr": "Büyük. Daha küçüğü var mı?",
+   "clip": "clips/64.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.85
+   }
+  },
+  {
+   "n": 65,
+   "scene": "clothes",
+   "speaker": "Eka",
+   "ka": "რით დაგეხმაროთ?",
+   "en": "How can I help you?",
+   "tr": "Nasıl yardımcı olabilirim?",
+   "clip": "clips/65.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.84
+   }
+  },
+  {
+   "n": 66,
+   "scene": "clothes",
+   "speaker": "Giorgi",
+   "ka": "ამ პერანგის გადაცვლა მინდა.",
+   "en": "I'd like to exchange this shirt.",
+   "tr": "Bu gömleği değiştirmek istiyorum.",
+   "clip": "clips/66.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.86
+   }
+  },
+  {
+   "n": 67,
+   "scene": "clothes",
+   "speaker": "Eka",
+   "ka": "რა პრობლემა აქვს?",
+   "en": "What's wrong with it?",
+   "tr": "Ne sorunu var?",
+   "clip": "clips/67.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.92
+   }
+  },
+  {
+   "n": 68,
+   "scene": "clothes",
+   "speaker": "Giorgi",
+   "ka": "სახელოები ძალიან მოკლეა.",
+   "en": "The sleeves are too short.",
+   "tr": "Kolları çok kısa.",
+   "clip": "clips/68.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.87
+   }
+  },
+  {
+   "n": 69,
+   "scene": "clothes",
+   "speaker": "Eka",
+   "ka": "ქვითარი გაქვთ?",
+   "en": "Do you have the receipt?",
+   "tr": "Fişiniz var mı?",
+   "clip": "clips/69.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.78
+   }
+  },
+  {
+   "n": 70,
+   "scene": "clothes",
+   "speaker": "Giorgi",
+   "ka": "კი, აი, ქვითარი.",
+   "en": "Yes, here's the receipt.",
+   "tr": "Evet, işte fiş.",
+   "clip": "clips/70.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.81
+   }
+  },
+  {
+   "n": 71,
+   "scene": "clothes",
+   "speaker": "Eka",
+   "ka": "რა ზომა გნებავთ?",
+   "en": "Which size would you like?",
+   "tr": "Hangi bedeni istersiniz?",
+   "clip": "clips/71.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.86
+   }
+  },
+  {
+   "n": 72,
+   "scene": "clothes",
+   "speaker": "Giorgi",
+   "ka": "ერთი ზომით დიდი მინდა.",
+   "en": "I'd like one size bigger.",
+   "tr": "Bir beden büyüğünü istiyorum.",
+   "clip": "clips/72.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.84
+   }
+  },
+  {
+   "n": 73,
+   "scene": "meeting",
+   "speaker": "Eka",
+   "ka": "გამარჯობა, მე ნინო ვარ.",
+   "en": "Hello, I'm Nino.",
+   "tr": "Merhaba, ben Nino.",
+   "clip": "clips/73.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.92
+   }
+  },
+  {
+   "n": 74,
+   "scene": "meeting",
+   "speaker": "Giorgi",
+   "ka": "სასიამოვნოა, მე ალექსი ვარ.",
+   "en": "Nice to meet you, I'm Aleksi.",
+   "tr": "Memnun oldum, ben Aleksi.",
+   "clip": "clips/74.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.86
+   }
+  },
+  {
+   "n": 75,
+   "scene": "meeting",
+   "speaker": "Eka",
+   "ka": "საიდან ხარ?",
+   "en": "Where are you from?",
+   "tr": "Nerelisin?",
+   "clip": "clips/75.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.92
+   }
+  },
+  {
+   "n": 76,
+   "scene": "meeting",
+   "speaker": "Giorgi",
+   "ka": "სტამბოლიდან ვარ.",
+   "en": "I'm from Istanbul.",
+   "tr": "İstanbulluyum.",
+   "clip": "clips/76.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.76
+   }
+  },
+  {
+   "n": 77,
+   "scene": "meeting",
+   "speaker": "Eka",
+   "ka": "აქ ცხოვრობ?",
+   "en": "Do you live here?",
+   "tr": "Burada mı yaşıyorsun?",
+   "clip": "clips/77.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.91
+   }
+  },
+  {
+   "n": 78,
+   "scene": "meeting",
+   "speaker": "Giorgi",
+   "ka": "კი, აქ ვცხოვრობ.",
+   "en": "Yes, I live here.",
+   "tr": "Evet, burada yaşıyorum.",
+   "clip": "clips/78.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.91
+   }
+  },
+  {
+   "n": 79,
+   "scene": "meeting",
+   "speaker": "Eka",
+   "ka": "ქართულად ლაპარაკობ?",
+   "en": "Do you speak Georgian?",
+   "tr": "Gürcüce konuşuyor musun?",
+   "clip": "clips/79.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.91
+   }
+  },
+  {
+   "n": 80,
+   "scene": "meeting",
+   "speaker": "Giorgi",
+   "ka": "ცოტა. ნელა ილაპარაკე, გთხოვ.",
+   "en": "A little. Speak slowly, please.",
+   "tr": "Biraz. Yavaş konuş lütfen.",
+   "clip": "clips/80.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.96
+   }
+  },
+  {
+   "n": 81,
+   "scene": "meeting",
+   "speaker": "Eka",
+   "ka": "ხვალ გცალია?",
+   "en": "Are you free tomorrow?",
+   "tr": "Yarın müsait misin?",
+   "clip": "clips/81.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.91
+   }
+  },
+  {
+   "n": 82,
+   "scene": "meeting",
+   "speaker": "Giorgi",
+   "ka": "კი, საღამოს მცალია.",
+   "en": "Yes, I'm free in the evening.",
+   "tr": "Evet, akşam müsaitim.",
+   "clip": "clips/82.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.9
+   }
+  },
+  {
+   "n": 83,
+   "scene": "meeting",
+   "speaker": "Eka",
+   "ka": "სად შევხვდეთ?",
+   "en": "Where shall we meet?",
+   "tr": "Nerede buluşalım?",
+   "clip": "clips/83.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.92
+   }
+  },
+  {
+   "n": 84,
+   "scene": "meeting",
+   "speaker": "Giorgi",
+   "ka": "პარკის შესასვლელთან შევხვდეთ.",
+   "en": "Let's meet at the park entrance.",
+   "tr": "Parkın girişinde buluşalım.",
+   "clip": "clips/84.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.9
+   }
+  },
+  {
+   "n": 85,
+   "scene": "meeting",
+   "speaker": "Eka",
+   "ka": "რომელ საათზე?",
+   "en": "At what time?",
+   "tr": "Saat kaçta?",
+   "clip": "clips/85.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.92
+   }
+  },
+  {
+   "n": 86,
+   "scene": "meeting",
+   "speaker": "Giorgi",
+   "ka": "ექვსზე გაწყობს?",
+   "en": "Does six suit you?",
+   "tr": "Altı sana uyar mı?",
+   "clip": "clips/86.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.75
+   }
+  },
+  {
+   "n": 87,
+   "scene": "meeting",
+   "speaker": "Eka",
+   "ka": "კი, კიდევ ვინ მოდის?",
+   "en": "Yes. Who else is coming?",
+   "tr": "Evet, başka kim geliyor?",
+   "clip": "clips/87.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.88
+   }
+  },
+  {
+   "n": 88,
+   "scene": "meeting",
+   "speaker": "Giorgi",
+   "ka": "ჩემი დაც მოდის.",
+   "en": "My sister is coming too.",
+   "tr": "Kız kardeşim de geliyor.",
+   "clip": "clips/88.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.89
+   }
+  },
+  {
+   "n": 89,
+   "scene": "meeting",
+   "speaker": "Eka",
+   "ka": "უკვე გზაში ხარ?",
+   "en": "Are you on your way already?",
+   "tr": "Yolda mısın?",
+   "clip": "clips/89.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.93
+   }
+  },
+  {
+   "n": 90,
+   "scene": "meeting",
+   "speaker": "Giorgi",
+   "ka": "კი, ავტობუსში ვარ.",
+   "en": "Yes, I'm on the bus.",
+   "tr": "Evet, otobüsteyim.",
+   "clip": "clips/90.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.81
+   }
+  },
+  {
+   "n": 91,
+   "scene": "meeting",
+   "speaker": "Eka",
+   "ka": "მალე მოხვალ?",
+   "en": "Will you be here soon?",
+   "tr": "Yakında gelir misin?",
+   "clip": "clips/91.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.94
+   }
+  },
+  {
+   "n": 92,
+   "scene": "meeting",
+   "speaker": "Giorgi",
+   "ka": "საცობია. ათი წუთით დავაგვიანებ.",
+   "en": "There's traffic. I'll be ten minutes late.",
+   "tr": "Trafik var. On dakika gecikeceğim.",
+   "clip": "clips/92.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.7
+   }
+  },
+  {
+   "n": 93,
+   "scene": "meeting",
+   "speaker": "Eka",
+   "ka": "პარკთან დაგელოდო?",
+   "en": "Shall I wait by the park?",
+   "tr": "Parkın yanında bekleyeyim mi?",
+   "clip": "clips/93.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.77
+   }
+  },
+  {
+   "n": 94,
+   "scene": "meeting",
+   "speaker": "Giorgi",
+   "ka": "არა, კაფეში დამელოდე.",
+   "en": "No, wait for me at the café.",
+   "tr": "Hayır, kafede bekle.",
+   "clip": "clips/94.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.88
+   }
+  },
+  {
+   "n": 95,
+   "scene": "meeting",
+   "speaker": "Eka",
+   "ka": "რომელ კაფეში?",
+   "en": "Which café?",
+   "tr": "Hangi kafede?",
+   "clip": "clips/95.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.94
+   }
+  },
+  {
+   "n": 96,
+   "scene": "meeting",
+   "speaker": "Giorgi",
+   "ka": "ბანკის გვერდით რომ არის.",
+   "en": "The one next to the bank.",
+   "tr": "Bankanın yanındaki.",
+   "clip": "clips/96.mp3",
+   "take": "v7",
+   "stt": {
+    "heard_exactly": true,
+    "confidence": 0.92
+   }
+  }
+ ]
+}
