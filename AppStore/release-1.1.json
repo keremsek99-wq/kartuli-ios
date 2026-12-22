@@ -21,31 +21,38 @@
   },
   "tr": {
    "whatsNew": "Yeni: 33 harfin hepsini okuyabildiğinde dinleyeceğin beş günlük konuşma: restoranda, takside, meyve tezgâhında, giyim mağazasında ve biriyle tanışırken.\n96 kısa satır. Bir satıra dokun; sesini dinle, anlamını ve Latin harfli okunuşunu gör. Sonunda üç kısa dinleme sorusu.\nKartuli Full'a dahil.",
-   "screenshots": "v4/tr"
+   "screenshots": "v4/tr",
+   "show": true
   },
   "ru": {
    "whatsNew": "Новое: пять повседневных диалогов, которые открываются, когда ты читаешь все 33 буквы: в ресторане, в такси, у фруктового прилавка, в магазине одежды и при знакомстве.\n96 коротких реплик. Нажми на реплику, чтобы услышать её и увидеть перевод и чтение латиницей, а в конце ответь на три вопроса на слух.\nВходит в Kartuli Full.",
-   "screenshots": "v4/ru"
+   "screenshots": "v4/ru",
+   "show": true
   },
   "de-DE": {
    "whatsNew": "Neu: fünf Alltagsgespräche zum Anhören, sobald du alle 33 Buchstaben lesen kannst: im Restaurant, im Taxi, am Obststand, im Bekleidungsgeschäft und beim Kennenlernen.\n96 kurze Sätze. Tippe auf einen Satz, um ihn zu hören und Bedeutung und Umschrift zu sehen, danach drei kurze Hörfragen.\nTeil von Kartuli Full.",
-   "screenshots": "v4/de"
+   "screenshots": "v4/de",
+   "show": true
   },
   "uk": {
    "whatsNew": "Нове: п'ять повсякденних діалогів, що відкриваються, коли ти читаєш усі 33 літери: у ресторані, у таксі, біля фруктового прилавка, у магазині одягу та під час знайомства.\n96 коротких реплік. Торкнись репліки, щоб почути її й побачити переклад і читання латиницею, а наприкінці дай відповідь на три запитання на слух.\nВходить у Kartuli Full.",
-   "screenshots": "v4/uk"
+   "screenshots": "v4/uk",
+   "show": true
   },
   "es-MX": {
    "whatsNew": "Novedad: cinco conversaciones cotidianas para escuchar cuando ya lees las 33 letras: en el restaurante, en el taxi, en un puesto de fruta, en una tienda de ropa y al conocer a alguien.\n96 frases cortas. Toca una frase para oírla y ver su significado y su transcripción, y al final responde tres preguntas de escucha.\nIncluido en Kartuli Full.",
-   "screenshots": "v4/es"
+   "screenshots": "v4/es",
+   "show": true
   },
   "es-ES": {
    "whatsNew": "Novedad: cinco conversaciones cotidianas para escuchar cuando ya lees las 33 letras: en el restaurante, en el taxi, en un puesto de fruta, en una tienda de ropa y al conocer a alguien.\n96 frases cortas. Toca una frase para oírla y ver su significado y su transcripción, y al final responde tres preguntas de escucha.\nIncluido en Kartuli Full.",
-   "screenshots": "v4/es"
+   "screenshots": "v4/es",
+   "show": true
   },
   "it": {
    "whatsNew": "Novità: cinque conversazioni quotidiane da ascoltare quando sai leggere tutte le 33 lettere: al ristorante, in taxi, alla bancarella della frutta, in un negozio di abbigliamento e quando si conosce qualcuno.\n96 battute brevi. Tocca una battuta per ascoltarla e vederne il significato e la traslitterazione, poi rispondi a tre domande di ascolto.\nIncluso in Kartuli Full.",
-   "screenshots": "v4/it"
+   "screenshots": "v4/it",
+   "show": true
   },
   "fr-FR": {
    "whatsNew": "New: five everyday conversations to listen to once you can read all 33 letters: at a restaurant, in a taxi, at a fruit stall, in a clothes shop and meeting someone.\n96 short lines. Tap a line to hear it and see its meaning and Latin spelling, then answer three quick listening questions.\nIncluded in Kartuli Full.",
