@@ -10,9 +10,9 @@ import urllib.request
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-spec = json.load(open(".github/audio/kvi-dialogues-v7.json", encoding="utf-8"))
+spec = json.load(open(os.environ.get("SPEC", ".github/audio/kvi-dialogues-v7.json"), encoding="utf-8"))
 lines, rates = spec["lines"], spec["rate"]
-if len(lines) != 96:
+if len(lines) != spec.get("count", 96):
     raise SystemExit("Unexpected batch")
 key = os.environ["SPEECH_KEY"]
 region = os.environ["SPEECH_REGION"].strip()
@@ -52,5 +52,5 @@ for k, line in enumerate(lines):
         if status in (401, 403) or len(failures) >= 3:
             raise SystemExit("Stopped text to speech")
     if line["n"] % 16 == 0:
-        print("Recorded", line["n"], "of 96", flush=True)
+        print("Recorded", line["n"], flush=True)
 print("Clips", len(list(clips.glob("*.mp3"))), "failed", failures, flush=True)

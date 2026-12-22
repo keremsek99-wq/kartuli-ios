@@ -11,7 +11,7 @@ import unicodedata
 import urllib.request
 from pathlib import Path
 
-spec = json.load(open(".github/audio/kvi-dialogues-v7.json", encoding="utf-8"))
+spec = json.load(open(os.environ.get("SPEC", ".github/audio/kvi-dialogues-v7.json"), encoding="utf-8"))
 key = os.environ["SPEECH_KEY"]
 region = os.environ["SPEECH_REGION"].strip()
 if not key or not re.fullmatch("[a-z0-9-]+", region):

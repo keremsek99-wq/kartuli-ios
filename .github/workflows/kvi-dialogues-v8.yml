@@ -1,21 +1,21 @@
-name: Kvi conversation recordings v7
+name: Kvi conversation recordings v8
 
-# Records the 96 conversation lines (.github/audio/kvi-dialogues-v7.json) with Azure text-to-speech,
+# Records lines 21, 22, 41 and 48 with their final wording (.github/audio/kvi-dialogues-v8.json) with Azure text-to-speech,
 # Eka at -18% and Giorgi at -25% so both speak at about the same pace (.github/audio/record.py), then
 # sends every clip back through Azure speech-to-text, ka-GE, and compares what it hears with the script
 # (.github/audio/transcribe.py). Clips, and report.json when there is one, are published on the branch
-# audio/kvi-dialogues-v7-out, even if transcribing fails.
+# audio/kvi-dialogues-v8-out, even if transcribing fails.
 # Spending guard: one attempt per run, no retries of a submitted line, stop on 401/403 or 3 failures.
 on:
   push:
-    branches: ['audio/kvi-dialogues-v7']
-    paths: ['.github/workflows/kvi-dialogues-v7.yml', '.github/audio/**']
+    branches: ['audio/kvi-dialogues-v8']
+    paths: ['.github/workflows/kvi-dialogues-v8.yml', '.github/audio/**']
 
 permissions:
   contents: write
 
 concurrency:
-  group: kvi-dialogues-v7
+  group: kvi-dialogues-v8
   cancel-in-progress: false
 
 jobs:
@@ -23,6 +23,8 @@ jobs:
     if: github.run_attempt == 1 && github.repository == 'keremsek99-wq/kartuli-ios'
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    env:
+      SPEC: .github/audio/kvi-dialogues-v8.json
     steps:
       - uses: actions/checkout@v4
       - name: Install ffmpeg
@@ -38,16 +40,16 @@ jobs:
           SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
           SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
         run: python3 .github/audio/transcribe.py
-      - name: Publish on audio/kvi-dialogues-v7-out
+      - name: Publish on audio/kvi-dialogues-v8-out
         if: always()
         run: |
           set -euo pipefail
           ls out/clips/*.mp3 > /dev/null 2>&1 || { echo "No clips"; exit 1; }
-          cp .github/audio/kvi-dialogues-v7.json out/
+          cp .github/audio/kvi-dialogues-v8.json out/
           cd out
-          git init -q -b audio/kvi-dialogues-v7-out
+          git init -q -b audio/kvi-dialogues-v8-out
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -qm "Kvi conversation recordings v7 for ${GITHUB_SHA}"
-          git push -q "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/audio/kvi-dialogues-v7-out
+          git commit -qm "Kvi conversation recordings v8 for ${GITHUB_SHA}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/audio/kvi-dialogues-v8-out
