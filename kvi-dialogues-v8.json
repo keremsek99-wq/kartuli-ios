@@ -1,0 +1,34 @@
+{
+ "source": "v7 lines 21, 22, 41, 48 with the final wording (native review taken as OK by Kerem, 22.12.2026)",
+ "count": 4,
+ "rate": {
+  "Eka": "-18%",
+  "Giorgi": "-25%"
+ },
+ "lines": [
+  {
+   "n": 21,
+   "scene": "restaurant",
+   "speaker": "Eka",
+   "ka": "ნაღდი ფულით გადაიხდით თუ ბარათით?"
+  },
+  {
+   "n": 22,
+   "scene": "restaurant",
+   "speaker": "Giorgi",
+   "ka": "ნაღდი ფულით გადავიხდით."
+  },
+  {
+   "n": 41,
+   "scene": "taxi",
+   "speaker": "Eka",
+   "ka": "სად გავჩერდე?"
+  },
+  {
+   "n": 48,
+   "scene": "taxi",
+   "speaker": "Giorgi",
+   "ka": "გმადლობთ. საბარგული გამიღეთ, გთხოვთ."
+  }
+ ]
+}

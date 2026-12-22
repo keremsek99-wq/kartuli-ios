@@ -1,0 +1,52 @@
+{
+ "rate": {
+  "Eka": "-18%",
+  "Giorgi": "-25%"
+ },
+ "lines": [
+  {
+   "n": 21,
+   "scene": "restaurant",
+   "speaker": "Eka",
+   "ka": "ნაღდი ფულით გადაიხდით თუ ბარათით?",
+   "heard": "Ნაღდი ფულით გადაიხდით თუ ბარათით?",
+   "lexical": "ნაღდი ფულით გადაიხდით თუ ბარათით",
+   "confidence": 0.89309734,
+   "cer": 0.0,
+   "status": "Success"
+  },
+  {
+   "n": 22,
+   "scene": "restaurant",
+   "speaker": "Giorgi",
+   "ka": "ნაღდი ფულით გადავიხდით.",
+   "heard": "Ნაღდი ფულით გადავიხდით.",
+   "lexical": "ნაღდი ფულით გადავიხდით",
+   "confidence": 0.860078,
+   "cer": 0.0,
+   "status": "Success"
+  },
+  {
+   "n": 41,
+   "scene": "taxi",
+   "speaker": "Eka",
+   "ka": "სად გავჩერდე?",
+   "heard": "Სად გავჩერდე?",
+   "lexical": "სად გავჩერდე",
+   "confidence": 0.90542525,
+   "cer": 0.0,
+   "status": "Success"
+  },
+  {
+   "n": 48,
+   "scene": "taxi",
+   "speaker": "Giorgi",
+   "ka": "გმადლობთ. საბარგული გამიღეთ, გთხოვთ.",
+   "heard": "Გმადლობთ. Საბარგული გამიღეთ გთხოვთ.",
+   "lexical": "გმადლობთ საბარგული გამიღეთ გთხოვთ",
+   "confidence": 0.97535354,
+   "cer": 0.0,
+   "status": "Success"
+  }
+ ]
+}
