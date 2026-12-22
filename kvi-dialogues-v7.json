@@ -1,0 +1,585 @@
+{
+ "source": "audio/kvi-dialogues-v6-20261221 (ChatGPT), text unchanged",
+ "rate": {
+  "Eka": "-18%",
+  "Giorgi": "-25%"
+ },
+ "lines": [
+  {
+   "n": 1,
+   "scene": "restaurant",
+   "speaker": "Eka",
+   "ka": "მაგიდა გაქვთ დაჯავშნილი?"
+  },
+  {
+   "n": 2,
+   "scene": "restaurant",
+   "speaker": "Giorgi",
+   "ka": "არა, თავისუფალი მაგიდა გაქვთ?"
+  },
+  {
+   "n": 3,
+   "scene": "restaurant",
+   "speaker": "Eka",
+   "ka": "რამდენი ხართ?"
+  },
+  {
+   "n": 4,
+   "scene": "restaurant",
+   "speaker": "Giorgi",
+   "ka": "ორნი ვართ."
+  },
+  {
+   "n": 5,
+   "scene": "restaurant",
+   "speaker": "Eka",
+   "ka": "სად გირჩევნიათ დაჯდომა?"
+  },
+  {
+   "n": 6,
+   "scene": "restaurant",
+   "speaker": "Giorgi",
+   "ka": "ფანჯარასთან, თუ შეიძლება."
+  },
+  {
+   "n": 7,
+   "scene": "restaurant",
+   "speaker": "Eka",
+   "ka": "ეს მაგიდა მოგწონთ?"
+  },
+  {
+   "n": 8,
+   "scene": "restaurant",
+   "speaker": "Giorgi",
+   "ka": "დიახ, მენიუ მოგვიტანეთ, თუ შეიძლება."
+  },
+  {
+   "n": 9,
+   "scene": "restaurant",
+   "speaker": "Eka",
+   "ka": "რას ინებებთ?"
+  },
+  {
+   "n": 10,
+   "scene": "restaurant",
+   "speaker": "Giorgi",
+   "ka": "ხუთი ხინკალი გვინდა."
+  },
+  {
+   "n": 11,
+   "scene": "restaurant",
+   "speaker": "Eka",
+   "ka": "ხორცით თუ სოკოთი?"
+  },
+  {
+   "n": 12,
+   "scene": "restaurant",
+   "speaker": "Giorgi",
+   "ka": "სოკოთი, თუ შეიძლება."
+  },
+  {
+   "n": 13,
+   "scene": "restaurant",
+   "speaker": "Eka",
+   "ka": "კიდევ რამეს ინებებთ?"
+  },
+  {
+   "n": 14,
+   "scene": "restaurant",
+   "speaker": "Giorgi",
+   "ka": "ერთი ხაჭაპურიც გვინდა."
+  },
+  {
+   "n": 15,
+   "scene": "restaurant",
+   "speaker": "Eka",
+   "ka": "რას დალევთ?"
+  },
+  {
+   "n": 16,
+   "scene": "restaurant",
+   "speaker": "Giorgi",
+   "ka": "ორი ჭიქა წყალი, თუ შეიძლება."
+  },
+  {
+   "n": 17,
+   "scene": "restaurant",
+   "speaker": "Eka",
+   "ka": "დესერტს ინებებთ?"
+  },
+  {
+   "n": 18,
+   "scene": "restaurant",
+   "speaker": "Giorgi",
+   "ka": "არა, გმადლობთ. ანგარიში, თუ შეიძლება."
+  },
+  {
+   "n": 19,
+   "scene": "restaurant",
+   "speaker": "Eka",
+   "ka": "ერთად გადაიხდით თუ ცალ-ცალკე?"
+  },
+  {
+   "n": 20,
+   "scene": "restaurant",
+   "speaker": "Giorgi",
+   "ka": "ერთად გადავიხდით."
+  },
+  {
+   "n": 21,
+   "scene": "restaurant",
+   "speaker": "Eka",
+   "ka": "ნაღდით გადაიხდით თუ ბარათით?"
+  },
+  {
+   "n": 22,
+   "scene": "restaurant",
+   "speaker": "Giorgi",
+   "ka": "ნაღდით გადავიხდით."
+  },
+  {
+   "n": 23,
+   "scene": "restaurant",
+   "speaker": "Eka",
+   "ka": "ქვითარი გნებავთ?"
+  },
+  {
+   "n": 24,
+   "scene": "restaurant",
+   "speaker": "Giorgi",
+   "ka": "დიახ, ქვითარი დამიტოვეთ, თუ შეიძლება."
+  },
+  {
+   "n": 25,
+   "scene": "taxi",
+   "speaker": "Eka",
+   "ka": "სად ხართ ახლა?"
+  },
+  {
+   "n": 26,
+   "scene": "taxi",
+   "speaker": "Giorgi",
+   "ka": "სასტუმროს წინ ვარ."
+  },
+  {
+   "n": 27,
+   "scene": "taxi",
+   "speaker": "Eka",
+   "ka": "რომელ შესასვლელთან ხართ?"
+  },
+  {
+   "n": 28,
+   "scene": "taxi",
+   "speaker": "Giorgi",
+   "ka": "მთავარ შესასვლელთან გელოდებით."
+  },
+  {
+   "n": 29,
+   "scene": "taxi",
+   "speaker": "Eka",
+   "ka": "ბარგი გაქვთ?"
+  },
+  {
+   "n": 30,
+   "scene": "taxi",
+   "speaker": "Giorgi",
+   "ka": "დიახ, ერთი ჩემოდანი მაქვს."
+  },
+  {
+   "n": 31,
+   "scene": "taxi",
+   "speaker": "Eka",
+   "ka": "სად მიდიხართ?"
+  },
+  {
+   "n": 32,
+   "scene": "taxi",
+   "speaker": "Giorgi",
+   "ka": "აეროპორტში მივდივარ."
+  },
+  {
+   "n": 33,
+   "scene": "taxi",
+   "speaker": "Eka",
+   "ka": "გეჩქარებათ?"
+  },
+  {
+   "n": 34,
+   "scene": "taxi",
+   "speaker": "Giorgi",
+   "ka": "დიახ, ფრენა ორ საათშია."
+  },
+  {
+   "n": 35,
+   "scene": "taxi",
+   "speaker": "Eka",
+   "ka": "ცენტრში საცობია."
+  },
+  {
+   "n": 36,
+   "scene": "taxi",
+   "speaker": "Giorgi",
+   "ka": "მაშინ სხვა გზით წავიდეთ."
+  },
+  {
+   "n": 37,
+   "scene": "taxi",
+   "speaker": "Eka",
+   "ka": "რადიო ხომ არ გაწუხებთ?"
+  },
+  {
+   "n": 38,
+   "scene": "taxi",
+   "speaker": "Giorgi",
+   "ka": "ცოტა დაუწიეთ, გთხოვთ."
+  },
+  {
+   "n": 39,
+   "scene": "taxi",
+   "speaker": "Eka",
+   "ka": "ფანჯარა გავაღო?"
+  },
+  {
+   "n": 40,
+   "scene": "taxi",
+   "speaker": "Giorgi",
+   "ka": "არა, კონდიციონერი ჩართეთ, გთხოვთ."
+  },
+  {
+   "n": 41,
+   "scene": "taxi",
+   "speaker": "Eka",
+   "ka": "სად გაგიჩეროთ?"
+  },
+  {
+   "n": 42,
+   "scene": "taxi",
+   "speaker": "Giorgi",
+   "ka": "შესასვლელთან გააჩერეთ, გთხოვთ."
+  },
+  {
+   "n": 43,
+   "scene": "taxi",
+   "speaker": "Eka",
+   "ka": "ოცდაათი ლარია."
+  },
+  {
+   "n": 44,
+   "scene": "taxi",
+   "speaker": "Giorgi",
+   "ka": "ბარათით გადახდა შეიძლება?"
+  },
+  {
+   "n": 45,
+   "scene": "taxi",
+   "speaker": "Eka",
+   "ka": "დიახ, აი, ტერმინალი."
+  },
+  {
+   "n": 46,
+   "scene": "taxi",
+   "speaker": "Giorgi",
+   "ka": "ქვითარიც მჭირდება."
+  },
+  {
+   "n": 47,
+   "scene": "taxi",
+   "speaker": "Eka",
+   "ka": "აი, თქვენი ქვითარი."
+  },
+  {
+   "n": 48,
+   "scene": "taxi",
+   "speaker": "Giorgi",
+   "ka": "გმადლობთ, საბარგული გამიღეთ, გთხოვთ."
+  },
+  {
+   "n": 49,
+   "scene": "market",
+   "speaker": "Eka",
+   "ka": "რომელი ხილი გნებავთ?"
+  },
+  {
+   "n": 50,
+   "scene": "market",
+   "speaker": "Giorgi",
+   "ka": "ეს ვაშლი რა ღირს?"
+  },
+  {
+   "n": 51,
+   "scene": "market",
+   "speaker": "Eka",
+   "ka": "კილო ოთხი ლარი ღირს."
+  },
+  {
+   "n": 52,
+   "scene": "market",
+   "speaker": "Giorgi",
+   "ka": "ტკბილია თუ მჟავე?"
+  },
+  {
+   "n": 53,
+   "scene": "market",
+   "speaker": "Eka",
+   "ka": "ტკბილია. რამდენი აგიწონოთ?"
+  },
+  {
+   "n": 54,
+   "scene": "market",
+   "speaker": "Giorgi",
+   "ka": "ორი კილო, გთხოვთ."
+  },
+  {
+   "n": 55,
+   "scene": "market",
+   "speaker": "Eka",
+   "ka": "პარკში ჩაგიწყოთ?"
+  },
+  {
+   "n": 56,
+   "scene": "market",
+   "speaker": "Giorgi",
+   "ka": "არა, ჩემი ჩანთა მაქვს."
+  },
+  {
+   "n": 57,
+   "scene": "clothes",
+   "speaker": "Eka",
+   "ka": "რას ეძებთ?"
+  },
+  {
+   "n": 58,
+   "scene": "clothes",
+   "speaker": "Giorgi",
+   "ka": "ლურჯი პერანგი მინდა."
+  },
+  {
+   "n": 59,
+   "scene": "clothes",
+   "speaker": "Eka",
+   "ka": "რა ზომას ატარებთ?"
+  },
+  {
+   "n": 60,
+   "scene": "clothes",
+   "speaker": "Giorgi",
+   "ka": "საშუალო ზომას ვატარებ."
+  },
+  {
+   "n": 61,
+   "scene": "clothes",
+   "speaker": "Eka",
+   "ka": "ეს მოგწონთ?"
+  },
+  {
+   "n": 62,
+   "scene": "clothes",
+   "speaker": "Giorgi",
+   "ka": "შეიძლება მოვიზომო?"
+  },
+  {
+   "n": 63,
+   "scene": "clothes",
+   "speaker": "Eka",
+   "ka": "ზომა კარგია?"
+  },
+  {
+   "n": 64,
+   "scene": "clothes",
+   "speaker": "Giorgi",
+   "ka": "დიდია. უფრო პატარა გაქვთ?"
+  },
+  {
+   "n": 65,
+   "scene": "clothes",
+   "speaker": "Eka",
+   "ka": "რით დაგეხმაროთ?"
+  },
+  {
+   "n": 66,
+   "scene": "clothes",
+   "speaker": "Giorgi",
+   "ka": "ამ პერანგის გადაცვლა მინდა."
+  },
+  {
+   "n": 67,
+   "scene": "clothes",
+   "speaker": "Eka",
+   "ka": "რა პრობლემა აქვს?"
+  },
+  {
+   "n": 68,
+   "scene": "clothes",
+   "speaker": "Giorgi",
+   "ka": "სახელოები ძალიან მოკლეა."
+  },
+  {
+   "n": 69,
+   "scene": "clothes",
+   "speaker": "Eka",
+   "ka": "ქვითარი გაქვთ?"
+  },
+  {
+   "n": 70,
+   "scene": "clothes",
+   "speaker": "Giorgi",
+   "ka": "კი, აი, ქვითარი."
+  },
+  {
+   "n": 71,
+   "scene": "clothes",
+   "speaker": "Eka",
+   "ka": "რა ზომა გნებავთ?"
+  },
+  {
+   "n": 72,
+   "scene": "clothes",
+   "speaker": "Giorgi",
+   "ka": "ერთი ზომით დიდი მინდა."
+  },
+  {
+   "n": 73,
+   "scene": "meeting",
+   "speaker": "Eka",
+   "ka": "გამარჯობა, მე ნინო ვარ."
+  },
+  {
+   "n": 74,
+   "scene": "meeting",
+   "speaker": "Giorgi",
+   "ka": "სასიამოვნოა, მე ალექსი ვარ."
+  },
+  {
+   "n": 75,
+   "scene": "meeting",
+   "speaker": "Eka",
+   "ka": "საიდან ხარ?"
+  },
+  {
+   "n": 76,
+   "scene": "meeting",
+   "speaker": "Giorgi",
+   "ka": "სტამბოლიდან ვარ."
+  },
+  {
+   "n": 77,
+   "scene": "meeting",
+   "speaker": "Eka",
+   "ka": "აქ ცხოვრობ?"
+  },
+  {
+   "n": 78,
+   "scene": "meeting",
+   "speaker": "Giorgi",
+   "ka": "კი, აქ ვცხოვრობ."
+  },
+  {
+   "n": 79,
+   "scene": "meeting",
+   "speaker": "Eka",
+   "ka": "ქართულად ლაპარაკობ?"
+  },
+  {
+   "n": 80,
+   "scene": "meeting",
+   "speaker": "Giorgi",
+   "ka": "ცოტა. ნელა ილაპარაკე, გთხოვ."
+  },
+  {
+   "n": 81,
+   "scene": "meeting",
+   "speaker": "Eka",
+   "ka": "ხვალ გცალია?"
+  },
+  {
+   "n": 82,
+   "scene": "meeting",
+   "speaker": "Giorgi",
+   "ka": "კი, საღამოს მცალია."
+  },
+  {
+   "n": 83,
+   "scene": "meeting",
+   "speaker": "Eka",
+   "ka": "სად შევხვდეთ?"
+  },
+  {
+   "n": 84,
+   "scene": "meeting",
+   "speaker": "Giorgi",
+   "ka": "პარკის შესასვლელთან შევხვდეთ."
+  },
+  {
+   "n": 85,
+   "scene": "meeting",
+   "speaker": "Eka",
+   "ka": "რომელ საათზე?"
+  },
+  {
+   "n": 86,
+   "scene": "meeting",
+   "speaker": "Giorgi",
+   "ka": "ექვსზე გაწყობს?"
+  },
+  {
+   "n": 87,
+   "scene": "meeting",
+   "speaker": "Eka",
+   "ka": "კი, კიდევ ვინ მოდის?"
+  },
+  {
+   "n": 88,
+   "scene": "meeting",
+   "speaker": "Giorgi",
+   "ka": "ჩემი დაც მოდის."
+  },
+  {
+   "n": 89,
+   "scene": "meeting",
+   "speaker": "Eka",
+   "ka": "უკვე გზაში ხარ?"
+  },
+  {
+   "n": 90,
+   "scene": "meeting",
+   "speaker": "Giorgi",
+   "ka": "კი, ავტობუსში ვარ."
+  },
+  {
+   "n": 91,
+   "scene": "meeting",
+   "speaker": "Eka",
+   "ka": "მალე მოხვალ?"
+  },
+  {
+   "n": 92,
+   "scene": "meeting",
+   "speaker": "Giorgi",
+   "ka": "საცობია. ათი წუთით დავაგვიანებ."
+  },
+  {
+   "n": 93,
+   "scene": "meeting",
+   "speaker": "Eka",
+   "ka": "პარკთან დაგელოდო?"
+  },
+  {
+   "n": 94,
+   "scene": "meeting",
+   "speaker": "Giorgi",
+   "ka": "არა, კაფეში დამელოდე."
+  },
+  {
+   "n": 95,
+   "scene": "meeting",
+   "speaker": "Eka",
+   "ka": "რომელ კაფეში?"
+  },
+  {
+   "n": 96,
+   "scene": "meeting",
+   "speaker": "Giorgi",
+   "ka": "ბანკის გვერდით რომ არის."
+  }
+ ]
+}
