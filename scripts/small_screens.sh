@@ -33,7 +33,7 @@ for LANG in en de; do
     en) LOCALE=en_US ;;
     de) LOCALE=de_DE ;;
   esac
-  for SCREEN in welcome name home plan firstwin lessonwin paywall sayit cellar signs phrases profile letters table; do
+  for SCREEN in welcome name home plan firstwin lessonwin paywall sayit cellar signs phrases profile letters table conversation conversationquiz conversationwin conversations; do
     LESSONS=5
     # lessonwin with 2 lessons done: the end of lesson 3, the last free one, with its note (the tallest win).
     [ "$SCREEN" = lessonwin ] && LESSONS=2
@@ -41,6 +41,7 @@ for LANG in en de; do
     [ "$SCREEN" = firstwin ] && LESSONS=0
     [ "$SCREEN" = plan ] && LESSONS=1
     [ "$SCREEN" = sayit ] && LESSONS=3
+    case "$SCREEN" in conversation*) LESSONS=12 ;; esac
     shoot "$SCREEN" "$LANG" "$LOCALE" -demoScreen "$SCREEN" -demoLessons "$LESSONS"
   done
   for LESSONS in 0 5; do

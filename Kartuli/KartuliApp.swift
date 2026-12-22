@@ -69,6 +69,13 @@ struct RootView: View {
                 } else {
                     HomeView()
                 }
+            case .conversation(let id):
+                if let conversation = Conversations.conversation(id) {
+                    ConversationView(conversation: conversation)
+                        .id(id)
+                } else {
+                    HomeView()
+                }
             case .home:
                 HomeView()
             }
