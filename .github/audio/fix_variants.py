@@ -1,4 +1,4 @@
-"""Records the 12 fix variants of .github/audio/kvi-dialogues-v7-fix.json (text alternatives for lines 21-22,
+"""Records the fix variants (at most 12) of .github/audio/kvi-dialogues-v7-fix.json (text alternatives for lines 21-22,
 slower takes of lines 41, 48, 55 and 62) as 16 kHz WAV with Azure text-to-speech, then sends each through
 Azure speech-to-text (ka-GE) and compares what it hears with the variant's own text.
 
@@ -15,7 +15,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 variants = json.load(open(".github/audio/kvi-dialogues-v7-fix.json", encoding="utf-8"))["variants"]
-if len(variants) != 12:
+if not 1 <= len(variants) <= 12:
     raise SystemExit("Unexpected batch")
 key = os.environ["SPEECH_KEY"]
 region = os.environ["SPEECH_REGION"].strip()

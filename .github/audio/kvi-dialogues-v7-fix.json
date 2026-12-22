@@ -1,100 +1,44 @@
 {
  "variants": [
   {
-   "id": "21a",
-   "n": 21,
-   "speaker": "Eka",
-   "ka": "ნაღდად გადაიხდით თუ ბარათით?",
-   "rate": "-18%",
-   "note": "metin: ნაღდად"
-  },
-  {
-   "id": "21b",
-   "n": 21,
-   "speaker": "Eka",
-   "ka": "ნაღდი ფულით გადაიხდით თუ ბარათით?",
-   "rate": "-18%",
-   "note": "metin: ნაღდი ფულით"
-  },
-  {
-   "id": "22a",
-   "n": 22,
-   "speaker": "Giorgi",
-   "ka": "ნაღდად გადავიხდით.",
-   "rate": "-25%",
-   "note": "metin: ნაღდად"
-  },
-  {
-   "id": "22b",
-   "n": 22,
-   "speaker": "Giorgi",
-   "ka": "ნაღდი ფულით გადავიხდით.",
-   "rate": "-25%",
-   "note": "metin: ნაღდი ფულით"
-  },
-  {
-   "id": "41a",
+   "id": "41c",
    "n": 41,
    "speaker": "Eka",
-   "ka": "სად გაგიჩეროთ?",
-   "rate": "-30%",
-   "note": "yavaş"
+   "ka": "სად გავჩერდე?",
+   "rate": "-18%",
+   "note": "alternatif ifade"
   },
   {
-   "id": "41b",
+   "id": "41d",
    "n": 41,
-   "speaker": "Eka",
+   "speaker": "Giorgi",
    "ka": "სად გაგიჩეროთ?",
-   "rate": "-40%",
-   "note": "daha yavaş"
+   "rate": "-25%",
+   "note": "aynı kelime, diğer ses"
   },
   {
-   "id": "48a",
+   "id": "48c",
    "n": 48,
    "speaker": "Giorgi",
-   "ka": "გმადლობთ, საბარგული გამიღეთ, გთხოვთ.",
-   "rate": "-32%",
-   "note": "yavaş"
+   "ka": "გმადლობთ. საბარგული გამიღეთ, გთხოვთ.",
+   "rate": "-25%",
+   "note": "გმადლობთ'tan sonra nokta"
   },
   {
-   "id": "48b",
-   "n": 48,
-   "speaker": "Giorgi",
-   "ka": "გმადლობთ, საბარგული გამიღეთ, გთხოვთ.",
-   "rate": "-40%",
-   "note": "daha yavaş"
-  },
-  {
-   "id": "55a",
+   "id": "55c",
    "n": 55,
    "speaker": "Eka",
-   "ka": "პარკში ჩაგიწყოთ?",
-   "rate": "-30%",
-   "note": "yavaş"
+   "ka": "პარკში ჩაგიდოთ?",
+   "rate": "-18%",
+   "note": "alternatif ifade"
   },
   {
-   "id": "55b",
+   "id": "55d",
    "n": 55,
-   "speaker": "Eka",
+   "speaker": "Giorgi",
    "ka": "პარკში ჩაგიწყოთ?",
-   "rate": "-40%",
-   "note": "daha yavaş"
-  },
-  {
-   "id": "62a",
-   "n": 62,
-   "speaker": "Giorgi",
-   "ka": "შეიძლება მოვიზომო?",
-   "rate": "-32%",
-   "note": "yavaş"
-  },
-  {
-   "id": "62b",
-   "n": 62,
-   "speaker": "Giorgi",
-   "ka": "შეიძლება მოვიზომო?",
-   "rate": "-40%",
-   "note": "daha yavaş"
+   "rate": "-25%",
+   "note": "aynı kelime, diğer ses"
   }
  ]
 }
