@@ -1,0 +1,40 @@
+name: Kvi conversation recordings v7 check
+
+# Speech-to-text check of the 96 v7 clips that are already recorded (.github/audio/v7-ogg). Records
+# nothing. Publishes report-stt.json on the branch audio/kvi-dialogues-v7-check-out.
+on:
+  push:
+    branches: ['audio/kvi-dialogues-v7-check']
+    paths: ['.github/workflows/kvi-dialogues-v7-check.yml', '.github/audio/check_stt.py']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kvi-dialogues-v7-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.run_attempt == 1 && github.repository == 'keremsek99-wq/kartuli-ios'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Transcribe and compare
+        env:
+          SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: python3 .github/audio/check_stt.py
+      - name: Publish on audio/kvi-dialogues-v7-check-out
+        if: always()
+        run: |
+          set -euo pipefail
+          [ -f out/report-stt.json ] || { echo "No report"; exit 1; }
+          cd out
+          git init -q -b audio/kvi-dialogues-v7-check-out
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Kvi v7 speech-to-text check for ${GITHUB_SHA}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/audio/kvi-dialogues-v7-check-out
