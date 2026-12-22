@@ -1,0 +1,69 @@
+{
+ "variants": [
+  {
+   "id": "41c",
+   "n": 41,
+   "speaker": "Eka",
+   "ka": "სად გავჩერდე?",
+   "rate": "-18%",
+   "note": "alternatif ifade",
+   "heard": "Სად გავჩერდე?",
+   "lexical": "სად გავჩერდე",
+   "confidence": 0.90769887,
+   "cer": 0.0,
+   "status": "Success"
+  },
+  {
+   "id": "41d",
+   "n": 41,
+   "speaker": "Giorgi",
+   "ka": "სად გაგიჩეროთ?",
+   "rate": "-25%",
+   "note": "aynı kelime, diğer ses",
+   "heard": "Სად გაგი ჩე როდ?",
+   "lexical": "სად გაგი ჩე როდ",
+   "confidence": 0.45464417,
+   "cer": 0.231,
+   "status": "Success"
+  },
+  {
+   "id": "48c",
+   "n": 48,
+   "speaker": "Giorgi",
+   "ka": "გმადლობთ. საბარგული გამიღეთ, გთხოვთ.",
+   "rate": "-25%",
+   "note": "გმადლობთ'tan sonra nokta",
+   "heard": "Გმადლობთ. Საბარგული გამიღეთ გთხოვთ.",
+   "lexical": "გმადლობთ საბარგული გამიღეთ გთხოვთ",
+   "confidence": 0.9741858,
+   "cer": 0.0,
+   "status": "Success"
+  },
+  {
+   "id": "55c",
+   "n": 55,
+   "speaker": "Eka",
+   "ka": "პარკში ჩაგიდოთ?",
+   "rate": "-18%",
+   "note": "alternatif ifade",
+   "heard": "Პარკში ჩაგიგდოთ.",
+   "lexical": "პარკში ჩაგიგდოთ",
+   "confidence": 0.7663126,
+   "cer": 0.071,
+   "status": "Success"
+  },
+  {
+   "id": "55d",
+   "n": 55,
+   "speaker": "Giorgi",
+   "ka": "პარკში ჩაგიწყოთ?",
+   "rate": "-25%",
+   "note": "aynı kelime, diğer ses",
+   "heard": "Პარკში ჩა გიც ხოდ.",
+   "lexical": "პარკში ჩა გიც ხოდ",
+   "confidence": 0.45188874,
+   "cer": 0.333,
+   "status": "Success"
+  }
+ ]
+}
