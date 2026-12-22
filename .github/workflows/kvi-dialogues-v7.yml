@@ -1,14 +1,15 @@
 name: Kvi conversation recordings v7
 
 # Records the 96 conversation lines (.github/audio/kvi-dialogues-v7.json) with Azure text-to-speech,
-# Eka at -18% and Giorgi at -25% so both speak at about the same pace, then sends every clip back
-# through Azure speech-to-text (ka-GE) and compares the words it hears with the script.
-# Clips and report.json are published on the branch audio/kvi-dialogues-v7-out.
+# Eka at -18% and Giorgi at -25% so both speak at about the same pace (.github/audio/record.py), then
+# sends every clip back through Azure speech-to-text, ka-GE, and compares what it hears with the script
+# (.github/audio/transcribe.py). Clips, and report.json when there is one, are published on the branch
+# audio/kvi-dialogues-v7-out, even if transcribing fails.
 # Spending guard: one attempt per run, no retries of a submitted line, stop on 401/403 or 3 failures.
 on:
   push:
     branches: ['audio/kvi-dialogues-v7']
-    paths: ['.github/workflows/kvi-dialogues-v7.yml', '.github/audio/kvi-dialogues-v7.json']
+    paths: ['.github/workflows/kvi-dialogues-v7.yml', '.github/audio/**']
 
 permissions:
   contents: write
@@ -24,116 +25,24 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: Record, transcribe and compare
-        shell: python
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null && ffmpeg -version | head -1
+      - name: Record
         env:
           SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
           SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
-        run: |
-          import json, os, re, subprocess, time, unicodedata, urllib.request
-          from pathlib import Path
-          from xml.sax.saxutils import escape
-
-          spec = json.load(open(".github/audio/kvi-dialogues-v7.json", encoding="utf-8"))
-          lines, rates = spec["lines"], spec["rate"]
-          if len(lines) != 96:
-              raise SystemExit("Unexpected batch")
-          key = os.environ["SPEECH_KEY"]
-          region = os.environ["SPEECH_REGION"].strip()
-          if not key or not re.fullmatch("[a-z0-9-]+", region):
-              raise SystemExit("Speech configuration unavailable")
-
-          class NoRedirect(urllib.request.HTTPRedirectHandler):
-              def redirect_request(self, *args, **kwargs):
-                  return None
-          client = urllib.request.build_opener(NoRedirect())
-          out = Path("out"); (out / "clips").mkdir(parents=True)
-
-          def letters(s):
-              return "".join(c for c in unicodedata.normalize("NFC", s) if "\u10d0" <= c <= "\u10ff" or c == " ").split()
-
-          def cer(ref, hyp):
-              a, b = " ".join(letters(ref)), " ".join(letters(hyp))
-              prev = list(range(len(b) + 1))
-              for i, ca in enumerate(a, 1):
-                  cur = [i]
-                  for j, cb in enumerate(b, 1):
-                      cur.append(min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (ca != cb)))
-                  prev = cur
-              return round(prev[-1] / max(1, len(a)), 3)
-
-          # 1. Text to speech.
-          tts = f"https://{region}.tts.speech.microsoft.com/cognitiveservices/v1"
-          failures = []
-          for k, line in enumerate(lines):
-              ssml = ("<speak version='1.0' xml:lang='ka-GE'>"
-                      f"<voice name='ka-GE-{line['speaker']}Neural'><prosody rate='{rates[line['speaker']]}'>"
-                      f"{escape(line['ka'])}</prosody></voice></speak>")
-              req = urllib.request.Request(tts, data=ssml.encode("utf8"), method="POST", headers={
-                  "Ocp-Apim-Subscription-Key": key, "X-Microsoft-OutputFormat": "audio-24khz-48kbitrate-mono-mp3",
-                  "Content-Type": "application/ssml+xml", "User-Agent": "kartuli-ios-audio"})
-              if k:
-                  time.sleep(3.2)
-              try:
-                  with client.open(req, timeout=35) as r:
-                      body = r.read()
-                  if len(body) < 1000 or not (body.startswith(b"ID3") or body[0] == 255):
-                      raise ValueError("invalid clip")
-                  (out / "clips" / f"{line['n']:02d}.mp3").write_bytes(body)
-              except Exception as exc:
-                  status = getattr(exc, "code", 0)
-                  print("TTS failed line", line["n"], "status", status, flush=True)
-                  failures.append(line["n"])
-                  if status in (401, 403) or len(failures) >= 3:
-                      raise SystemExit("Stopped text to speech")
-              if line["n"] % 16 == 0:
-                  print("Recorded", line["n"], "of 96", flush=True)
-
-          # 2. Speech to text, ka-GE, one request per clip.
-          stt = (f"https://{region}.stt.speech.microsoft.com/speech/recognition/conversation/"
-                 "cognitiveservices/v1?language=ka-GE&format=detailed&profanity=raw")
-          report, stt_fail = [], 0
-          for line in lines:
-              mp3 = out / "clips" / f"{line['n']:02d}.mp3"
-              entry = dict(line, heard="", cer=None, status="")
-              if mp3.exists():
-                  wav = subprocess.run(["ffmpeg", "-v", "error", "-i", str(mp3), "-ac", "1", "-ar", "16000",
-                                        "-f", "wav", "-"], capture_output=True, check=True).stdout
-                  req = urllib.request.Request(stt, data=wav, method="POST", headers={
-                      "Ocp-Apim-Subscription-Key": key, "Accept": "application/json",
-                      "Content-Type": "audio/wav; codecs=audio/pcm; samplerate=16000"})
-                  time.sleep(1.5)
-                  try:
-                      with client.open(req, timeout=40) as r:
-                          res = json.loads(r.read().decode("utf8"))
-                      entry["status"] = res.get("RecognitionStatus", "")
-                      best = (res.get("NBest") or [{}])[0]
-                      entry["heard"] = best.get("Display") or res.get("DisplayText", "")
-                      entry["lexical"] = best.get("Lexical", "")
-                      entry["confidence"] = best.get("Confidence")
-                      entry["cer"] = cer(line["ka"], entry["lexical"] or entry["heard"])
-                  except Exception as exc:
-                      entry["status"] = f"error {getattr(exc, 'code', 0)}"
-                      stt_fail += 1
-                      if getattr(exc, "code", 0) in (401, 403) or stt_fail >= 5:
-                          report.append(entry)
-                          break
-              report.append(entry)
-              if line["n"] % 16 == 0:
-                  print("Transcribed", line["n"], "of 96", flush=True)
-
-          json.dump({"rate": rates, "lines": report}, open(out / "report.json", "w", encoding="utf-8"),
-                    ensure_ascii=False, indent=1)
-          scored = [e for e in report if e["cer"] is not None]
-          print("Clips", len(list((out / "clips").glob("*.mp3"))), "transcribed", len(scored),
-                "exact", sum(1 for e in scored if e["cer"] == 0),
-                "over 0.15", sum(1 for e in scored if e["cer"] > 0.15), flush=True)
-
+        run: python3 .github/audio/record.py
+      - name: Transcribe and compare
+        continue-on-error: true
+        env:
+          SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: python3 .github/audio/transcribe.py
       - name: Publish on audio/kvi-dialogues-v7-out
         if: always()
         run: |
           set -euo pipefail
-          [ -f out/report.json ] || { echo "No report"; exit 1; }
+          ls out/clips/*.mp3 > /dev/null 2>&1 || { echo "No clips"; exit 1; }
           cp .github/audio/kvi-dialogues-v7.json out/
           cd out
           git init -q -b audio/kvi-dialogues-v7-out
