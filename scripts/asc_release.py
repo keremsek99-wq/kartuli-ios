@@ -3,6 +3,7 @@
 submits it for review.
 
     asc_release.py <spec.json> [--dry-run]
+    asc_release.py --status      (reads where the app stands: versions, review, events, builds)
 
 For the version in the spec it:
   1. waits, if "afterVersionLive" is set, until that version is on sale (otherwise it changes nothing),
@@ -121,15 +122,46 @@ def wait_processed(client, ids):
 
 
 def main():
-    spec_path = sys.argv[1]
+    only_status = "--status" in sys.argv
     dry = "--dry-run" in sys.argv
-    spec = json.load(open(spec_path, encoding="utf-8"))
+    spec = None if only_status else json.load(open(sys.argv[1], encoding="utf-8"))
     app_id = os.environ["ASC_APP_ID"]
     with tempfile.TemporaryDirectory() as tmp:
         key_path = os.path.join(tmp, "key.p8")
         with open(key_path, "wb") as handle:
             handle.write(base64.b64decode(os.environ["ASC_KEY_P8_BASE64"]))
-        run(spec, dry, app_id, FreshClient(key_path))
+        if only_status:
+            status(app_id, FreshClient(key_path))
+        else:
+            run(spec, dry, app_id, FreshClient(key_path))
+
+
+def status(app_id, client):
+    """Prints where the app stands on App Store Connect. Reads only: no PATCH, POST or DELETE."""
+    app = client.call("GET", f"/apps/{app_id}?fields[apps]=name,bundleId")["data"]["attributes"]
+    print(f"app: {app.get('name')} ({app.get('bundleId')})")
+    for v in client.all(f"/apps/{app_id}/appStoreVersions?filter[platform]=IOS&limit=50")[:5]:
+        a = v["attributes"]
+        build = client.call("GET", f"/appStoreVersions/{v['id']}/build").get("data")
+        print(f"version {a['versionString']}: {a['appStoreState']}, release {a.get('releaseType')}, "
+              f"build {build['attributes']['version'] if build else 'none'}, created {(a.get('createdDate') or '')[:10]}")
+    subs = client.all(f"/reviewSubmissions?filter[app]={app_id}&filter[platform]=IOS&limit=50")
+    open_states = {"READY_FOR_REVIEW", "WAITING_FOR_REVIEW", "IN_REVIEW", "UNRESOLVED_ISSUES"}
+    open_subs = [s for s in subs if s["attributes"]["state"] in open_states]
+    print(f"review submissions: {len(subs)} in total, open: "
+          + (", ".join(f"{s['id']} {s['attributes']['state']}" for s in open_subs) or "none"))
+    for e in client.all(f"/apps/{app_id}/appEvents?limit=50"):
+        a = e["attributes"]
+        when = (a.get("territorySchedules") or [{}])[0]
+        print(f"event {a['referenceName']}: {a['eventState']}, publish {when.get('publishStart')}, "
+              f"runs {when.get('eventStart')} to {when.get('eventEnd')}")
+    builds = client.call("GET", f"/builds?filter[app]={app_id}&sort=-uploadedDate&limit=5&include=preReleaseVersion")
+    trains = {p["id"]: p["attributes"]["version"] for p in builds.get("included", []) if p["type"] == "preReleaseVersions"}
+    for b in builds["data"]:
+        train = trains.get(((b.get("relationships") or {}).get("preReleaseVersion") or {}).get("data", {}).get("id"))
+        print(f"build {train} ({b['attributes']['version']}): {b['attributes']['processingState']}, "
+              f"uploaded {(b['attributes'].get('uploadedDate') or '')[:16]}")
+    print("\nStatus only: nothing was changed.")
 
 
 class FreshClient(Client):
