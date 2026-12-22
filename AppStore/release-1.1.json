@@ -3,7 +3,7 @@
  "copyFrom": "1.0.9",
  "build": "6601",
  "screenshotDisplayType": "APP_IPHONE_61",
- "submit": false,
+ "submit": true,
  "keywordGuard": [
   "en-US",
   "es-MX",
