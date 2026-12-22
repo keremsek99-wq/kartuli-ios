@@ -1,0 +1,60 @@
+{
+ "version": "1.1",
+ "copyFrom": "1.0.9",
+ "build": "6601",
+ "screenshotDisplayType": "APP_IPHONE_61",
+ "submit": false,
+ "keywordGuard": [
+  "en-US",
+  "es-MX",
+  "ru"
+ ],
+ "localizations": {
+  "en-US": {
+   "whatsNew": "New: five everyday conversations to listen to once you can read all 33 letters: at a restaurant, in a taxi, at a fruit stall, in a clothes shop and meeting someone.\n96 short lines. Tap a line to hear it and see its meaning and Latin spelling, then answer three quick listening questions.\nIncluded in Kartuli Full.",
+   "screenshots": "v4/en",
+   "show": true
+  },
+  "en-GB": {
+   "whatsNew": "New: five everyday conversations to listen to once you can read all 33 letters: at a restaurant, in a taxi, at a fruit stall, in a clothes shop and meeting someone.\n96 short lines. Tap a line to hear it and see its meaning and Latin spelling, then answer three quick listening questions.\nIncluded in Kartuli Full.",
+   "screenshots": "v4/en"
+  },
+  "tr": {
+   "whatsNew": "Yeni: 33 harfin hepsini okuyabildiğinde dinleyeceğin beş günlük konuşma: restoranda, takside, meyve tezgâhında, giyim mağazasında ve biriyle tanışırken.\n96 kısa satır. Bir satıra dokun; sesini dinle, anlamını ve Latin harfli okunuşunu gör. Sonunda üç kısa dinleme sorusu.\nKartuli Full'a dahil.",
+   "screenshots": "v4/tr"
+  },
+  "ru": {
+   "whatsNew": "Новое: пять повседневных диалогов, которые открываются, когда ты читаешь все 33 буквы: в ресторане, в такси, у фруктового прилавка, в магазине одежды и при знакомстве.\n96 коротких реплик. Нажми на реплику, чтобы услышать её и увидеть перевод и чтение латиницей, а в конце ответь на три вопроса на слух.\nВходит в Kartuli Full.",
+   "screenshots": "v4/ru"
+  },
+  "de-DE": {
+   "whatsNew": "Neu: fünf Alltagsgespräche zum Anhören, sobald du alle 33 Buchstaben lesen kannst: im Restaurant, im Taxi, am Obststand, im Bekleidungsgeschäft und beim Kennenlernen.\n96 kurze Sätze. Tippe auf einen Satz, um ihn zu hören und Bedeutung und Umschrift zu sehen, danach drei kurze Hörfragen.\nTeil von Kartuli Full.",
+   "screenshots": "v4/de"
+  },
+  "uk": {
+   "whatsNew": "Нове: п'ять повсякденних діалогів, що відкриваються, коли ти читаєш усі 33 літери: у ресторані, у таксі, біля фруктового прилавка, у магазині одягу та під час знайомства.\n96 коротких реплік. Торкнись репліки, щоб почути її й побачити переклад і читання латиницею, а наприкінці дай відповідь на три запитання на слух.\nВходить у Kartuli Full.",
+   "screenshots": "v4/uk"
+  },
+  "es-MX": {
+   "whatsNew": "Novedad: cinco conversaciones cotidianas para escuchar cuando ya lees las 33 letras: en el restaurante, en el taxi, en un puesto de fruta, en una tienda de ropa y al conocer a alguien.\n96 frases cortas. Toca una frase para oírla y ver su significado y su transcripción, y al final responde tres preguntas de escucha.\nIncluido en Kartuli Full.",
+   "screenshots": "v4/es"
+  },
+  "es-ES": {
+   "whatsNew": "Novedad: cinco conversaciones cotidianas para escuchar cuando ya lees las 33 letras: en el restaurante, en el taxi, en un puesto de fruta, en una tienda de ropa y al conocer a alguien.\n96 frases cortas. Toca una frase para oírla y ver su significado y su transcripción, y al final responde tres preguntas de escucha.\nIncluido en Kartuli Full.",
+   "screenshots": "v4/es"
+  },
+  "it": {
+   "whatsNew": "Novità: cinque conversazioni quotidiane da ascoltare quando sai leggere tutte le 33 lettere: al ristorante, in taxi, alla bancarella della frutta, in un negozio di abbigliamento e quando si conosce qualcuno.\n96 battute brevi. Tocca una battuta per ascoltarla e vederne il significato e la traslitterazione, poi rispondi a tre domande di ascolto.\nIncluso in Kartuli Full.",
+   "screenshots": "v4/it"
+  },
+  "fr-FR": {
+   "whatsNew": "New: five everyday conversations to listen to once you can read all 33 letters: at a restaurant, in a taxi, at a fruit stall, in a clothes shop and meeting someone.\n96 short lines. Tap a line to hear it and see its meaning and Latin spelling, then answer three quick listening questions.\nIncluded in Kartuli Full.",
+   "screenshots": "v4/en"
+  },
+  "pt-BR": {
+   "whatsNew": "New: five everyday conversations to listen to once you can read all 33 letters: at a restaurant, in a taxi, at a fruit stall, in a clothes shop and meeting someone.\n96 short lines. Tap a line to hear it and see its meaning and Latin spelling, then answer three quick listening questions.\nIncluded in Kartuli Full.",
+   "screenshots": "v4/en"
+  }
+ },
+ "reviewNotes": "1.1 adds five conversations (96 short lines) after the alphabet.\n\nHow to reach them: they open after lesson 11, the last letter lesson, one after another, and they are part of the \"Kartuli Full\" in-app purchase. Home shows a \"Conversations\" section at the bottom. Each conversation plays line by line; tapping a line plays it and shows its Latin spelling and meaning, and three listening questions follow. Nothing else in the purchase, the price or the paywall changed.\n\nKvi teaches the Georgian alphabet, 108 words, 36 sentences and now 96 conversation lines. No account or sign-in is needed.\n\n- Microphone: used only in the \"cellar\" when the user taps \"Record yourself (optional)\". The take is a temporary local file, never uploaded, erased on the next word and when the screen closes.\n- Notifications: local only, to say that a jar is ready to open. The request appears after the first lesson is finished.\n- iCloud: progress is mirrored to the user's own iCloud key-value storage so it survives a reinstall or a new iPhone. Nothing is sent to us.\n- In-app purchase: one non-consumable, \"Kartuli Full\". The paywall appears when a locked lesson is tapped (lesson 4 on Home after finishing lesson 3) and from Profile. \"Restore purchase\" is on the paywall and in Profile.\n- All audio, including the conversations, was generated with Azure AI Speech and is bundled in the app. The app sends anonymous usage counts to our own server at https://kartuli-funnel.ilmek-oyun.workers.dev/e: the event name (a lesson finished, the purchase screen opened, a purchase or restore), the app version, the region code from Settings, the app's language, the UTC day, and App Store or TestFlight. There is no account, no device identifier and no advertising identifier, and nothing is used for tracking."
+}
