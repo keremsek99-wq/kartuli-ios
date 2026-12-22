@@ -1,0 +1,41 @@
+name: Kvi conversation recordings v7 fix variants
+
+# Records 12 fix variants (.github/audio/kvi-dialogues-v7-fix.json) and checks each by speech-to-text.
+# Publishes the WAV files and report-fix.json on the branch audio/kvi-dialogues-v7-fix-out.
+on:
+  push:
+    branches: ['audio/kvi-dialogues-v7-fix']
+    paths: ['.github/workflows/kvi-dialogues-v7-fix.yml', '.github/audio/fix_variants.py', '.github/audio/kvi-dialogues-v7-fix.json']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kvi-dialogues-v7-fix
+  cancel-in-progress: false
+
+jobs:
+  fix:
+    if: github.run_attempt == 1 && github.repository == 'keremsek99-wq/kartuli-ios'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Record and check
+        env:
+          SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
+          SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
+        run: python3 .github/audio/fix_variants.py
+      - name: Publish on audio/kvi-dialogues-v7-fix-out
+        if: always()
+        run: |
+          set -euo pipefail
+          [ -f out/report-fix.json ] || { echo "No report"; exit 1; }
+          cp .github/audio/kvi-dialogues-v7-fix.json out/
+          cd out
+          git init -q -b audio/kvi-dialogues-v7-fix-out
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Kvi v7 fix variants for ${GITHUB_SHA}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/audio/kvi-dialogues-v7-fix-out
