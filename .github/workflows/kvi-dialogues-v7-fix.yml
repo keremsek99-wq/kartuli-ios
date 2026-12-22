@@ -1,7 +1,7 @@
 name: Kvi conversation recordings v7 fix variants
 
-# Records the fix variants (round 2: 5) (.github/audio/kvi-dialogues-v7-fix.json) and checks each by speech-to-text.
-# Publishes the WAV files and report-fix.json on the branch audio/kvi-dialogues-v7-fix2-out.
+# Records the fix variants (round 3: 1) (.github/audio/kvi-dialogues-v7-fix.json) and checks each by speech-to-text.
+# Publishes the WAV files and report-fix.json on the branch audio/kvi-dialogues-v7-fix3-out.
 on:
   push:
     branches: ['audio/kvi-dialogues-v7-fix']
@@ -26,16 +26,16 @@ jobs:
           SPEECH_KEY: ${{ secrets.AZURE_SPEECH_KEY }}
           SPEECH_REGION: ${{ secrets.AZURE_SPEECH_REGION }}
         run: python3 .github/audio/fix_variants.py
-      - name: Publish on audio/kvi-dialogues-v7-fix2-out
+      - name: Publish on audio/kvi-dialogues-v7-fix3-out
         if: always()
         run: |
           set -euo pipefail
           [ -f out/report-fix.json ] || { echo "No report"; exit 1; }
           cp .github/audio/kvi-dialogues-v7-fix.json out/
           cd out
-          git init -q -b audio/kvi-dialogues-v7-fix2-out
+          git init -q -b audio/kvi-dialogues-v7-fix3-out
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -qm "Kvi v7 fix variants for ${GITHUB_SHA}"
-          git push -q "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/audio/kvi-dialogues-v7-fix2-out
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" HEAD:refs/heads/audio/kvi-dialogues-v7-fix3-out
