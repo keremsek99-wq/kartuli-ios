@@ -17,7 +17,7 @@ One D1 row per combination of:
 | `env` | `appstore`, `testflight`, or `debug` |
 | `day` | UTC calendar day, `yyyy-MM-dd` |
 | `lesson` | Lesson number for `lesson_completed`, otherwise `0` |
-| `source` | `lesson`, `phrase`, `sign`, or `profile` for `paywall_shown`, otherwise empty |
+| `source` | `lesson`, `phrase`, `sign`, `profile`, `plan` (the plan after lesson 1, from 1.0.9), or `say` (the "Say it today" words, from 1.0.9) for `paywall_shown`, otherwise empty |
 | `n` | How many reports fell in that bucket |
 
 A report that does not match the allow-list is ignored. Fields other than the ones above are ignored, so a client bug cannot start storing an identifier.

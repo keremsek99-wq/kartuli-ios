@@ -19,9 +19,9 @@ enum JarNotifications {
         let center = UNUserNotificationCenter.current()
         center.removePendingNotificationRequests(withIdentifiers: jars.map { $0.id })
         let now = Date()
+        // Jars on the table come back too, for their tastings after ten days and after a month.
         let upcoming = jars
-            .filter { !$0.served }
-            .map { (jar: $0, due: $0.sealedAt.addingTimeInterval(Double($0.restDays) * unit)) }
+            .compactMap { jar in Cellar.due(of: jar, unit: unit).map { (jar: jar, due: $0) } }
             .filter { $0.due.timeIntervalSince(now) > 1 }
             .sorted { $0.due < $1.due }
         var lastScheduled: Date?

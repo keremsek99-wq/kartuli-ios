@@ -108,6 +108,7 @@ struct SpellStep: View {
                 Text(done ? "You wrote \(word.glyph)." : "Tap the letters in order")
                     .font(Typo.display(19))
                     .foregroundStyle(done ? Palette.vine : Palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
                 PrimaryButton(title: "Next", enabled: done, action: onNext)
             }
         }
@@ -151,16 +152,17 @@ struct MatchStep: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: Fit.height(18)) {
             HStack {
+                // The warm-up title runs to three lines in German: it shrinks with the screen like the tiles.
                 Text(title)
-                    .font(Typo.display(30))
+                    .font(Typo.display(Fit.height(30)))
                     .fixedSize(horizontal: false, vertical: true)
                 Spacer(minLength: 0)
                 Chip(text: "\(matched.count) / \(max(left.count, 1))", ink: Palette.vine)
             }
             HStack(alignment: .top, spacing: 14) {
-                VStack(spacing: 19) {
+                VStack(spacing: Fit.height(19)) {
                     ForEach(left, id: \.glyph) { letter in
                         let isDone = matched.contains(letter.glyph)
                         let isChosen = chosen == letter.glyph
@@ -186,7 +188,7 @@ struct MatchStep: View {
                         .accessibilityLabel("Letter \(letter.glyph)")
                     }
                 }
-                VStack(spacing: 19) {
+                VStack(spacing: Fit.height(19)) {
                     ForEach(right, id: \.glyph) { letter in
                         let isDone = matched.contains(letter.glyph)
                         let isWrong = wrong == letter.glyph
@@ -215,6 +217,7 @@ struct MatchStep: View {
                 Text(done ? "All paired." : (chosen == nil ? "Pick a letter, then its sound" : "Now pick its sound"))
                     .font(Typo.display(19))
                     .foregroundStyle(done ? Palette.vine : Palette.muted)
+                    .fixedSize(horizontal: false, vertical: true)
                 PrimaryButton(title: "Next", enabled: done, action: onNext)
             }
         }

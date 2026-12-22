@@ -31,28 +31,29 @@ struct PaywallView: View {
                         }
                         .accessibilityLabel("Close")
                     }
-                    if !glyphs.isEmpty {
-                        let width: CGFloat = glyphs.count > 7 ? 30 : 42
-                        HStack(spacing: 6) {
-                            ForEach(Array(glyphs.enumerated()), id: \.offset) { _, glyph in
-                                let lit = model.ownedLetters.contains(glyph)
-                                Text(glyph)
-                                    .font(Typo.georgian(width * 0.68))
-                                    .foregroundStyle(lit ? Palette.night : Palette.locked)
-                                    .frame(width: width, height: width * 1.32)
-                                    .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(lit ? Palette.amber : Palette.raised))
-                            }
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text(verbatim: "KARTULI FULL")
+                            .font(Typo.label(12))
+                            .tracking(1.5)
+                            .foregroundStyle(Palette.rose)
+                        Text("Dip the whole string")
+                            .font(Typo.display(30))
+                            .fixedSize(horizontal: false, vertical: true)
+                        // The learner's own name, when it still has letters they cannot read.
+                        if !glyphs.isEmpty && dark > 0 {
+                            Text(dark == 1 ? "One letter of your name is still dark" : "\(dark) letters of your name are still dark")
+                                .font(Typo.display(16))
+                                .foregroundStyle(Palette.amber)
+                                .fixedSize(horizontal: false, vertical: true)
                         }
+                        Text("The first \(Access.freeLessons) lessons are yours for good. One payment opens the rest.")
+                            .font(Typo.label(15, weight: .medium))
+                            .foregroundStyle(Palette.muted)
+                            .fixedSize(horizontal: false, vertical: true)
                     }
-                    Text(dark == 0 ? "Read all of Georgian" : (dark == 1 ? "One letter of your name is still dark" : "\(dark) letters of your name are still dark"))
-                        .font(Typo.display(28))
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
-                    Text("The first \(Access.freeLessons) lessons are yours for good. One payment opens the rest.")
-                        .font(Typo.label(15, weight: .medium))
-                        .foregroundStyle(Palette.muted)
-                        .multilineTextAlignment(.center)
-                        .fixedSize(horizontal: false, vertical: true)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+
+                    stringCard
 
                     VStack(alignment: .leading, spacing: 14) {
                         line("\(offer.letters) more letters", "the whole alphabet, 33 in all", Palette.amber)
@@ -64,12 +65,19 @@ struct PaywallView: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(18)
                     .background(RoundedRectangle(cornerRadius: 26, style: .continuous).fill(Palette.cellar))
-
-                    action(store)
-
-                    RestorePurchaseButton(busy: $restoring) { dismiss() }
                 }
                 .padding(24)
+            }
+            // The price, the button and Restore stay in view on every screen, a 667-point one included;
+            // only the list above them scrolls.
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                VStack(spacing: 8) {
+                    action(store)
+                    RestorePurchaseButton(busy: $restoring) { dismiss() }
+                }
+                .padding(.horizontal, 24)
+                .padding(.top, 12)
+                .background(Palette.night)
             }
             .foregroundStyle(Palette.text)
         }
@@ -129,6 +137,30 @@ struct PaywallView: View {
                     .foregroundStyle(Palette.muted)
             }
         }
+    }
+
+    /// The course as a churchkhela in two rows of eleven: what is dipped, what is free, what the payment adds.
+    private var stringCard: some View {
+        let total = Curriculum.lessons.count
+        let half = (total + 1) / 2
+        let done = model.saved.completedLessons
+        return VStack(alignment: .leading, spacing: 12) {
+            GeometryReader { proxy in
+                let gap: CGFloat = 4
+                let width = min(26, (proxy.size.width - CGFloat(half - 1) * gap) / CGFloat(half))
+                VStack(alignment: .leading, spacing: 10) {
+                    ChurchkhelaString(total: total, ids: 1...half, done: done, showFree: true, bead: CGSize(width: width, height: width * 0.76), spacing: gap)
+                    ChurchkhelaString(total: total, ids: (half + 1)...total, done: done, showFree: true, bead: CGSize(width: width, height: width * 0.76), spacing: gap)
+                }
+            }
+            .frame(height: 50)
+            WalnutLegend(showFree: done < Access.freeLessons)
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(Palette.cellar))
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(Text("Your churchkhela: \(done) of \(total) lessons dipped"))
     }
 
     private func line(_ title: LocalizedStringKey, _ detail: LocalizedStringKey, _ ink: Color) -> some View {

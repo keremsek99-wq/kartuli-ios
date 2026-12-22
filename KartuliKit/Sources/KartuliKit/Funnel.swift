@@ -47,7 +47,11 @@ public enum FunnelSource {
     public static let phrase = "phrase"
     public static let sign = "sign"
     public static let profile = "profile"
-    public static let allowed: Set<String> = [lesson, phrase, sign, profile]
+    /// The plan after the first lesson.
+    public static let plan = "plan"
+    /// The "Say it today" words.
+    public static let say = "say"
+    public static let allowed: Set<String> = [lesson, phrase, sign, profile, plan, say]
 }
 
 public enum FunnelDimensions {

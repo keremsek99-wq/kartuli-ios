@@ -421,4 +421,92 @@ final class KartuliKitTests: XCTestCase {
         XCTAssertFalse(JanuaryChallenge.isComing(day(2027, 1, 1, 0), calendar: calendar))
         XCTAssertFalse(JanuaryChallenge.isComing(day(2026, 11, 30, 23), calendar: calendar))
     }
+
+    func testServedJarsAreTastedAfterTenDaysAndAMonthAndStayOnTheTable() {
+        let start = Date(timeIntervalSince1970: 1_000_000)
+        let day: TimeInterval = 86_400
+        var jar = Jar(id: "l1", label: "ამდე", words: [Word("მამა", "mama", "father")], sealedAt: start, restDays: 4)
+        jar = Cellar.opened(jar, success: true, now: start)
+        XCTAssertTrue(jar.served)
+        XCTAssertEqual(jar.tasted, 0)
+        XCTAssertEqual(jar.restDays, Cellar.tastings[0])
+        XCTAssertEqual(Cellar.status(of: jar, now: start.addingTimeInterval(9 * day)), .served)
+        XCTAssertEqual(Cellar.status(of: jar, now: start.addingTimeInterval(10 * day)), .ready)
+        XCTAssertEqual(Cellar.readyCount([jar], now: start.addingTimeInterval(10 * day)), 1)
+
+        // A slip at a tasting: still on the table, back tomorrow, the tasting still owed.
+        let tasting = start.addingTimeInterval(10 * day)
+        jar = Cellar.opened(jar, success: false, now: tasting)
+        XCTAssertTrue(jar.served)
+        XCTAssertEqual(jar.tasted, 0)
+        XCTAssertEqual(jar.restDays, 1)
+        XCTAssertEqual(Cellar.servedWords([jar]), 1)
+        XCTAssertEqual(Cellar.status(of: jar, now: tasting.addingTimeInterval(day)), .ready)
+
+        jar = Cellar.opened(jar, success: true, now: tasting.addingTimeInterval(day))
+        XCTAssertEqual(jar.tasted, 1)
+        XCTAssertEqual(jar.restDays, Cellar.tastings[1])
+        let second = tasting.addingTimeInterval(31 * day)
+        XCTAssertEqual(Cellar.status(of: jar, now: second.addingTimeInterval(-day)), .served)
+        XCTAssertEqual(Cellar.status(of: jar, now: second), .ready)
+
+        jar = Cellar.opened(jar, success: true, now: second)
+        XCTAssertEqual(jar.tasted, Cellar.tastings.count)
+        XCTAssertNil(Cellar.due(of: jar))
+        XCTAssertEqual(Cellar.status(of: jar, now: second.addingTimeInterval(400 * day)), .served)
+        XCTAssertEqual(Cellar.servedWords([jar]), 1)
+    }
+
+    func testJarsServedBeforeTastingsOweTheFirstOne() {
+        let start = Date(timeIntervalSince1970: 1_000_000)
+        let day: TimeInterval = 86_400
+        let old = Jar(id: "l1", label: "ამდე", words: [], sealedAt: start, restDays: 4, served: true)
+        XCTAssertNil(old.tasted)
+        XCTAssertEqual(Cellar.status(of: old, now: start.addingTimeInterval(9 * day)), .served)
+        XCTAssertEqual(Cellar.status(of: old, now: start.addingTimeInterval(10 * day)), .ready)
+        let tasted = Cellar.opened(old, success: true, now: start.addingTimeInterval(10 * day))
+        XCTAssertEqual(tasted.tasted, 1)
+        XCTAssertEqual(tasted.restDays, Cellar.tastings[1])
+
+        let json = #"{"id":"l1","label":"x","words":[],"sealedAt":0,"restDays":4,"served":true}"#.data(using: .utf8)!
+        let decoded = try? JSONDecoder().decode(Jar.self, from: json)
+        XCTAssertNotNil(decoded)
+        XCTAssertNil(decoded?.tasted)
+    }
+
+    func testPlanDatesFollowThePace() {
+        XCTAssertEqual(LearningPlan.alphabetLesson, 11)
+        XCTAssertEqual(LearningPlan.lastLesson, Curriculum.lessons.count)
+        XCTAssertEqual(LearningPlan.letterCount, 33)
+        XCTAssertEqual(LearningPlan.wordCount, Curriculum.lessons.reduce(0) { $0 + $1.words.count })
+        XCTAssertEqual(LearningPlan.days(until: 11, after: 1, pace: 1), 10)
+        XCTAssertEqual(LearningPlan.days(until: 11, after: 1, pace: 2), 5)
+        XCTAssertEqual(LearningPlan.days(until: 22, after: 1, pace: 2), 11)
+        XCTAssertEqual(LearningPlan.days(until: 3, after: 5, pace: 1), 0)
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Europe/Istanbul")!
+        let start = calendar.date(from: DateComponents(year: 2026, month: 12, day: 16, hour: 9))!
+        let end = LearningPlan.date(until: 11, after: 1, pace: 1, from: start, calendar: calendar)
+        XCTAssertEqual(calendar.component(.month, from: end), 12)
+        XCTAssertEqual(calendar.component(.day, from: end), 26)
+        XCTAssertEqual(Set(LearningPlan.Reason.allCases.map { $0.rawValue }), ["Family", "Travel", "Roots", "The script"])
+    }
+
+    func testSayItTodayWordsAreCourseWordsWithALessonThatTeachesThem() {
+        let words = SayItToday.words
+        XCTAssertEqual(words.count, SayItToday.glyphs.count)
+        XCTAssertEqual(Set(words.map { $0.glyph }).count, words.count)
+        for word in words {
+            XCTAssertNotNil(SayItToday.readable(after: word), word.glyph)
+        }
+        let hello = words.first { $0.meaning == "hello" }
+        XCTAssertEqual(hello.flatMap { SayItToday.readable(after: $0) }, 11)
+        let no = words.first { $0.meaning == "no" }
+        XCTAssertEqual(no.flatMap { SayItToday.readable(after: $0) }, 3)
+    }
+
+    func testPlanAndSayItAreKnownPaywallSources() {
+        XCTAssertTrue(FunnelSource.allowed.contains(FunnelSource.plan))
+        XCTAssertTrue(FunnelSource.allowed.contains(FunnelSource.say))
+    }
 }
