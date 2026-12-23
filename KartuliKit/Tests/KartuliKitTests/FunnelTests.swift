@@ -8,9 +8,10 @@ final class FunnelTests: XCTestCase {
             [
                 "first_launch", "app_open", "onboarding_done", "lesson_completed", "free_limit_reached",
                 "paywall_shown", "buy_tapped", "purchase_success", "purchase_failed", "purchase_cancelled",
-                "restore_tapped", "restore_success"
+                "restore_tapped", "restore_success", "lesson_step"
             ]
         )
+        XCTAssertEqual(FunnelSource.allowed, ["lesson", "phrase", "sign", "profile", "plan", "say", "limit"])
     }
 
     func testPayloadCarriesOnlyCoarseDimensions() throws {
@@ -131,14 +132,49 @@ final class FunnelTests: XCTestCase {
         await harness.log.record(.paywallShown("email"))
         await harness.log.record(.paywallShown(FunnelSource.lesson))
         await harness.log.record(.paywallShown(FunnelSource.profile))
+        // The same person opening it again from the same place is not another view.
+        await harness.log.record(.paywallShown(FunnelSource.lesson))
+        await harness.log.record(.paywallShown(FunnelSource.limit))
 
-        XCTAssertEqual(harness.store.memory.pending.map(\.name), ["lesson_completed", "lesson_completed", "paywall_shown", "paywall_shown"])
-        XCTAssertEqual(harness.store.memory.pending.map(\.lesson), [1, 3, nil, nil])
-        XCTAssertEqual(harness.store.memory.pending.map(\.source), [nil, nil, "lesson", "profile"])
+        XCTAssertEqual(harness.store.memory.pending.map(\.name), ["lesson_completed", "lesson_completed", "paywall_shown", "paywall_shown", "paywall_shown"])
+        XCTAssertEqual(harness.store.memory.pending.map(\.lesson), [1, 3, nil, nil, nil])
+        XCTAssertEqual(harness.store.memory.pending.map(\.source), [nil, nil, "lesson", "profile", "limit"])
         XCTAssertEqual(harness.store.memory.lessons, [1, 3])
+        XCTAssertEqual(harness.store.memory.paywallSources, ["lesson", "profile", "limit"])
     }
 
-    func testPurchaseAttemptsAreCountedEveryTimeAndSuccessIsNotAPerson() async {
+    func testLessonStepsAreOncePerStepAndOnlyInTheFreeLessons() async {
+        let harness = Harness()
+        harness.transport.result = .retry
+        await harness.log.record(.lessonStep(1, "meet1"))
+        await harness.log.record(.lessonStep(1, "meet1"))
+        await harness.log.record(.lessonStep(1, "find2"))
+        await harness.log.record(.lessonStep(1, "trace"))
+        await harness.log.record(.lessonStep(3, "win"))
+        await harness.log.record(.lessonStep(4, "meet1"))
+        await harness.log.record(.lessonStep(0, "meet1"))
+        await harness.log.record(.lessonStep(1, "jump"))
+        await harness.log.record(.lessonStep(1, "extra10"))
+        await harness.log.record(.lessonStep(1, "meet0"))
+        await harness.log.record(FunnelEvent(name: "lesson_step", lesson: 1))
+
+        XCTAssertEqual(harness.store.memory.pending.map(\.name), Array(repeating: "lesson_step", count: 4))
+        XCTAssertEqual(harness.store.memory.pending.map(\.lesson), [1, 1, 1, 3])
+        XCTAssertEqual(harness.store.memory.pending.map(\.source), ["meet1", "find2", "trace", "win"])
+        XCTAssertEqual(harness.store.memory.steps, ["1:meet1", "1:find2", "1:trace", "3:win"])
+    }
+
+    func testStepKeysAreAKindWithItsRoundOrAOnceStep() {
+        for key in ["meet1", "read2", "find3", "spell9", "match1", "extra2", "warmup", "retry", "ear", "trace", "win"] {
+            XCTAssertTrue(FunnelStep.isValid(key), key)
+        }
+        for key in ["", "meet", "meet0", "meet10", "trace1", "win2", "jump1", "Meet1", "meet-1", "1meet"] {
+            XCTAssertFalse(FunnelStep.isValid(key), key)
+        }
+        XCTAssertEqual(FunnelStep.lessons, 1...Access.freeLessons)
+    }
+
+    func testBuyIsOncePerPersonAndPurchaseOutcomesAreCountedEveryTime() async {
         let harness = Harness()
         harness.transport.result = .retry
         await harness.log.record(.buyTapped)
@@ -151,8 +187,9 @@ final class FunnelTests: XCTestCase {
 
         XCTAssertEqual(
             harness.store.memory.pending.map(\.name),
-            ["buy_tapped", "purchase_cancelled", "buy_tapped", "purchase_failed", "purchase_success", "restore_tapped", "restore_success"]
+            ["buy_tapped", "purchase_cancelled", "purchase_failed", "purchase_success", "restore_tapped", "restore_success"]
         )
+        XCTAssertEqual(harness.store.memory.buyTapped, true)
         XCTAssertTrue(harness.store.memory.pending.allSatisfy { $0.lesson == nil && $0.source == nil })
     }
 
@@ -214,7 +251,7 @@ final class FunnelTests: XCTestCase {
         let harness = Harness()
         harness.transport.result = .retry
         for _ in 0..<(FunnelLog.pendingCap + 5) {
-            await harness.log.record(.buyTapped)
+            await harness.log.record(.purchaseCancelled)
         }
         XCTAssertEqual(harness.store.memory.pending.count, FunnelLog.pendingCap)
     }
@@ -228,6 +265,9 @@ final class FunnelTests: XCTestCase {
         memory.onboarding = true
         memory.freeLimit = true
         memory.lessons = [1, 2, 3]
+        memory.paywallSources = ["plan", "lesson"]
+        memory.buyTapped = true
+        memory.steps = ["1:meet1", "1:win"]
         memory.pending = [
             FunnelRecord(
                 name: "paywall_shown", version: "1.0.7", region: "DE", lang: "de",
@@ -237,6 +277,17 @@ final class FunnelTests: XCTestCase {
         store.save(memory)
         XCTAssertEqual(store.load(), memory)
         UserDefaults().removePersistentDomain(forName: suite)
+    }
+
+    func testMemorySavedByAnOlderVersionStillLoads() throws {
+        // 1.0.9 and 1.1 saved this shape; failing to read it would count a first launch again.
+        let old = Data(#"{"firstLaunch":true,"appOpenDay":"2026-12-20","onboarding":true,"freeLimit":false,"lessons":[1],"pending":[]}"#.utf8)
+        let memory = try JSONDecoder().decode(FunnelMemory.self, from: old)
+        XCTAssertTrue(memory.firstLaunch)
+        XCTAssertEqual(memory.lessons, [1])
+        XCTAssertNil(memory.paywallSources)
+        XCTAssertNil(memory.buyTapped)
+        XCTAssertNil(memory.steps)
     }
 }
 

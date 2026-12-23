@@ -41,6 +41,8 @@ final class AppModel: ObservableObject {
         var pace: Int?
         /// Conversations listened to the end, by id.
         var doneConversations: [Int]?
+        /// The name screen was passed and lesson 1 began.
+        var onboarded: Bool?
     }
 
     func place(inLesson id: Int) -> LessonPlace? {
@@ -116,7 +118,10 @@ final class AppModel: ObservableObject {
         let before = try? JSONEncoder().encode(loaded)
         Self.sealMissingPhraseJars(in: &loaded)
         Self.markToday(in: &loaded)
-        var startRoute: Route = loaded.completedLessons > 0 ? .home : .welcome
+        // A learner who began lesson 1 and left goes straight back into it, at the step they reached,
+        // instead of through the welcome and name screens again.
+        let begun = loaded.onboarded == true || (loaded.lessonPlaces ?? []).contains(where: { $0.lessonID == 1 })
+        var startRoute: Route = loaded.completedLessons > 0 ? .home : (begun ? .lesson(1) : .welcome)
         #if DEBUG
         if let demo = Self.demoState() {
             loaded = demo.saved
