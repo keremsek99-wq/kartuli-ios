@@ -13,7 +13,7 @@ const base = {
   day: "2026-12-14",
 };
 
-test("the allow-list is the twelve funnel events", () => {
+test("the allow-list is the thirteen funnel events", () => {
   assert.deepEqual(EVENT_NAMES, [
     "first_launch",
     "app_open",
@@ -27,6 +27,7 @@ test("the allow-list is the twelve funnel events", () => {
     "purchase_cancelled",
     "restore_tapped",
     "restore_success",
+    "lesson_step",
   ]);
 });
 
@@ -59,6 +60,29 @@ test("the plan after lesson 1 and Say it today are paywall sources (1.0.9)", () 
   assert.equal(parsed.ok, true);
   if (!parsed.ok) return;
   assert.deepEqual(parsed.events.map((event) => event.source), ["plan", "say"]);
+});
+
+test("steps of the free lessons keep their lesson and step (1.1.1)", () => {
+  const parsed = parseBatch({
+    events: [
+      { ...base, version: "1.1.1", name: "lesson_step", lesson: 1, source: "meet1" },
+      { ...base, version: "1.1.1", name: "lesson_step", lesson: 3, source: "win" },
+      { ...base, version: "1.1.1", name: "lesson_step", lesson: 4, source: "meet1" },
+      { ...base, version: "1.1.1", name: "lesson_step", lesson: 1, source: "meet10" },
+      { ...base, version: "1.1.1", name: "lesson_step", lesson: 1, source: "lesson" },
+      { ...base, version: "1.1.1", name: "lesson_step", lesson: 1 },
+      { ...base, version: "1.1.1", name: "lesson_step", source: "win" },
+      { ...base, version: "1.1.1", name: "paywall_shown", source: "limit" },
+      { ...base, version: "1.1.1", name: "paywall_shown", source: "meet1" },
+    ],
+  });
+  assert.equal(parsed.ok, true);
+  if (!parsed.ok) return;
+  assert.deepEqual(parsed.events, [
+    { ...base, version: "1.1.1", name: "lesson_step", lesson: 1, source: "meet1" },
+    { ...base, version: "1.1.1", name: "lesson_step", lesson: 3, source: "win" },
+    { ...base, version: "1.1.1", name: "paywall_shown", lesson: 0, source: "limit" },
+  ]);
 });
 
 test("invalid events are skipped and a broken batch is refused", () => {

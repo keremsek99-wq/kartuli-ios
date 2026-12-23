@@ -16,8 +16,8 @@ One D1 row per combination of:
 | `lang` | UI language subtag, such as `en`. The app ships `en`, `de`, `es`, `it`, `ru`, `tr`, and `uk` |
 | `env` | `appstore`, `testflight`, or `debug` |
 | `day` | UTC calendar day, `yyyy-MM-dd` |
-| `lesson` | Lesson number for `lesson_completed`, otherwise `0` |
-| `source` | `lesson`, `phrase`, `sign`, `profile`, `plan` (the plan after lesson 1, from 1.0.9), or `say` (the "Say it today" words, from 1.0.9) for `paywall_shown`, otherwise empty |
+| `lesson` | Lesson number for `lesson_completed` and `lesson_step`, otherwise `0` |
+| `source` | For `paywall_shown`: `lesson`, `phrase`, `sign`, `profile`, `plan` (the plan after lesson 1, from 1.0.9), `say` (the "Say it today" words, from 1.0.9) or `limit` (the note at the end of lesson 3, from 1.1.1). For `lesson_step`: the step, such as `meet1`, `find2`, `trace` or `win`. Otherwise empty |
 | `n` | How many reports fell in that bucket |
 
 A report that does not match the allow-list is ignored. Fields other than the ones above are ignored, so a client bug cannot start storing an identifier.
@@ -67,15 +67,16 @@ Same list as `FunnelEvent.allowedNames` in `KartuliKit/Sources/KartuliKit/Funnel
 - `onboarding_done`
 - `lesson_completed` (requires `lesson`, 1 through 64)
 - `free_limit_reached`
-- `paywall_shown` (requires `source`: `lesson`, `phrase`, `sign`, or `profile`)
+- `paywall_shown` (requires `source`: `lesson`, `phrase`, `sign`, `profile`, `plan`, `say` or `limit`)
 - `buy_tapped`
 - `purchase_success`
 - `purchase_failed`
 - `purchase_cancelled`
 - `restore_tapped`
 - `restore_success`
+- `lesson_step` (from 1.1.1; requires `lesson`, 1 through 3, and `source`: a step kind with its round, `meet`, `read`, `find`, `spell`, `match` or `extra` followed by 1 to 9, or `warmup`, `retry`, `ear`, `trace` or `win`)
 
-On the phone, `first_launch`, `onboarding_done`, `free_limit_reached`, and each lesson number are queued once per install. `app_open` is queued once per UTC day. The others are queued every time. Erasing progress does not reset those once-per-install flags.
+On the phone, `first_launch`, `onboarding_done`, `free_limit_reached`, and each lesson number are queued once per install. From 1.1.1, `paywall_shown` is queued once per install and source, `buy_tapped` once per install, and each `lesson_step` once per install, lesson and step, so these count people, not openings; before 1.1.1 a paywall and a Buy tap were counted every time, so compare them by version. `app_open` is queued once per UTC day. The others are queued every time. Erasing progress does not reset those once-per-install flags.
 
 ## Deploy
 

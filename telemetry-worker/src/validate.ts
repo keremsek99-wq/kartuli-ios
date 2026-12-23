@@ -12,9 +12,14 @@ export const EVENT_NAMES = [
   "purchase_cancelled",
   "restore_tapped",
   "restore_success",
+  "lesson_step",
 ] as const;
 
-export const SOURCES = ["lesson", "phrase", "sign", "profile", "plan", "say"] as const;
+export const SOURCES = ["lesson", "phrase", "sign", "profile", "plan", "say", "limit"] as const;
+/** Keep in step with FunnelStep in Funnel.swift: a step of a free lesson, by kind and round, or a step a lesson has once. */
+export const STEP = /^(?:(?:meet|read|find|spell|match|extra)[1-9]|warmup|retry|ear|trace|win)$/;
+/** lesson_step is sent for the free lessons only. */
+export const STEP_LESSON_MAX = 3;
 export const ENVS = ["appstore", "testflight", "debug"] as const;
 
 export const MAX_EVENTS = 20;
@@ -38,7 +43,7 @@ export type IngestEvent = {
   day: string;
   /** 0 when this event has no lesson. */
   lesson: number;
-  /** Empty when this event has no paywall source. */
+  /** Empty when this event has no paywall source; for lesson_step, the step ("meet1", "win"). */
   source: string;
 };
 
@@ -88,6 +93,16 @@ function parseEvent(value: unknown): IngestEvent | null {
       return null;
     }
     return { name, version, region, lang, env, day, lesson, source: "" };
+  }
+  if (name === "lesson_step") {
+    if (!lessonPresent || !sourcePresent) return null;
+    const lesson = value.lesson;
+    const source = value.source;
+    if (typeof lesson !== "number" || !Number.isInteger(lesson) || lesson < LESSON_MIN || lesson > STEP_LESSON_MAX) {
+      return null;
+    }
+    if (typeof source !== "string" || !STEP.test(source)) return null;
+    return { name, version, region, lang, env, day, lesson, source };
   }
   if (name === "paywall_shown") {
     if (lessonPresent || !sourcePresent) return null;

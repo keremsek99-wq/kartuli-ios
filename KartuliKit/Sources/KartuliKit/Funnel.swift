@@ -18,7 +18,7 @@ public struct FunnelEvent: Equatable, Sendable {
     public static let allowedNames: Set<String> = [
         "first_launch", "app_open", "onboarding_done", "lesson_completed", "free_limit_reached",
         "paywall_shown", "buy_tapped", "purchase_success", "purchase_failed", "purchase_cancelled",
-        "restore_tapped", "restore_success"
+        "restore_tapped", "restore_success", "lesson_step"
     ]
 
     public static let firstLaunch = FunnelEvent(name: "first_launch")
@@ -39,6 +39,25 @@ public struct FunnelEvent: Equatable, Sendable {
     public static func paywallShown(_ source: String) -> FunnelEvent {
         FunnelEvent(name: "paywall_shown", source: source)
     }
+
+    /// A step of a free lesson reached on the first pass, by kind ("meet1", "find2", "trace", "win"),
+    /// so the funnel shows where inside a lesson learners stop.
+    public static func lessonStep(_ lesson: Int, _ step: String) -> FunnelEvent {
+        FunnelEvent(name: "lesson_step", lesson: lesson, source: step)
+    }
+}
+
+/// The steps of a free lesson that `lesson_step` may name: a kind with its round (1 to 9), or a step a lesson has once.
+public enum FunnelStep {
+    public static let lessons = 1...Access.freeLessons
+    public static let single: Set<String> = ["warmup", "retry", "ear", "trace", "win"]
+    public static let numbered: Set<String> = ["meet", "read", "find", "spell", "match", "extra"]
+
+    public static func isValid(_ key: String) -> Bool {
+        if single.contains(key) { return true }
+        guard let last = key.last, let round = last.wholeNumberValue, (1...9).contains(round) else { return false }
+        return numbered.contains(String(key.dropLast()))
+    }
 }
 
 /// Where a paywall was opened from. Anything else is dropped, not stored.
@@ -51,7 +70,9 @@ public enum FunnelSource {
     public static let plan = "plan"
     /// The "Say it today" words.
     public static let say = "say"
-    public static let allowed: Set<String> = [lesson, phrase, sign, profile, plan, say]
+    /// The note at the end of the last free lesson.
+    public static let limit = "limit"
+    public static let allowed: Set<String> = [lesson, phrase, sign, profile, plan, say, limit]
 }
 
 public enum FunnelDimensions {
@@ -186,6 +207,13 @@ public struct FunnelMemory: Codable, Equatable, Sendable {
     public var onboarding = false
     public var freeLimit = false
     public var lessons: [Int] = []
+    /// Optional, so a memory saved by an older version still decodes (a failed decode would count a first launch again).
+    /// Paywall sources this install has reported: a paywall counts once per person and source, not per opening.
+    public var paywallSources: [String]?
+    /// Whether this install has tapped Buy: counted once per person; the outcomes are counted every time.
+    public var buyTapped: Bool?
+    /// "lesson:step" pairs already reported.
+    public var steps: [String]?
     public var pending: [FunnelRecord] = []
 
     public init() {}
@@ -351,8 +379,23 @@ public actor FunnelLog {
             source = nil
         case "paywall_shown":
             guard let raw = event.source, FunnelSource.allowed.contains(raw) else { return nil }
+            if (memory.paywallSources ?? []).contains(raw) { return nil }
+            memory.paywallSources = (memory.paywallSources ?? []) + [raw]
             lesson = nil
             source = raw
+        case "buy_tapped":
+            if memory.buyTapped == true { return nil }
+            memory.buyTapped = true
+            lesson = nil
+            source = nil
+        case "lesson_step":
+            guard let number = event.lesson, FunnelStep.lessons.contains(number),
+                  let key = event.source, FunnelStep.isValid(key) else { return nil }
+            let mark = "\(number):\(key)"
+            if (memory.steps ?? []).contains(mark) { return nil }
+            memory.steps = (memory.steps ?? []) + [mark]
+            lesson = number
+            source = key
         default:
             lesson = nil
             source = nil

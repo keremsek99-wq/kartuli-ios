@@ -62,6 +62,29 @@ struct LessonView: View {
         steps = built
     }
 
+    /// The step's name in the funnel: its kind, with its round where a lesson has several.
+    private func funnelKey(_ step: Step) -> String {
+        switch step {
+        case .meet(let index): return "meet\(index + 1)"
+        case .read(let index): return "read\(index + 1)"
+        case .find(let index): return "find\(index + 1)"
+        case .spell(let index): return "spell\(index + 1)"
+        case .match(let index): return "match\(index + 1)"
+        case .extra(let index): return "extra\(index + 1)"
+        case .warmup: return "warmup"
+        case .retry: return "retry"
+        case .ear: return "ear"
+        case .trace, .traceGlyph: return "trace"
+        case .win: return "win"
+        }
+    }
+
+    /// Where the learner got to inside a free lesson on its first pass; each step is counted once per install.
+    private func countStep() {
+        guard FunnelStep.lessons.contains(lesson.id), lesson.id == model.saved.completedLessons + 1 else { return }
+        Telemetry.record(.lessonStep(lesson.id, funnelKey(steps[position])))
+    }
+
     private func advance() {
         var next = position + 1
         if next < steps.count, steps[next] == .retry, missed.isEmpty { next += 1 }
@@ -188,10 +211,14 @@ struct LessonView: View {
             }
         }
         .animation(.easeInOut(duration: 0.2), value: position)
-        .onAppear(perform: resume)
+        .onAppear {
+            resume()
+            countStep()
+        }
         .onChange(of: position) { _, now in
             // Finished: the next visit starts at the beginning again.
             if steps[now] == .win { model.forgetPlace(inLesson: lesson.id) }
+            countStep()
         }
         .onChange(of: scenePhase) { _, phase in
             // The app may be closed from the background; keep the place before that can happen.
@@ -493,6 +520,7 @@ struct WinStep: View {
     let lesson: Lesson
     let onDone: () -> Void
     @State private var freeNoteClosed = false
+    @State private var showPaywall = false
 
     private var ownedAfter: [String] { Curriculum.lettersOwned(afterLessons: lesson.id) }
 
@@ -504,9 +532,36 @@ struct WinStep: View {
             // Too tall: the page scrolls and the button stays in view below it.
             VStack(spacing: Fit.height(16)) {
                 ScrollView(showsIndicators: false) { page(button: false) }
+                if showsOffer { offerLink }
                 doneButton
             }
         }
+        .sheet(isPresented: $showPaywall) {
+            PaywallView(source: FunnelSource.limit)
+                .environmentObject(model)
+        }
+    }
+
+    /// The last free lesson, finished for the first time, while its note is open.
+    private var showsOffer: Bool {
+        lesson.id == Access.freeLessons && lesson.id == model.saved.completedLessons + 1 && !model.isPremium && !freeNoteClosed
+    }
+
+    /// The way to the offer where the free lessons end: kept beside the main button, so it is in view on every
+    /// screen size even when the page scrolls. It opens the paywall only when tapped.
+    private var offerLink: some View {
+        Button {
+            Haptic.tap()
+            showPaywall = true
+        } label: {
+            Text("See Kartuli Full")
+                .font(Typo.display(17))
+                .foregroundStyle(Palette.amber)
+                .frame(maxWidth: .infinity)
+                .frame(height: 40)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 
     private var doneButton: some View {
@@ -598,7 +653,10 @@ struct WinStep: View {
             if lesson.id == Access.freeLessons, fresh, !model.isPremium, !freeNoteClosed {
                 freeNote
             }
-            if button { doneButton }
+            if button {
+                if showsOffer { offerLink }
+                doneButton
+            }
         }
     }
 
