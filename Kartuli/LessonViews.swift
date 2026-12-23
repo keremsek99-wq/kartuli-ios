@@ -532,6 +532,7 @@ struct WinStep: View {
             // Too tall: the page scrolls and the button stays in view below it.
             VStack(spacing: Fit.height(16)) {
                 ScrollView(showsIndicators: false) { page(button: false) }
+                if showsOffer { offerLink }
                 doneButton
             }
         }
@@ -539,6 +540,28 @@ struct WinStep: View {
             PaywallView(source: FunnelSource.limit)
                 .environmentObject(model)
         }
+    }
+
+    /// The last free lesson, finished for the first time, while its note is open.
+    private var showsOffer: Bool {
+        lesson.id == Access.freeLessons && lesson.id == model.saved.completedLessons + 1 && !model.isPremium && !freeNoteClosed
+    }
+
+    /// The way to the offer where the free lessons end: kept beside the main button, so it is in view on every
+    /// screen size even when the page scrolls. It opens the paywall only when tapped.
+    private var offerLink: some View {
+        Button {
+            Haptic.tap()
+            showPaywall = true
+        } label: {
+            Text("See Kartuli Full")
+                .font(Typo.display(17))
+                .foregroundStyle(Palette.amber)
+                .frame(maxWidth: .infinity)
+                .frame(height: 40)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
     }
 
     private var doneButton: some View {
@@ -630,7 +653,10 @@ struct WinStep: View {
             if lesson.id == Access.freeLessons, fresh, !model.isPremium, !freeNoteClosed {
                 freeNote
             }
-            if button { doneButton }
+            if button {
+                if showsOffer { offerLink }
+                doneButton
+            }
         }
     }
 
@@ -647,20 +673,6 @@ struct WinStep: View {
                     .font(Typo.label(13))
                     .foregroundStyle(Palette.muted)
                     .fixedSize(horizontal: false, vertical: true)
-                // The way to the offer, where the free lessons end. It opens only when tapped.
-                Button {
-                    Haptic.tap()
-                    showPaywall = true
-                } label: {
-                    Text("See Kartuli Full")
-                        .font(Typo.display(14))
-                        .foregroundStyle(Palette.night)
-                        .padding(.horizontal, 14)
-                        .frame(height: 34)
-                        .background(Capsule().fill(Palette.amber))
-                }
-                .buttonStyle(.plain)
-                .padding(.top, 6)
             }
             Spacer(minLength: 0)
             Button {
