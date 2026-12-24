@@ -1,0 +1,59 @@
+{
+  "version": "1.1.1",
+  "copyFrom": "1.1",
+  "build": "6701",
+  "screenshotDisplayType": "APP_IPHONE_61",
+  "submit": true,
+  "keywordGuard": [
+    "en-US",
+    "es-MX",
+    "ru"
+  ],
+  "localizations": {
+    "en-US": {
+      "whatsNew": "- If you leave your first lesson before the end, Kvi now takes you straight back to it the next time you open the app.\n- At the end of the free lessons, one tap shows what Kartuli Full includes.\n- Small fixes.",
+      "screenshots": "v4/en"
+    },
+    "en-GB": {
+      "whatsNew": "- If you leave your first lesson before the end, Kvi now takes you straight back to it the next time you open the app.\n- At the end of the free lessons, one tap shows what Kartuli Full includes.\n- Small fixes.",
+      "screenshots": "v4/en"
+    },
+    "tr": {
+      "whatsNew": "- İlk dersi bitirmeden çıkarsan, Kvi uygulamayı bir sonraki açışında seni doğrudan o derse götürür.\n- Ücretsiz derslerin sonunda tek dokunuşla Kartuli Full'un içeriğini görebilirsin.\n- Küçük düzeltmeler.",
+      "screenshots": "v4/tr"
+    },
+    "ru": {
+      "whatsNew": "- Если выйти из первого урока, не закончив его, Kvi при следующем запуске сразу вернёт тебя к нему.\n- В конце бесплатных уроков одним касанием можно посмотреть, что входит в Kartuli Full.\n- Небольшие исправления.",
+      "screenshots": "v4/ru"
+    },
+    "de-DE": {
+      "whatsNew": "- Wenn du die erste Lektion vor dem Ende verlässt, bringt dich Kvi beim nächsten Öffnen direkt dorthin zurück.\n- Am Ende der kostenlosen Lektionen siehst du mit einem Tippen, was Kartuli Full enthält.\n- Kleine Korrekturen.",
+      "screenshots": "v4/de"
+    },
+    "uk": {
+      "whatsNew": "- Якщо вийти з першого уроку, не закінчивши його, Kvi наступного разу одразу поверне тебе до нього.\n- Наприкінці безкоштовних уроків одним дотиком можна побачити, що входить у Kartuli Full.\n- Невеликі виправлення.",
+      "screenshots": "v4/uk"
+    },
+    "es-MX": {
+      "whatsNew": "- Si sales de la primera lección antes de terminarla, Kvi te lleva de vuelta a ella la próxima vez que abras la app.\n- Al final de las lecciones gratuitas, con un toque ves qué incluye Kartuli Full.\n- Pequeñas correcciones.",
+      "screenshots": "v4/es"
+    },
+    "es-ES": {
+      "whatsNew": "- Si sales de la primera lección antes de terminarla, Kvi te lleva de vuelta a ella la próxima vez que abras la app.\n- Al final de las lecciones gratuitas, con un toque ves qué incluye Kartuli Full.\n- Pequeñas correcciones.",
+      "screenshots": "v4/es"
+    },
+    "it": {
+      "whatsNew": "- Se esci dalla prima lezione prima di finirla, Kvi ti riporta lì la prossima volta che apri l'app.\n- Alla fine delle lezioni gratuite, con un tocco vedi cosa include Kartuli Full.\n- Piccole correzioni.",
+      "screenshots": "v4/it"
+    },
+    "fr-FR": {
+      "whatsNew": "- If you leave your first lesson before the end, Kvi now takes you straight back to it the next time you open the app.\n- At the end of the free lessons, one tap shows what Kartuli Full includes.\n- Small fixes.",
+      "screenshots": "v4/en"
+    },
+    "pt-BR": {
+      "whatsNew": "- If you leave your first lesson before the end, Kvi now takes you straight back to it the next time you open the app.\n- At the end of the free lessons, one tap shows what Kartuli Full includes.\n- Small fixes.",
+      "screenshots": "v4/en"
+    }
+  },
+  "reviewNotes": "1.1.1 is a small update to 1.1:\n- If a new user leaves lesson 1 before finishing it, the app now reopens lesson 1 on the next launch instead of the name screen.\n- The screen that ends lesson 3 (the last free lesson) has a \"See Kartuli Full\" link above the main button. It opens the same paywall as before; the purchase, its price and the paywall itself did not change.\n- The anonymous usage counts below now also record which step of the first three lessons was reached, and count the purchase screen and the buy button once per install.\n\nKvi teaches the Georgian alphabet, 108 words, 36 sentences and 96 conversation lines; the conversations open after lesson 11 and are part of \"Kartuli Full\". No account or sign-in is needed.\n\n- Microphone: used only in the \"cellar\" when the user taps \"Record yourself (optional)\". The take is a temporary local file, never uploaded, erased on the next word and when the screen closes.\n- Notifications: local only, to say that a jar is ready to open. The request appears after the first lesson is finished.\n- iCloud: progress is mirrored to the user's own iCloud key-value storage so it survives a reinstall or a new iPhone. Nothing is sent to us.\n- In-app purchase: one non-consumable, \"Kartuli Full\". The paywall appears when a locked lesson is tapped (lesson 4 on Home after finishing lesson 3), from the \"See Kartuli Full\" link at the end of lesson 3, and from Profile. \"Restore purchase\" is on the paywall and in Profile.\n- All audio, including the conversations, was generated with Azure AI Speech and is bundled in the app. The app sends anonymous usage counts to our own server at https://kartuli-funnel.ilmek-oyun.workers.dev/e: the event name (a lesson step reached or a lesson finished, the purchase screen opened, a purchase or restore), the app version, the region code from Settings, the app's language, the UTC day, and App Store or TestFlight. There is no account, no device identifier and no advertising identifier, and nothing is used for tracking."
+}
