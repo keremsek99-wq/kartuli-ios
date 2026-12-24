@@ -329,7 +329,7 @@ struct SayItView: View {
                         }
                         if needsFull {
                             VStack(spacing: 10) {
-                                Text("You can say them today. To read them you need all 33 letters, and letters 11 to 33 come with Kartuli Full.")
+                                Text("You can say them today. To read most of them you need letters 11 to 33, which come with Kartuli Full.")
                                     .font(Typo.label(13))
                                     .foregroundStyle(Palette.muted)
                                     .multilineTextAlignment(.center)
