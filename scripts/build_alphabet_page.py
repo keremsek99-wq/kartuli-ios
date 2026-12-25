@@ -250,6 +250,7 @@ def page(lang, letters, content, base):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{e(t["title"])}</title>
+<meta name="claude:search" content="A reference page for the 33 letters of the Georgian alphabet (Mkhedruli). Each letter card plays its sound and shows its Latin value, traditional name and an example word; a printable chart and the sharp and breathy sound pairs follow. Dark cellar colours with amber letters.">
 <meta name="description" content="{e(t["description"])}">
 <meta property="og:title" content="{e(t["title"])}">
 <meta property="og:description" content="{e(t["description"])}">
