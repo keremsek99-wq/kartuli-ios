@@ -1,0 +1,78 @@
+{
+  "version": "1.1.2",
+  "copyFrom": "1.1.1",
+  "build": "6802",
+  "screenshotDisplayType": "APP_IPHONE_61",
+  "submit": false,
+  "keywordGuard": [
+    "en-US",
+    "en-GB",
+    "tr",
+    "ru",
+    "de-DE",
+    "uk",
+    "es-MX",
+    "es-ES",
+    "it",
+    "fr-FR"
+  ],
+  "localizations": {
+    "en-US": {
+      "whatsNew": "Small fixes.",
+      "screenshots": "v4/en",
+      "show": true
+    },
+    "en-GB": {
+      "whatsNew": "Small fixes.",
+      "screenshots": "v4/en",
+      "show": true
+    },
+    "tr": {
+      "whatsNew": "Small fixes.",
+      "screenshots": "v4/tr",
+      "show": true
+    },
+    "ru": {
+      "whatsNew": "Small fixes.",
+      "screenshots": "v4/ru",
+      "show": true
+    },
+    "de-DE": {
+      "whatsNew": "Small fixes.",
+      "screenshots": "v4/de",
+      "show": true
+    },
+    "uk": {
+      "whatsNew": "Small fixes.",
+      "screenshots": "v4/uk",
+      "show": true
+    },
+    "es-MX": {
+      "whatsNew": "Small fixes.",
+      "screenshots": "v4/es",
+      "show": true
+    },
+    "es-ES": {
+      "whatsNew": "Small fixes.",
+      "screenshots": "v4/es",
+      "show": true
+    },
+    "it": {
+      "whatsNew": "Small fixes.",
+      "screenshots": "v4/it",
+      "show": true
+    },
+    "fr-FR": {
+      "whatsNew": "Small fixes.",
+      "screenshots": "v4/en",
+      "show": true
+    },
+    "pt-BR": {
+      "whatsNew": "Small fixes.",
+      "screenshots": "v4/en",
+      "show": true,
+      "keywords": "kutaisi,tourist,greetings,heritage,culture,family,diaspora,writing,reading,sakartvelo,kartvelian"
+    }
+  },
+  "reviewNotes": "1.1.1 is a small update to 1.1:\n- If a new user leaves lesson 1 before finishing it, the app now reopens lesson 1 on the next launch instead of the name screen.\n- The screen that ends lesson 3 (the last free lesson) has a \"See Kartuli Full\" link above the main button. It opens the same paywall as before; the purchase, its price and the paywall itself did not change.\n- The anonymous usage counts below now also record which step of the first three lessons was reached, and count the purchase screen and the buy button once per install.\n\nKvi teaches the Georgian alphabet, 108 words, 36 sentences and 96 conversation lines; the conversations open after lesson 11 and are part of \"Kartuli Full\". No account or sign-in is needed.\n\n- Microphone: used only in the \"cellar\" when the user taps \"Record yourself (optional)\". The take is a temporary local file, never uploaded, erased on the next word and when the screen closes.\n- Notifications: local only, to say that a jar is ready to open. The request appears after the first lesson is finished.\n- iCloud: progress is mirrored to the user's own iCloud key-value storage so it survives a reinstall or a new iPhone. Nothing is sent to us.\n- In-app purchase: one non-consumable, \"Kartuli Full\". The paywall appears when a locked lesson is tapped (lesson 4 on Home after finishing lesson 3), from the \"See Kartuli Full\" link at the end of lesson 3, and from Profile. \"Restore purchase\" is on the paywall and in Profile.\n- All audio, including the conversations, was generated with Azure AI Speech and is bundled in the app. The app sends anonymous usage counts to our own server at https://kartuli-funnel.ilmek-oyun.workers.dev/e: the event name (a lesson step reached or a lesson finished, the purchase screen opened, a purchase or restore), the app version, the region code from Settings, the app's language, the UTC day, and App Store or TestFlight. There is no account, no device identifier and no advertising identifier, and nothing is used for tracking."
+}
