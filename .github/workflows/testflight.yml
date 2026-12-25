@@ -14,6 +14,10 @@ on:
       - "docs/**"
       - "scripts/asc_*.py"
       - ".github/workflows/asc-release.yml"
+      # The web page and the funnel server ship on their own; they are not in the app.
+      - "web/**"
+      - "scripts/build_alphabet_page.py"
+      - "telemetry-worker/**"
 
 permissions:
   contents: read

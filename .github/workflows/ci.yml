@@ -2,9 +2,23 @@ name: CI
 
 on:
   pull_request:
+    # Changes that cannot affect the app or the server do not wait for a macOS runner.
+    paths-ignore:
+      - "**/*.md"
+      - "AppStore/**"
+      - "docs/**"
+      - "web/**"
+      - "scripts/build_alphabet_page.py"
   push:
     branches:
       - main
+    # Changes that cannot affect the app or the server do not wait for a macOS runner.
+    paths-ignore:
+      - "**/*.md"
+      - "AppStore/**"
+      - "docs/**"
+      - "web/**"
+      - "scripts/build_alphabet_page.py"
 
 permissions:
   contents: read
