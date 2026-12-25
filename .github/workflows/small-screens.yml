@@ -8,6 +8,14 @@ on:
   push:
     branches:
       - "feature/**"
+    # Only app changes need new screenshots or strings.
+    paths-ignore:
+      - "**/*.md"
+      - "AppStore/**"
+      - "docs/**"
+      - "web/**"
+      - "scripts/build_alphabet_page.py"
+      - "telemetry-worker/**"
 
 permissions:
   contents: write
