@@ -8,10 +8,32 @@ final class FunnelTests: XCTestCase {
             [
                 "first_launch", "app_open", "onboarding_done", "lesson_completed", "free_limit_reached",
                 "paywall_shown", "buy_tapped", "purchase_success", "purchase_failed", "purchase_cancelled",
-                "restore_tapped", "restore_success", "lesson_step"
+                "restore_tapped", "restore_success", "lesson_step", "onboarding_step", "reason_picked"
             ]
         )
         XCTAssertEqual(FunnelSource.allowed, ["lesson", "phrase", "sign", "profile", "plan", "say", "limit"])
+        XCTAssertEqual(FunnelOnboarding.allowed, ["welcome", "name"])
+        XCTAssertEqual(FunnelReason.allowed, ["family", "travel", "roots", "script", "unchosen"])
+    }
+
+    func testOnboardingScreensAreOncePerInstallAndTheReasonOnce() async {
+        let harness = Harness()
+        harness.transport.result = .retry
+        await harness.log.record(.onboardingStep(FunnelOnboarding.welcome))
+        await harness.log.record(.onboardingStep(FunnelOnboarding.welcome))
+        await harness.log.record(.onboardingStep(FunnelOnboarding.name))
+        await harness.log.record(.onboardingStep("why"))
+        await harness.log.record(FunnelEvent(name: "onboarding_step"))
+        await harness.log.record(FunnelEvent(name: "onboarding_step", lesson: 1, source: "name"))
+        await harness.log.record(.reasonPicked("tourism"))
+        await harness.log.record(.reasonPicked(FunnelReason.key(.roots)))
+        await harness.log.record(.reasonPicked(FunnelReason.unchosen))
+
+        XCTAssertEqual(harness.store.memory.pending.map(\.name), ["onboarding_step", "onboarding_step", "reason_picked"])
+        XCTAssertEqual(harness.store.memory.pending.map(\.source), ["welcome", "name", "roots"])
+        XCTAssertEqual(harness.store.memory.pending.map(\.lesson), [nil, nil, nil])
+        XCTAssertEqual(harness.store.memory.onboardingSteps, ["welcome", "name"])
+        XCTAssertEqual(harness.store.memory.reason, true)
     }
 
     func testPayloadCarriesOnlyCoarseDimensions() throws {

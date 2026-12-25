@@ -14,8 +14,10 @@ From version 1.0.7 the app can send anonymous usage counts, so it is possible to
 - the app version
 - the region code from the device's language and region settings, such as "US" — not a precise location, and not from GPS
 - the language the app is shown in
-- for a lesson, its number
-- for the purchase screen, which part of the app opened it (a lesson, sentences, a sign round, Profile, the plan after the first lesson, or Say it today)
+- for a lesson, its number, and in the first three lessons which step was reached (for example "meet1" or "trace")
+- for the purchase screen, which part of the app opened it (a lesson, sentences, a sign round, Profile, the plan after the first lesson, Say it today, or the note at the end of the free lessons)
+- for the first run, which of the two screens before lesson 1 was shown (welcome or name), but never the name you type
+- for the plan after the first lesson, which reason you picked (family, travel, roots or the script), or that you kept the one already selected
 - the calendar day, in UTC
 - whether the install is from the App Store or TestFlight (a debug build is marked as such, and debug builds do not send unless that is turned on)
 

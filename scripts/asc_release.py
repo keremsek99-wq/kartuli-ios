@@ -15,7 +15,8 @@ For the version in the spec it:
   4. sets the review notes and picks the build,
   5. for a localization the app does not have yet ("newFrom": "en-US"), copies that locale's text, name and
      subtitle; "keywords" in a localization sets them instead of copying (checked against the name, subtitle
-     and the keywords of the other localizations the same storefronts index),
+     and the keywords of the other localizations the same storefronts index), and a whole "description"
+     replaces the copied text,
   6. creates or updates the In-App Event in "event" (texts, images, schedule for every territory the app is in),
   7. sets "name" and "subtitle" of a localization on the app info that goes with the new version,
      and with "rename" ({"from": "Kartuli", "to": "Kvi", "keep": ["Kartuli Full"]}) changes that word
@@ -227,7 +228,8 @@ def run(spec, dry, app_id, client):
         if "keywords" in loc_spec and len(loc_spec["keywords"]) > 100:
             problems.append(f"{locale}: keywords longer than 100")
         current = base["attributes"].get("description") or ""
-        new_text, found = edit_description(current, loc_spec.get("replace", []), loc_spec.get("delete", []))
+        # A whole "description" (a new language's own text) takes the place of the copied one.
+        new_text, found = edit_description(loc_spec.get("description", current), loc_spec.get("replace", []), loc_spec.get("delete", []))
         problems += [f"{locale}: {p}" for p in found]
         new_text, renamed = rename_text(new_text, spec.get("rename"))
         for field, limit in (("name", 30), ("subtitle", 30)):

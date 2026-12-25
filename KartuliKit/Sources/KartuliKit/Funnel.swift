@@ -18,7 +18,7 @@ public struct FunnelEvent: Equatable, Sendable {
     public static let allowedNames: Set<String> = [
         "first_launch", "app_open", "onboarding_done", "lesson_completed", "free_limit_reached",
         "paywall_shown", "buy_tapped", "purchase_success", "purchase_failed", "purchase_cancelled",
-        "restore_tapped", "restore_success", "lesson_step"
+        "restore_tapped", "restore_success", "lesson_step", "onboarding_step", "reason_picked"
     ]
 
     public static let firstLaunch = FunnelEvent(name: "first_launch")
@@ -45,6 +45,37 @@ public struct FunnelEvent: Equatable, Sendable {
     public static func lessonStep(_ lesson: Int, _ step: String) -> FunnelEvent {
         FunnelEvent(name: "lesson_step", lesson: lesson, source: step)
     }
+
+    /// An onboarding screen seen on the first run ("welcome", "name"), so the funnel shows where people stop before lesson 1.
+    public static func onboardingStep(_ screen: String) -> FunnelEvent {
+        FunnelEvent(name: "onboarding_step", source: screen)
+    }
+
+    /// What brings the learner to Georgian, as chosen on the plan after lesson 1, or "unchosen" when the default was kept.
+    public static func reasonPicked(_ reason: String) -> FunnelEvent {
+        FunnelEvent(name: "reason_picked", source: reason)
+    }
+}
+
+/// The onboarding screens `onboarding_step` may name.
+public enum FunnelOnboarding {
+    public static let welcome = "welcome"
+    public static let name = "name"
+    public static let allowed: Set<String> = [welcome, name]
+}
+
+/// The reasons `reason_picked` may name: one per `LearningPlan.Reason`, plus "unchosen" for a default left as it was.
+public enum FunnelReason {
+    public static let unchosen = "unchosen"
+    public static func key(_ reason: LearningPlan.Reason) -> String {
+        switch reason {
+        case .family: return "family"
+        case .travel: return "travel"
+        case .roots: return "roots"
+        case .script: return "script"
+        }
+    }
+    public static let allowed: Set<String> = Set(LearningPlan.Reason.allCases.map(key)).union([unchosen])
 }
 
 /// The steps of a free lesson that `lesson_step` may name: a kind with its round (1 to 9), or a step a lesson has once.
@@ -214,6 +245,10 @@ public struct FunnelMemory: Codable, Equatable, Sendable {
     public var buyTapped: Bool?
     /// "lesson:step" pairs already reported.
     public var steps: [String]?
+    /// Onboarding screens already reported.
+    public var onboardingSteps: [String]?
+    /// Whether this install has reported its reason: once per person.
+    public var reason: Bool?
     public var pending: [FunnelRecord] = []
 
     public init() {}
@@ -395,6 +430,18 @@ public actor FunnelLog {
             if (memory.steps ?? []).contains(mark) { return nil }
             memory.steps = (memory.steps ?? []) + [mark]
             lesson = number
+            source = key
+        case "onboarding_step":
+            guard let screen = event.source, FunnelOnboarding.allowed.contains(screen) else { return nil }
+            if (memory.onboardingSteps ?? []).contains(screen) { return nil }
+            memory.onboardingSteps = (memory.onboardingSteps ?? []) + [screen]
+            lesson = nil
+            source = screen
+        case "reason_picked":
+            guard let key = event.source, FunnelReason.allowed.contains(key) else { return nil }
+            if memory.reason == true { return nil }
+            memory.reason = true
+            lesson = nil
             source = key
         default:
             lesson = nil
