@@ -25,6 +25,7 @@ struct WelcomeView: View {
                 PrimaryButton(title: "Start") { model.route = .name }
             }
         }
+        .onAppear { Telemetry.record(.onboardingStep(FunnelOnboarding.welcome)) }
     }
 }
 
@@ -155,7 +156,10 @@ struct NameView: View {
                 }
             }
         }
-        .onAppear { name = model.saved.name }
+        .onAppear {
+            name = model.saved.name
+            Telemetry.record(.onboardingStep(FunnelOnboarding.name))
+        }
     }
 }
 

@@ -12,6 +12,8 @@ struct PlanStep: View {
     @State private var reason: LearningPlan.Reason = .travel
     @State private var pace = LearningPlan.defaultPace
     @State private var counted = false
+    /// Whether the learner tapped a reason; the preselected one alone is reported as "unchosen".
+    @State private var chose = false
     private let start = Date()
 
     private struct Choice: Identifiable {
@@ -72,6 +74,7 @@ struct PlanStep: View {
         next.reason = reason.rawValue
         next.pace = pace
         model.saved = next
+        Telemetry.record(.reasonPicked(chose ? FunnelReason.key(reason) : FunnelReason.unchosen))
         onDone()
     }
 
@@ -81,6 +84,7 @@ struct PlanStep: View {
                 let selected = reason == choice.reason
                 Button {
                     Haptic.tap()
+                    chose = true
                     withAnimation(.easeInOut(duration: 0.15)) { reason = choice.reason }
                 } label: {
                     HStack(spacing: 10) {

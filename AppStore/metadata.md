@@ -71,7 +71,7 @@ From the 1.0.7 submission, answer **Yes, we collect data from this app.**
 - Do not declare Device ID, User ID, or Advertising Data.
 - Tracking: **No.**
 
-The counts are posted to `https://kartuli-funnel.ilmek-oyun.workers.dev/e`. A report is the event name, the app version, that region code, the language the app is shown in, the UTC day, and whether the install is the App Store or TestFlight. A lesson event also has the lesson number. The purchase-screen event also has which part of the app opened it (a lesson, sentences, a sign round, or Profile). There is no device identifier and no user identifier. The policy text is `PRIVACY.md`.
+The counts are posted to `https://kartuli-funnel.ilmek-oyun.workers.dev/e`. A report is the event name, the app version, that region code, the language the app is shown in, the UTC day, and whether the install is the App Store or TestFlight. A lesson event also has the lesson number, and in the first three lessons the step reached (from 1.1.1). The purchase-screen event also has which part of the app opened it (a lesson, sentences, a sign round, Profile, the plan, Say it today, or the note at the end of the free lessons). From 1.1.2 the first run also reports which of the two screens before lesson 1 was shown (welcome or name, never the typed name), and the plan reports the reason picked (family, travel, roots, the script, or kept as preselected). All of this is still Usage Data → Product Interaction: the label does not change. There is no device identifier and no user identifier. The policy text is `PRIVACY.md`.
 
 ## Price
 The app is free to download.

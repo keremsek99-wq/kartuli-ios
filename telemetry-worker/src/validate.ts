@@ -13,6 +13,8 @@ export const EVENT_NAMES = [
   "restore_tapped",
   "restore_success",
   "lesson_step",
+  "onboarding_step",
+  "reason_picked",
 ] as const;
 
 export const SOURCES = ["lesson", "phrase", "sign", "profile", "plan", "say", "limit"] as const;
@@ -20,6 +22,10 @@ export const SOURCES = ["lesson", "phrase", "sign", "profile", "plan", "say", "l
 export const STEP = /^(?:(?:meet|read|find|spell|match|extra)[1-9]|warmup|retry|ear|trace|win)$/;
 /** lesson_step is sent for the free lessons only. */
 export const STEP_LESSON_MAX = 3;
+/** Keep in step with FunnelOnboarding in Funnel.swift: the onboarding screens before lesson 1. */
+export const ONBOARDING = ["welcome", "name"] as const;
+/** Keep in step with FunnelReason in Funnel.swift: the plan's reasons, or "unchosen" when the default was kept. */
+export const REASONS = ["family", "travel", "roots", "script", "unchosen"] as const;
 export const ENVS = ["appstore", "testflight", "debug"] as const;
 
 export const MAX_EVENTS = 20;
@@ -30,6 +36,8 @@ export const LESSON_MAX = 64;
 const NAMES = new Set<string>(EVENT_NAMES);
 const SOURCE_SET = new Set<string>(SOURCES);
 const ENV_SET = new Set<string>(ENVS);
+const ONBOARDING_SET = new Set<string>(ONBOARDING);
+const REASON_SET = new Set<string>(REASONS);
 const VERSION = /^[0-9A-Za-z._-]{1,20}$/;
 const REGION = /^[A-Z]{2}$/;
 const LANG = /^[a-z]{2,3}$/;
@@ -103,6 +111,13 @@ function parseEvent(value: unknown): IngestEvent | null {
     }
     if (typeof source !== "string" || !STEP.test(source)) return null;
     return { name, version, region, lang, env, day, lesson, source };
+  }
+  if (name === "onboarding_step" || name === "reason_picked") {
+    if (lessonPresent || !sourcePresent) return null;
+    const source = value.source;
+    const allowed = name === "onboarding_step" ? ONBOARDING_SET : REASON_SET;
+    if (typeof source !== "string" || !allowed.has(source)) return null;
+    return { name, version, region, lang, env, day, lesson: 0, source };
   }
   if (name === "paywall_shown") {
     if (lessonPresent || !sourcePresent) return null;

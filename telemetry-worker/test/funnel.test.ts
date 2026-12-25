@@ -13,7 +13,7 @@ const base = {
   day: "2026-12-14",
 };
 
-test("the allow-list is the thirteen funnel events", () => {
+test("the allow-list is the fifteen funnel events", () => {
   assert.deepEqual(EVENT_NAMES, [
     "first_launch",
     "app_open",
@@ -28,6 +28,33 @@ test("the allow-list is the thirteen funnel events", () => {
     "restore_tapped",
     "restore_success",
     "lesson_step",
+    "onboarding_step",
+    "reason_picked",
+  ]);
+});
+
+test("onboarding screens and the plan reason keep only their source (1.1.2)", () => {
+  const parsed = parseBatch({
+    events: [
+      { ...base, version: "1.1.2", name: "onboarding_step", source: "welcome" },
+      { ...base, version: "1.1.2", name: "onboarding_step", source: "name" },
+      { ...base, version: "1.1.2", name: "reason_picked", source: "roots" },
+      { ...base, version: "1.1.2", name: "reason_picked", source: "unchosen" },
+      { ...base, version: "1.1.2", name: "onboarding_step", source: "why" },
+      { ...base, version: "1.1.2", name: "onboarding_step" },
+      { ...base, version: "1.1.2", name: "onboarding_step", lesson: 1, source: "name" },
+      { ...base, version: "1.1.2", name: "reason_picked", source: "welcome" },
+      { ...base, version: "1.1.2", name: "reason_picked", source: "travel", lesson: 2 },
+      { ...base, version: "1.1.2", name: "onboarding_done", source: "travel" },
+    ],
+  });
+  assert.equal(parsed.ok, true);
+  if (!parsed.ok) return;
+  assert.deepEqual(parsed.events, [
+    { ...base, version: "1.1.2", name: "onboarding_step", lesson: 0, source: "welcome" },
+    { ...base, version: "1.1.2", name: "onboarding_step", lesson: 0, source: "name" },
+    { ...base, version: "1.1.2", name: "reason_picked", lesson: 0, source: "roots" },
+    { ...base, version: "1.1.2", name: "reason_picked", lesson: 0, source: "unchosen" },
   ]);
 });
 
