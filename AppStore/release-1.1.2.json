@@ -6,73 +6,104 @@
   "submit": false,
   "keywordGuard": [
     "en-US",
-    "en-GB",
-    "tr",
-    "ru",
-    "de-DE",
-    "uk",
     "es-MX",
-    "es-ES",
-    "it",
-    "fr-FR"
+    "fr-FR",
+    "pt-BR",
+    "ru"
   ],
   "localizations": {
     "en-US": {
-      "whatsNew": "Small fixes.",
-      "screenshots": "v4/en",
-      "show": true
+      "whatsNew": "- Small fixes and clearer text on the plan screen.",
+      "screenshots": "v4/en"
     },
     "en-GB": {
-      "whatsNew": "Small fixes.",
-      "screenshots": "v4/en",
-      "show": true
+      "whatsNew": "- Small fixes and clearer text on the plan screen.",
+      "screenshots": "v4/en"
     },
     "tr": {
-      "whatsNew": "Small fixes.",
-      "screenshots": "v4/tr",
-      "show": true
+      "whatsNew": "- Küçük düzeltmeler ve plan ekranında daha net bir metin.",
+      "screenshots": "v4/tr"
     },
     "ru": {
-      "whatsNew": "Small fixes.",
-      "screenshots": "v4/ru",
-      "show": true
+      "whatsNew": "- Небольшие исправления и более понятный текст на экране плана.",
+      "screenshots": "v4/ru"
     },
     "de-DE": {
-      "whatsNew": "Small fixes.",
-      "screenshots": "v4/de",
-      "show": true
+      "whatsNew": "- Kleine Korrekturen und ein klarerer Text auf dem Plan-Bildschirm.",
+      "screenshots": "v4/de"
     },
     "uk": {
-      "whatsNew": "Small fixes.",
-      "screenshots": "v4/uk",
-      "show": true
+      "whatsNew": "- Невеликі виправлення та зрозуміліший текст на екрані плану.",
+      "screenshots": "v4/uk"
     },
     "es-MX": {
-      "whatsNew": "Small fixes.",
-      "screenshots": "v4/es",
-      "show": true
+      "whatsNew": "- Pequeñas correcciones y un texto más claro en la pantalla del plan.",
+      "screenshots": "v4/es"
     },
     "es-ES": {
-      "whatsNew": "Small fixes.",
-      "screenshots": "v4/es",
-      "show": true
+      "whatsNew": "- Pequeñas correcciones y un texto más claro en la pantalla del plan.",
+      "screenshots": "v4/es"
     },
     "it": {
-      "whatsNew": "Small fixes.",
-      "screenshots": "v4/it",
-      "show": true
+      "whatsNew": "- Piccole correzioni e un testo più chiaro nella schermata del piano.",
+      "screenshots": "v4/it"
     },
     "fr-FR": {
-      "whatsNew": "Small fixes.",
-      "screenshots": "v4/en",
-      "show": true
+      "whatsNew": "- Small fixes and clearer text on the plan screen.",
+      "screenshots": "v4/en"
     },
     "pt-BR": {
-      "whatsNew": "Small fixes.",
+      "whatsNew": "- Small fixes and clearer text on the plan screen.",
+      "screenshots": "v4/en"
+    },
+    "he": {
+      "newFrom": "en-US",
+      "whatsNew": "- תיקונים קטנים וטקסט ברור יותר במסך התוכנית.",
       "screenshots": "v4/en",
-      "show": true,
-      "keywords": "kutaisi,tourist,greetings,heritage,culture,family,diaspora,writing,reading,sakartvelo,kartvelian"
+      "description": "גאורגית נראית בלתי אפשרית, עד שמישהו מראה לך שהמילה \"אבא\" היא ארבע אותיות שאפשר לקרוא בתוך דקה.\n\nKvi מלמדת לקרוא ולומר גאורגית מאפס, בשיעורים של שלוש עד ארבע דקות. האפליקציה עצמה באנגלית: התפריטים וההסברים מוצגים באנגלית, או בטורקית, ברוסית, בגרמנית, באיטלקית, בספרדית ובאוקראינית לפי שפת האייפון. אין עדיין ממשק בעברית.\n\nמה לומדים\n- כל 33 האותיות של האלפבית הגאורגי, בסדר שמאפשר לקרוא מילים אמיתיות הכי מהר\n- 108 מילים יומיומיות: משפחה, אוכל ושתייה, מספרים, ברכות, ימים, כיוונים, קניות, תחבורה ואנשים\n- 36 משפטים קצרים שבנויים רק מאותיות שכבר למדת\n- 5 שיחות יומיומיות, 96 שורות: מסעדה, מונית, דוכן פירות, חנות בגדים והיכרות\n- השם שלך באותיות גאורגיות, שנדלק אות אחר אות ככל שלומדים\n\nאיך שיעור עובד\n- פוגשים אות, שומעים אותה ומעתיקים אותה באצבע\n- קוראים מילה אמיתית ומגלים מה היא אומרת\n- מתרגלים בשלוש דרכים שמתחלפות: מוצאים את האות בין אותיות דומות, מאייתים את המילה, מתאימים אותיות לצלילים\n- מאמנים את האוזן: שומעים אות ובוחרים אותה\n- אותיות ישנות חוזרות בתחילת כל שיעור, כדי שיישארו\n\nבלי רצפים\nרוב האפליקציות מענישות אותך על יום שפספסת. Kvi לוקחת השראה ממרתף היין הגאורגי. המילים של כל שיעור נחתמות בקוורי (qvevri), כד חרס ליין. הוא נח יום, אחר כך יומיים, אחר כך ארבעה. כשהוא מוכן פותחים אותו ונזכרים בכל מילה בלי רמזים. מילים שזכרת עוברות לשולחן. זמן הפסקה הוא יישון, לא רצף שנשבר.\n\nעוד בפנים\n- וידג'ט למסך הבית ולמסך הנעילה עם מילה גאורגית ליום\n- שלטי רחוב: שישה סבבים של עשרה שלטים שנראים אמיתיים, עד שלושה כוכבים בכל אחד\n- משפטים: משלימים משפטים קצרים כמו \"איפה התחנה?\" ו\"אני רוצה קפה\"\n- מקליטים את עצמכם ומשווים לקול הגאורגי\n- נוגעים בכל אות כדי לראות אותה מקרוב עם המילים שבהן היא מופיעה\n\nמתחילים בחינם\nשלושת השיעורים הראשונים, המילים שלהם ויחידת המשפטים הראשונה בחינם. תשלום אחד פותח את כל השאר: בלי מנוי, בלי מה לבטל.\n\nפרטיות מהיסוד\nבלי חשבון, בלי פרסומות, בלי מעקב. ההתקדמות נשמרת במכשיר וב-iCloud שלך. ההקלטות שלך לא יוצאות מהמכשיר.",
+      "name": "Kvi: גאורגית והאלפבית הגאורגי",
+      "subtitle": "לקרוא ולדבר בשיעורים של 4 דק׳",
+      "keywords": "גאורגיה,טביליסי,בטומי,שפה,אותיות,ללמוד,מילים,משפטים,טיול,כתב,קריאה,דיבור,קרטולי,שיעורים,מתחילים"
+    },
+    "pl": {
+      "newFrom": "en-US",
+      "whatsNew": "- Drobne poprawki i jaśniejszy tekst na ekranie planu.",
+      "screenshots": "v4/en",
+      "description": "Gruziński wygląda na niemożliwy, dopóki ktoś nie pokaże ci, że słowo „ojciec” to cztery litery, które przeczytasz w minutę.\n\nKvi uczy czytać i mówić po gruzińsku od zera, w lekcjach trwających trzy–cztery minuty. Sama aplikacja jest po angielsku: menu i objaśnienia są po angielsku albo po turecku, rosyjsku, niemiecku, włosku, hiszpańsku i ukraińsku, zależnie od języka iPhone'a. Wersji polskiej jeszcze nie ma.\n\nCZEGO SIĘ NAUCZYSZ\n- Wszystkich 33 liter alfabetu gruzińskiego, w kolejności, która najszybciej pozwala czytać prawdziwe słowa\n- 108 codziennych słów: rodzina, jedzenie i picie, liczby, powitania, dni, kierunki, zakupy, transport i ludzie\n- 36 krótkich zdań zbudowanych tylko z liter, które już znasz\n- 5 codziennych rozmów, 96 kwestii: restauracja, taksówka, stragan z owocami, sklep z ubraniami i poznawanie kogoś\n- Twojego imienia gruzińskimi literami, które rozświetla się z każdą nową literą\n\nJAK WYGLĄDA LEKCJA\n- Poznajesz literę, słyszysz ją i kreślisz palcem\n- Czytasz prawdziwe słowo i odgadujesz, co znaczy\n- Ćwiczysz na trzy zmieniające się sposoby: znajdź literę wśród podobnych, przeliteruj słowo, połącz litery z dźwiękami\n- Ćwiczysz słuch: słyszysz literę i ją wybierasz\n- Starsze litery wracają na początku każdej lekcji, żeby zostały w pamięci\n\nBEZ SERII\nWiększość aplikacji karze cię za opuszczony dzień. Kvi czerpie z gruzińskiej piwnicy winnej. Słowa z każdej lekcji zamykane są w kwewri, glinianym dzbanie na wino. Leżakuje dzień, potem dwa, potem cztery. Gdy jest gotowy, otwierasz go i przypominasz sobie każde słowo bez podpowiedzi. Słowa, które pamiętasz, trafiają na stół. Przerwa to dojrzewanie, a nie przerwana seria.\n\nCO JESZCZE\n- Widżet na ekran główny i ekran blokady z gruzińskim słowem dnia\n- Szyldy uliczne: sześć rund po dziesięć realistycznych szyldów, do trzech gwiazdek w każdej\n- Zdania: uzupełniasz krótkie zdania, takie jak „Gdzie jest dworzec?” i „Chcę kawy”\n- Nagraj siebie i porównaj swój głos z gruzińskim\n- Dotknij dowolnej litery, by zobaczyć ją z bliska razem ze słowami, w których występuje\n\nNA START ZA DARMO\nPierwsze trzy lekcje, ich słowa i pierwsza część zdań są za darmo. Jedna płatność odblokowuje resztę: bez subskrypcji, nie ma czego anulować.\n\nPRYWATNOŚĆ OD POCZĄTKU\nBez konta, bez reklam, bez śledzenia. Postępy zostają na urządzeniu i w twoim iCloud. Nagrania głosu nie opuszczają urządzenia.",
+      "name": "Kvi: Język gruziński, alfabet",
+      "subtitle": "Lekcje czytania po 4 minuty",
+      "keywords": "gruzja,tbilisi,batumi,litery,nauka,słówka,zwroty,rozmówki,podróż,pismo,kurs,mówienie,kartuli,wymowa"
+    },
+    "ko": {
+      "newFrom": "en-US",
+      "whatsNew": "- Small fixes and clearer text on the plan screen.",
+      "screenshots": "v4/en",
+      "keywords": "kakheti,kazbegi,gudauri,mestia,svaneti,borjomi,mtskheta,sighnaghi,ushguli,signagi,kakhetian"
+    },
+    "vi": {
+      "newFrom": "en-US",
+      "whatsNew": "- Small fixes and clearer text on the plan screen.",
+      "screenshots": "v4/en",
+      "keywords": "flashcards,listening,vocab,polyglot,caucasian,glyphs,syllables,phonics,alfabet,ena,beginners"
+    },
+    "zh-Hant": {
+      "newFrom": "en-US",
+      "whatsNew": "- Small fixes and clearer text on the plan screen.",
+      "screenshots": "v4/en",
+      "keywords": "supra,qvevri,chacha,khachapuri,churchkhela,tamada,lari,cheers,toast,feast,winery"
+    },
+    "zh-Hans": {
+      "newFrom": "en-US",
+      "whatsNew": "- Small fixes and clearer text on the plan screen.",
+      "screenshots": "v4/en",
+      "keywords": "mxedruli,mtavruli,asomtavruli,nuskhuri,georgien,georgiano,gruzinski,gruzja,gurcuce"
+    },
+    "ar": {
+      "newFrom": "en-US",
+      "whatsNew": "- Small fixes and clearer text on the plan screen.",
+      "screenshots": "v4/en",
+      "keywords": "citizenship,residence,relocate,abroad,nomad,newcomer,immigrant,emigrate,move,living,expats"
     }
   },
-  "reviewNotes": "1.1.1 is a small update to 1.1:\n- If a new user leaves lesson 1 before finishing it, the app now reopens lesson 1 on the next launch instead of the name screen.\n- The screen that ends lesson 3 (the last free lesson) has a \"See Kartuli Full\" link above the main button. It opens the same paywall as before; the purchase, its price and the paywall itself did not change.\n- The anonymous usage counts below now also record which step of the first three lessons was reached, and count the purchase screen and the buy button once per install.\n\nKvi teaches the Georgian alphabet, 108 words, 36 sentences and 96 conversation lines; the conversations open after lesson 11 and are part of \"Kartuli Full\". No account or sign-in is needed.\n\n- Microphone: used only in the \"cellar\" when the user taps \"Record yourself (optional)\". The take is a temporary local file, never uploaded, erased on the next word and when the screen closes.\n- Notifications: local only, to say that a jar is ready to open. The request appears after the first lesson is finished.\n- iCloud: progress is mirrored to the user's own iCloud key-value storage so it survives a reinstall or a new iPhone. Nothing is sent to us.\n- In-app purchase: one non-consumable, \"Kartuli Full\". The paywall appears when a locked lesson is tapped (lesson 4 on Home after finishing lesson 3), from the \"See Kartuli Full\" link at the end of lesson 3, and from Profile. \"Restore purchase\" is on the paywall and in Profile.\n- All audio, including the conversations, was generated with Azure AI Speech and is bundled in the app. The app sends anonymous usage counts to our own server at https://kartuli-funnel.ilmek-oyun.workers.dev/e: the event name (a lesson step reached or a lesson finished, the purchase screen opened, a purchase or restore), the app version, the region code from Settings, the app's language, the UTC day, and App Store or TestFlight. There is no account, no device identifier and no advertising identifier, and nothing is used for tracking."
+  "reviewNotes": "1.1.2 is a small update to 1.1.1:\n- The note under \"Say it today\" on the plan screen is translated again (it was English in every language) and no longer overstates how many letters the words need.\n- The anonymous usage counts below also record which of the two screens before lesson 1 was shown (welcome or name; the typed name is never sent) and which reason was picked on the plan.\n- New store languages: Hebrew and Polish store pages. The app itself stays in English and six other languages, and those descriptions say so.\n\nKvi teaches the Georgian alphabet, 108 words, 36 sentences and 96 conversation lines; the conversations open after lesson 11 and are part of \"Kartuli Full\". No account or sign-in is needed.\n\n- Microphone: used only in the \"cellar\" when the user taps \"Record yourself (optional)\". The take is a temporary local file, never uploaded, erased on the next word and when the screen closes.\n- Notifications: local only, to say that a jar is ready to open. The request appears after the first lesson is finished.\n- iCloud: progress is mirrored to the user's own iCloud key-value storage so it survives a reinstall or a new iPhone. Nothing is sent to us.\n- In-app purchase: one non-consumable, \"Kartuli Full\". The paywall appears when a locked lesson is tapped (lesson 4 on Home after finishing lesson 3), from the \"See Kartuli Full\" link at the end of lesson 3, and from Profile. \"Restore purchase\" is on the paywall and in Profile.\n- All audio, including the conversations, was generated with Azure AI Speech and is bundled in the app. The app sends anonymous usage counts to our own server at https://kartuli-funnel.ilmek-oyun.workers.dev/e: the event name (an onboarding screen shown, a lesson step reached or a lesson finished, the reason picked on the plan, the purchase screen opened, a purchase or restore), the app version, the region code from Settings, the app's language, the UTC day, and App Store or TestFlight. There is no account, no device identifier and no advertising identifier, and nothing is used for tracking."
 }
