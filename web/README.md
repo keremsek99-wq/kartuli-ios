@@ -16,4 +16,4 @@ python3 scripts/build_alphabet_page.py --base https://<host>/<path>/     # befor
 - Fonts: Noto Serif Georgian and Space Grotesk, subset to woff2, with their OFL licences.
 - No cookies, no analytics, no third-party requests.
 
-Publishing is a separate decision (Kerem): it puts the page on the open web. Any static host works; the folder is self-contained.
+Live at https://georgian-alphabet.pages.dev/ (Cloudflare Pages project `georgian-alphabet`, direct upload; Kerem approved 25.12.2026). The committed folder is built with `--base https://georgian-alphabet.pages.dev/`. To update: rebuild with that base, zip the folder's contents, and upload a new deployment to the project.
