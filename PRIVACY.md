@@ -37,7 +37,7 @@ From version 1.0.5 a copy of your progress is kept in your own iCloud account (s
 
 The one-time purchase is handled by Apple. Kvi learns only whether the purchase is owned on your Apple account; it never sees your payment details and stores nothing about the purchase outside your device.
 
-The anonymous counts above can include that the purchase screen was opened, that its button was tapped, and that a purchase succeeded, failed, was cancelled, or that a previous purchase was restored. They do not include the price, the receipt, or the Apple account.
+The anonymous counts above can include that the purchase screen was opened, that its button was tapped, and that a purchase succeeded, was put on hold for approval, failed, was cancelled, or that a previous purchase was restored. For a failed purchase they can also include its broad kind (no connection, purchases switched off on the device, not sold in this storefront, an App Store error, a purchase that could not be verified, or other). They do not include the price, the receipt, the error message, or the Apple account.
 
 ## Audio
 

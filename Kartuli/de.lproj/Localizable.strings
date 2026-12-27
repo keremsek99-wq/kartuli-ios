@@ -2,9 +2,11 @@
 "%@ · you" = "%@ · du";
 "%@: done" = "%@: geschafft";
 "%lld days" = "%lld Tage";
+"%lld everyday conversations" = "Alltagsgespräche: %lld";
 "%lld in a row" = "%lld in Folge";
 "%lld lessons a day" = "%lld Lektionen am Tag";
 "%lld letters of your name are still dark" = "Buchstaben deines Namens noch im Dunkeln: %lld";
+"%lld lines: a restaurant, a taxi, a fruit stall, a clothes shop and meeting someone" = "%lld Sätze: Restaurant, Taxi, Obststand, Bekleidungsgeschäft und Kennenlernen";
 "%lld min" = "%lld Min.";
 "%lld more lessons dip the rest." = "%lld weitere Lektionen tauchen den Rest.";
 "%lld more letters" = "Buchstaben: noch %lld";

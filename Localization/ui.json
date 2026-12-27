@@ -2374,5 +2374,21 @@
   "Puedes volver a escucharla cuando quieras desde el inicio.",
   "Du kannst es jederzeit auf dem Startbildschirm wieder anhören.",
   "Переслухати можна будь-коли на головному екрані."
+ ],
+ "%lld everyday conversations": [
+  "%lld günlük konuşma",
+  "Повседневные диалоги: %lld",
+  "Conversazioni quotidiane: %lld",
+  "Conversaciones cotidianas: %lld",
+  "Alltagsgespräche: %lld",
+  "Повсякденні діалоги: %lld"
+ ],
+ "%lld lines: a restaurant, a taxi, a fruit stall, a clothes shop and meeting someone": [
+  "%lld satır: restoran, taksi, meyve tezgâhı, giyim mağazası ve tanışma",
+  "Реплики: %lld — ресторан, такси, фруктовый прилавок, магазин одежды и знакомство",
+  "%lld battute: ristorante, taxi, bancarella della frutta, negozio di abbigliamento e fare conoscenza",
+  "%lld frases: restaurante, taxi, puesto de fruta, tienda de ropa y conocer a alguien",
+  "%lld Sätze: Restaurant, Taxi, Obststand, Bekleidungsgeschäft und Kennenlernen",
+  "Репліки: %lld — ресторан, таксі, фруктовий прилавок, магазин одягу та знайомство"
  ]
 }

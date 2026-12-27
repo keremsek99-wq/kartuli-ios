@@ -15,6 +15,8 @@ export const EVENT_NAMES = [
   "lesson_step",
   "onboarding_step",
   "reason_picked",
+  "purchase_pending",
+  "purchase_error",
 ] as const;
 
 export const SOURCES = ["lesson", "phrase", "sign", "profile", "plan", "say", "limit"] as const;
@@ -26,6 +28,8 @@ export const STEP_LESSON_MAX = 3;
 export const ONBOARDING = ["welcome", "name"] as const;
 /** Keep in step with FunnelReason in Funnel.swift: the plan's reasons, or "unchosen" when the default was kept. */
 export const REASONS = ["family", "travel", "roots", "script", "unchosen"] as const;
+/** Keep in step with FunnelPurchaseError in Funnel.swift: what kind of failure a purchase_failed was. */
+export const PURCHASE_ERRORS = ["verification", "network", "not_allowed", "unavailable", "system", "other"] as const;
 export const ENVS = ["appstore", "testflight", "debug"] as const;
 
 export const MAX_EVENTS = 20;
@@ -38,6 +42,7 @@ const SOURCE_SET = new Set<string>(SOURCES);
 const ENV_SET = new Set<string>(ENVS);
 const ONBOARDING_SET = new Set<string>(ONBOARDING);
 const REASON_SET = new Set<string>(REASONS);
+const PURCHASE_ERROR_SET = new Set<string>(PURCHASE_ERRORS);
 const VERSION = /^[0-9A-Za-z._-]{1,20}$/;
 const REGION = /^[A-Z]{2}$/;
 const LANG = /^[a-z]{2,3}$/;
@@ -112,10 +117,10 @@ function parseEvent(value: unknown): IngestEvent | null {
     if (typeof source !== "string" || !STEP.test(source)) return null;
     return { name, version, region, lang, env, day, lesson, source };
   }
-  if (name === "onboarding_step" || name === "reason_picked") {
+  if (name === "onboarding_step" || name === "reason_picked" || name === "purchase_error") {
     if (lessonPresent || !sourcePresent) return null;
     const source = value.source;
-    const allowed = name === "onboarding_step" ? ONBOARDING_SET : REASON_SET;
+    const allowed = name === "onboarding_step" ? ONBOARDING_SET : name === "reason_picked" ? REASON_SET : PURCHASE_ERROR_SET;
     if (typeof source !== "string" || !allowed.has(source)) return null;
     return { name, version, region, lang, env, day, lesson: 0, source };
   }

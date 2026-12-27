@@ -14,10 +14,12 @@ struct PaywallView: View {
         let store = model.store
         let offer = Access.offer
         let glyphs = Array(model.nameGlyphs.prefix(12))
+        let talks = Conversations.all
+        let talkLines = talks.reduce(0) { $0 + $1.lines.count }
         let dark = glyphs.filter { !model.ownedLetters.contains($0) }.count
         ZStack {
             Palette.night.ignoresSafeArea()
-            ScrollView(showsIndicators: false) {
+            ScrollView {
                 VStack(spacing: 18) {
                     HStack {
                         Spacer()
@@ -53,21 +55,25 @@ struct PaywallView: View {
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
 
-                    stringCard
-
+                    // What the payment opens comes first, so a small screen shows it before the decoration.
                     VStack(alignment: .leading, spacing: 14) {
                         line("\(offer.letters) more letters", "the whole alphabet, 33 in all", Palette.amber)
                         line("\(offer.words) more words", "food, numbers, greetings, town, directions, shopping, transport, people", Palette.vine)
                         line("\(offer.sentences) more sentences", "ask where, say what you want", Palette.sky)
+                        line("\(talks.count) everyday conversations", "\(talkLines) lines: a restaurant, a taxi, a fruit stall, a clothes shop and meeting someone", Palette.rose)
                         line("\(offer.signRounds) street-sign rounds", "read ten signs in a row", Palette.pomegranate)
                         line("Every qvevri", "all of it comes back through the cellar", Palette.violet)
                     }
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(18)
                     .background(RoundedRectangle(cornerRadius: 26, style: .continuous).fill(Palette.cellar))
+
+                    stringCard
                 }
                 .padding(24)
             }
+            // The list can run under the price on a small screen: show once that it scrolls.
+            .scrollIndicatorsFlash(onAppear: true)
             // The price, the button and Restore stay in view on every screen, a 667-point one included;
             // only the list above them scrolls.
             .safeAreaInset(edge: .bottom, spacing: 0) {

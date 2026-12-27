@@ -13,7 +13,7 @@ const base = {
   day: "2026-12-14",
 };
 
-test("the allow-list is the fifteen funnel events", () => {
+test("the allow-list is the seventeen funnel events", () => {
   assert.deepEqual(EVENT_NAMES, [
     "first_launch",
     "app_open",
@@ -30,6 +30,32 @@ test("the allow-list is the fifteen funnel events", () => {
     "lesson_step",
     "onboarding_step",
     "reason_picked",
+    "purchase_pending",
+    "purchase_error",
+  ]);
+});
+
+test("purchase outcomes: pending has nothing extra, an error keeps only its kind", () => {
+  const parsed = parseBatch({
+    events: [
+      { ...base, version: "1.1.2", name: "purchase_pending" },
+      { ...base, version: "1.1.2", name: "purchase_error", source: "network" },
+      { ...base, version: "1.1.2", name: "purchase_error", source: "not_allowed" },
+      { ...base, version: "1.1.2", name: "purchase_failed" },
+      { ...base, version: "1.1.2", name: "purchase_error", source: "card_declined" },
+      { ...base, version: "1.1.2", name: "purchase_error" },
+      { ...base, version: "1.1.2", name: "purchase_error", source: "system", lesson: 1 },
+      { ...base, version: "1.1.2", name: "purchase_pending", source: "network" },
+      { ...base, version: "1.1.2", name: "purchase_failed", source: "network" },
+    ],
+  });
+  assert.equal(parsed.ok, true);
+  if (!parsed.ok) return;
+  assert.deepEqual(parsed.events, [
+    { ...base, version: "1.1.2", name: "purchase_pending", lesson: 0, source: "" },
+    { ...base, version: "1.1.2", name: "purchase_error", lesson: 0, source: "network" },
+    { ...base, version: "1.1.2", name: "purchase_error", lesson: 0, source: "not_allowed" },
+    { ...base, version: "1.1.2", name: "purchase_failed", lesson: 0, source: "" },
   ]);
 });
 

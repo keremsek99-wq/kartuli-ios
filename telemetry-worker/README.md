@@ -72,6 +72,8 @@ Same list as `FunnelEvent.allowedNames` in `KartuliKit/Sources/KartuliKit/Funnel
 - `purchase_success`
 - `purchase_failed`
 - `purchase_cancelled`
+- `purchase_pending` (from 1.1.2: the App Store put the purchase on hold, such as Ask to Buy; its later approval is sent as `purchase_success`)
+- `purchase_error` (from 1.1.2; requires `source`: `verification`, `network`, `not_allowed`, `unavailable`, `system` or `other`; no `lesson`). Sent next to `purchase_failed`, which stays the total, so a server without this event still counts every failure
 - `restore_tapped`
 - `restore_success`
 - `lesson_step` (from 1.1.1; requires `lesson`, 1 through 3, and `source`: a step kind with its round, `meet`, `read`, `find`, `spell`, `match` or `extra` followed by 1 to 9, or `warmup`, `retry`, `ear`, `trace` or `win`)

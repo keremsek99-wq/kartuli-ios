@@ -2,9 +2,11 @@
 "%@ · you" = "%@ · ты";
 "%@: done" = "%@: готово";
 "%lld days" = "%lld дн.";
+"%lld everyday conversations" = "Повседневные диалоги: %lld";
 "%lld in a row" = "%lld подряд";
 "%lld lessons a day" = "%lld урока в день";
 "%lld letters of your name are still dark" = "Букв твоего имени в темноте: %lld";
+"%lld lines: a restaurant, a taxi, a fruit stall, a clothes shop and meeting someone" = "Реплики: %lld — ресторан, такси, фруктовый прилавок, магазин одежды и знакомство";
 "%lld min" = "%lld мин";
 "%lld more lessons dip the rest." = "Осталось уроков: %lld — они окунут остальные.";
 "%lld more letters" = "Буквы: ещё %lld";
