@@ -19,7 +19,7 @@ public struct FunnelEvent: Equatable, Sendable {
         "first_launch", "app_open", "onboarding_done", "lesson_completed", "free_limit_reached",
         "paywall_shown", "buy_tapped", "purchase_success", "purchase_failed", "purchase_cancelled",
         "restore_tapped", "restore_success", "lesson_step", "onboarding_step", "reason_picked",
-        "purchase_pending", "purchase_error"
+        "purchase_pending", "purchase_error", "storefront_note"
     ]
 
     public static let firstLaunch = FunnelEvent(name: "first_launch")
@@ -57,6 +57,11 @@ public struct FunnelEvent: Equatable, Sendable {
     /// The kind of failure behind a `purchase_failed`, sent next to it: one of `FunnelPurchaseError.allowed`.
     public static func purchaseError(_ kind: String) -> FunnelEvent {
         FunnelEvent(name: "purchase_error", source: kind)
+    }
+
+    /// The paywall showed the note for a storefront that cannot take new payments ("rus"): once per install.
+    public static func storefrontNote(_ key: String) -> FunnelEvent {
+        FunnelEvent(name: "storefront_note", source: key)
     }
 
     /// What brings the learner to Georgian, as chosen on the plan after lesson 1, or "unchosen" when the default was kept.
@@ -275,6 +280,8 @@ public struct FunnelMemory: Codable, Equatable, Sendable {
     public var onboardingSteps: [String]?
     /// Whether this install has reported its reason: once per person.
     public var reason: Bool?
+    /// Storefront notes this install has reported: once per person and note.
+    public var storefrontNotes: [String]?
     public var pending: [FunnelRecord] = []
 
     public init() {}
@@ -468,6 +475,12 @@ public actor FunnelLog {
             guard let kind = event.source, FunnelPurchaseError.allowed.contains(kind) else { return nil }
             lesson = nil
             source = kind
+        case "storefront_note":
+            guard let key = event.source, StorefrontNote.keys.contains(key) else { return nil }
+            if (memory.storefrontNotes ?? []).contains(key) { return nil }
+            memory.storefrontNotes = (memory.storefrontNotes ?? []) + [key]
+            lesson = nil
+            source = key
         case "reason_picked":
             guard let key = event.source, FunnelReason.allowed.contains(key) else { return nil }
             if memory.reason == true { return nil }

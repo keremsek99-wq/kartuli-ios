@@ -17,6 +17,7 @@ export const EVENT_NAMES = [
   "reason_picked",
   "purchase_pending",
   "purchase_error",
+  "storefront_note",
 ] as const;
 
 export const SOURCES = ["lesson", "phrase", "sign", "profile", "plan", "say", "limit"] as const;
@@ -30,6 +31,8 @@ export const ONBOARDING = ["welcome", "name"] as const;
 export const REASONS = ["family", "travel", "roots", "script", "unchosen"] as const;
 /** Keep in step with FunnelPurchaseError in Funnel.swift: what kind of failure a purchase_failed was. */
 export const PURCHASE_ERRORS = ["verification", "network", "not_allowed", "unavailable", "system", "other"] as const;
+/** Keep in step with StorefrontNote.all in KartuliKit: storefronts whose paywall shows a note (1.1.2). */
+export const STOREFRONT_NOTES = ["rus"] as const;
 export const ENVS = ["appstore", "testflight", "debug"] as const;
 
 export const MAX_EVENTS = 20;
@@ -43,6 +46,7 @@ const ENV_SET = new Set<string>(ENVS);
 const ONBOARDING_SET = new Set<string>(ONBOARDING);
 const REASON_SET = new Set<string>(REASONS);
 const PURCHASE_ERROR_SET = new Set<string>(PURCHASE_ERRORS);
+const STOREFRONT_NOTE_SET = new Set<string>(STOREFRONT_NOTES);
 const VERSION = /^[0-9A-Za-z._-]{1,20}$/;
 const REGION = /^[A-Z]{2}$/;
 const LANG = /^[a-z]{2,3}$/;
@@ -117,10 +121,16 @@ function parseEvent(value: unknown): IngestEvent | null {
     if (typeof source !== "string" || !STEP.test(source)) return null;
     return { name, version, region, lang, env, day, lesson, source };
   }
-  if (name === "onboarding_step" || name === "reason_picked" || name === "purchase_error") {
+  const sourceOnly: Record<string, Set<string>> = {
+    onboarding_step: ONBOARDING_SET,
+    reason_picked: REASON_SET,
+    purchase_error: PURCHASE_ERROR_SET,
+    storefront_note: STOREFRONT_NOTE_SET,
+  };
+  if (Object.hasOwn(sourceOnly, name)) {
     if (lessonPresent || !sourcePresent) return null;
     const source = value.source;
-    const allowed = name === "onboarding_step" ? ONBOARDING_SET : name === "reason_picked" ? REASON_SET : PURCHASE_ERROR_SET;
+    const allowed = sourceOnly[name];
     if (typeof source !== "string" || !allowed.has(source)) return null;
     return { name, version, region, lang, env, day, lesson: 0, source };
   }

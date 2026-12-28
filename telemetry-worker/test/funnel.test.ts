@@ -13,7 +13,7 @@ const base = {
   day: "2026-12-14",
 };
 
-test("the allow-list is the seventeen funnel events", () => {
+test("the allow-list is the eighteen funnel events", () => {
   assert.deepEqual(EVENT_NAMES, [
     "first_launch",
     "app_open",
@@ -32,6 +32,25 @@ test("the allow-list is the seventeen funnel events", () => {
     "reason_picked",
     "purchase_pending",
     "purchase_error",
+    "storefront_note",
+  ]);
+});
+
+test("the storefront note keeps only its storefront (1.1.2)", () => {
+  const parsed = parseBatch({
+    events: [
+      { ...base, version: "1.1.2", region: "RU", lang: "ru", name: "storefront_note", source: "rus" },
+      { ...base, version: "1.1.2", name: "storefront_note", source: "usa" },
+      { ...base, version: "1.1.2", name: "storefront_note", source: "RUS" },
+      { ...base, version: "1.1.2", name: "storefront_note" },
+      { ...base, version: "1.1.2", name: "storefront_note", source: "rus", lesson: 4 },
+      { ...base, version: "1.1.2", name: "storefront_note", source: "constructor" },
+    ],
+  });
+  assert.equal(parsed.ok, true);
+  if (!parsed.ok) return;
+  assert.deepEqual(parsed.events, [
+    { ...base, version: "1.1.2", region: "RU", lang: "ru", name: "storefront_note", lesson: 0, source: "rus" },
   ]);
 });
 

@@ -9,9 +9,10 @@ final class FunnelTests: XCTestCase {
                 "first_launch", "app_open", "onboarding_done", "lesson_completed", "free_limit_reached",
                 "paywall_shown", "buy_tapped", "purchase_success", "purchase_failed", "purchase_cancelled",
                 "restore_tapped", "restore_success", "lesson_step", "onboarding_step", "reason_picked",
-                "purchase_pending", "purchase_error"
+                "purchase_pending", "purchase_error", "storefront_note"
             ]
         )
+        XCTAssertEqual(StorefrontNote.keys, ["rus"])
         XCTAssertEqual(FunnelPurchaseError.allowed, ["verification", "network", "not_allowed", "unavailable", "system", "other"])
         XCTAssertEqual(FunnelSource.allowed, ["lesson", "phrase", "sign", "profile", "plan", "say", "limit"])
         XCTAssertEqual(FunnelOnboarding.allowed, ["welcome", "name"])
@@ -35,6 +36,21 @@ final class FunnelTests: XCTestCase {
         ])
         XCTAssertEqual(harness.store.memory.pending.map(\.source), [nil, nil, nil, "network", "network", nil])
         XCTAssertEqual(harness.store.memory.pending.map(\.lesson), [nil, nil, nil, nil, nil, nil])
+    }
+
+    func testTheStorefrontNoteIsOncePerInstallAndKeepsOnlyItsKey() async {
+        let harness = Harness()
+        harness.transport.result = .retry
+        await harness.log.record(.storefrontNote(StorefrontNote.russia.key))
+        await harness.log.record(.storefrontNote(StorefrontNote.russia.key))
+        await harness.log.record(.storefrontNote("usa"))
+        await harness.log.record(.storefrontNote("RUS"))
+        await harness.log.record(FunnelEvent(name: "storefront_note"))
+
+        XCTAssertEqual(harness.store.memory.pending.map(\.name), ["storefront_note"])
+        XCTAssertEqual(harness.store.memory.pending.map(\.source), ["rus"])
+        XCTAssertEqual(harness.store.memory.pending.map(\.lesson), [nil])
+        XCTAssertEqual(harness.store.memory.storefrontNotes, ["rus"])
     }
 
     func testOnboardingScreensAreOncePerInstallAndTheReasonOnce() async {
@@ -331,6 +347,7 @@ final class FunnelTests: XCTestCase {
         XCTAssertNil(memory.paywallSources)
         XCTAssertNil(memory.buyTapped)
         XCTAssertNil(memory.steps)
+        XCTAssertNil(memory.storefrontNotes)
     }
 }
 
