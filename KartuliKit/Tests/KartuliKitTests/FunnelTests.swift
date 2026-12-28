@@ -8,12 +8,33 @@ final class FunnelTests: XCTestCase {
             [
                 "first_launch", "app_open", "onboarding_done", "lesson_completed", "free_limit_reached",
                 "paywall_shown", "buy_tapped", "purchase_success", "purchase_failed", "purchase_cancelled",
-                "restore_tapped", "restore_success", "lesson_step", "onboarding_step", "reason_picked"
+                "restore_tapped", "restore_success", "lesson_step", "onboarding_step", "reason_picked",
+                "purchase_pending", "purchase_error"
             ]
         )
+        XCTAssertEqual(FunnelPurchaseError.allowed, ["verification", "network", "not_allowed", "unavailable", "system", "other"])
         XCTAssertEqual(FunnelSource.allowed, ["lesson", "phrase", "sign", "profile", "plan", "say", "limit"])
         XCTAssertEqual(FunnelOnboarding.allowed, ["welcome", "name"])
         XCTAssertEqual(FunnelReason.allowed, ["family", "travel", "roots", "script", "unchosen"])
+    }
+
+    func testPurchaseOutcomesKeepTheirKindAndAreCountedEveryTime() async {
+        let harness = Harness()
+        harness.transport.result = .retry
+        await harness.log.record(.purchasePending)
+        await harness.log.record(.purchasePending)
+        await harness.log.record(.purchaseFailed)
+        await harness.log.record(.purchaseError(FunnelPurchaseError.network))
+        await harness.log.record(.purchaseError(FunnelPurchaseError.network))
+        await harness.log.record(.purchaseError("card_declined"))
+        await harness.log.record(FunnelEvent(name: "purchase_error"))
+        await harness.log.record(.purchaseCancelled)
+
+        XCTAssertEqual(harness.store.memory.pending.map(\.name), [
+            "purchase_pending", "purchase_pending", "purchase_failed", "purchase_error", "purchase_error", "purchase_cancelled"
+        ])
+        XCTAssertEqual(harness.store.memory.pending.map(\.source), [nil, nil, nil, "network", "network", nil])
+        XCTAssertEqual(harness.store.memory.pending.map(\.lesson), [nil, nil, nil, nil, nil, nil])
     }
 
     func testOnboardingScreensAreOncePerInstallAndTheReasonOnce() async {

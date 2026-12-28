@@ -18,7 +18,8 @@ public struct FunnelEvent: Equatable, Sendable {
     public static let allowedNames: Set<String> = [
         "first_launch", "app_open", "onboarding_done", "lesson_completed", "free_limit_reached",
         "paywall_shown", "buy_tapped", "purchase_success", "purchase_failed", "purchase_cancelled",
-        "restore_tapped", "restore_success", "lesson_step", "onboarding_step", "reason_picked"
+        "restore_tapped", "restore_success", "lesson_step", "onboarding_step", "reason_picked",
+        "purchase_pending", "purchase_error"
     ]
 
     public static let firstLaunch = FunnelEvent(name: "first_launch")
@@ -28,6 +29,8 @@ public struct FunnelEvent: Equatable, Sendable {
     public static let buyTapped = FunnelEvent(name: "buy_tapped")
     public static let purchaseSuccess = FunnelEvent(name: "purchase_success")
     public static let purchaseFailed = FunnelEvent(name: "purchase_failed")
+    /// The App Store put the purchase on hold (Ask to Buy, a bank check). Not a failure: it may still go through.
+    public static let purchasePending = FunnelEvent(name: "purchase_pending")
     public static let purchaseCancelled = FunnelEvent(name: "purchase_cancelled")
     public static let restoreTapped = FunnelEvent(name: "restore_tapped")
     public static let restoreSuccess = FunnelEvent(name: "restore_success")
@@ -51,10 +54,33 @@ public struct FunnelEvent: Equatable, Sendable {
         FunnelEvent(name: "onboarding_step", source: screen)
     }
 
+    /// The kind of failure behind a `purchase_failed`, sent next to it: one of `FunnelPurchaseError.allowed`.
+    public static func purchaseError(_ kind: String) -> FunnelEvent {
+        FunnelEvent(name: "purchase_error", source: kind)
+    }
+
     /// What brings the learner to Georgian, as chosen on the plan after lesson 1, or "unchosen" when the default was kept.
     public static func reasonPicked(_ reason: String) -> FunnelEvent {
         FunnelEvent(name: "reason_picked", source: reason)
     }
+}
+
+/// The kinds of purchase failure `purchase_error` may name. `purchase_failed` stays the total, so a server that
+/// does not know `purchase_error` yet still counts every failure.
+public enum FunnelPurchaseError {
+    /// StoreKit returned a transaction it could not verify.
+    public static let verification = "verification"
+    /// No connection, or the App Store did not answer.
+    public static let network = "network"
+    /// Purchases are switched off on this device (Screen Time, a managed device).
+    public static let notAllowed = "not_allowed"
+    /// The product is not sold in this storefront right now.
+    public static let unavailable = "unavailable"
+    /// The App Store or the system reported an error of its own.
+    public static let system = "system"
+    /// Anything else, including results this version of StoreKit does not know.
+    public static let other = "other"
+    public static let allowed: Set<String> = [verification, network, notAllowed, unavailable, system, other]
 }
 
 /// The onboarding screens `onboarding_step` may name.
@@ -437,6 +463,11 @@ public actor FunnelLog {
             memory.onboardingSteps = (memory.onboardingSteps ?? []) + [screen]
             lesson = nil
             source = screen
+        case "purchase_error":
+            // Counted every time, like the other purchase outcomes.
+            guard let kind = event.source, FunnelPurchaseError.allowed.contains(kind) else { return nil }
+            lesson = nil
+            source = kind
         case "reason_picked":
             guard let key = event.source, FunnelReason.allowed.contains(key) else { return nil }
             if memory.reason == true { return nil }

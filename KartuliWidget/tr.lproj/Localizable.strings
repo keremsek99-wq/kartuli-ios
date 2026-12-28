@@ -2,9 +2,11 @@
 "%@ · you" = "%@ · sen";
 "%@: done" = "%@: tamam";
 "%lld days" = "%lld gün";
+"%lld everyday conversations" = "%lld günlük konuşma";
 "%lld in a row" = "%lld üst üste";
 "%lld lessons a day" = "Günde %lld ders";
 "%lld letters of your name are still dark" = "Adının %lld harfi hâlâ karanlık";
+"%lld lines: a restaurant, a taxi, a fruit stall, a clothes shop and meeting someone" = "%lld satır: restoran, taksi, meyve tezgâhı, giyim mağazası ve tanışma";
 "%lld min" = "%lld dk";
 "%lld more lessons dip the rest." = "Kalanını %lld ders daha batıracak.";
 "%lld more letters" = "%lld harf daha";

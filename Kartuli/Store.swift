@@ -19,17 +19,35 @@ final class Store: ObservableObject {
 
     private var updates: Task<Void, Never>?
 
+    /// Set when a purchase went on hold, so its later approval is counted as the purchase it is.
+    /// Kept across launches: Ask to Buy can be approved days later.
+    private static let pendingKey = "kvi.purchasePending"
+    private var awaitingApproval: Bool {
+        get { UserDefaults.standard.bool(forKey: Self.pendingKey) }
+        set { UserDefaults.standard.set(newValue, forKey: Self.pendingKey) }
+    }
+
     init() {
         updates = Task { [weak self] in
             // Purchases approved later (Ask to Buy, another device) arrive here.
             for await update in Transaction.updates {
                 if case .verified(let transaction) = update {
                     await transaction.finish()
-                    await self?.refreshOwned()
+                    await self?.approved(transaction)
                 }
             }
         }
         Task { await start() }
+    }
+
+    /// A transaction that arrived outside `buy()`: count it as a purchase only when it ends a hold from this install,
+    /// so restores and other devices are not counted twice.
+    private func approved(_ transaction: Transaction) async {
+        await refreshOwned()
+        guard transaction.productID == Access.productID, transaction.revocationDate == nil, awaitingApproval else { return }
+        awaitingApproval = false
+        if phase == .pending { phase = .ready }
+        Telemetry.record(.purchaseSuccess)
     }
 
     private func start() async {
@@ -70,24 +88,60 @@ final class Store: ObservableObject {
                 if case .verified(let transaction) = result {
                     await transaction.finish()
                     await refreshOwned()
+                    awaitingApproval = false
                     phase = .ready
                     Telemetry.record(.purchaseSuccess)
                 } else {
                     phase = .failed(String(localized: "The purchase could not be verified."))
-                    Telemetry.record(.purchaseFailed)
+                    failed(FunnelPurchaseError.verification)
                 }
             case .pending:
+                // On hold, not failed: the approval arrives through Transaction.updates.
                 phase = .pending
+                awaitingApproval = true
+                Telemetry.record(.purchasePending)
             case .userCancelled:
                 phase = .ready
                 Telemetry.record(.purchaseCancelled)
             @unknown default:
                 phase = .ready
+                failed(FunnelPurchaseError.other)
             }
+        } catch StoreKitError.userCancelled {
+            // Some cancellations arrive as an error rather than as .userCancelled: they are still the learner's choice.
+            phase = .ready
+            Telemetry.record(.purchaseCancelled)
         } catch {
             phase = .failed(String(localized: "The purchase did not go through. You have not been charged."))
-            Telemetry.record(.purchaseFailed)
+            failed(Self.kind(of: error))
         }
+    }
+
+    /// `purchase_failed` stays the total; `purchase_error` says which kind, for a server that knows it.
+    private func failed(_ kind: String) {
+        Telemetry.record(.purchaseFailed)
+        Telemetry.record(.purchaseError(kind))
+    }
+
+    /// The kind of a purchase error, coarse enough to say nothing about the person or the device.
+    nonisolated static func kind(of error: Error) -> String {
+        if let error = error as? StoreKitError {
+            switch error {
+            case .networkError: return FunnelPurchaseError.network
+            case .notAvailableInStorefront: return FunnelPurchaseError.unavailable
+            case .systemError: return FunnelPurchaseError.system
+            default: return FunnelPurchaseError.other
+            }
+        }
+        if let error = error as? Product.PurchaseError {
+            switch error {
+            case .purchaseNotAllowed: return FunnelPurchaseError.notAllowed
+            case .productUnavailable: return FunnelPurchaseError.unavailable
+            default: return FunnelPurchaseError.other
+            }
+        }
+        if (error as NSError).domain == NSURLErrorDomain { return FunnelPurchaseError.network }
+        return FunnelPurchaseError.other
     }
 
     enum RestoreOutcome: Equatable {

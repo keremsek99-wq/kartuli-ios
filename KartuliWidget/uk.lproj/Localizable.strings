@@ -2,9 +2,11 @@
 "%@ · you" = "%@ · ти";
 "%@: done" = "%@: готово";
 "%lld days" = "%lld дн.";
+"%lld everyday conversations" = "Повсякденні діалоги: %lld";
 "%lld in a row" = "%lld поспіль";
 "%lld lessons a day" = "%lld уроки на день";
 "%lld letters of your name are still dark" = "Літер твого імені в темряві: %lld";
+"%lld lines: a restaurant, a taxi, a fruit stall, a clothes shop and meeting someone" = "Репліки: %lld — ресторан, таксі, фруктовий прилавок, магазин одягу та знайомство";
 "%lld min" = "%lld хв";
 "%lld more lessons dip the rest." = "Залишилось уроків: %lld — вони занурять решту.";
 "%lld more letters" = "Літери: ще %lld";

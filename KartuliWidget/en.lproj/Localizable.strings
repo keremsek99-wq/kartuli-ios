@@ -2,9 +2,11 @@
 "%@ · you" = "%@ · you";
 "%@: done" = "%@: done";
 "%lld days" = "%lld days";
+"%lld everyday conversations" = "%lld everyday conversations";
 "%lld in a row" = "%lld in a row";
 "%lld lessons a day" = "%lld lessons a day";
 "%lld letters of your name are still dark" = "%lld letters of your name are still dark";
+"%lld lines: a restaurant, a taxi, a fruit stall, a clothes shop and meeting someone" = "%lld lines: a restaurant, a taxi, a fruit stall, a clothes shop and meeting someone";
 "%lld min" = "%lld min";
 "%lld more lessons dip the rest." = "%lld more lessons dip the rest.";
 "%lld more letters" = "%lld more letters";
