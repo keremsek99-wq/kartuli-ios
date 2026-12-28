@@ -8,6 +8,10 @@ uses the same machine-made audio as the app and says so. One page per app langua
     python3 scripts/build_alphabet_page.py            # writes web/alphabet/
     python3 scripts/build_alphabet_page.py --base https://example.org/georgian-alphabet/
 
+With --base the build also writes sitemap.xml (the seven canonical pages) and, when the site sits at the root
+of its host, robots.txt pointing to it. 404.html is always written: Cloudflare Pages then answers an unknown
+address with 404 and that page, instead of 200 and the English page.
+
 Nothing here is sent anywhere: the page has no scripts from other sites, no cookies and no analytics.
 """
 import argparse
@@ -18,6 +22,7 @@ import re
 import shutil
 import subprocess
 import sys
+from urllib.parse import urlparse
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "web", "alphabet")
@@ -57,6 +62,7 @@ T = {
         "audio": "The sounds are machine-made with Azure AI Speech, the same ones the app uses.",
         "privacy": "No cookies, no tracking.",
         "play": "Play",
+        "notfound": "This page does not exist.",
     },
     "tr": {
         "title": "Gürcü Alfabesi: 33 harfin hepsi, sesleriyle",
@@ -74,6 +80,7 @@ T = {
         "audio": "Sesler Azure AI Speech ile makinede üretildi; uygulamadaki seslerle aynı.",
         "privacy": "Çerez yok, takip yok.",
         "play": "Dinle",
+        "notfound": "Bu sayfa yok.",
     },
     "ru": {
         "title": "Грузинский алфавит: все 33 буквы со звуком",
@@ -91,6 +98,7 @@ T = {
         "audio": "Звуки созданы машинным синтезом Azure AI Speech — те же, что в приложении.",
         "privacy": "Без cookie и без отслеживания.",
         "play": "Слушать",
+        "notfound": "Такой страницы нет.",
     },
     "de": {
         "title": "Georgisches Alphabet: alle 33 Buchstaben mit Aussprache",
@@ -108,6 +116,7 @@ T = {
         "audio": "Die Laute sind maschinell mit Azure AI Speech erzeugt, dieselben wie in der App.",
         "privacy": "Keine Cookies, kein Tracking.",
         "play": "Anhören",
+        "notfound": "Diese Seite gibt es nicht.",
     },
     "it": {
         "title": "Alfabeto georgiano: tutte le 33 lettere con la pronuncia",
@@ -125,6 +134,7 @@ T = {
         "audio": "I suoni sono generati automaticamente con Azure AI Speech, gli stessi dell'app.",
         "privacy": "Niente cookie, nessun tracciamento.",
         "play": "Ascolta",
+        "notfound": "Questa pagina non esiste.",
     },
     "es": {
         "title": "Alfabeto georgiano: las 33 letras con su sonido",
@@ -142,6 +152,7 @@ T = {
         "audio": "Los sonidos están generados por máquina con Azure AI Speech, los mismos que usa la app.",
         "privacy": "Sin cookies ni rastreo.",
         "play": "Escuchar",
+        "notfound": "Esta página no existe.",
     },
     "uk": {
         "title": "Грузинська абетка: усі 33 літери зі звуком",
@@ -159,6 +170,7 @@ T = {
         "audio": "Звуки створено машинним синтезом Azure AI Speech — ті самі, що в застосунку.",
         "privacy": "Без cookie і без стеження.",
         "play": "Слухати",
+        "notfound": "Такої сторінки немає.",
     },
 }
 
@@ -338,6 +350,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .store{display:inline-block;margin-top:8px;background:var(--amber);color:var(--night);font-weight:700;text-decoration:none;border-radius:16px;padding:14px 20px}
 footer{max-width:1100px;margin:0 auto;padding:0 20px 40px;color:var(--muted);font-size:13px}
 footer p{margin:4px 0}
+a.brand{text-decoration:none}
+.missing{list-style:none;padding:0;margin:0;font-size:18px}
+.missing li{padding:10px 0;border-top:1px solid var(--line);color:var(--muted)}
+.missing a{color:var(--amber)}
 @media print{
  html{background:#fff;color:#000;font-size:11px}
  .top,.actions,.tricky,.cta,footer,.word{display:none}
@@ -350,6 +366,56 @@ footer p{margin:4px 0}
  .hint,.lbl{color:#444}
  .latin{font-size:14px}
 }
+"""
+
+
+def canonical_urls(base):
+    """The canonical URL of each language page, in LANGS order, the same ones the pages declare."""
+    return [base if code == "en" else f"{base}{code}/" for code in LANGS]
+
+
+def sitemap(base):
+    """The seven canonical pages. hreflang stays in the pages themselves (Google reads either; one place to keep)."""
+    urls = "".join(f"  <url><loc>{html.escape(url)}</loc></url>\n" for url in canonical_urls(base))
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+            f"{urls}</urlset>\n")
+
+
+def robots(base):
+    return f"User-agent: *\nAllow: /\n\nSitemap: {base}sitemap.xml\n"
+
+
+def not_found(base):
+    """The page for an address that does not exist, in every language, linking to the seven pages.
+    Links are absolute paths: the page answers at any depth (/x, /tr/x/y)."""
+    e = html.escape
+    root = (urlparse(base).path or "/") if base else "/"
+    if not root.endswith("/"):
+        root += "/"
+    items = "\n".join(
+        f'<li lang="{code}">{e(T[code]["notfound"])} <a href="{root}{"" if code == "en" else code + "/"}" hreflang="{code}">{e(T[code]["h1"])}</a></li>'
+        for code in LANGS)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>404 · Kvi</title>
+<link rel="icon" href="{root}icon-64.png">
+<link rel="stylesheet" href="{root}style.css">
+</head>
+<body>
+<header class="top"><a class="brand" href="{root}">Kvi</a></header>
+<main>
+<h1>404</h1>
+<ul class="missing">
+{items}
+</ul>
+</main>
+</body>
+</html>
 """
 
 
@@ -395,7 +461,23 @@ def main():
         os.makedirs(folder, exist_ok=True)
         with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as f:
             f.write(page(lang, letters, content, args.base))
-    print(f"wrote {OUT}: {len(LANGS)} pages, {len(os.listdir(os.path.join(OUT, 'audio')))} clips")
+    with open(os.path.join(OUT, "404.html"), "w", encoding="utf-8") as f:
+        f.write(not_found(args.base))
+    extra = ["404.html"]
+    if args.base:
+        if not args.base.endswith("/"):
+            sys.exit("--base must end in /")
+        with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
+            f.write(sitemap(args.base))
+        extra.append("sitemap.xml")
+        # Crawlers read robots.txt only at the root of a host.
+        if urlparse(args.base).path in ("", "/"):
+            with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as f:
+                f.write(robots(args.base))
+            extra.append("robots.txt")
+        else:
+            print("the site is not at the root of its host: no robots.txt; list sitemap.xml in the host's robots.txt")
+    print(f"wrote {OUT}: {len(LANGS)} pages, {len(os.listdir(os.path.join(OUT, 'audio')))} clips, {', '.join(extra)}")
 
 
 if __name__ == "__main__":
