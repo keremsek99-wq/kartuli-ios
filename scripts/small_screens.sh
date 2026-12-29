@@ -51,4 +51,9 @@ for LANG in en de; do
     done
   done
 done
+# The paywall in the Russia storefront (-demoStorefront RUS): the Russian note above the button, in Russian,
+# the real case, and in German, whose longer list leaves the least room.
+for PAIR in ru:ru_RU de:de_DE; do
+  shoot paywall-rus "${PAIR%%:*}" "${PAIR##*:}" -demoScreen paywall -demoLessons 3 -demoStorefront RUS
+done
 xcrun simctl shutdown "$UDID" || true

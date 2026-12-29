@@ -74,13 +74,14 @@ Same list as `FunnelEvent.allowedNames` in `KartuliKit/Sources/KartuliKit/Funnel
 - `purchase_cancelled`
 - `purchase_pending` (from 1.1.2: the App Store put the purchase on hold, such as Ask to Buy; its later approval is sent as `purchase_success`)
 - `purchase_error` (from 1.1.2; requires `source`: `verification`, `network`, `not_allowed`, `unavailable`, `system` or `other`; no `lesson`). Sent next to `purchase_failed`, which stays the total, so a server without this event still counts every failure
+- `storefront_note` (from 1.1.2; requires `source`: `rus`; no `lesson`). The paywall showed the note for the Russia App Store, where Apple takes no new payments; queued once per install
 - `restore_tapped`
 - `restore_success`
 - `lesson_step` (from 1.1.1; requires `lesson`, 1 through 3, and `source`: a step kind with its round, `meet`, `read`, `find`, `spell`, `match` or `extra` followed by 1 to 9, or `warmup`, `retry`, `ear`, `trace` or `win`)
 - `onboarding_step` (from 1.1.2; requires `source`: `welcome` or `name`; no `lesson`)
 - `reason_picked` (from 1.1.2; requires `source`: `family`, `travel`, `roots`, `script` or `unchosen`; no `lesson`)
 
-On the phone, `first_launch`, `onboarding_done`, `free_limit_reached`, and each lesson number are queued once per install. From 1.1.1, `paywall_shown` is queued once per install and source, `buy_tapped` once per install, and each `lesson_step` once per install, lesson and step, so these count people, not openings. From 1.1.2, each `onboarding_step` is queued once per install and screen, and `reason_picked` once per install; before 1.1.1 a paywall and a Buy tap were counted every time, so compare them by version. `app_open` is queued once per UTC day. The others are queued every time. Erasing progress does not reset those once-per-install flags.
+On the phone, `first_launch`, `onboarding_done`, `free_limit_reached`, and each lesson number are queued once per install. From 1.1.1, `paywall_shown` is queued once per install and source, `buy_tapped` once per install, and each `lesson_step` once per install, lesson and step, so these count people, not openings. From 1.1.2, each `onboarding_step` is queued once per install and screen, `reason_picked` once per install, and `storefront_note` once per install and storefront; before 1.1.1 a paywall and a Buy tap were counted every time, so compare them by version. `app_open` is queued once per UTC day. The others are queued every time. Erasing progress does not reset those once-per-install flags.
 
 ## Deploy
 

@@ -78,6 +78,10 @@ struct PaywallView: View {
             // only the list above them scrolls.
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 VStack(spacing: 8) {
+                    // Said before the button, not after a purchase that cannot go through.
+                    if !model.isPremium, let note = StorefrontNote.note(for: store.storefront) {
+                        storefrontNote(note)
+                    }
                     action(store)
                     RestorePurchaseButton(busy: $restoring) { dismiss() }
                 }
@@ -92,6 +96,7 @@ struct PaywallView: View {
             if unlocked && !restoring { dismiss() }
         }
         .task {
+            if store.storefront == nil { await store.loadStorefront() }
             if store.product == nil { await store.loadProduct() }
         }
         .onAppear {
@@ -143,6 +148,33 @@ struct PaywallView: View {
                     .foregroundStyle(Palette.muted)
             }
         }
+    }
+
+    /// Where the App Store cannot take a new payment, say so in that storefront's language. The price and the button
+    /// stay: an Apple Account balance can still pay. No link and no other way to pay is offered.
+    private func storefrontNote(_ note: StorefrontNote) -> some View {
+        HStack(alignment: .top, spacing: 10) {
+            Image(systemName: "info.circle")
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(Palette.amber)
+                .padding(.top, 1)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 2) {
+                Text(verbatim: note.lead)
+                    .font(Typo.label(13, weight: .bold))
+                    .foregroundStyle(Palette.text)
+                Text(verbatim: note.body)
+                    .font(Typo.label(13))
+                    .foregroundStyle(Palette.muted)
+            }
+            .fixedSize(horizontal: false, vertical: true)
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(Palette.cellar))
+        .accessibilityElement(children: .combine)
+        .environment(\.locale, Locale(identifier: note.language))
+        .onAppear { Telemetry.record(.storefrontNote(note.key)) }
     }
 
     /// The course as a churchkhela in two rows of eleven: what is dipped, what is free, what the payment adds.

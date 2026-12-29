@@ -16,8 +16,12 @@ final class Store: ObservableObject {
     @Published private(set) var product: Product?
     @Published private(set) var owned = false
     @Published private(set) var phase: Phase = .loading
+    /// The App Store country of the account (ISO 3166-1 alpha-3, "RUS"), or nil until StoreKit answers.
+    /// Not the Settings region: the storefront decides how a purchase is paid.
+    @Published private(set) var storefront: String?
 
     private var updates: Task<Void, Never>?
+    private var storefrontUpdates: Task<Void, Never>?
 
     /// Set when a purchase went on hold, so its later approval is counted as the purchase it is.
     /// Kept across launches: Ask to Buy can be approved days later.
@@ -37,7 +41,35 @@ final class Store: ObservableObject {
                 }
             }
         }
+        storefrontUpdates = Task { [weak self] in
+            // Signing in to an account of another country changes the storefront while the app runs.
+            for await front in Storefront.updates {
+                await self?.setStorefront(front.countryCode)
+            }
+        }
         Task { await start() }
+    }
+
+    private func setStorefront(_ code: String) async {
+        #if DEBUG
+        if Self.demoStorefront != nil { return }
+        #endif
+        storefront = code
+    }
+
+    #if DEBUG
+    /// `-demoStorefront RUS`: the storefront for screenshots of the storefront note. Not in a Release build.
+    private static var demoStorefront: String? { UserDefaults.standard.string(forKey: "demoStorefront") }
+    #endif
+
+    func loadStorefront() async {
+        #if DEBUG
+        if let demo = Self.demoStorefront {
+            storefront = demo
+            return
+        }
+        #endif
+        storefront = await Storefront.current?.countryCode
     }
 
     /// A transaction that arrived outside `buy()`: count it as a purchase only when it ends a hold from this install,
@@ -52,6 +84,7 @@ final class Store: ObservableObject {
 
     private func start() async {
         await refreshOwned()
+        await loadStorefront()
         await loadProduct()
     }
 
