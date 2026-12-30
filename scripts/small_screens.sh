@@ -51,6 +51,10 @@ for LANG in en de; do
     done
   done
 done
+# The end of lesson 2: the way straight on to lesson 3, with Done under it.
+for PAIR in en:en_US de:de_DE; do
+  shoot lessonwin-next "${PAIR%%:*}" "${PAIR##*:}" -demoScreen lessonwin -demoLessons 1
+done
 # The paywall in the Russia storefront (-demoStorefront RUS): the Russian note above the button, in Russian,
 # the real case, and in German, whose longer list leaves the least room.
 for PAIR in ru:ru_RU de:de_DE; do

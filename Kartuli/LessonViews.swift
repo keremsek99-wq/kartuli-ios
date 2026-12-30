@@ -97,6 +97,8 @@ struct LessonView: View {
 
     private func quit() {
         keepPlace()
+        // A rating question still waiting from the lesson before must not greet someone who has just left one midway.
+        model.reviewDue = false
         model.route = model.saved.completedLessons > 0 ? .home : .name
     }
 
@@ -183,7 +185,7 @@ struct LessonView: View {
                                 }
                             }
                         } else {
-                            WinStep(lesson: lesson) {
+                            WinStep(lesson: lesson) { goOn in
                                 // Only a first pass seals a jar; playing a lesson again goes straight home.
                                 let fresh = lesson.id == model.saved.completedLessons + 1
                                 let reachedFreeLimit = fresh && lesson.id == Access.freeLessons && !model.isPremium
@@ -191,6 +193,11 @@ struct LessonView: View {
                                 if fresh {
                                     Telemetry.record(.lessonCompleted(lesson.id))
                                     if reachedFreeLimit { Telemetry.record(.freeLimitReached) }
+                                }
+                                // Straight into the next lesson, without the detour over Home.
+                                if goOn, let next = model.nextLesson {
+                                    model.route = .lesson(next.id)
+                                    return
                                 }
                                 // The first word is read: now the plan, once. Then the reminder question.
                                 if fresh && lesson.id == 1 && model.saved.pace == nil {
@@ -285,6 +292,15 @@ struct MeetStep: View {
             }
             .frame(maxHeight: .infinity)
             PrimaryButton(title: "Now read a word", enabled: heard.count == round.letters.count, action: onNext)
+        }
+        .task {
+            // The first letter says itself and lights up: that shows what a card does, and leaves one tap, not two,
+            // before the button opens. Not over VoiceOver, which is reading the screen at this moment.
+            guard heard.isEmpty, !UIAccessibility.isVoiceOverRunning, let first = round.letters.first else { return }
+            try? await Task.sleep(for: .milliseconds(500))
+            guard !Task.isCancelled, heard.isEmpty else { return }
+            Speaker.shared.say(first.glyph)
+            withAnimation(.easeInOut(duration: 0.2)) { _ = heard.insert(first.glyph) }
         }
     }
 }
@@ -518,7 +534,8 @@ struct SealStep: View {
 struct WinStep: View {
     @EnvironmentObject private var model: AppModel
     let lesson: Lesson
-    let onDone: () -> Void
+    /// true: straight on to the next lesson; false: seal and go Home.
+    let onDone: (Bool) -> Void
     @State private var freeNoteClosed = false
     @State private var showPaywall = false
 
@@ -533,7 +550,7 @@ struct WinStep: View {
             VStack(spacing: Fit.height(16)) {
                 ScrollView(showsIndicators: false) { page(button: false) }
                 if showsOffer { offerLink }
-                doneButton
+                buttons
             }
         }
         .sheet(isPresented: $showPaywall) {
@@ -564,9 +581,36 @@ struct WinStep: View {
         .buttonStyle(.plain)
     }
 
+    /// The lesson after this one, when a first pass can go straight on to it. After lesson 1 the plan comes first,
+    /// and after the last free lesson the offer does.
+    private var following: Lesson? {
+        guard lesson.id > 1, lesson.id == model.saved.completedLessons + 1,
+              model.canOpen(lessonID: lesson.id + 1) else { return nil }
+        return Curriculum.lesson(lesson.id + 1)
+    }
+
+    @ViewBuilder private var buttons: some View {
+        if let next = following {
+            VStack(spacing: 4) {
+                PrimaryButton(title: "Start lesson \(next.id)") { onDone(true) }
+                Button { onDone(false) } label: {
+                    Text("Done")
+                        .font(Typo.display(16))
+                        .foregroundStyle(Palette.muted)
+                        .frame(maxWidth: .infinity)
+                        .frame(height: 44)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+            }
+        } else {
+            doneButton
+        }
+    }
+
     private var doneButton: some View {
         let first = lesson.id == model.saved.completedLessons + 1 && lesson.id == 1
-        return PrimaryButton(title: first && model.saved.pace == nil ? "See your plan" : "Seal them in a qvevri", action: onDone)
+        return PrimaryButton(title: first && model.saved.pace == nil ? "See your plan" : "Seal them in a qvevri") { onDone(false) }
     }
 
     private func page(button: Bool) -> some View {
@@ -655,7 +699,7 @@ struct WinStep: View {
             }
             if button {
                 if showsOffer { offerLink }
-                doneButton
+                buttons
             }
         }
     }

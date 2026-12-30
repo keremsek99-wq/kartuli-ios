@@ -18,6 +18,7 @@ export const EVENT_NAMES = [
   "purchase_pending",
   "purchase_error",
   "storefront_note",
+  "returned",
 ] as const;
 
 export const SOURCES = ["lesson", "phrase", "sign", "profile", "plan", "say", "limit"] as const;
@@ -33,6 +34,8 @@ export const REASONS = ["family", "travel", "roots", "script", "unchosen"] as co
 export const PURCHASE_ERRORS = ["verification", "network", "not_allowed", "unavailable", "system", "other"] as const;
 /** Keep in step with StorefrontNote.all in KartuliKit: storefronts whose paywall shows a note (1.1.2). */
 export const STOREFRONT_NOTES = ["rus"] as const;
+/** Keep in step with FunnelReturn in Funnel.swift: UTC days since the first launch (1.1.2). */
+export const RETURNS = ["d1", "d2_7"] as const;
 export const ENVS = ["appstore", "testflight", "debug"] as const;
 
 export const MAX_EVENTS = 20;
@@ -47,6 +50,7 @@ const ONBOARDING_SET = new Set<string>(ONBOARDING);
 const REASON_SET = new Set<string>(REASONS);
 const PURCHASE_ERROR_SET = new Set<string>(PURCHASE_ERRORS);
 const STOREFRONT_NOTE_SET = new Set<string>(STOREFRONT_NOTES);
+const RETURN_SET = new Set<string>(RETURNS);
 const VERSION = /^[0-9A-Za-z._-]{1,20}$/;
 const REGION = /^[A-Z]{2}$/;
 const LANG = /^[a-z]{2,3}$/;
@@ -126,6 +130,7 @@ function parseEvent(value: unknown): IngestEvent | null {
     reason_picked: REASON_SET,
     purchase_error: PURCHASE_ERROR_SET,
     storefront_note: STOREFRONT_NOTE_SET,
+    returned: RETURN_SET,
   };
   if (Object.hasOwn(sourceOnly, name)) {
     if (lessonPresent || !sourcePresent) return null;
