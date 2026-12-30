@@ -87,6 +87,10 @@ final class AppModel: ObservableObject {
     /// First finishes after which a rating is asked for. The system shows the prompt at most three times a year.
     static let reviewLessons: Set<Int> = [2, 6, 12]
 
+    /// Progress was already here when the app started: an update from an older version, or a reinstall that found
+    /// the iCloud copy. Such an install is not counted as a first launch.
+    let startedWithProgress: Bool
+
     let store = Store()
     private var storeWatch: AnyCancellable?
     private var cloudWatch: NSObjectProtocol?
@@ -115,6 +119,8 @@ final class AppModel: ObservableObject {
         if let cloud = CloudProgress.load(), CloudProgress.score(cloud) > CloudProgress.score(loaded) {
             loaded = cloud
         }
+        startedWithProgress = loaded.completedLessons > 0 || loaded.onboarded == true
+            || !(loaded.lessonPlaces ?? []).isEmpty || !loaded.name.isEmpty
         let before = try? JSONEncoder().encode(loaded)
         Self.sealMissingPhraseJars(in: &loaded)
         Self.markToday(in: &loaded)

@@ -9,10 +9,15 @@ enum Telemetry {
         Task { await log.record(event) }
     }
 
-    /// First launch of this install, and at most one open per UTC day. Both no-op once they have been counted.
-    static func noteActive() {
-        record(.firstLaunch)
-        record(.appOpen)
+    /// First launch of this install, at most one open per UTC day, and a return on a later day. Each no-ops once
+    /// counted. `known`: the app started with progress already there, so this is an update, not a first launch.
+    static func noteActive(known: Bool) {
+        Task {
+            if known { await log.markKnownInstall() }
+            await log.record(.firstLaunch)
+            await log.record(.appOpen)
+            await log.record(.returned)
+        }
     }
 
     private static let log: FunnelLog = {

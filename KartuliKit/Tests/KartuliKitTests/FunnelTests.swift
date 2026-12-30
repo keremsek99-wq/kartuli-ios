@@ -9,7 +9,7 @@ final class FunnelTests: XCTestCase {
                 "first_launch", "app_open", "onboarding_done", "lesson_completed", "free_limit_reached",
                 "paywall_shown", "buy_tapped", "purchase_success", "purchase_failed", "purchase_cancelled",
                 "restore_tapped", "restore_success", "lesson_step", "onboarding_step", "reason_picked",
-                "purchase_pending", "purchase_error", "storefront_note"
+                "purchase_pending", "purchase_error", "storefront_note", "returned"
             ]
         )
         XCTAssertEqual(StorefrontNote.keys, ["rus"])
@@ -36,6 +36,46 @@ final class FunnelTests: XCTestCase {
         ])
         XCTAssertEqual(harness.store.memory.pending.map(\.source), [nil, nil, nil, "network", "network", nil])
         XCTAssertEqual(harness.store.memory.pending.map(\.lesson), [nil, nil, nil, nil, nil, nil])
+    }
+
+    func testReturnsAreCountedOncePerWindowAfterACountedFirstLaunch() async {
+        let harness = Harness()
+        harness.transport.result = .retry
+        harness.day = "2026-12-30"
+        await harness.log.record(.returned) // nothing to return from yet
+        await harness.log.record(.firstLaunch)
+        await harness.log.record(.returned) // same day
+        for day in ["2026-12-31", "2026-12-31", "2027-01-01", "2027-01-06", "2027-01-07", "2027-02-01"] {
+            harness.day = day
+            await harness.log.record(.returned)
+        }
+        XCTAssertEqual(harness.store.memory.pending.map(\.name), ["first_launch", "returned", "returned"])
+        XCTAssertEqual(harness.store.memory.pending.map(\.source), [nil, "d1", "d2_7"])
+        XCTAssertEqual(harness.store.memory.pending.map(\.day), ["2026-12-30", "2026-12-31", "2027-01-01"])
+        XCTAssertEqual(FunnelReturn.allowed, ["d1", "d2_7"])
+        XCTAssertNil(FunnelReturn.key(daysAfterFirstLaunch: 0))
+        XCTAssertNil(FunnelReturn.key(daysAfterFirstLaunch: 8))
+    }
+
+    func testAnUpdatedInstallIsNotAFirstLaunchOrAReturn() async {
+        let harness = Harness()
+        harness.transport.result = .retry
+        await harness.log.markKnownInstall()
+        await harness.log.record(.firstLaunch)
+        await harness.log.record(.appOpen)
+        harness.day = "2026-12-15"
+        await harness.log.record(.returned)
+        XCTAssertEqual(harness.store.memory.pending.map(\.name), ["app_open"])
+    }
+
+    func testAKnownInstallKeepsAFirstDayAlreadyCounted() async {
+        let harness = Harness()
+        harness.transport.result = .retry
+        await harness.log.record(.firstLaunch)
+        await harness.log.markKnownInstall()
+        harness.day = "2026-12-15"
+        await harness.log.record(.returned)
+        XCTAssertEqual(harness.store.memory.pending.map(\.source), [nil, "d1"])
     }
 
     func testTheStorefrontNoteIsOncePerInstallAndKeepsOnlyItsKey() async {

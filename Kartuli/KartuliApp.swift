@@ -21,9 +21,9 @@ struct RootView: View {
 
     var body: some View {
         content
-            .task { Telemetry.noteActive() }
+            .task { Telemetry.noteActive(known: model.startedWithProgress) }
             .onChange(of: scenePhase) { _, phase in
-                if phase == .active { Telemetry.noteActive() }
+                if phase == .active { Telemetry.noteActive(known: model.startedWithProgress) }
             }
     }
 

@@ -13,7 +13,7 @@ const base = {
   day: "2026-12-14",
 };
 
-test("the allow-list is the eighteen funnel events", () => {
+test("the allow-list is the nineteen funnel events", () => {
   assert.deepEqual(EVENT_NAMES, [
     "first_launch",
     "app_open",
@@ -33,7 +33,24 @@ test("the allow-list is the eighteen funnel events", () => {
     "purchase_pending",
     "purchase_error",
     "storefront_note",
+    "returned",
   ]);
+});
+
+test("a return keeps only its window (1.1.2)", () => {
+  const next = { ...base, version: "1.1.2", name: "returned" };
+  const parsed = parseBatch({
+    events: [
+      { ...next, source: "d1" },
+      { ...next, source: "d2_7" },
+      { ...next, source: "d30" },
+      { ...next },
+      { ...next, source: "d1", lesson: 1 },
+    ],
+  });
+  assert.equal(parsed.ok, true);
+  if (!parsed.ok) return;
+  assert.deepEqual(parsed.events.map((event) => [event.source, event.lesson]), [["d1", 0], ["d2_7", 0]]);
 });
 
 test("the storefront note keeps only its storefront (1.1.2)", () => {

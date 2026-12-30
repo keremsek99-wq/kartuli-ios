@@ -19,11 +19,13 @@ public struct FunnelEvent: Equatable, Sendable {
         "first_launch", "app_open", "onboarding_done", "lesson_completed", "free_limit_reached",
         "paywall_shown", "buy_tapped", "purchase_success", "purchase_failed", "purchase_cancelled",
         "restore_tapped", "restore_success", "lesson_step", "onboarding_step", "reason_picked",
-        "purchase_pending", "purchase_error", "storefront_note"
+        "purchase_pending", "purchase_error", "storefront_note", "returned"
     ]
 
     public static let firstLaunch = FunnelEvent(name: "first_launch")
     public static let appOpen = FunnelEvent(name: "app_open")
+    /// The app was opened again after the day of its first launch. The queue works out which `FunnelReturn` it is.
+    public static let returned = FunnelEvent(name: "returned")
     public static let onboardingDone = FunnelEvent(name: "onboarding_done")
     public static let freeLimitReached = FunnelEvent(name: "free_limit_reached")
     public static let buyTapped = FunnelEvent(name: "buy_tapped")
@@ -86,6 +88,21 @@ public enum FunnelPurchaseError {
     /// Anything else, including results this version of StoreKit does not know.
     public static let other = "other"
     public static let allowed: Set<String> = [verification, network, notAllowed, unavailable, system, other]
+}
+
+/// How long after the first launch a `returned` came, in UTC days. Each is counted once per install.
+public enum FunnelReturn {
+    public static let nextDay = "d1"
+    public static let firstWeek = "d2_7"
+    public static let allowed: Set<String> = [nextDay, firstWeek]
+
+    public static func key(daysAfterFirstLaunch days: Int) -> String? {
+        switch days {
+        case 1: return nextDay
+        case 2...7: return firstWeek
+        default: return nil
+        }
+    }
 }
 
 /// The onboarding screens `onboarding_step` may name.
@@ -175,6 +192,19 @@ public enum FunnelDimensions {
         calendar.timeZone = TimeZone(secondsFromGMT: 0) ?? .gmt
         let parts = calendar.dateComponents([.year, .month, .day], from: date)
         return String(format: "%04d-%02d-%02d", parts.year ?? 1970, parts.month ?? 1, parts.day ?? 1)
+    }
+
+    /// Whole days from one `yyyy-MM-dd` to another, or nil when either is not a real day.
+    public static func days(from first: String, to second: String) -> Int? {
+        guard isDay(first), isDay(second) else { return nil }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(secondsFromGMT: 0) ?? .gmt
+        func date(_ value: String) -> Date? {
+            let parts = value.split(separator: "-").compactMap { Int($0) }
+            return calendar.date(from: DateComponents(year: parts[0], month: parts[1], day: parts[2]))
+        }
+        guard let start = date(first), let end = date(second) else { return nil }
+        return calendar.dateComponents([.day], from: start, to: end).day
     }
 
     /// A real calendar day, written `yyyy-MM-dd`, inside the years the counts are willing to store.
@@ -282,6 +312,10 @@ public struct FunnelMemory: Codable, Equatable, Sendable {
     public var reason: Bool?
     /// Storefront notes this install has reported: once per person and note.
     public var storefrontNotes: [String]?
+    /// The UTC day `first_launch` was counted on (from 1.1.2). Stays on the device; only `returned` is derived from it.
+    public var firstDay: String?
+    /// `FunnelReturn` keys already reported.
+    public var returns: [String]?
     public var pending: [FunnelRecord] = []
 
     public init() {}
@@ -377,6 +411,14 @@ public actor FunnelLog {
         self.memory = store.load()
     }
 
+    /// An install that had progress before it was ever counted (an update from a version without counts, or a
+    /// reinstall): takes the first launch as counted, so `first_launch` means new learners only.
+    public func markKnownInstall() {
+        guard enabled, endpoint != nil, !memory.firstLaunch else { return }
+        memory.firstLaunch = true
+        store.save(memory)
+    }
+
     public func record(_ event: FunnelEvent) async {
         guard enabled, endpoint != nil else { return }
         guard memory.pending.count < Self.pendingCap else { return }
@@ -422,8 +464,17 @@ public actor FunnelLog {
         case "first_launch":
             if memory.firstLaunch { return nil }
             memory.firstLaunch = true
+            memory.firstDay = context.day
             lesson = nil
             source = nil
+        case "returned":
+            guard let first = memory.firstDay,
+                  let days = FunnelDimensions.days(from: first, to: context.day),
+                  let key = FunnelReturn.key(daysAfterFirstLaunch: days),
+                  !(memory.returns ?? []).contains(key) else { return nil }
+            memory.returns = (memory.returns ?? []) + [key]
+            lesson = nil
+            source = key
         case "app_open":
             if memory.appOpenDay == context.day { return nil }
             memory.appOpenDay = context.day
