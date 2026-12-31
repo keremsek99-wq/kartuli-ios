@@ -89,7 +89,9 @@ final class NameCardScene: @unchecked Sendable {
             glyphs[letter].map { max($0.advance * size / 1000, $0.label) } ?? 0
         }
         func lineWidth(_ line: [String], _ size: CGFloat) -> CGFloat {
-            line.reduce(0) { $0 + column($1, size) } + size * 0.05 * CGFloat(max(0, line.count - 1))
+            var total = size * 0.05 * CGFloat(max(0, line.count - 1))
+            for letter in line { total += column(letter, size) }
+            return total
         }
         var size: CGFloat = lines.count > 1 ? 300 : 430
         while size > 60, (lines.map { lineWidth($0, size) }.max() ?? 0) > widest { size -= 4 }
@@ -106,15 +108,7 @@ final class NameCardScene: @unchecked Sendable {
                 let origin = CGPoint(x: x + (width - glyph.advance * size / 1000) / 2, y: y)
                 // Font units have y pointing up; the card has y pointing down.
                 var place = CGAffineTransform(translationX: origin.x, y: origin.y).scaledBy(x: size / 1000, y: -size / 1000)
-                let strokes = (LetterStrokes.all[letter] ?? []).map { flat in
-                    stride(from: 0, to: flat.count - 2, by: 3).map { at in
-                        Point(
-                            x: origin.x + CGFloat(flat[at]) * size / 1000,
-                            y: origin.y - CGFloat(flat[at + 1]) * size / 1000,
-                            r: CGFloat(flat[at + 2]) * size / 1000
-                        )
-                    }
-                }
+                let strokes = (LetterStrokes.all[letter] ?? []).map { Self.points($0, origin: origin, scale: size / 1000) }
                 cells.append(Cell(
                     outline: glyph.path.copy(using: &place) ?? glyph.path,
                     strokes: strokes,
@@ -129,6 +123,17 @@ final class NameCardScene: @unchecked Sendable {
             }
         }
         return cells
+    }
+
+    private static func points(_ flat: [Int], origin: CGPoint, scale: CGFloat) -> [Point] {
+        var points: [Point] = []
+        var at = 0
+        while at + 2 < flat.count {
+            let x = CGFloat(flat[at]) * scale, y = CGFloat(flat[at + 1]) * scale, r = CGFloat(flat[at + 2]) * scale
+            points.append(Point(x: origin.x + x, y: origin.y - y, r: r))
+            at += 3
+        }
+        return points
     }
 
     private static func length(of stroke: [Point]) -> CGFloat {
