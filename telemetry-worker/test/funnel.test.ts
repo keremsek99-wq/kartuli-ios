@@ -13,7 +13,7 @@ const base = {
   day: "2026-12-14",
 };
 
-test("the allow-list is the nineteen funnel events", () => {
+test("the allow-list is the twenty funnel events", () => {
   assert.deepEqual(EVENT_NAMES, [
     "first_launch",
     "app_open",
@@ -34,7 +34,16 @@ test("the allow-list is the nineteen funnel events", () => {
     "purchase_error",
     "storefront_note",
     "returned",
+    "review_prompt_shown",
   ]);
+});
+
+test("a review request carries no lesson or source", () => {
+  const ask = { ...base, version: "1.1.3", name: "review_prompt_shown" };
+  const parsed = parseBatch({ events: [ask, { ...ask, lesson: 2 }, { ...ask, source: "lesson" }] });
+  assert.equal(parsed.ok, true);
+  if (!parsed.ok) return;
+  assert.deepEqual(parsed.events, [{ ...ask, lesson: 0, source: "" }]);
 });
 
 test("a return keeps only its window (1.1.2)", () => {

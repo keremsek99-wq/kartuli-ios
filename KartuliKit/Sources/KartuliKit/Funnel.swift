@@ -19,13 +19,17 @@ public struct FunnelEvent: Equatable, Sendable {
         "first_launch", "app_open", "onboarding_done", "lesson_completed", "free_limit_reached",
         "paywall_shown", "buy_tapped", "purchase_success", "purchase_failed", "purchase_cancelled",
         "restore_tapped", "restore_success", "lesson_step", "onboarding_step", "reason_picked",
-        "purchase_pending", "purchase_error", "storefront_note", "returned"
+        "purchase_pending", "purchase_error", "storefront_note", "returned",
+        "review_prompt_shown"
     ]
 
     public static let firstLaunch = FunnelEvent(name: "first_launch")
     public static let appOpen = FunnelEvent(name: "app_open")
     /// The app was opened again after the day of its first launch. The queue works out which `FunnelReturn` it is.
     public static let returned = FunnelEvent(name: "returned")
+    /// The app asked the system for its rating prompt. iOS decides whether it appears and never says, so this
+    /// counts requests, every time.
+    public static let reviewPromptShown = FunnelEvent(name: "review_prompt_shown")
     public static let onboardingDone = FunnelEvent(name: "onboarding_done")
     public static let freeLimitReached = FunnelEvent(name: "free_limit_reached")
     public static let buyTapped = FunnelEvent(name: "buy_tapped")

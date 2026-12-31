@@ -76,6 +76,7 @@ Same list as `FunnelEvent.allowedNames` in `KartuliKit/Sources/KartuliKit/Funnel
 - `purchase_error` (from 1.1.2; requires `source`: `verification`, `network`, `not_allowed`, `unavailable`, `system` or `other`; no `lesson`). Sent next to `purchase_failed`, which stays the total, so a server without this event still counts every failure
 - `storefront_note` (from 1.1.2; requires `source`: `rus`; no `lesson`). The paywall showed the note for the Russia App Store, where Apple takes no new payments; queued once per install
 - `returned` (from 1.1.2; requires `source`: `d1` or `d2_7`, UTC days since the first launch; no `lesson`). Queued once per install and window, only for installs whose `first_launch` was counted by 1.1.2 or later, so divide by their `first_launch`
+- `review_prompt_shown` (after 1.1.2; no `lesson` or `source`). The app called `requestReview`; iOS decides whether the prompt appears, so this counts requests, not prompts seen or ratings
 - `restore_tapped`
 - `restore_success`
 - `lesson_step` (from 1.1.1; requires `lesson`, 1 through 3, and `source`: a step kind with its round, `meet`, `read`, `find`, `spell`, `match` or `extra` followed by 1 to 9, or `warmup`, `retry`, `ear`, `trace` or `win`)
