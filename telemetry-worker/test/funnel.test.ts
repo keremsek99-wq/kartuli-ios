@@ -13,7 +13,7 @@ const base = {
   day: "2026-12-14",
 };
 
-test("the allow-list is the nineteen funnel events", () => {
+test("the allow-list is the funnel events and nothing else", () => {
   assert.deepEqual(EVENT_NAMES, [
     "first_launch",
     "app_open",
@@ -25,6 +25,8 @@ test("the allow-list is the nineteen funnel events", () => {
     "purchase_success",
     "purchase_failed",
     "purchase_cancelled",
+    "name_card_created",
+    "name_card_shared",
     "restore_tapped",
     "restore_success",
     "lesson_step",
@@ -69,6 +71,15 @@ test("the storefront note keeps only its storefront (1.1.2)", () => {
   assert.deepEqual(parsed.events, [
     { ...base, version: "1.1.2", region: "RU", lang: "ru", name: "storefront_note", lesson: 0, source: "rus" },
   ]);
+});
+
+test("name cards carry no lesson or source, so never a name", () => {
+  const made = { ...base, version: "1.1.3", name: "name_card_created" };
+  const shared = { ...made, name: "name_card_shared" };
+  const parsed = parseBatch({ events: [made, shared, { ...made, source: "Nino" }, { ...shared, source: "video" }, { ...made, lesson: 1 }] });
+  assert.equal(parsed.ok, true);
+  if (!parsed.ok) return;
+  assert.deepEqual(parsed.events, [{ ...made, lesson: 0, source: "" }, { ...shared, lesson: 0, source: "" }]);
 });
 
 test("purchase outcomes: pending has nothing extra, an error keeps only its kind", () => {

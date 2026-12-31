@@ -2390,5 +2390,125 @@
   "%lld frases: restaurante, taxi, puesto de fruta, tienda de ropa y conocer a alguien",
   "%lld Sätze: Restaurant, Taxi, Obststand, Bekleidungsgeschäft und Kennenlernen",
   "Репліки: %lld — ресторан, таксі, фруктовий прилавок, магазин одягу та знайомство"
+ ],
+ "Your name in Georgian": [
+  "Adın Gürcüce",
+  "Твоё имя по-грузински",
+  "Il tuo nome in georgiano",
+  "Tu nombre en georgiano",
+  "Dein Name auf Georgisch",
+  "Твоє ім'я грузинською"
+ ],
+ "Make a video to share": [
+  "Paylaşmak için video yap",
+  "Сделай видео и поделись",
+  "Crea un video da condividere",
+  "Haz un video para compartir",
+  "Video zum Teilen erstellen",
+  "Зроби відео й поділися"
+ ],
+ "Edit the name": [
+  "Adı düzenle",
+  "Изменить имя",
+  "Modifica il nome",
+  "Editar el nombre",
+  "Name ändern",
+  "Змінити ім'я"
+ ],
+ "Write my name": [
+  "Adımı yaz",
+  "Написать моё имя",
+  "Scrivi il mio nome",
+  "Escribe mi nombre",
+  "Meinen Namen schreiben",
+  "Написати моє ім'я"
+ ],
+ "How does “%@” sound in your name?": [
+  "Adında “%@” nasıl okunuyor?",
+  "Как звучит «%@» в твоём имени?",
+  "Come suona “%@” nel tuo nome?",
+  "¿Cómo suena “%@” en tu nombre?",
+  "Wie klingt „%@“ in deinem Namen?",
+  "Як звучить «%@» у твоєму імені?"
+ ],
+ "silent": [
+  "okunmuyor",
+  "не читается",
+  "muta",
+  "muda",
+  "stumm",
+  "не читається"
+ ],
+ "Tap a letter to switch it to one that sounds alike.": [
+  "Bir harfe dokun, benzer sesli başka bir harfe geç.",
+  "Нажми на букву, чтобы сменить её на похожую по звуку.",
+  "Tocca una lettera per passare a una dal suono simile.",
+  "Toca una letra para cambiarla por otra de sonido parecido.",
+  "Tippe auf einen Buchstaben, um einen ähnlich klingenden zu wählen.",
+  "Торкнися літери, щоб змінити її на схожу за звуком."
+ ],
+ "Preparing the video…": [
+  "Video hazırlanıyor…",
+  "Готовим видео…",
+  "Preparazione del video…",
+  "Preparando el video…",
+  "Video wird erstellt …",
+  "Готуємо відео…"
+ ],
+ "Share video": [
+  "Videoyu paylaş",
+  "Поделиться видео",
+  "Condividi il video",
+  "Compartir el video",
+  "Video teilen",
+  "Поділитися відео"
+ ],
+ "Share image": [
+  "Görseli paylaş",
+  "Поделиться картинкой",
+  "Condividi l'immagine",
+  "Compartir la imagen",
+  "Bild teilen",
+  "Поділитися зображенням"
+ ],
+ "The video could not be made. Try again.": [
+  "Video oluşturulamadı. Tekrar dene.",
+  "Не удалось создать видео. Попробуй ещё раз.",
+  "Impossibile creare il video. Riprova.",
+  "No se pudo crear el video. Inténtalo de nuevo.",
+  "Das Video konnte nicht erstellt werden. Versuch es noch einmal.",
+  "Не вдалося створити відео. Спробуй ще раз."
+ ],
+ "What does your name look like?": [
+  "Senin adın nasıl görünür?",
+  "А как выглядит твоё имя?",
+  "E il tuo nome, com'è?",
+  "¿Y cómo se ve tu nombre?",
+  "Und wie sieht dein Name aus?",
+  "А який вигляд має твоє ім'я?"
+ ],
+ "Kvi — learn Georgian": [
+  "Kvi — Gürcüce öğren",
+  "Kvi — учи грузинский",
+  "Kvi — impara il georgiano",
+  "Kvi — aprende georgiano",
+  "Kvi — Georgisch lernen",
+  "Kvi — вчи грузинську"
+ ],
+ "Kvi: Learn Georgian Alphabet": [
+  "Kvi: Gürcüce ve Gürcü Alfabesi",
+  "Kvi: Грузинский язык и алфавит",
+  "Kvi: Georgiano e alfabeto",
+  "Kvi: Georgiano y su alfabeto",
+  "Kvi: Georgisch & Alphabet",
+  "Kvi: Грузинська мова, алфавіт"
+ ],
+ "Save the card with your name in Georgian to your photos.": [
+  "Adının Gürcüce yazılı olduğu kartı fotoğraflarına kaydet.",
+  "Сохранить карточку с твоим именем по-грузински в фото.",
+  "Salva nelle foto la scheda con il tuo nome in georgiano.",
+  "Guarda en tus fotos la tarjeta con tu nombre en georgiano.",
+  "Die Karte mit deinem Namen auf Georgisch in deinen Fotos sichern.",
+  "Зберегти картку з твоїм ім'ям грузинською у фото."
  ]
 }

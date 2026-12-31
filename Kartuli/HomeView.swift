@@ -11,6 +11,7 @@ struct HomeView: View {
     @State private var showLetters = false
     @State private var showPaywall = false
     @State private var showSayIt = false
+    @State private var showNameCard = false
     @State private var paywallSource = FunnelSource.lesson
     @State private var lockedTap: Int?
     @State private var showFinishedSigns = false
@@ -62,6 +63,8 @@ struct HomeView: View {
                             } else {
                                 harvest(owned: owned.count)
                             }
+                            nameCardRow
+                                .id("namerow")
                             if model.remindersAllowed == nil && !model.saved.jars.isEmpty {
                                 reminderCard
                             }
@@ -74,10 +77,10 @@ struct HomeView: View {
                     }
                     #if DEBUG
                     .onAppear {
-                        guard AppModel.demoScreen == "conversations" else { return }
+                        guard let screen = AppModel.demoScreen, ["conversations", "namerow"].contains(screen) else { return }
                         Task {
                             try? await Task.sleep(for: .milliseconds(300))
-                            proxy.scrollTo("conversations", anchor: .bottom)
+                            proxy.scrollTo(screen, anchor: .bottom)
                         }
                     }
                     #endif
@@ -102,6 +105,7 @@ struct HomeView: View {
             case "table": showTable = true
             case "letters": showLetters = true
             case "sayit": showSayIt = true
+            case "namecard", "namecardedit", "namecardexport": showNameCard = true
             default: break
             }
             model.demoSheet = nil
@@ -128,6 +132,10 @@ struct HomeView: View {
         }
         .sheet(isPresented: $showSayIt) {
             SayItView()
+                .environmentObject(model)
+        }
+        .sheet(isPresented: $showNameCard) {
+            NameCardView()
                 .environmentObject(model)
         }
     }
@@ -503,6 +511,41 @@ struct HomeView: View {
             .overlay(RoundedRectangle(cornerRadius: 18, style: .continuous).strokeBorder(ready > 0 ? Palette.amber : Color.clear, lineWidth: 2.5))
         }
         .buttonStyle(.plain)
+    }
+
+    /// A card or video of any name in Georgian letters, to share. Free for everyone.
+    private var nameCardRow: some View {
+        Button {
+            Haptic.tap()
+            showNameCard = true
+        } label: {
+            HStack(spacing: 12) {
+                Text(verbatim: model.nameGlyphs.first ?? "ქ")
+                    .font(Typo.georgian(24))
+                    .foregroundStyle(Palette.night)
+                    .frame(width: 44, height: 44)
+                    .background(RoundedRectangle(cornerRadius: 14, style: .continuous).fill(Palette.amber))
+                VStack(alignment: .leading, spacing: 1) {
+                    Text("Your name in Georgian")
+                        .font(Typo.display(16))
+                        .foregroundStyle(Palette.text)
+                    Text("Make a video to share")
+                        .font(Typo.label(13))
+                        .foregroundStyle(Palette.muted)
+                }
+                .multilineTextAlignment(.leading)
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right")
+                    .font(.system(size: 15, weight: .bold))
+                    .foregroundStyle(Palette.amber)
+            }
+            .padding(.horizontal, 14)
+            .frame(minHeight: 68)
+            .background(RoundedRectangle(cornerRadius: 22, style: .continuous).fill(Palette.cellar))
+        }
+        .buttonStyle(.plain)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
     }
 
     /// Words to say on the first day, heard before they can be read. Free, and gone once every one is readable.

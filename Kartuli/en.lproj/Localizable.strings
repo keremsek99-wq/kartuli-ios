@@ -78,6 +78,7 @@
 "Drawing area for the letter %@" = "Drawing area for the letter %@";
 "Driver" = "Driver";
 "Each lesson's words rest here, then come back for a review: after a day, then two, then four. Words you remember three times go to your table, and are tasted once more after 10 days and after a month." = "Each lesson's words rest here, then come back for a review: after a day, then two, then four. Words you remember three times go to your table, and are tasted once more after 10 days and after a month.";
+"Edit the name" = "Edit the name";
 "Erase every letter, word and qvevri?" = "Erase every letter, word and qvevri?";
 "Erase everything" = "Erase everything";
 "Erase progress and start over" = "Erase progress and start over";
@@ -116,6 +117,7 @@
 "Hide finished" = "Hide finished";
 "Hide meanings" = "Hide meanings";
 "How can I help you?" = "How can I help you?";
+"How does “%@” sound in your name?" = "How does “%@” sound in your name?";
 "How many of you are there?" = "How many of you are there?";
 "How much are these apples?" = "How much are these apples?";
 "How much is it?" = "How much is it?";
@@ -163,6 +165,8 @@
 "Kartuli Full · opens after lesson %lld" = "Kartuli Full · opens after lesson %lld";
 "Keep going" = "Keep going";
 "Keep my progress" = "Keep my progress";
+"Kvi — learn Georgian" = "Kvi — learn Georgian";
+"Kvi: Learn Georgian Alphabet" = "Kvi: Learn Georgian Alphabet";
 "LESSON %lld · DONE" = "LESSON %lld · DONE";
 "LETTERS HARVESTED" = "LETTERS HARVESTED";
 "Left or right?" = "Left or right?";
@@ -183,6 +187,7 @@
 "Letters 11 to 33 come with Kartuli Full." = "Letters 11 to 33 come with Kartuli Full.";
 "Lines: %lld" = "Lines: %lld";
 "Listen, then pick the meaning" = "Listen, then pick the meaning";
+"Make a video to share" = "Make a video to share";
 "Marani" = "Marani";
 "Market street" = "Market street";
 "Marks the remaining lessons as done and seals their qvevri, so later screens can be tested." = "Marks the remaining lessons as done and seals their qvevri, so later screens can be tested.";
@@ -243,6 +248,7 @@
 "Play the sound again" = "Play the sound again";
 "Plays the Georgian word" = "Plays the Georgian word";
 "Plot twist: %@ is %@" = "Plot twist: %@ is %@";
+"Preparing the video…" = "Preparing the video…";
 "Profile" = "Profile";
 "Purchase restored" = "Purchase restored";
 "Questions" = "Questions";
@@ -268,6 +274,7 @@
 "Restore a purchase" = "Restore a purchase";
 "Reviews ready: %lld" = "Reviews ready: %lld";
 "Roots" = "Roots";
+"Save the card with your name in Georgian to your photos." = "Save the card with your name in Georgian to your photos.";
 "Say it in Georgian" = "Say it in Georgian";
 "Say it today" = "Say it today";
 "Say it today: ten words to use before you can read them" = "Say it today: ten words to use before you can read them";
@@ -285,6 +292,8 @@
 "Shall I open the window?" = "Shall I open the window?";
 "Shall I put it in a bag for you?" = "Shall I put it in a bag for you?";
 "Shall I wait by the park?" = "Shall I wait by the park?";
+"Share image" = "Share image";
+"Share video" = "Share video";
 "Shop assistant" = "Shop assistant";
 "Shopping" = "Shopping";
 "Show finished (%lld)" = "Show finished (%lld)";
@@ -310,6 +319,7 @@
 "Sweet. How much shall I weigh for you?" = "Sweet. How much shall I weigh for you?";
 "TESTING" = "TESTING";
 "Take a guess" = "Take a guess";
+"Tap a letter to switch it to one that sounds alike." = "Tap a letter to switch it to one that sounds alike.";
 "Tap a line to hear it and see what it means" = "Tap a line to hear it and see what it means";
 "Tap each letter to hear it" = "Tap each letter to hear it";
 "Tap every" = "Tap every";
@@ -335,6 +345,7 @@
 "The script" = "The script";
 "The sleeves are too short." = "The sleeves are too short.";
 "The store cannot be reached right now." = "The store cannot be reached right now.";
+"The video could not be made. Try again." = "The video could not be made. Try again.";
 "The word was %@." = "The word was %@.";
 "Then let's take another road." = "Then let's take another road.";
 "There are two of us." = "There are two of us.";
@@ -385,6 +396,7 @@
 "What brings you to Georgian?" = "What brings you to Georgian?";
 "What did you hear?" = "What did you hear?";
 "What does the sign say?" = "What does the sign say?";
+"What does your name look like?" = "What does your name look like?";
 "What is this?" = "What is this?";
 "What is your name?" = "What is your name?";
 "What size do you wear?" = "What size do you wear?";
@@ -426,6 +438,7 @@
 "Would you like a receipt?" = "Would you like a receipt?";
 "Would you like anything else?" = "Would you like anything else?";
 "Would you like dessert?" = "Would you like dessert?";
+"Write my name" = "Write my name";
 "YOUR NAME, %@" = "YOUR NAME, %@";
 "Yes, I do" = "Yes, I do";
 "Yes, I have one suitcase." = "Yes, I have one suitcase.";
@@ -454,6 +467,7 @@
 "Your first Georgian word" = "Your first Georgian word";
 "Your first walnut is on the string" = "Your first walnut is on the string";
 "Your letters make sentences now" = "Your letters make sentences now";
+"Your name in Georgian" = "Your name in Georgian";
 "Your name in Georgian letters" = "Your name in Georgian letters";
 "Your plan" = "Your plan";
 "Your seat: %@" = "Your seat: %@";
@@ -599,6 +613,7 @@
 "sharp t, no puff of air" = "sharp t, no puff of air";
 "sharp ts, no puff of air" = "sharp ts, no puff of air";
 "shop" = "shop";
+"silent" = "silent";
 "sister" = "sister";
 "six" = "six";
 "sky" = "sky";

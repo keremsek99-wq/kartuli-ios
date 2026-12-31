@@ -18,6 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LANGS = ["tr", "ru", "it", "es", "de", "uk"]
 INFO = {
     "NSMicrophoneUsageDescription": "Record yourself saying a word so you can hear it next to the Georgian voice. The take stays on this device and is erased when you close the qvevri.",
+    "NSPhotoLibraryAddUsageDescription": "Save the card with your name in Georgian to your photos.",
 }
 # English strings that are the same in every language (Georgian script, numbers, punctuation).
 SAME = re.compile(r"^[\s\d%@ld/·,:.…\u10d0-\u10ff'\"]*$")

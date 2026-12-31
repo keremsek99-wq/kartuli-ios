@@ -18,6 +18,7 @@ public struct FunnelEvent: Equatable, Sendable {
     public static let allowedNames: Set<String> = [
         "first_launch", "app_open", "onboarding_done", "lesson_completed", "free_limit_reached",
         "paywall_shown", "buy_tapped", "purchase_success", "purchase_failed", "purchase_cancelled",
+        "name_card_created", "name_card_shared",
         "restore_tapped", "restore_success", "lesson_step", "onboarding_step", "reason_picked",
         "purchase_pending", "purchase_error", "storefront_note", "returned"
     ]
@@ -34,6 +35,10 @@ public struct FunnelEvent: Equatable, Sendable {
     /// The App Store put the purchase on hold (Ask to Buy, a bank check). Not a failure: it may still go through.
     public static let purchasePending = FunnelEvent(name: "purchase_pending")
     public static let purchaseCancelled = FunnelEvent(name: "purchase_cancelled")
+    /// "Your name in Georgian": a card was made, and the share sheet reported that one was sent or saved. Every time;
+    /// never the name.
+    public static let nameCardCreated = FunnelEvent(name: "name_card_created")
+    public static let nameCardShared = FunnelEvent(name: "name_card_shared")
     public static let restoreTapped = FunnelEvent(name: "restore_tapped")
     public static let restoreSuccess = FunnelEvent(name: "restore_success")
 
