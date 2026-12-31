@@ -113,6 +113,7 @@ struct HomeView: View {
             try? await Task.sleep(for: .seconds(1))
             model.reviewDue = false
             requestReview()
+            Telemetry.record(.reviewPromptShown)
         }
         .sheet(isPresented: $showOptions) {
             ProfileView()

@@ -19,6 +19,7 @@ export const EVENT_NAMES = [
   "purchase_error",
   "storefront_note",
   "returned",
+  "review_prompt_shown",
 ] as const;
 
 export const SOURCES = ["lesson", "phrase", "sign", "profile", "plan", "say", "limit"] as const;
