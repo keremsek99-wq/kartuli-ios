@@ -78,6 +78,7 @@
 "Drawing area for the letter %@" = "Zeichenfläche für den Buchstaben %@";
 "Driver" = "Fahrerin";
 "Each lesson's words rest here, then come back for a review: after a day, then two, then four. Words you remember three times go to your table, and are tasted once more after 10 days and after a month." = "Die Wörter jeder Lektion ruhen hier und kommen zur Wiederholung zurück: nach einem Tag, dann nach zwei, dann nach vier. Wörter, die du dreimal weißt, kommen auf deine Tafel und werden nach 10 Tagen und nach einem Monat noch einmal gekostet.";
+"Edit the name" = "Name ändern";
 "Erase every letter, word and qvevri?" = "Alle Buchstaben, Wörter und Krüge löschen?";
 "Erase everything" = "Alles löschen";
 "Erase progress and start over" = "Fortschritt löschen und neu beginnen";
@@ -116,6 +117,7 @@
 "Hide finished" = "Fertige ausblenden";
 "Hide meanings" = "Bedeutungen ausblenden";
 "How can I help you?" = "Wie kann ich Ihnen helfen?";
+"How does “%@” sound in your name?" = "Wie klingt „%@“ in deinem Namen?";
 "How many of you are there?" = "Wie viele Personen sind Sie?";
 "How much are these apples?" = "Was kosten diese Äpfel?";
 "How much is it?" = "Was kostet das?";
@@ -163,6 +165,8 @@
 "Kartuli Full · opens after lesson %lld" = "Kartuli Full · öffnet nach Lektion %lld";
 "Keep going" = "Weitermachen";
 "Keep my progress" = "Fortschritt behalten";
+"Kvi — learn Georgian" = "Kvi — Georgisch lernen";
+"Kvi: Learn Georgian Alphabet" = "Kvi: Georgisch & Alphabet";
 "LESSON %lld · DONE" = "LEKTION %lld · GESCHAFFT";
 "LETTERS HARVESTED" = "GEERNTETE BUCHSTABEN";
 "Left or right?" = "Links oder rechts?";
@@ -183,6 +187,7 @@
 "Letters 11 to 33 come with Kartuli Full." = "Die Buchstaben 11 bis 33 gibt es mit Kartuli Full.";
 "Lines: %lld" = "Sätze: %lld";
 "Listen, then pick the meaning" = "Hör zu und wähle die Bedeutung";
+"Make a video to share" = "Video zum Teilen erstellen";
 "Marani" = "Marani";
 "Market street" = "Marktstraße";
 "Marks the remaining lessons as done and seals their qvevri, so later screens can be tested." = "Markiert die übrigen Lektionen als erledigt und versiegelt ihre Krüge, damit spätere Seiten getestet werden können.";
@@ -243,6 +248,7 @@
 "Play the sound again" = "Laut noch einmal abspielen";
 "Plays the Georgian word" = "Spielt das georgische Wort ab";
 "Plot twist: %@ is %@" = "Überraschung: %@ heißt „%@“";
+"Preparing the video…" = "Video wird erstellt …";
 "Profile" = "Profil";
 "Purchase restored" = "Kauf wiederhergestellt";
 "Questions" = "Fragen";
@@ -268,6 +274,7 @@
 "Restore a purchase" = "Kauf wiederherstellen";
 "Reviews ready: %lld" = "Wiederholungen bereit: %lld";
 "Roots" = "Wurzeln";
+"Save the card with your name in Georgian to your photos." = "Die Karte mit deinem Namen auf Georgisch in deinen Fotos sichern.";
 "Say it in Georgian" = "Sag es auf Georgisch";
 "Say it today" = "Heute schon sagen";
 "Say it today: ten words to use before you can read them" = "Heute schon sagen: zehn Wörter, die du nutzen kannst, bevor du sie lesen kannst";
@@ -285,6 +292,8 @@
 "Shall I open the window?" = "Soll ich das Fenster öffnen?";
 "Shall I put it in a bag for you?" = "Soll ich sie Ihnen in eine Tüte tun?";
 "Shall I wait by the park?" = "Soll ich am Park warten?";
+"Share image" = "Bild teilen";
+"Share video" = "Video teilen";
 "Shop assistant" = "Verkäuferin";
 "Shopping" = "Einkaufen";
 "Show finished (%lld)" = "Fertige zeigen (%lld)";
@@ -310,6 +319,7 @@
 "Sweet. How much shall I weigh for you?" = "Süß. Wie viel darf ich Ihnen abwiegen?";
 "TESTING" = "TESTS";
 "Take a guess" = "Rate mal";
+"Tap a letter to switch it to one that sounds alike." = "Tippe auf einen Buchstaben, um einen ähnlich klingenden zu wählen.";
 "Tap a line to hear it and see what it means" = "Tippe auf einen Satz, um ihn zu hören und die Bedeutung zu sehen";
 "Tap each letter to hear it" = "Tippe auf jeden Buchstaben, um ihn zu hören";
 "Tap every" = "Tippe auf jedes";
@@ -335,6 +345,7 @@
 "The script" = "Die Schrift";
 "The sleeves are too short." = "Die Ärmel sind zu kurz.";
 "The store cannot be reached right now." = "Der Store ist gerade nicht erreichbar.";
+"The video could not be made. Try again." = "Das Video konnte nicht erstellt werden. Versuch es noch einmal.";
 "The word was %@." = "Das Wort war %@.";
 "Then let's take another road." = "Dann nehmen wir eine andere Strecke.";
 "There are two of us." = "Wir sind zu zweit.";
@@ -385,6 +396,7 @@
 "What brings you to Georgian?" = "Was bringt dich zum Georgischen?";
 "What did you hear?" = "Was hast du gehört?";
 "What does the sign say?" = "Was steht auf dem Schild?";
+"What does your name look like?" = "Und wie sieht dein Name aus?";
 "What is this?" = "Was ist das?";
 "What is your name?" = "Wie heißt du?";
 "What size do you wear?" = "Welche Größe tragen Sie?";
@@ -426,6 +438,7 @@
 "Would you like a receipt?" = "Möchten Sie eine Quittung?";
 "Would you like anything else?" = "Möchten Sie noch etwas?";
 "Would you like dessert?" = "Möchten Sie ein Dessert?";
+"Write my name" = "Meinen Namen schreiben";
 "YOUR NAME, %@" = "DEIN NAME, %@";
 "Yes, I do" = "Ja, gern";
 "Yes, I have one suitcase." = "Ja, ich habe einen Koffer.";
@@ -454,6 +467,7 @@
 "Your first Georgian word" = "Dein erstes georgisches Wort";
 "Your first walnut is on the string" = "Deine erste Walnuss hängt an der Schnur";
 "Your letters make sentences now" = "Deine Buchstaben bilden jetzt Sätze";
+"Your name in Georgian" = "Dein Name auf Georgisch";
 "Your name in Georgian letters" = "Dein Name in georgischen Buchstaben";
 "Your plan" = "Dein Plan";
 "Your seat: %@" = "Dein Platz: %@";
@@ -599,6 +613,7 @@
 "sharp t, no puff of air" = "scharfes t, ohne Hauch";
 "sharp ts, no puff of air" = "scharfes z, ohne Hauch";
 "shop" = "Laden";
+"silent" = "stumm";
 "sister" = "Schwester";
 "six" = "sechs";
 "sky" = "Himmel";

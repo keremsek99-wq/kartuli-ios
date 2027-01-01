@@ -60,4 +60,27 @@ done
 for PAIR in ru:ru_RU de:de_DE; do
   shoot paywall-rus "${PAIR%%:*}" "${PAIR##*:}" -demoScreen paywall -demoLessons 3 -demoStorefront RUS
 done
+# "Your name in Georgian": the row on Home, the question a C asks, the finished card, and the exported files themselves.
+for PAIR in en:en_US de:de_DE tr:tr_TR; do
+  shoot namerow "${PAIR%%:*}" "${PAIR##*:}" -demoScreen namerow -demoLessons 1
+  shoot namecardedit "${PAIR%%:*}" "${PAIR##*:}" -demoScreen namecardedit -demoLessons 1 -demoName Cem
+done
+export_card() {
+  local file="$1" name="$2" lang="$3" locale="$4" docs
+  docs="$(xcrun simctl get_app_container "$UDID" "$BUNDLE" data)/Documents"
+  rm -f "$docs"/kvi-name-card.*
+  xcrun simctl terminate "$UDID" "$BUNDLE" 2>/dev/null || true
+  xcrun simctl launch "$UDID" "$BUNDLE" -AppleLanguages "($lang)" -AppleLocale "$locale" \
+    -demoScreen namecardexport -demoLessons 1 -demoName "$name" >/dev/null
+  for _ in $(seq 1 60); do [ -f "$docs/kvi-name-card.mp4" ] && break; sleep 2; done
+  sleep 6
+  xcrun simctl io "$UDID" screenshot "$OUT/${lang}-namecard-${file}.png" >/dev/null
+  cp "$docs/kvi-name-card.mp4" "$OUT/namecard-${file}.mp4"
+  cp "$docs/kvi-name-card.png" "$OUT/namecard-${file}-still.png"
+  echo "name card $file"
+}
+export_card kerem Kerem tr tr_TR
+export_card alexander Alexander en en_US
+export_card annamaria "Anna Maria" de de_DE
+export_card jo Jo ru ru_RU
 xcrun simctl shutdown "$UDID" || true

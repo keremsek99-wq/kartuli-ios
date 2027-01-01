@@ -8,6 +8,7 @@ final class FunnelTests: XCTestCase {
             [
                 "first_launch", "app_open", "onboarding_done", "lesson_completed", "free_limit_reached",
                 "paywall_shown", "buy_tapped", "purchase_success", "purchase_failed", "purchase_cancelled",
+                "name_card_created", "name_card_shared",
                 "restore_tapped", "restore_success", "lesson_step", "onboarding_step", "reason_picked",
                 "purchase_pending", "purchase_error", "storefront_note", "returned"
             ]
@@ -91,6 +92,17 @@ final class FunnelTests: XCTestCase {
         XCTAssertEqual(harness.store.memory.pending.map(\.source), ["rus"])
         XCTAssertEqual(harness.store.memory.pending.map(\.lesson), [nil])
         XCTAssertEqual(harness.store.memory.storefrontNotes, ["rus"])
+    }
+
+    func testNameCardsAreCountedEveryTimeAndCarryNothingElse() async {
+        let harness = Harness()
+        harness.transport.result = .retry
+        await harness.log.record(.nameCardCreated)
+        await harness.log.record(.nameCardCreated)
+        await harness.log.record(FunnelEvent(name: "name_card_shared", lesson: 1, source: "Nino"))
+        XCTAssertEqual(harness.store.memory.pending.map(\.name), ["name_card_created", "name_card_created", "name_card_shared"])
+        XCTAssertEqual(harness.store.memory.pending.map(\.lesson), [nil, nil, nil])
+        XCTAssertEqual(harness.store.memory.pending.map(\.source), [nil, nil, nil])
     }
 
     func testOnboardingScreensAreOncePerInstallAndTheReasonOnce() async {

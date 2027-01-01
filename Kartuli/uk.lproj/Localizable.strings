@@ -78,6 +78,7 @@
 "Drawing area for the letter %@" = "Поле для літери %@";
 "Driver" = "Водійка";
 "Each lesson's words rest here, then come back for a review: after a day, then two, then four. Words you remember three times go to your table, and are tasted once more after 10 days and after a month." = "Слова кожного уроку настоюються тут і повертаються на повторення: через день, потім через два, потім через чотири. Слова, які ти пригадаєш тричі, переходять на твій стіл, а через 10 днів і через місяць їх куштують ще раз.";
+"Edit the name" = "Змінити ім'я";
 "Erase every letter, word and qvevri?" = "Стерти всі літери, слова й глечики?";
 "Erase everything" = "Стерти все";
 "Erase progress and start over" = "Стерти прогрес і почати знову";
@@ -116,6 +117,7 @@
 "Hide finished" = "Сховати пройдені";
 "Hide meanings" = "Сховати переклад";
 "How can I help you?" = "Чим можу допомогти?";
+"How does “%@” sound in your name?" = "Як звучить «%@» у твоєму імені?";
 "How many of you are there?" = "Скільки вас?";
 "How much are these apples?" = "Скільки коштують ці яблука?";
 "How much is it?" = "Скільки коштує?";
@@ -163,6 +165,8 @@
 "Kartuli Full · opens after lesson %lld" = "Kartuli Full · відкриється після уроку %lld";
 "Keep going" = "Продовжити";
 "Keep my progress" = "Зберегти прогрес";
+"Kvi — learn Georgian" = "Kvi — вчи грузинську";
+"Kvi: Learn Georgian Alphabet" = "Kvi: Грузинська мова, алфавіт";
 "LESSON %lld · DONE" = "УРОК %lld · ГОТОВО";
 "LETTERS HARVESTED" = "ЗІБРАНІ ЛІТЕРИ";
 "Left or right?" = "Ліворуч чи праворуч?";
@@ -183,6 +187,7 @@
 "Letters 11 to 33 come with Kartuli Full." = "Літери з 11-ї по 33-тю відкриваються в Kartuli Full.";
 "Lines: %lld" = "Реплік: %lld";
 "Listen, then pick the meaning" = "Послухай і вибери значення";
+"Make a video to share" = "Зроби відео й поділися";
 "Marani" = "Марані";
 "Market street" = "Ринкова вулиця";
 "Marks the remaining lessons as done and seals their qvevri, so later screens can be tested." = "Позначає решту уроків пройденими й запечатує їхні глечики, щоб перевірити наступні екрани.";
@@ -243,6 +248,7 @@
 "Play the sound again" = "Повторити звук";
 "Plays the Georgian word" = "Відтворює грузинське слово";
 "Plot twist: %@ is %@" = "Несподівано: %@ — це «%@»";
+"Preparing the video…" = "Готуємо відео…";
 "Profile" = "Профіль";
 "Purchase restored" = "Покупку відновлено";
 "Questions" = "Запитання";
@@ -268,6 +274,7 @@
 "Restore a purchase" = "Відновити покупку";
 "Reviews ready: %lld" = "Готово до повторення: %lld";
 "Roots" = "Коріння";
+"Save the card with your name in Georgian to your photos." = "Зберегти картку з твоїм ім'ям грузинською у фото.";
 "Say it in Georgian" = "Скажи грузинською";
 "Say it today" = "Скажи вже сьогодні";
 "Say it today: ten words to use before you can read them" = "Скажи вже сьогодні: десять слів, якими можна користуватися ще до того, як навчишся їх читати";
@@ -285,6 +292,8 @@
 "Shall I open the window?" = "Відчинити вікно?";
 "Shall I put it in a bag for you?" = "Покласти вам у пакет?";
 "Shall I wait by the park?" = "Почекати тебе біля парку?";
+"Share image" = "Поділитися зображенням";
+"Share video" = "Поділитися відео";
 "Shop assistant" = "Консультантка";
 "Shopping" = "Покупки";
 "Show finished (%lld)" = "Показати пройдені (%lld)";
@@ -310,6 +319,7 @@
 "Sweet. How much shall I weigh for you?" = "Солодкі. Скільки вам зважити?";
 "TESTING" = "ТЕСТУВАННЯ";
 "Take a guess" = "Спробуй вгадати";
+"Tap a letter to switch it to one that sounds alike." = "Торкнися літери, щоб змінити її на схожу за звуком.";
 "Tap a line to hear it and see what it means" = "Торкнись репліки, щоб почути її й побачити переклад";
 "Tap each letter to hear it" = "Натисни на кожну літеру, щоб почути її";
 "Tap every" = "Знайди всі";
@@ -335,6 +345,7 @@
 "The script" = "Писемність";
 "The sleeves are too short." = "Рукава надто короткі.";
 "The store cannot be reached right now." = "Магазин зараз недоступний.";
+"The video could not be made. Try again." = "Не вдалося створити відео. Спробуй ще раз.";
 "The word was %@." = "Потрібне слово: %@.";
 "Then let's take another road." = "Тоді поїдьмо іншою дорогою.";
 "There are two of us." = "Нас двоє.";
@@ -385,6 +396,7 @@
 "What brings you to Georgian?" = "Що привело тебе до грузинської?";
 "What did you hear?" = "Що прозвучало?";
 "What does the sign say?" = "Що написано на вивісці?";
+"What does your name look like?" = "А який вигляд має твоє ім'я?";
 "What is this?" = "Що це?";
 "What is your name?" = "Як тебе звати?";
 "What size do you wear?" = "Який у вас розмір?";
@@ -426,6 +438,7 @@
 "Would you like a receipt?" = "Чек потрібен?";
 "Would you like anything else?" = "Бажаєте ще щось?";
 "Would you like dessert?" = "Бажаєте десерт?";
+"Write my name" = "Написати моє ім'я";
 "YOUR NAME, %@" = "ТВОЄ ІМ'Я, %@";
 "Yes, I do" = "Так, хочу";
 "Yes, I have one suitcase." = "Так, у мене одна валіза.";
@@ -454,6 +467,7 @@
 "Your first Georgian word" = "Твоє перше грузинське слово";
 "Your first walnut is on the string" = "Перший горіх уже на нитці";
 "Your letters make sentences now" = "З твоїх літер уже складаються фрази";
+"Your name in Georgian" = "Твоє ім'я грузинською";
 "Your name in Georgian letters" = "Твоє ім'я грузинськими літерами";
 "Your plan" = "Твій план";
 "Your seat: %@" = "Твоє місце: %@";
@@ -599,6 +613,7 @@
 "sharp t, no puff of air" = "різке т, без придиху";
 "sharp ts, no puff of air" = "різке ц, без придиху";
 "shop" = "магазин";
+"silent" = "не читається";
 "sister" = "сестра";
 "six" = "шість";
 "sky" = "небо";

@@ -10,6 +10,8 @@ export const EVENT_NAMES = [
   "purchase_success",
   "purchase_failed",
   "purchase_cancelled",
+  "name_card_created",
+  "name_card_shared",
   "restore_tapped",
   "restore_success",
   "lesson_step",

@@ -78,6 +78,7 @@
 "Drawing area for the letter %@" = "%@ harfi için çizim alanı";
 "Driver" = "Şoför";
 "Each lesson's words rest here, then come back for a review: after a day, then two, then four. Words you remember three times go to your table, and are tasted once more after 10 days and after a month." = "Her dersin kelimeleri burada dinlenir, sonra tekrar için geri gelir: bir gün, sonra iki, sonra dört gün sonra. Üç kez hatırladığın kelimeler sofrana geçer; 10 gün ve bir ay sonra birer kez daha tadılır.";
+"Edit the name" = "Adı düzenle";
 "Erase every letter, word and qvevri?" = "Tüm harfler, kelimeler ve küpler silinsin mi?";
 "Erase everything" = "Her şeyi sil";
 "Erase progress and start over" = "İlerlemeyi sil ve baştan başla";
@@ -116,6 +117,7 @@
 "Hide finished" = "Bitenleri gizle";
 "Hide meanings" = "Anlamları gizle";
 "How can I help you?" = "Nasıl yardımcı olabilirim?";
+"How does “%@” sound in your name?" = "Adında “%@” nasıl okunuyor?";
 "How many of you are there?" = "Kaç kişisiniz?";
 "How much are these apples?" = "Bu elma ne kadar?";
 "How much is it?" = "Ne kadar?";
@@ -163,6 +165,8 @@
 "Kartuli Full · opens after lesson %lld" = "Kartuli Full · %lld. dersten sonra açılır";
 "Keep going" = "Devam et";
 "Keep my progress" = "İlerlememi koru";
+"Kvi — learn Georgian" = "Kvi — Gürcüce öğren";
+"Kvi: Learn Georgian Alphabet" = "Kvi: Gürcüce ve Gürcü Alfabesi";
 "LESSON %lld · DONE" = "DERS %lld · TAMAM";
 "LETTERS HARVESTED" = "TOPLANAN HARFLER";
 "Left or right?" = "Sol mu, sağ mı?";
@@ -183,6 +187,7 @@
 "Letters 11 to 33 come with Kartuli Full." = "11. ile 33. harfler Kartuli Full ile açılır.";
 "Lines: %lld" = "Satır: %lld";
 "Listen, then pick the meaning" = "Dinle, sonra anlamını seç";
+"Make a video to share" = "Paylaşmak için video yap";
 "Marani" = "Marani";
 "Market street" = "Çarşı sokağı";
 "Marks the remaining lessons as done and seals their qvevri, so later screens can be tested." = "Kalan dersleri bitmiş sayar ve küplerini mühürler; sonraki ekranlar test edilebilir.";
@@ -243,6 +248,7 @@
 "Play the sound again" = "Sesi tekrar çal";
 "Plays the Georgian word" = "Gürcüce kelimeyi çalar";
 "Plot twist: %@ is %@" = "Sürpriz: %@, “%@” demek";
+"Preparing the video…" = "Video hazırlanıyor…";
 "Profile" = "Profil";
 "Purchase restored" = "Satın alma geri yüklendi";
 "Questions" = "Sorular";
@@ -268,6 +274,7 @@
 "Restore a purchase" = "Satın alımı geri yükle";
 "Reviews ready: %lld" = "Hazır tekrar: %lld";
 "Roots" = "Kökler";
+"Save the card with your name in Georgian to your photos." = "Adının Gürcüce yazılı olduğu kartı fotoğraflarına kaydet.";
 "Say it in Georgian" = "Gürcüce söyle";
 "Say it today" = "Bugün söyle";
 "Say it today: ten words to use before you can read them" = "Bugün söyle: okuyabilmeden önce kullanabileceğin on kelime";
@@ -285,6 +292,8 @@
 "Shall I open the window?" = "Pencereyi açayım mı?";
 "Shall I put it in a bag for you?" = "Poşete koyayım mı?";
 "Shall I wait by the park?" = "Parkın yanında bekleyeyim mi?";
+"Share image" = "Görseli paylaş";
+"Share video" = "Videoyu paylaş";
 "Shop assistant" = "Satış görevlisi";
 "Shopping" = "Alışveriş";
 "Show finished (%lld)" = "Bitenleri göster (%lld)";
@@ -310,6 +319,7 @@
 "Sweet. How much shall I weigh for you?" = "Tatlı. Ne kadar tartayım?";
 "TESTING" = "TEST";
 "Take a guess" = "Tahmin et";
+"Tap a letter to switch it to one that sounds alike." = "Bir harfe dokun, benzer sesli başka bir harfe geç.";
 "Tap a line to hear it and see what it means" = "Bir satıra dokun: dinle ve anlamını gör";
 "Tap each letter to hear it" = "Dinlemek için her harfe dokun";
 "Tap every" = "Hepsini bul";
@@ -335,6 +345,7 @@
 "The script" = "Yazı";
 "The sleeves are too short." = "Kolları çok kısa.";
 "The store cannot be reached right now." = "Mağazaya şu anda ulaşılamıyor.";
+"The video could not be made. Try again." = "Video oluşturulamadı. Tekrar dene.";
 "The word was %@." = "Doğru kelime: %@.";
 "Then let's take another road." = "O zaman başka yoldan gidelim.";
 "There are two of us." = "İki kişiyiz.";
@@ -385,6 +396,7 @@
 "What brings you to Georgian?" = "Seni Gürcüceye ne getirdi?";
 "What did you hear?" = "Ne duydun?";
 "What does the sign say?" = "Tabelada ne yazıyor?";
+"What does your name look like?" = "Senin adın nasıl görünür?";
 "What is this?" = "Bu ne?";
 "What is your name?" = "Adın ne?";
 "What size do you wear?" = "Hangi bedeni giyiyorsunuz?";
@@ -426,6 +438,7 @@
 "Would you like a receipt?" = "Fiş ister misiniz?";
 "Would you like anything else?" = "Başka bir şey arzu eder misiniz?";
 "Would you like dessert?" = "Tatlı ister misiniz?";
+"Write my name" = "Adımı yaz";
 "YOUR NAME, %@" = "ADIN, %@";
 "Yes, I do" = "Evet, istiyorum";
 "Yes, I have one suitcase." = "Evet, bir bavulum var.";
@@ -454,6 +467,7 @@
 "Your first Georgian word" = "İlk Gürcüce kelimen";
 "Your first walnut is on the string" = "İlk cevizin ipe dizildi";
 "Your letters make sentences now" = "Harflerin artık cümle kuruyor";
+"Your name in Georgian" = "Adın Gürcüce";
 "Your name in Georgian letters" = "Gürcü harfleriyle adın";
 "Your plan" = "Planın";
 "Your seat: %@" = "Yerin: %@";
@@ -599,6 +613,7 @@
 "sharp t, no puff of air" = "sert t, nefes çıkmadan";
 "sharp ts, no puff of air" = "sert ts, nefes çıkmadan";
 "shop" = "dükkân";
+"silent" = "okunmuyor";
 "sister" = "kız kardeş";
 "six" = "altı";
 "sky" = "gökyüzü";

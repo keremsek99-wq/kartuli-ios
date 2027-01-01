@@ -170,7 +170,7 @@ final class AppModel: ObservableObject {
     /// Debug builds only: launch arguments that put the app on a given screen with sample progress, so CI can
     /// take screenshots of every screen in every language. `-demoScreen home|welcome|name|lesson|phrases|signs|
     /// paywall|cellar|profile|table|letters|widget|lessonwin|firstwin|continue|locked|januarysoon|january|januarydone|plan|sayit|
-    /// conversation|conversationquiz|conversationwin|conversations`, `-demoName Nino`, `-demoLessons 5`. Nothing here exists in a Release build.
+    /// conversation|conversationquiz|conversationwin|conversations|namecard|namecardedit|namecardexport|namerow`, `-demoName Nino`, `-demoLessons 5`. Nothing here exists in a Release build.
     private static func demoState() -> (saved: Saved, route: Route, sheet: String?)? {
         let defaults = UserDefaults.standard
         guard let screen = defaults.string(forKey: "demoScreen") else { return nil }
@@ -219,7 +219,7 @@ final class AppModel: ObservableObject {
             route = .home
             demo.testerPremium = true
             demo.doneConversations = [1]
-        case "paywall", "cellar", "profile", "table", "letters", "sayit": route = .home; sheet = screen
+        case "paywall", "cellar", "profile", "table", "letters", "sayit", "namecard", "namecardedit", "namecardexport": route = .home; sheet = screen
         default: route = .home
         }
         return (demo, route, sheet)
