@@ -58,7 +58,7 @@ Alt başlığa ve ada fiyat ya da "abonelik yok" gibi ifadeler konmadı. Apple'�
 |---|---|---|---|---|
 | 1 | Read Georgian / in one minute. | მამა = father kartı, eskisinin iki katı büyük | 1. dersin bitiş ekranı ("You just read Georgian") | "Bu yazıyı okuyabilir miyim?" sorusuna cevap. Bilgi etiketleri kaldırıldı |
 | 2 | Then follow a / conversation. | Restoran konuşmasından iki satır: Garson "რას ინებებთ? What would you like?", Sen "ხუთი ხინკალი გვინდა. We'd like five khinkali." | Konuşma ekranı (At the restaurant) | Yeni kare. "Harflerden sonrası var mı?" sorusuna cevap ve rakiplerden ayıran nokta |
-| 3 | Write your name / in Georgian. | Kvi | Adın Gürcüce kartı (1.1.3) | 2. sıradan 3.'ye indi; 01.01.2027'de eski isim ekranının yerine isim kartı geldi. Kişisel kanca |
+| 3 | Write your name / in Georgian. | Yok; telefon daha büyük | Adın Gürcüce kartı (1.1.3) | 2. sıradan 3.'ye indi; 01.01.2027'de eski isim ekranının yerine isim kartı geldi. Kişisel kanca |
 
 Setin geri kalanı:
 - 4–6 aynı sırayla devam ediyor: kelimeler geri döner, tabelalar, bugün söyle.

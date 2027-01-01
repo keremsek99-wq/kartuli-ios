@@ -84,8 +84,8 @@ def second_frame(lang):
 
 
 def third_frame(lang):
-    """The name card itself: the written name is the picture, so nothing competes with it. Kvi looks over the edge."""
-    return v4.sticker(v4.jar(250, "happy", "#F0B23E", "#B07A14", PAPER), 1030, 470, 10), 640
+    """The name card itself: the written name is the picture, so nothing competes with it and the phone is larger."""
+    return "", 560
 
 
 def frame_html(n, lang, shot, size):
@@ -95,9 +95,10 @@ def frame_html(n, lang, shot, size):
         things, top = {1: first_frame, 2: second_frame, 3: third_frame}[n](lang)
     else:
         things, top = v4.extras(old, lang)
+    larger = ";scale:1.25;transform-origin:50% 0" if n == 3 else ""
     return (f'<!doctype html><meta charset="utf-8"><style>{v4.CSS}</style><body style="background:{bg}">'
             f'<div class="cap" style="font-size:{size}px;color:{ink}">{first}<br><span style="color:{accent}">{second}</span></div>'
-            f'<div class="phone" style="top:{top}px"><img src="file://{shot}"></div>{things}</body>')
+            f'<div class="phone" style="top:{top}px{larger}"><img src="file://{shot}"></div>{things}</body>')
 
 
 def render(shots, lang):
@@ -141,8 +142,8 @@ def render(shots, lang):
     draw = ImageDraw.Draw(sheet)
     font = ImageFont.truetype(v4.LATIN, 54)
     font.set_variation_by_name("Bold")
-    draw.text((60, 36), "Live (1.0.9 to 1.1.1)", fill=(110, 110, 115), font=font)
-    draw.text((before.width + 120, 36), "Draft", fill=(110, 110, 115), font=font)
+    draw.text((60, 36), "Live (v4)", fill=(110, 110, 115), font=font)
+    draw.text((before.width + 120, 36), "v5", fill=(110, 110, 115), font=font)
     sheet.paste(before, (0, label_h))
     sheet.paste(light, (before.width + 60, label_h))
     draw.line((before.width + 30, label_h, before.width + 30, sheet.height), fill=(220, 220, 224), width=4)
