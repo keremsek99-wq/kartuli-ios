@@ -244,6 +244,8 @@ struct HomeView: View {
         switch AppModel.demoScreen {
         case "january", "januarydone": return .on
         case "januarysoon": return .coming
+        // The store set's Home frame stays undated, whatever day the screenshots are taken.
+        case "home": return nil
         default: break
         }
         #endif

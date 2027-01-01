@@ -1,14 +1,14 @@
 """Store screenshots, search-card draft (v5): the 1.0.9 system (v4) with a new first three frames, the ones App Store
-search shows. Draft only: nothing here is uploaded; release-*.json files still point to v4.
+search shows. release-1.1.3.json points en-US and en-GB here; nothing is uploaded until that release is run.
 
 What changes against v4 (reasons in AppStore/search-card-draft.md):
 1. "Read Georgian in one minute." keeps its message; the მამა card is twice as large and the three small fact pills go
    (unreadable at search size, and "7 languages" read as seven languages to learn).
 2. New: "Then follow a conversation." The restaurant conversation from the app (1.1), with two of its lines stepping
    out of the phone. It answers the question an alphabet search leaves open: does it go past the letters?
-3. "Write your name in Georgian." moves from 2nd to 3rd, unchanged.
+3. "Write your name in Georgian." moves from 2nd to 3rd and shows the name card (1.1.3), large enough to read in search.
 "One lesson, one walnut." leaves the first three and closes the set before the payment frame. Two backgrounds change
-so that no two neighbours match: the street-sign frame (sky in v4, now frame 2's colour) and the payment frame.
+so that no two neighbours match (its Home capture leaves out the January card, so the set does not date): the street-sign frame (sky in v4, now frame 2's colour) and the payment frame.
 
 Every Georgian line and translation is the app's own (Conversations.swift, lessons, CI screenshots). No ratings,
 download counts, rankings or prices appear anywhere.
@@ -36,7 +36,7 @@ INK, PAPER, AMBER, WINE, SKY = v4.INK, v4.PAPER, "#F0B23E", "#8E2741", "#62B0FF"
 FRAMES = [
     ("firstwin", AMBER, INK, WINE, None),
     ("conversation", SKY, INK, WINE, None),
-    ("name", WINE, PAPER, AMBER, 2),
+    ("namecard", WINE, PAPER, AMBER, None),
     ("cellar", "#C9A27A", INK, WINE, 4),
     ("signs", "#E8DCCB", INK, WINE, 5),
     ("sayit", "#4CC38A", INK, INK, 6),
@@ -83,16 +83,22 @@ def second_frame(lang):
             + v4.sticker(bubble(r2, g2, e2, False, "right", 76), 96, 905, 2)), 1330
 
 
+def third_frame(lang):
+    """The name card itself: the written name is the picture, so nothing competes with it and the phone is larger."""
+    return "", 560
+
+
 def frame_html(n, lang, shot, size):
     screen, bg, ink, accent, old = FRAMES[n - 1]
     first, second = HEADLINES[lang][n - 1]
     if old is None:
-        things, top = (first_frame if n == 1 else second_frame)(lang)
+        things, top = {1: first_frame, 2: second_frame, 3: third_frame}[n](lang)
     else:
         things, top = v4.extras(old, lang)
+    larger = ";scale:1.25;transform-origin:50% 0" if n == 3 else ""
     return (f'<!doctype html><meta charset="utf-8"><style>{v4.CSS}</style><body style="background:{bg}">'
             f'<div class="cap" style="font-size:{size}px;color:{ink}">{first}<br><span style="color:{accent}">{second}</span></div>'
-            f'<div class="phone" style="top:{top}px"><img src="file://{shot}"></div>{things}</body>')
+            f'<div class="phone" style="top:{top}px{larger}"><img src="file://{shot}"></div>{things}</body>')
 
 
 def render(shots, lang):
@@ -136,8 +142,8 @@ def render(shots, lang):
     draw = ImageDraw.Draw(sheet)
     font = ImageFont.truetype(v4.LATIN, 54)
     font.set_variation_by_name("Bold")
-    draw.text((60, 36), "Live (1.0.9 to 1.1.1)", fill=(110, 110, 115), font=font)
-    draw.text((before.width + 120, 36), "Draft", fill=(110, 110, 115), font=font)
+    draw.text((60, 36), "Live (v4)", fill=(110, 110, 115), font=font)
+    draw.text((before.width + 120, 36), "v5", fill=(110, 110, 115), font=font)
     sheet.paste(before, (0, label_h))
     sheet.paste(light, (before.width + 60, label_h))
     draw.line((before.width + 30, label_h, before.width + 30, sheet.height), fill=(220, 220, 224), width=4)

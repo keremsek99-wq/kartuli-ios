@@ -58,7 +58,7 @@ Alt başlığa ve ada fiyat ya da "abonelik yok" gibi ifadeler konmadı. Apple'�
 |---|---|---|---|---|
 | 1 | Read Georgian / in one minute. | მამა = father kartı, eskisinin iki katı büyük | 1. dersin bitiş ekranı ("You just read Georgian") | "Bu yazıyı okuyabilir miyim?" sorusuna cevap. Bilgi etiketleri kaldırıldı |
 | 2 | Then follow a / conversation. | Restoran konuşmasından iki satır: Garson "რას ინებებთ? What would you like?", Sen "ხუთი ხინკალი გვინდა. We'd like five khinkali." | Konuşma ekranı (At the restaurant) | Yeni kare. "Harflerden sonrası var mı?" sorusuna cevap ve rakiplerden ayıran nokta |
-| 3 | Write your name / in Georgian. | Adının harfleri (ნინო) | İsim ekranı | 2. sıradan 3.'ye indi, değişmedi. Kişisel kanca |
+| 3 | Write your name / in Georgian. | Yok; telefon daha büyük | Adın Gürcüce kartı (1.1.3) | 2. sıradan 3.'ye indi; 01.01.2027'de eski isim ekranının yerine isim kartı geldi. Kişisel kanca |
 
 Setin geri kalanı:
 - 4–6 aynı sırayla devam ediyor: kelimeler geri döner, tabelalar, bugün söyle.
@@ -109,7 +109,7 @@ Setin geri kalanı:
   - Önlem: takas dizinlenen kelime setini koruyacak şekilde kuruldu.
 - **İnceleme:** Ekran görüntüleri uygulamanın gerçek ekranlarını gösteriyor (2.3.3). Fiyat ya da koşul ilk 3 karede yok (2.3.7). Red riski düşük.
 - **Yöne güven:** "Konuşma karesi tıklamayı artırır" bir hipotez. Bu trafikte kanıtlanamaz, sadece yönü görülebilir.
-- **Tarih:** Ana ekran karesi (7.) "33 letters in January" kartını gösteriyor. Ocak'tan sonra eskir; `v4`'te de aynı. Şubat öncesi ekran yenilenmeli.
+- **Tarih:** `v5` 7. karesindeki "33 letters in January" kartı 01.01.2027'de çıkarıldı; yeni ekran tarihsiz. `v4`'te (diğer diller) kart duruyor ve Ocak'tan sonra eskir; Şubat öncesi yenilenmeli.
 
 ## Yayın için gerekenler (yapılmadı, her biri onay ister)
 
