@@ -1,0 +1,18 @@
+{
+  "version": "1.1.3",
+  "copyFrom": "1.1.2",
+  "build": "TBD",
+  "screenshotDisplayType": "APP_IPHONE_61",
+  "submit": false,
+  "localizations": {
+    "en-US": {
+      "whatsNew": "- New: your name in Georgian. Type it, watch it being written letter by letter, and share it as a video or an image.",
+      "screenshots": "v5/en"
+    },
+    "en-GB": {
+      "whatsNew": "- New: your name in Georgian. Type it, watch it being written letter by letter, and share it as a video or an image.",
+      "screenshots": "v5/en"
+    }
+  },
+  "reviewNotes": "1.1.3 adds one feature to 1.1.2:\n- \"Your name in Georgian\", a row on Home, open to everyone: type a name, choose the sound of letters Latin spelling leaves open (such as C or J), and the app writes it in Georgian letters. The result can be shared as a video or an image through the system share sheet. Both are made on the device; the name is not sent or stored by us.\n- Photos (add only): iOS asks when the user picks \"Save Video\" or \"Save Image\" in the share sheet. The app never reads the photo library.\n- The anonymous usage counts below also record that a card was made or shared, never the name.\n\nKvi teaches the Georgian alphabet, 108 words, 36 sentences and 96 conversation lines; the conversations open after lesson 11 and are part of \"Kartuli Full\". No account or sign-in is needed.\n\n- Microphone: used only in the \"cellar\" when the user taps \"Record yourself (optional)\". The take is a temporary local file, never uploaded, erased on the next word and when the screen closes.\n- Notifications: local only, to say that a jar is ready to open. The request appears after the first lesson is finished.\n- iCloud: progress is mirrored to the user's own iCloud key-value storage so it survives a reinstall or a new iPhone. Nothing is sent to us.\n- In-app purchase: one non-consumable, \"Kartuli Full\". The paywall appears when a locked lesson is tapped (lesson 4 on Home after finishing lesson 3), from the \"See Kartuli Full\" link at the end of lesson 3, and from Profile. \"Restore purchase\" is on the paywall and in Profile. The paywall shows the App Store price, says it is one payment with no subscription, and lists what it opens, the conversations included. In the Russia storefront only, a short note in Russian above the button says that the App Store there currently takes no new payments and that the purchase works only with an Apple Account balance; it has no link and offers no other way to pay. The price is the same everywhere.\n- All audio, including the conversations, was generated with Azure AI Speech and is bundled in the app. The app sends anonymous usage counts to our own server at https://kartuli-funnel.ilmek-oyun.workers.dev/e: the event name (an onboarding screen shown, a lesson step reached or a lesson finished, the reason picked on the plan, the purchase screen opened, a purchase or restore), the app version, the region code from Settings, the app's language, the UTC day, and App Store or TestFlight. There is no account, no device identifier and no advertising identifier, and nothing is used for tracking."
+}

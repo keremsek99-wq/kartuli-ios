@@ -16,7 +16,7 @@ xcrun simctl bootstatus "$UDID" -b
 xcrun simctl status_bar "$UDID" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
 xcrun simctl install "$UDID" "$APP"
 
-SCREENS="welcome name home lesson phrases signs paywall cellar profile table letters widget lessonwin firstwin continue locked januarysoon january januarydone plan sayit conversation conversationquiz conversationwin conversations"
+SCREENS="welcome name home lesson phrases signs paywall cellar profile table letters widget lessonwin firstwin continue locked januarysoon january januarydone plan sayit conversation conversationquiz conversationwin conversations namecard"
 for LANG in en tr ru it es de uk; do
   case "$LANG" in
     en) LOCALE=en_US; NAME=Nino ;;
@@ -46,7 +46,8 @@ for LANG in en tr ru it es de uk; do
     xcrun simctl launch "$UDID" "$BUNDLE" \
       -AppleLanguages "($LANG)" -AppleLocale "$LOCALE" \
       -demoScreen "$SCREEN" -demoLessons "$LESSONS" -demoName "$NAME" >/dev/null
-    sleep 5
+    # The name card is written for about five seconds and its video is made meanwhile; show it finished.
+    if [ "$SCREEN" = namecard ]; then sleep 20; else sleep 5; fi
     xcrun simctl io "$UDID" screenshot "$OUT/${LANG}-${SCREEN}.png" >/dev/null
     echo "$LANG $SCREEN"
   done
